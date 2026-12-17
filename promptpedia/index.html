@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Promptpédia · Recueil de prompts</title>
+<meta name="description" content="Promptpédia rassemble des prompts utiles aux conseillers formation dans leur relation avec les entreprises et leurs collaborateurs, rangés par thématiques. Chacun peut en proposer ; un membre de l'équipe Études &amp; Innovation les valide.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
+<script src="../assets/config.js?v=3" defer></script>
+<script src="../assets/presence.js?v=2" defer></script>
+<script src="thematiques.js?v=2" defer></script>
+<script src="prompts.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
+</head>
+<body>
+<a class="evitement" href="#recueil">Aller au recueil</a>
+
+<header class="entete">
+  <a class="marque" href="../" aria-describedby="bulle-marque">
+    <img class="marque-symbole" src="assets/symbole.svg" alt="" width="34" height="34">
+    <span class="marque-mot">promptpédia</span>
+    <span class="bulle bulle-gauche" role="tooltip" id="bulle-marque"><strong>Retour au portail</strong> Revenir à la page d'accueil du portail innovation et à ses autres outils.</span>
+  </a>
+  <p class="titre-page">Recueil de prompts</p>
+  <ul class="indicateurs" aria-label="Indicateurs du recueil">
+    <li tabindex="0" aria-describedby="bulle-nb-prompts">
+      <svg class="i-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+      <span class="ind-val" id="nb-prompts">–</span><span class="ind-lib">prompts</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-prompts"><strong>Prompts publiés</strong> <span id="detail-prompts">Le nombre de prompts consultables : le recueil de départ et les propositions validées par l'équipe.</span></span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-themes">
+      <svg class="i-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v5H4zM13 6h7v5h-7zM4 13h7v5H4zM13 13h7v5h-7z"/></svg>
+      <span class="ind-val" id="nb-themes">–</span><span class="ind-lib">thématiques</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-themes"><strong>Thématiques</strong> Les prompts sont rangés par grande situation de travail du conseiller formation.</span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-util">
+      <svg class="i-ind" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
+      <span class="ind-val" id="nb-util">–</span><span class="ind-lib">en ligne</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-util"><strong>Utilisateurs connectés</strong> Le nombre de personnes présentes en ce moment sur le portail et sur l'ensemble des outils. Le comptage est anonyme et ne conserve aucune donnée.</span>
+    </li>
+  </ul>
+</header>
+
+<main id="recueil">
+  <section class="accroche" aria-labelledby="accroche-titre">
+    <div>
+      <h1 id="accroche-titre">Des prompts prêts à l'emploi pour accompagner les entreprises et leurs collaborateurs</h1>
+      <p>Choisissez une thématique, copiez le prompt, remplacez les mots entre crochets par votre situation, puis collez-le dans Copilot ou dans votre assistant d'intelligence artificielle.</p>
+    </div>
+    <div class="accroche-action">
+      <button type="button" class="bouton bouton-plein" id="ouvrir-proposer" aria-describedby="bulle-proposer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Proposer un prompt
+      </button>
+      <span class="bulle" role="tooltip" id="bulle-proposer"><strong>Recueil collaboratif</strong> Partagez un prompt qui vous a servi. Il sera publié après validation par un membre de l'équipe Études &amp; Innovation.</span>
+    </div>
+  </section>
+
+  <section class="filtres" aria-label="Filtrer le recueil">
+    <div class="recherche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <label class="lecteur" for="champ-recherche">Rechercher dans le recueil</label>
+      <input type="search" id="champ-recherche" placeholder="Rechercher : alternance, cahier des charges, relance…" autocomplete="off">
+    </div>
+    <div class="puces" id="puces-publics" role="group" aria-label="Filtrer par destinataire"></div>
+    <div class="puces puces-themes" id="puces-themes" role="group" aria-label="Filtrer par thématique"></div>
+  </section>
+
+  <p class="etat" id="etat" role="status" aria-live="polite"></p>
+  <div id="liste"></div>
+
+  <section class="reperes" aria-labelledby="reperes-titre">
+    <h2 id="reperes-titre">Bien utiliser un prompt</h2>
+    <ul class="reperes-liste">
+      <li class="repere">
+        <h3>Remplacez les crochets</h3>
+        <p>Les mots entre crochets décrivent votre situation : secteur, taille de l'entreprise, métier. Plus ils sont précis, plus la réponse est utile.</p>
+      </li>
+      <li class="repere">
+        <h3>Aucune donnée personnelle</h3>
+        <p>Ne saisissez ni nom de salarié, ni coordonnées, ni information confidentielle d'une entreprise. Décrivez la situation sans permettre d'identifier quelqu'un.</p>
+      </li>
+      <li class="repere">
+        <h3>Fournissez la règle officielle</h3>
+        <p>Un assistant ne connaît pas les barèmes ni les conditions en vigueur. Pour toute question de dispositif ou de financement, collez le texte officiel à jour.</p>
+      </li>
+      <li class="repere">
+        <h3>Relisez avant de transmettre</h3>
+        <p>Une réponse peut être fausse tout en paraissant sûre. Vérifiez les faits et adaptez le ton avant d'envoyer quoi que ce soit à une entreprise.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Équipe Études &amp; Innovation · aucun cookie ; les propositions sont relues avant publication</p>
+</footer>
+
+<!-- Lecture d'un prompt -->
+<dialog class="fenetre" id="fenetre-prompt" aria-labelledby="fp-titre">
+  <div class="fenetre-tete">
+    <div>
+      <p class="fenetre-sur" id="fp-theme"></p>
+      <h2 id="fp-titre"></h2>
+    </div>
+    <button type="button" class="bouton-icone" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="fenetre-corps">
+    <p class="fp-contexte" id="fp-contexte"></p>
+    <pre class="fp-texte" id="fp-texte" tabindex="0"></pre>
+    <p class="fp-meta" id="fp-meta"></p>
+  </div>
+  <div class="fenetre-pied">
+    <span class="fp-aide">Les passages surlignés sont à remplacer par votre situation.</span>
+    <button type="button" class="bouton bouton-plein" id="fp-copier"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copier le prompt</span></button>
+  </div>
+</dialog>
+
+<!-- Proposition d'un prompt -->
+<dialog class="fenetre" id="fenetre-proposer" aria-labelledby="pp-titre">
+  <div class="fenetre-tete">
+    <div>
+      <p class="fenetre-sur">Recueil collaboratif</p>
+      <h2 id="pp-titre">Proposer un prompt</h2>
+    </div>
+    <button type="button" class="bouton-icone" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form id="formulaire" novalidate>
+    <div class="fenetre-corps">
+      <p class="encadre">Votre proposition est enregistrée <strong>en attente de validation</strong>. Un membre de l'équipe Études &amp; Innovation la relit avant de la publier dans le recueil. N'y inscrivez aucune donnée personnelle ni information confidentielle.</p>
+
+      <div class="champ">
+        <label for="f-titre">Titre <span class="aide" tabindex="0" aria-describedby="bulle-f-titre">?<span class="bulle" role="tooltip" id="bulle-f-titre"><strong>Titre</strong> Dites en quelques mots ce que le prompt permet de faire, en commençant par un verbe : « Rédiger… », « Préparer… ».</span></span></label>
+        <input type="text" id="f-titre" name="titre" required minlength="3" maxlength="120" autocomplete="off">
+      </div>
+
+      <div class="champ-ligne">
+        <div class="champ">
+          <label for="f-thematique">Thématique</label>
+          <select id="f-thematique" name="thematique" required></select>
+        </div>
+        <div class="champ">
+          <label for="f-public">Destinataire <span class="aide" tabindex="0" aria-describedby="bulle-f-public">?<span class="bulle" role="tooltip" id="bulle-f-public"><strong>Destinataire</strong> À qui sert le résultat : à l'entreprise, à l'un de ses collaborateurs, ou à votre propre travail de conseiller.</span></span></label>
+          <select id="f-public" name="public_cible" required></select>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="f-contexte">Quand l'utiliser <span class="facultatif">facultatif</span></label>
+        <input type="text" id="f-contexte" name="contexte" maxlength="500" autocomplete="off" placeholder="Par exemple : avant un premier rendez-vous avec un dirigeant">
+      </div>
+
+      <div class="champ">
+        <label for="f-prompt">Prompt <span class="aide" tabindex="0" aria-describedby="bulle-f-prompt">?<span class="bulle" role="tooltip" id="bulle-f-prompt"><strong>Prompt</strong> Collez le texte tel que vous l'envoyez à l'assistant. Remplacez ce qui dépend de la situation par des mots entre crochets, par exemple [secteur] ou [nombre de salariés].</span></span></label>
+        <textarea id="f-prompt" name="prompt" required minlength="20" maxlength="6000" rows="9"></textarea>
+        <p class="compteur" id="f-compteur">0 / 6000 caractères</p>
+      </div>
+
+      <div class="champ">
+        <label for="f-auteur">Votre prénom ou vos initiales <span class="facultatif">facultatif</span></label>
+        <input type="text" id="f-auteur" name="auteur" maxlength="60" autocomplete="off">
+      </div>
+
+      <div class="champ champ-piege" aria-hidden="true">
+        <label for="f-site">Ne pas remplir</label>
+        <input type="text" id="f-site" name="site" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="message" id="f-message" role="alert"></p>
+    </div>
+    <div class="fenetre-pied">
+      <button type="button" class="bouton" data-fermer>Annuler</button>
+      <button type="submit" class="bouton bouton-plein" id="f-envoyer"><span>Envoyer pour validation</span></button>
+    </div>
+  </form>
+  <div class="confirmation" id="confirmation" hidden>
+    <div class="fenetre-corps">
+      <svg class="confirmation-picto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>
+      <h3 tabindex="-1" id="confirmation-titre">Merci, votre proposition est enregistrée</h3>
+      <p>Elle est en attente de validation. Un membre de l'équipe Études &amp; Innovation la relira, puis elle apparaîtra dans le recueil.</p>
+    </div>
+    <div class="fenetre-pied">
+      <button type="button" class="bouton" id="autre-proposition">Proposer un autre prompt</button>
+      <button type="button" class="bouton bouton-plein" data-fermer>Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>
