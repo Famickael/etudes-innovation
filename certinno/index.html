@@ -46,6 +46,13 @@
 .modalites span{display:block;font-size:.72rem;color:var(--texte-doux)}
 .modalites strong{font-family:var(--font-titre);color:var(--marine);font-size:.88rem}
 .a-verifier,.fiche-faits .a-verifier,.modalites .a-verifier{display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:999px;border:1px dashed var(--texte-doux);font-family:var(--font-texte);font-size:.64rem;font-weight:600;color:var(--texte-doux);vertical-align:middle}
+.carte-honneur{display:inline-flex;align-items:center;gap:.3rem;margin-top:.35rem;padding:.14rem .6rem;border-radius:999px;background:var(--jaune);color:var(--marine);font-weight:700;font-size:.72rem;align-self:flex-start}
+.carte-honneur svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.honneur{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.honneur li{display:flex;align-items:center;gap:.55rem;padding:.35rem .8rem .35rem .35rem;border-radius:999px;background:var(--fond)}
+.honneur-initiales{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--marine);color:var(--jaune);font-family:var(--font-titre);font-weight:800;font-size:.74rem}
+.honneur-nom{font-family:var(--font-titre);font-weight:700;font-size:.86rem;color:var(--marine)}
+.honneur-detail{display:block;font-family:var(--font-texte);font-weight:400;font-size:.74rem;color:var(--texte-doux)}
 .lien-source{font-size:.85rem;color:var(--marine);font-weight:600;word-break:break-all}
 .fenetre-pied a.bouton{text-decoration:none}
 .champ select{width:100%;padding:.6rem .75rem;border:2px solid var(--trait);border-radius:var(--rayon-champ);background:#fff}
@@ -73,9 +80,9 @@
       <span class="bulle" role="tooltip"><strong>Certificats</strong>Nombre de certificats recensés, toutes expertises confondues, dont <span id="ind-brouillons">0</span> encore à l'état de brouillon.</span>
     </li>
     <li class="ind-orgs" tabindex="0">
-      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg></span>
-      <span class="ind-val" id="ind-orgs">0</span><span class="ind-lib">organismes</span>
-      <span class="bulle" role="tooltip"><strong>Organismes certificateurs</strong>Nombre d'organismes distincts qui délivrent les certificats recensés : associations professionnelles, universités, entreprises et organismes accrédités.</span>
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg></span>
+      <span class="ind-val" id="ind-orgs">0</span><span class="ind-lib">collaborateurs certifiés</span>
+      <span class="bulle" role="tooltip"><strong>Collaborateurs à l'honneur</strong>Nombre de collaborateurs qui ont obtenu au moins un certificat. Leurs noms figurent sur chaque fiche.</span>
     </li>
     <li class="ind-badges" tabindex="0">
       <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
@@ -97,7 +104,7 @@
 
 <main id="contenu">
   <div class="barre-outils">
-    <p class="intro">CertInno recense les certificats et badges numériques que les collaborateurs de l'OPCO EP peuvent obtenir pour les métiers de l'innovation, classés par expertise. Survolez une carte pour en connaître l'intérêt, ouvrez-la pour consulter les modalités. Les fiches marquées « Brouillon » restent à valider.</p>
+    <p class="intro">CertInno recense les certificats et badges numériques que les collaborateurs de l'OPCO EP peuvent obtenir pour les métiers de l'innovation, classés par expertise. Survolez une carte pour en connaître l'intérêt, ouvrez-la pour consulter les modalités et les collaborateurs qui l'ont obtenu. Les certificats et les noms affichés sont des exemples fictifs, en attendant la liste de l'équipe.</p>
     <div class="barre-droite">
       <label class="recherche"><span class="lecteur">Rechercher un certificat</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="recherche" placeholder="Rechercher" autocomplete="off"></label>
       <button type="button" class="bouton principal" id="ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter une fiche</button>
@@ -147,193 +154,23 @@ const BRANCHES = [
 ];
 const BR = Object.fromEntries(BRANCHES.map(b => [b.id, b]));
 
-/* ---------- Fiches (brouillons) ----------
-   av : liste des champs à vérifier auprès de l'organisme avant validation */
+/* ---------- Fiches ----------
+   exemple : fiche et noms fictifs, donnés pour illustrer en attendant la liste de l'équipe
+   av : liste des champs à vérifier avant validation
+   certifies : collaborateurs qui ont obtenu le certificat, mis à l'honneur sur la fiche,
+               avec leur accord. Exemple : certifies:[{nom:"Prénom Nom", detail:"Service · mars 2026"}] */
 const VERIF = "2026-12-17";
 const FICHES = [
-  /* Management de l'innovation */
-  {id:"pecb-56001-f", branche:"management", nom:"ISO 56001 Foundation", organisme:"PECB", niveau:"Fondamentaux",
-   accroche:"Une première certification pour maîtriser le vocabulaire et les exigences de la norme ISO 56001 avant de participer à un projet de système de management de l'innovation.",
-   description:"Elle atteste la connaissance des principes du management de l'innovation et de la structure de la norme ISO 56001 : contexte, leadership, planification, support, réalisation, évaluation et amélioration.",
-   competences:["Principes de l'ISO 56001","Vocabulaire de l'innovation","Structure d'un système de management"],
-   public:"Membres d'une équipe innovation, qualité ou stratégie qui découvrent la norme.",
-   format:"Formation puis examen", duree:"Environ 2 jours", evaluation:"Examen écrit", cout:"Selon le partenaire de formation", validite:"Maintien annuel auprès de PECB",
-   preuve:"certificat", verifiable:true, prerequis:"Aucun", source:"https://pecb.com/en/education-and-certification-for-individuals/iso-56001/iso-56001-foundation", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]},
-  {id:"pecb-56001-li", branche:"management", nom:"ISO 56001 Lead Implementer", organisme:"PECB", niveau:"Expert",
-   accroche:"La certification de référence pour conduire la mise en place d'un système de management de l'innovation conforme à l'ISO 56001.",
-   description:"Elle valide la capacité à planifier, déployer, faire vivre et améliorer un système de management de l'innovation dans un organisme, jusqu'à la préparation d'un audit de certification.",
-   competences:["Conduite de projet ISO 56001","Analyse du contexte","Processus d'innovation","Préparation à l'audit"],
-   public:"Responsables innovation, chefs de projet système de management, consultants.",
-   format:"Formation puis examen", duree:"Environ 5 jours", evaluation:"Examen écrit et expérience professionnelle déclarée", cout:"Selon le partenaire de formation", validite:"Maintien annuel auprès de PECB",
-   preuve:"certificat", verifiable:true, prerequis:"Expérience en management de projet recommandée", source:"https://pecb.com/en/education-and-certification-for-individuals/iso-56001/lead-implementer", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","prerequis"]},
-  {id:"pecb-56001-la", branche:"management", nom:"ISO 56001 Lead Auditor", organisme:"PECB", niveau:"Expert",
-   accroche:"Pour auditer un système de management de l'innovation, en interne ou pour le compte d'un organisme de certification.",
-   description:"Elle atteste la maîtrise des techniques d'audit appliquées à l'ISO 56001 : préparation, conduite, constats, rapport et suivi, selon les lignes directrices de l'ISO 19011.",
-   competences:["Techniques d'audit","Évaluation de conformité","Rédaction des constats"],
-   public:"Auditeurs internes, responsables qualité, auditeurs tierce partie.",
-   format:"Formation puis examen", duree:"Environ 5 jours", evaluation:"Examen écrit et expérience d'audit déclarée", cout:"Selon le partenaire de formation", validite:"Maintien annuel auprès de PECB",
-   preuve:"certificat", verifiable:true, prerequis:"Expérience d'audit recommandée", source:"https://pecb.com/en/education-and-certification-for-individuals/iso-56001/lead-auditor", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","prerequis"]},
-  {id:"gimi-cip", branche:"management", nom:"Certified Innovation Professional (CIP)", organisme:"Global Innovation Management Institute (GIMI)", niveau:"Praticien",
-   accroche:"Une certification internationale accréditée ISO/IEC 17024, en deux niveaux (Associate puis Master), qui couvre l'ensemble des pratiques de l'innovation.",
-   description:"Le parcours CIP valide la capacité à mener des projets d'innovation et à mobiliser les outils associés : stratégie, recherche d'opportunités, conception d'offres, expérimentation et mise sur le marché.",
-   competences:["Stratégie d'innovation","Recherche d'opportunités","Modèles d'affaires","Expérimentation"],
-   public:"Chefs de projet innovation, intrapreneurs, consultants.",
-   format:"Parcours de formation et évaluation", duree:"Plusieurs mois selon le niveau", evaluation:"Examen et projet appliqué", cout:"Sur devis", validite:"Selon le règlement de GIMI",
-   preuve:"badge", verifiable:true, prerequis:"Aucun pour le niveau Associate", source:"https://www.giminstitute.org/innovation-certification", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","preuve","prerequis"]},
-  {id:"gimi-ccio", branche:"management", nom:"Certified Chief Innovation Officer (CCIO)", organisme:"Global Innovation Management Institute (GIMI)", niveau:"Expert",
-   accroche:"Pour les responsables qui pilotent l'innovation à l'échelle d'une organisation : gouvernance, portefeuille, culture et mesure.",
-   description:"Le parcours CCIO, en deux niveaux (Manager puis Leader), porte sur la conduite d'une politique d'innovation : alignement stratégique, organisation, financement, portefeuille et capacités de l'organisme.",
-   competences:["Gouvernance de l'innovation","Gestion de portefeuille","Culture d'innovation","Indicateurs"],
-   public:"Directeurs et responsables de l'innovation.",
-   format:"Parcours de formation et évaluation", duree:"Plusieurs mois selon le niveau", evaluation:"Examen et projet appliqué", cout:"Sur devis", validite:"Selon le règlement de GIMI",
-   preuve:"badge", verifiable:true, prerequis:"Expérience de management de l'innovation", source:"https://www.giminstitute.org/innovation-certification", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","preuve","prerequis"]},
-
-  /* Design */
-  {id:"ibm-edt", branche:"design", nom:"Enterprise Design Thinking Practitioner", organisme:"IBM", niveau:"Fondamentaux",
-   accroche:"Un badge numérique gratuit, accessible en ligne, pour acquérir les bases du design thinking appliqué aux équipes d'entreprise.",
-   description:"Ce badge atteste la compréhension du cadre Enterprise Design Thinking d'IBM : principes centrés utilisateur, boucle observer, réfléchir, réaliser, et pratiques d'équipe.",
-   competences:["Design thinking","Empathie utilisateur","Travail en équipe pluridisciplinaire"],
-   public:"Tout collaborateur qui découvre le design thinking.",
-   format:"En ligne, à son rythme", duree:"Quelques heures", evaluation:"Activités en ligne", cout:"Gratuit", validite:"Sans limite",
-   preuve:"badge", verifiable:true, prerequis:"Aucun", source:"https://www.credly.com/org/ibm/badge/enterprise-design-thinking-practitioner.1", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]},
-  {id:"ideou-fdt", branche:"design", nom:"Foundations in Design Thinking Certificate", organisme:"IDEO U", niveau:"Fondamentaux",
-   accroche:"Le parcours d'initiation de l'école en ligne d'IDEO, construit sur des cas réels et des exercices pratiques.",
-   description:"Le certificat regroupe plusieurs cours en ligne encadrés, du recueil d'inspiration à l'idéation et au prototypage, avec des échanges entre participants.",
-   competences:["Recherche utilisateur","Idéation","Prototypage"],
-   public:"Professionnels qui veulent pratiquer le design thinking dans leur métier.",
-   format:"En ligne, en cohorte", duree:"Plusieurs semaines", evaluation:"Exercices validés", cout:"Payant, selon les cours", validite:"Sans limite",
-   preuve:"certificat", verifiable:true, prerequis:"Aucun", source:"https://www.ideou.com/pages/design-thinking-certificate", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]},
-  {id:"ideou-adt", branche:"design", nom:"Advanced Design Thinking Certificate", organisme:"IDEO U", niveau:"Praticien",
-   accroche:"La suite du parcours IDEO U, pour approfondir la conduite de projets de design et l'accompagnement d'équipes.",
-   description:"Le certificat avancé approfondit la recherche, la mise en récit, l'expérimentation et la conduite du changement dans des projets de design centrés sur l'humain.",
-   competences:["Conduite de projet de design","Mise en récit","Expérimentation"],
-   public:"Praticiens ayant déjà suivi une initiation au design thinking.",
-   format:"En ligne, en cohorte", duree:"Plusieurs semaines", evaluation:"Exercices validés", cout:"Payant, selon les cours", validite:"Sans limite",
-   preuve:"certificat", verifiable:true, prerequis:"Initiation au design thinking recommandée", source:"https://www.ideou.com/pages/advanced-design-thinking", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","prerequis"]},
-  {id:"google-ux", branche:"design", nom:"Google UX Design Certificate", organisme:"Google (sur Coursera)", niveau:"Praticien",
-   accroche:"Un parcours complet et accessible pour concevoir des interfaces centrées utilisateur, de la recherche aux maquettes testées.",
-   description:"Le certificat couvre le processus de conception d'expérience utilisateur : recherche, parcours, maquettes, prototypes et tests d'utilisabilité, avec la constitution d'un portfolio.",
-   competences:["Recherche utilisateur","Maquettage","Prototypage","Tests d'utilisabilité"],
-   public:"Personnes qui se forment à la conception d'expérience utilisateur.",
-   format:"En ligne, à son rythme", duree:"Plusieurs mois à temps partiel", evaluation:"Exercices et projets notés", cout:"Abonnement Coursera", validite:"Sans limite",
-   preuve:"badge", verifiable:true, prerequis:"Aucun", source:"https://grow.google/certificates/ux-design/", verifie:VERIF,
-   av:["duree","cout","validite"]},
-  {id:"nng-ux", branche:"design", nom:"UX Certification", organisme:"Nielsen Norman Group", niveau:"Expert",
-   accroche:"Une certification reconnue des professionnels de l'expérience utilisateur, obtenue par cours et examens successifs.",
-   description:"La certification s'obtient en suivant des cours du Nielsen Norman Group et en réussissant l'examen associé à chacun ; des spécialités permettent d'approfondir un domaine.",
-   competences:["Expérience utilisateur","Recherche UX","Conception d'interaction"],
-   public:"Designers, chercheurs UX, chefs de produit.",
-   format:"Cours en ligne ou en présentiel, puis examens", duree:"Plusieurs jours de cours", evaluation:"Un examen par cours", cout:"Payant, par cours", validite:"Sans limite",
-   preuve:"certificat", verifiable:true, prerequis:"Aucun", source:"https://www.nngroup.com/ux-certification/", verifie:VERIF,
-   av:["duree","cout","validite","preuve"]},
-  {id:"luma-praticien", branche:"design", nom:"Practitioner of Human-Centered Design", organisme:"LUMA Institute", niveau:"Praticien",
-   accroche:"Une boîte à outils de méthodes de design centré sur l'humain, organisée pour être réutilisée au quotidien.",
-   description:"La certification de praticien LUMA porte sur un ensemble de méthodes regroupées en trois familles : observer, comprendre, faire. Elle est le prérequis de la certification de facilitateur LUMA.",
-   competences:["Méthodes de recherche","Analyse et synthèse","Prototypage rapide"],
-   public:"Équipes qui veulent un langage commun de méthodes de design.",
-   format:"Formation en ligne ou en présentiel", duree:"Environ 2 jours", evaluation:"Participation et mise en pratique", cout:"Sur devis", validite:"Sans limite",
-   preuve:"badge", verifiable:false, prerequis:"Aucun", source:"https://www.luma-institute.com/our-offerings/training/facilitator-certification-program/", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","preuve"]},
-
-  /* Créativité */
-  {id:"buffalo-ccl", branche:"creativite", nom:"Graduate Certificate in Creativity and Change Leadership", organisme:"SUNY Buffalo State University", niveau:"Expert",
-   accroche:"Le certificat universitaire du centre historique de la recherche sur la créativité, berceau du Creative Problem Solving.",
-   description:"Ce certificat de troisième cycle apporte les fondements théoriques et pratiques de la créativité, de la facilitation de la résolution créative de problèmes et de la conduite du changement.",
-   competences:["Creative Problem Solving","Facilitation créative","Leadership du changement"],
-   public:"Professionnels souhaitant une qualification universitaire en créativité.",
-   format:"Universitaire, en ligne ou sur place", duree:"Plusieurs semestres", evaluation:"Unités d'enseignement validées", cout:"Frais universitaires", validite:"Sans limite",
-   preuve:"diplome", verifiable:false, prerequis:"Diplôme de premier cycle", source:"https://ecatalog.buffalostate.edu/graduate/graduate-programs/creativity-change-leadership-graduate-certificate", verifie:VERIF,
-   av:["duree","cout","prerequis"]},
-  {id:"cef-cps", branche:"creativite", nom:"Creative Problem Solving, parcours CPSI", organisme:"Creative Education Foundation", niveau:"Fondamentaux",
-   accroche:"L'apprentissage de la méthode Creative Problem Solving lors de la conférence CPSI, avec une progression par niveaux.",
-   description:"Le parcours forme à la méthode Creative Problem Solving : clarifier le défi, générer des idées, les développer et préparer leur mise en œuvre, en alternant pensée divergente et convergente.",
-   competences:["Pensée divergente et convergente","Clarification de problème","Plan d'action"],
-   public:"Toute personne qui anime ou participe à des démarches de résolution de problèmes.",
-   format:"Présentiel, pendant la conférence", duree:"Quelques jours", evaluation:"Attestation de participation", cout:"Inscription à la conférence", validite:"Sans limite",
-   preuve:"certificat", verifiable:false, prerequis:"Aucun", source:"https://cpsiconference.com/cps-core/", verifie:VERIF,
-   av:["duree","evaluation","cout","preuve"]},
-  {id:"matriz-triz", branche:"creativite", nom:"Certification TRIZ, niveaux 1 à 5", organisme:"MATRIZ (International TRIZ Association)", niveau:"Praticien",
-   accroche:"La certification internationale de la théorie de résolution des problèmes inventifs, du niveau praticien au titre de maître TRIZ.",
-   description:"Les niveaux 1 à 3 (Practitioner) s'obtiennent par examen, le niveau 3 ajoutant l'ARIZ et un entretien. Le niveau 4 (Specialist) demande un projet soutenu après un an de pratique ; le niveau 5 (Master), une thèse.",
-   competences:["Contradictions techniques et physiques","Principes inventifs","ARIZ","Analyse substance-champ"],
-   public:"Ingénieurs, chercheurs et équipes de conception.",
-   format:"Formation recommandée, puis examen", duree:"Variable selon le niveau", evaluation:"Examen écrit ; entretien au niveau 3 ; projet ou thèse aux niveaux 4 et 5", cout:"Grille de tarifs MATRIZ", validite:"Sans limite",
-   preuve:"certificat", verifiable:true, prerequis:"Niveau précédent pour les niveaux 2 à 5", source:"https://matriz.org/certification/", verifie:VERIF,
-   av:["duree","cout","validite"]},
-  {id:"debono-sth", branche:"creativite", nom:"Six Thinking Hats, formateur accrédité", organisme:"The de Bono Group", niveau:"Praticien",
-   accroche:"Pour animer et transmettre la méthode des six chapeaux de la réflexion d'Edward de Bono.",
-   description:"L'accréditation autorise à enseigner la méthode des six chapeaux, qui organise la réflexion d'un groupe en modes successifs : faits, émotions, prudence, optimisme, créativité, pilotage.",
-   competences:["Six chapeaux de la réflexion","Animation de réunion","Pensée parallèle"],
-   public:"Formateurs, animateurs et managers.",
-   format:"Formation de formateurs", duree:"Quelques jours", evaluation:"Accréditation par le formateur", cout:"Sur devis", validite:"Licence à renouveler",
-   preuve:"certificat", verifiable:false, prerequis:"Aucun", source:"https://www.debonogroup.com/services/advanced-programs/leading-facilitating-high-performance-teams/", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]},
-  {id:"ideou-fcl", branche:"creativite", nom:"Foundations in Creative Leadership Certificate", organisme:"IDEO U", niveau:"Fondamentaux",
-   accroche:"Pour les managers qui veulent installer des conditions favorables à la créativité dans leur équipe.",
-   description:"Le certificat porte sur la posture du leader créatif : encourager l'exploration, accepter l'incertitude, donner du sens et faire progresser les idées de l'équipe.",
-   competences:["Leadership créatif","Culture d'expérimentation","Animation d'équipe"],
-   public:"Managers et responsables d'équipe.",
-   format:"En ligne, en cohorte", duree:"Plusieurs semaines", evaluation:"Exercices validés", cout:"Payant, selon les cours", validite:"Sans limite",
-   preuve:"certificat", verifiable:true, prerequis:"Aucun", source:"https://www.ideou.com/pages/creative-leadership-certificate", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]},
-
-  /* Facilitation */
-  {id:"iaf-ef", branche:"facilitation", nom:"Endorsed Facilitator (EF)", organisme:"International Association of Facilitators (IAF)", niveau:"Praticien",
-   accroche:"Le premier niveau de reconnaissance de l'IAF, fondé sur l'examen d'ateliers réellement animés.",
-   description:"Le candidat présente cinq ateliers qui montrent sa maîtrise des compétences fondamentales de l'IAF ; un examen par des évaluateurs certifiés et par des pairs complète le dossier.",
-   competences:["Compétences fondamentales IAF","Conception d'ateliers","Posture de facilitateur"],
-   public:"Facilitateurs en exercice.",
-   format:"Dossier écrit et revue par les pairs", duree:"Selon la préparation", evaluation:"Dossier de cinq ateliers et revue par des évaluateurs", cout:"500 USD (400 USD pour les participants au programme de mentorat)", validite:"4 ans, adhésion IAF requise",
-   preuve:"certificat", verifiable:true, prerequis:"Adhésion à l'IAF", source:"https://www.iaf-world.org/site/professional", verifie:VERIF,
-   av:["preuve"]},
-  {id:"iaf-cpf", branche:"facilitation", nom:"Certified Professional Facilitator (CPF)", organisme:"International Association of Facilitators (IAF)", niveau:"Expert",
-   accroche:"La certification de référence des facilitateurs professionnels, évaluée en situation réelle.",
-   description:"L'évaluation comprend la revue du dossier, un jeu de rôle d'entretien client, deux entretiens et une démonstration de facilitation de trente minutes. Un niveau Master existe après huit ans de CPF.",
-   competences:["Relation client","Conception de processus","Facilitation en direct","Éthique"],
-   public:"Facilitateurs expérimentés.",
-   format:"Évaluation en direct, en anglais ou en mandarin", duree:"Selon la préparation", evaluation:"Dossier, jeu de rôle, entretiens et démonstration", cout:"2 000 USD", validite:"4 ans, adhésion IAF requise",
-   preuve:"certificat", verifiable:true, prerequis:"Endorsed Facilitator et adhésion IAF", source:"https://www.iaf-world.org/site/professional", verifie:VERIF,
-   av:["preuve"]},
-  {id:"inifac-cmf", branche:"facilitation", nom:"Certified Master Facilitator (CMF)", organisme:"International Institute for Facilitation (INIFAC)", niveau:"Expert",
-   accroche:"Une certification exigeante fondée sur un référentiel de compétences et une évaluation de la pratique.",
-   description:"La certification évalue la maîtrise de la facilitation au regard du référentiel INIFAC, à partir de l'expérience du candidat et d'une démonstration de sa pratique.",
-   competences:["Référentiel INIFAC","Gestion de la dynamique de groupe","Animation de décisions"],
-   public:"Facilitateurs confirmés.",
-   format:"Candidature puis évaluation", duree:"Selon la préparation", evaluation:"Dossier et démonstration", cout:"Sur le site de l'INIFAC", validite:"Renouvellement périodique",
-   preuve:"certificat", verifiable:true, prerequis:"Expérience significative de facilitation", source:"https://inifac.org/certified-master-facilitator/", verifie:VERIF,
-   av:["duree","evaluation","cout","validite","prerequis"]},
-  {id:"lsp", branche:"facilitation", nom:"Facilitateur LEGO® SERIOUS PLAY®", organisme:"Association of Master Trainers in the LEGO® SERIOUS PLAY® method", niveau:"Praticien",
-   accroche:"Pour animer des ateliers où les participants construisent leurs idées en briques avant d'en parler.",
-   description:"La formation de base prépare à concevoir et animer des ateliers selon la méthode : construction individuelle, partage, modèle commun, scénarios et principes d'action.",
-   competences:["Conception d'ateliers LSP","Questionnement","Construction collective"],
-   public:"Facilitateurs, consultants, formateurs.",
-   format:"Présentiel", duree:"Environ 4 jours", evaluation:"Formation suivie en entier", cout:"Sur devis", validite:"Sans limite",
-   preuve:"certificat", verifiable:false, prerequis:"Aucun", source:"https://seriousplay.training/facilitator-training-program/", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]},
-  {id:"luma-facil", branche:"facilitation", nom:"Facilitator of Human-Centered Design", organisme:"LUMA Institute", niveau:"Expert",
-   accroche:"Pour animer des ateliers de design centré sur l'humain et diffuser les méthodes LUMA dans son organisation.",
-   description:"Le programme en ligne alterne deux jours d'apprentissage, deux jours de pratique et trois séances de coaching espacées d'environ un mois. La certification exige la présence complète et un partage de pratique en coaching.",
-   competences:["Animation d'ateliers de design","Coaching de pairs","Méthodes LUMA"],
-   public:"Praticiens LUMA qui animent des ateliers.",
-   format:"En ligne, en cohorte", duree:"Deux à trois mois", evaluation:"Assiduité et partage de pratique", cout:"Sur devis", validite:"Sans limite",
-   preuve:"badge", verifiable:false, prerequis:"Certification Practitioner LUMA", source:"https://www.luma-institute.com/our-offerings/training/facilitator-certification-program/", verifie:VERIF,
-   av:["cout","validite"]},
-  {id:"dsa-cdsm", branche:"facilitation", nom:"Certified Design Sprint Master (CDSM)", organisme:"Design Sprint Academy", niveau:"Praticien",
-   accroche:"Pour préparer et animer un sprint de design : un problème, une équipe, quelques jours pour aboutir à un prototype testé.",
-   description:"La certification porte sur la préparation d'un sprint, l'animation de chaque étape, de la cartographie du problème au test du prototype, et le suivi des décisions.",
-   competences:["Animation de sprint","Prise de décision en groupe","Prototypage et test"],
-   public:"Facilitateurs, chefs de produit, équipes innovation.",
-   format:"Formation puis examen", duree:"Quelques jours", evaluation:"Examen", cout:"Sur devis", validite:"Selon l'organisme",
-   preuve:"badge", verifiable:true, prerequis:"Aucun", source:"https://www.youracclaim.com/org/brightest/badge/dsa-design-sprint-master", verifie:VERIF,
-   av:["duree","evaluation","cout","validite"]}
+  {"id": "reperes-innovation", "branche": "management", "nom": "Repères de l'innovation", "organisme": "OPCO EP · Études & Innovation", "niveau": "Fondamentaux", "exemple": true, "accroche": "Le premier certificat à viser : il atteste que vous maîtrisez le vocabulaire et les étapes de l'innovation.", "description": "Il atteste la connaissance des repères essentiels : innovation, processus d'innovation, hypothèse et système de management de l'innovation.", "competences": ["Vocabulaire de l'innovation", "Étapes du processus", "Notion d'hypothèse"], "public": "Tout collaborateur qui découvre la démarche d'innovation.", "format": "Parcours en ligne du portail", "duree": "Environ 20 minutes", "evaluation": "Lecture complète du parcours « Comprendre l'innovation en 20 minutes »", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "badge", "verifiable": false, "prerequis": "Aucun", "verifie": "2026-12-17", "certifies": [{"nom": "Camille D.", "detail": "Conseil aux entreprises · novembre 2026"}, {"nom": "Hugo L.", "detail": "Gestion · novembre 2026"}, {"nom": "Inès B.", "detail": "Communication · décembre 2026"}, {"nom": "Yanis M.", "detail": "Délégation régionale · décembre 2026"}]},
+  {"id": "referent-innovation", "branche": "management", "nom": "Référent innovation", "organisme": "OPCO EP · Études & Innovation", "niveau": "Praticien", "exemple": true, "accroche": "Pour celles et ceux qui portent la démarche d'innovation dans leur service et relaient les appels à idées.", "description": "Il atteste la capacité à faire vivre la démarche dans une équipe : relayer les appels à idées, aider un collègue à formuler une idée et orienter vers le bon outil.", "competences": ["Relais de la démarche", "Aide à la formulation d'idées", "Connaissance des outils du portail"], "public": "Collaborateurs volontaires pour représenter l'innovation dans leur service.", "format": "Parcours en ligne et mise en pratique", "duree": "Environ 3 mois", "evaluation": "Bilan avec l'équipe Études & Innovation", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "certificat", "verifiable": false, "prerequis": "Repères de l'innovation", "verifie": "2026-12-17", "certifies": [{"nom": "Sarah P.", "detail": "Délégation régionale · octobre 2026"}, {"nom": "Thomas R.", "detail": "Conseil aux entreprises · octobre 2026"}]},
+  {"id": "pilote-projet-innovation", "branche": "management", "nom": "Pilote de projet d'innovation", "organisme": "OPCO EP · Études & Innovation", "niveau": "Expert", "exemple": true, "accroche": "Le certificat de celles et ceux qui ont conduit un projet d'innovation jusqu'à son déploiement.", "description": "Il atteste la conduite d'un projet suivi dans Studio, de la validation du concept au déploiement, avec la mesure de la valeur créée.", "competences": ["Conduite de projet", "Test des hypothèses", "Mesure de la valeur créée"], "public": "Collaborateurs qui pilotent un projet du portefeuille d'innovation.", "format": "Conduite d'un projet réel", "duree": "Durée du projet", "evaluation": "Revue du projet par le comité innovation", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "certificat", "verifiable": false, "prerequis": "Référent innovation", "verifie": "2026-12-17", "certifies": [{"nom": "Léa G.", "detail": "Études & Innovation · septembre 2026"}]},
+  {"id": "ecoute-beneficiaires", "branche": "design", "nom": "Écoute des bénéficiaires", "organisme": "OPCO EP · Études & Innovation", "niveau": "Fondamentaux", "exemple": true, "accroche": "Pour apprendre à vérifier un besoin auprès des entreprises et des salariés avant de proposer une solution.", "description": "Il atteste la capacité à préparer et mener des entretiens avec des bénéficiaires, puis à en tirer des enseignements utiles à un projet.", "competences": ["Entretien avec un bénéficiaire", "Formulation d'un besoin", "Synthèse des enseignements"], "public": "Conseillers et chargés de projet au contact des entreprises.", "format": "Atelier puis mise en pratique", "duree": "Une demi-journée et trois entretiens", "evaluation": "Synthèse de trois entretiens", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "badge", "verifiable": false, "prerequis": "Aucun", "verifie": "2026-12-17", "certifies": [{"nom": "Nora S.", "detail": "Conseil aux entreprises · novembre 2026"}, {"nom": "Julien T.", "detail": "Conseil aux entreprises · décembre 2026"}]},
+  {"id": "conception-services", "branche": "design", "nom": "Conception de services", "organisme": "OPCO EP · Études & Innovation", "niveau": "Praticien", "exemple": true, "accroche": "Pour celles et ceux qui ont dessiné un parcours ou un service avec ses futurs utilisateurs.", "description": "Il atteste la conception d'un service en associant ses utilisateurs : parcours, maquette et test auprès de bénéficiaires.", "competences": ["Parcours utilisateur", "Maquettage", "Test auprès des bénéficiaires"], "public": "Collaborateurs impliqués dans la création ou la refonte d'un service.", "format": "Ateliers et projet accompagné", "duree": "Environ 2 mois", "evaluation": "Présentation de la maquette testée", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "certificat", "verifiable": false, "prerequis": "Écoute des bénéficiaires", "verifie": "2026-12-17", "certifies": [{"nom": "Élodie V.", "detail": "Offre de services · octobre 2026"}]},
+  {"id": "contributeur-eureka", "branche": "creativite", "nom": "Contributeur Eurêka", "organisme": "OPCO EP · Études & Innovation", "niveau": "Fondamentaux", "exemple": true, "accroche": "Le certificat de celles et ceux qui ont proposé une idée en réponse à un appel à idées.", "description": "Il atteste une première contribution dans Eurêka : une idée proposée, argumentée et rattachée à un enjeu.", "competences": ["Formulation d'une idée", "Lien avec un enjeu", "Partage avec les collègues"], "public": "Tout collaborateur.", "format": "Contribution dans Eurêka", "duree": "Libre", "evaluation": "Idée publiée dans un appel à idées", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "badge", "verifiable": false, "prerequis": "Aucun", "verifie": "2026-12-17", "certifies": [{"nom": "Mehdi A.", "detail": "Gestion · novembre 2026"}, {"nom": "Chloé F.", "detail": "Délégation régionale · novembre 2026"}, {"nom": "Antoine C.", "detail": "Systèmes d'information · décembre 2026"}, {"nom": "Manon H.", "detail": "Conseil aux entreprises · décembre 2026"}, {"nom": "Lucas N.", "detail": "Communication · décembre 2026"}]},
+  {"id": "porteur-idee", "branche": "creativite", "nom": "Porteur d'idée", "organisme": "OPCO EP · Études & Innovation", "niveau": "Praticien", "exemple": true, "accroche": "Pour celles et ceux dont l'idée a été retenue et transformée en concept.", "description": "Il atteste qu'une idée proposée dans Eurêka a été retenue, puis précisée en concept avec ses hypothèses à tester.", "competences": ["Passage de l'idée au concept", "Formulation des hypothèses", "Présentation à un comité"], "public": "Contributeurs dont l'idée est retenue à l'issue d'un appel à idées.", "format": "Accompagnement par l'équipe Études & Innovation", "duree": "Environ 1 mois", "evaluation": "Présentation du concept", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "certificat", "verifiable": false, "prerequis": "Contributeur Eurêka", "verifie": "2026-12-17", "certifies": [{"nom": "Chloé F.", "detail": "Délégation régionale · décembre 2026"}]},
+  {"id": "prompteur-confirme", "branche": "creativite", "nom": "Prompteur confirmé", "organisme": "OPCO EP · Études & Innovation", "niveau": "Praticien", "exemple": true, "accroche": "Pour celles et ceux dont les prompts sont validés et partagés dans Promptpédia.", "description": "Il atteste un bon usage de l'intelligence artificielle : au moins trois prompts proposés et validés par l'équipe dans Promptpédia.", "competences": ["Rédaction de prompts", "Vérification des réponses", "Partage des bons usages"], "public": "Collaborateurs qui utilisent l'intelligence artificielle dans leur activité.", "format": "Contributions dans Promptpédia", "duree": "Libre", "evaluation": "Trois prompts validés", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "badge", "verifiable": false, "prerequis": "Aucun", "verifie": "2026-12-17", "certifies": [{"nom": "Antoine C.", "detail": "Systèmes d'information · novembre 2026"}, {"nom": "Inès B.", "detail": "Communication · décembre 2026"}]},
+  {"id": "animateur-atelier", "branche": "facilitation", "nom": "Animateur d'atelier", "organisme": "OPCO EP · Études & Innovation", "niveau": "Fondamentaux", "exemple": true, "accroche": "Pour apprendre à préparer et animer un atelier court avec ses collègues.", "description": "Il atteste la capacité à préparer un atelier, à l'animer avec une méthode simple et à en restituer les résultats.", "competences": ["Préparation d'un atelier", "Animation d'un groupe", "Restitution"], "public": "Collaborateurs amenés à réunir un groupe pour produire ensemble.", "format": "Atelier de formation puis animation réelle", "duree": "Une journée", "evaluation": "Animation d'un atelier observée par un pair", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "badge", "verifiable": false, "prerequis": "Aucun", "verifie": "2026-12-17", "certifies": [{"nom": "Sarah P.", "detail": "Délégation régionale · septembre 2026"}, {"nom": "Yanis M.", "detail": "Délégation régionale · novembre 2026"}, {"nom": "Élodie V.", "detail": "Offre de services · novembre 2026"}]},
+  {"id": "facilitateur-appel-idees", "branche": "facilitation", "nom": "Facilitateur d'appel à idées", "organisme": "OPCO EP · Études & Innovation", "niveau": "Praticien", "exemple": true, "accroche": "Pour celles et ceux qui ont cadré et animé un appel à idées de bout en bout.", "description": "Il atteste la conduite d'un appel à idées : cadrage de l'enjeu, animation des contributions, sélection et retour aux contributeurs.", "competences": ["Cadrage d'un enjeu", "Animation des contributions", "Sélection et retour aux contributeurs"], "public": "Référents innovation et membres de l'équipe Études & Innovation.", "format": "Conduite d'un appel à idées réel", "duree": "Durée de l'appel à idées", "evaluation": "Bilan de l'appel à idées", "cout": "Sans frais pour le collaborateur", "validite": "Sans limite", "preuve": "certificat", "verifiable": false, "prerequis": "Animateur d'atelier", "verifie": "2026-12-17", "certifies": [{"nom": "Thomas R.", "detail": "Conseil aux entreprises · décembre 2026"}]}
 ];
 
 /* ---------- Stockage local (démonstration) ---------- */
@@ -358,6 +195,10 @@ const PICTO_PREUVE = {
   diplome:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg>'
 };
 
+const PICTO_HONNEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>';
+const certifies = f => (f.certifies || []).filter(c => c && c.nom);
+const initiales = nom => String(nom).trim().split(/[\s-]+/).filter(Boolean).slice(0, 2).map(m => m.charAt(0).toUpperCase()).join("");
+
 function illustration(b) {
   return '<svg class="illus" viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
     '<circle cx="268" cy="24" r="74" fill="currentColor" opacity=".10"/>' +
@@ -370,7 +211,7 @@ function indicateurs() {
   const l = toutes();
   $("#ind-certifs").textContent = l.length;
   $("#ind-brouillons").textContent = l.filter(f => (f.statut || "brouillon") === "brouillon").length;
-  $("#ind-orgs").textContent = new Set(l.map(f => f.organisme)).size;
+  $("#ind-orgs").textContent = new Set(l.flatMap(f => certifies(f).map(c => c.nom))).size;
   $("#ind-badges").textContent = l.filter(f => f.verifiable).length;
   const dates = l.map(f => f.verifie).filter(Boolean).sort();
   $("#ind-maj").textContent = dates.length ? dateCourte(dates[dates.length - 1]) : "—";
@@ -392,18 +233,19 @@ function cartes() {
   const ordreB = Object.fromEntries(BRANCHES.map((b, i) => [b.id, i]));
   const ordreN = {"Fondamentaux":0, "Praticien":1, "Expert":2};
   const liste = toutes().filter(f => (branche === "toutes" || f.branche === branche) &&
-      (!q || sansAccent([f.nom, f.organisme, f.accroche, (f.competences || []).join(" ")].join(" ")).includes(q)))
+      (!q || sansAccent([f.nom, f.organisme, f.accroche, (f.competences || []).join(" "), certifies(f).map(c => c.nom).join(" ")].join(" ")).includes(q)))
     .sort((a, b) => ordreB[a.branche] - ordreB[b.branche] || (ordreN[a.niveau] ?? 3) - (ordreN[b.niveau] ?? 3) || a.nom.localeCompare(b.nom, "fr"));
   $("#grille").innerHTML = liste.map(f => {
     const b = BR[f.branche];
-    const statut = f.perso ? "Votre brouillon" : (f.statut === "valide" ? "Validée" : "Brouillon");
+    const statut = f.perso ? "Votre brouillon" : f.exemple ? "Exemple" : (f.statut === "valide" ? "Validée" : "Brouillon");
     return '<li class="carte' + (f.perso ? ' perso' : '') + '" style="--teinte:' + b.teinte + ';--sur-teinte:' + b.sur + '">' +
       '<button type="button" data-id="' + esc(f.id) + '" aria-describedby="ap-' + esc(f.id) + '">' +
         '<span class="carte-image">' + illustration(b) + '<span class="carte-statut ' + (f.statut === "valide" ? "valide" : "brouillon") + '">' + statut + '</span><span class="carte-branche">' + esc(b.nom) + '</span></span>' +
         '<span class="carte-corps"><span class="carte-titre">' + esc(f.nom) + '</span><span class="carte-org">' + esc(f.organisme) + '</span>' +
+        (certifies(f).length ? '<span class="carte-honneur">' + PICTO_HONNEUR + certifies(f).length + (certifies(f).length > 1 ? ' collaborateurs certifiés' : ' collaborateur certifié') + '</span>' : '') +
         '<span class="carte-bas"><span class="carte-niveau">' + esc(f.niveau) + '</span><span class="carte-preuve">' + (PICTO_PREUVE[f.preuve] || "") + esc(LIB_PREUVE[f.preuve] || "") + '</span></span></span>' +
       '</button>' +
-      '<span class="carte-apercu" id="ap-' + esc(f.id) + '" role="tooltip"><strong>Pourquoi la viser</strong>' + esc(f.accroche) + '</span>' +
+      '<span class="carte-apercu" id="ap-' + esc(f.id) + '" role="tooltip"><strong>Pourquoi le viser</strong>' + esc(f.accroche) + '</span>' +
     '</li>';
   }).join("");
   $("#vide").hidden = liste.length > 0;
@@ -450,15 +292,17 @@ function rendre() {
   if (f && f.source) src.href = f.source;
   $("#f-note").textContent = !f ? "Démonstration : la fiche est enregistrée dans ce navigateur uniquement." :
     f.perso ? "Votre brouillon, enregistré dans ce navigateur uniquement." :
+    f.exemple ? "Exemple fictif : ce certificat et les noms affichés illustrent la page, en attendant la liste de l'équipe." :
     "Brouillon : informations relevées le " + dateLongue(f.verifie) + ", à confirmer auprès de l'organisme avant diffusion.";
   let h = "";
   if (onglet === "pres") {
     h += '<ul class="fiche-faits"><li><span>Organisme</span><strong>' + esc(f.organisme) + '</strong></li>' +
       '<li><span>Niveau</span><strong>' + esc(f.niveau) + '</strong></li>' +
       '<li><span>Preuve délivrée</span><strong>' + esc(LIB_PREUVE[f.preuve] || "") + aVerifier(f, "preuve") + '</strong></li></ul>';
-    h += '<h3>Ce qu\'elle atteste</h3><p class="encadre">' + esc(f.description || f.accroche) + '</p>';
+    h += '<h3>Ce qu\'il atteste</h3><p class="encadre">' + esc(f.description || f.accroche) + '</p>';
     if (f.competences && f.competences.length) h += '<h3>Compétences visées</h3><ul class="competences">' + f.competences.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>';
     if (f.public) h += '<h3>Pour qui</h3><p>' + esc(f.public) + '</p>';
+    if (certifies(f).length) h += '<h3>À l\'honneur : ils l\'ont obtenu' + (f.exemple ? ' <span class="a-verifier">noms fictifs</span>' : '') + '</h3><ul class="honneur">' + certifies(f).map(c => '<li><span class="honneur-initiales" aria-hidden="true">' + esc(initiales(c.nom)) + '</span><span class="honneur-nom">' + esc(c.nom) + (c.detail ? '<span class="honneur-detail">' + esc(c.detail) + '</span>' : '') + '</span></li>').join("") + '</ul>';
   } else if (onglet === "moda") {
     const m = [["format","Format"],["duree","Durée"],["evaluation","Évaluation"],["cout","Coût indicatif"],["validite","Validité"],["prerequis","Prérequis"]];
     h += '<ul class="modalites">' + m.map(([k, lib]) => '<li><span>' + lib + aVerifier(f, k) + '</span><strong>' + esc(f[k] || "Non renseigné") + '</strong></li>').join("") + '</ul>';
@@ -472,7 +316,7 @@ function rendre() {
       '<div class="champ"><label for="c-niveau">Niveau</label><select id="c-niveau"><option>Fondamentaux</option><option selected>Praticien</option><option>Expert</option></select></div></div>' +
       '<div class="champs-2"><div class="champ"><label for="c-preuve">Preuve délivrée</label><select id="c-preuve"><option value="badge">Badge numérique</option><option value="certificat">Certificat numérique</option><option value="diplome">Diplôme</option></select></div>' +
       '<div class="champ"><label for="c-source">Lien vers l\'organisme <span class="aide">(facultatif)</span></label><input id="c-source" type="url" maxlength="300" placeholder="https://" autocomplete="off"></div></div>' +
-      '<div class="champ"><label for="c-accroche">Pourquoi la viser</label><span class="aide" id="a-accroche">Une ou deux phrases, affichées au survol de la carte.</span><textarea id="c-accroche" required maxlength="400" aria-describedby="a-accroche"></textarea></div>' +
+      '<div class="champ"><label for="c-accroche">Pourquoi le viser</label><span class="aide" id="a-accroche">Une ou deux phrases, affichées au survol de la carte.</span><textarea id="c-accroche" required maxlength="400" aria-describedby="a-accroche"></textarea></div>' +
       '<div style="display:flex;gap:.6rem;justify-content:flex-end"><button type="button" class="bouton secondaire" id="c-annuler">Annuler</button><button type="submit" class="bouton principal">Créer le brouillon</button></div>' +
       '</form>';
   }
