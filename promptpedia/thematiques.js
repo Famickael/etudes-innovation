@@ -1,5 +1,6 @@
 /* Promptpédia : thématiques du recueil. Chargé par la page et par l'espace d'administration. */
 window.PROMPTPEDIA_THEMATIQUES = [
+  { id: "offre", libelle: "Offre de services OPCO EP", description: "Présenter et mobiliser les services de l'OPCO : catalogue Sélexion, accompagnements, modalités de formation. Prompts pensés pour Copilot." },
   { id: "diagnostic", libelle: "Diagnostic et besoins", description: "Comprendre l'entreprise, ses métiers et ses besoins en compétences avant de conseiller." },
   { id: "plan", libelle: "Plan de développement des compétences", description: "Construire, prioriser et argumenter le plan de formation d'une petite entreprise." },
   { id: "alternance", libelle: "Alternance et recrutement", description: "Aider l'entreprise à recruter, accueillir et accompagner un alternant." },

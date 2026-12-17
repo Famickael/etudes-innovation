@@ -127,6 +127,11 @@
     var ouvrir = creer("button", "carte-ouvrir"); ouvrir.type = "button";
     var et = creer("span", "etiquettes");
     et.appendChild(creer("span", "etiquette", cible(p.public_cible).libelle));
+    if (p.copilot) {
+      var ec = creer("span", "etiquette etiquette-copilot", "Copilot");
+      ec.title = "Prompt pensé pour Copilot : joignez vos documents avec « / » ou collez-les.";
+      et.appendChild(ec);
+    }
     if (p.origine === "contribution") et.appendChild(creer("span", "etiquette etiquette-contribution", "Contribution"));
     ouvrir.appendChild(et);
     ouvrir.appendChild(creer("span", "carte-titre", p.titre));
@@ -182,7 +187,7 @@
     });
     $("fp-meta").textContent = p.origine === "contribution"
       ? "Contribution" + (p.auteur ? " de " + p.auteur : "") + ", validée par l'équipe Études & Innovation."
-      : "Recueil de départ, rédigé par l'équipe Études & Innovation.";
+      : "Recueil de départ, rédigé par l'équipe Études & Innovation." + (p.copilot ? " Pensé pour Copilot : joignez vos documents avec « / » ou collez-les à la place des crochets." : "");
     $("fenetre-prompt").showModal();
   }
   $("fp-copier").addEventListener("click", function () { if (courant) copier(courant); });

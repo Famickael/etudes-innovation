@@ -115,7 +115,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 .etat { min-height: 1.2rem; margin: 0 0 .75rem; font-size: .84rem; color: var(--texte-doux); }
 
 .groupe { margin-bottom: 2.25rem; }
-.groupe-tete { display: flex; align-items: baseline; gap: .75rem; margin-bottom: .9rem; }
+.groupe-tete { display: flex; flex-direction: column; gap: .15rem; margin-bottom: .9rem; }
 .groupe h2 { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; color: var(--marine); }
 .groupe-desc { margin: 0; font-size: .86rem; color: var(--texte-doux); }
 .grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -138,6 +138,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   font-size: .7rem; font-weight: 700; letter-spacing: .02em;
 }
 .etiquette-contribution { background: var(--jaune); }
+.etiquette-copilot { background: var(--marine); color: #fff; }
 .carte:hover .carte-ouvrir, .carte-ouvrir:focus-visible { transform: translateY(-3px); box-shadow: var(--ombre); background: var(--marine); }
 .carte:hover .carte-titre, .carte-ouvrir:focus-visible .carte-titre { color: #fff; }
 .carte:hover .carte-contexte, .carte-ouvrir:focus-visible .carte-contexte { color: #d9dbee; }
