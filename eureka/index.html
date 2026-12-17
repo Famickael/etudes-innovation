@@ -36,19 +36,18 @@ button,input,textarea,select{font:inherit;color:inherit}
 .marque-mot{margin:0;font-family:var(--font-titre);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .titre-page{margin:0;font-family:var(--font-titre);font-weight:700;font-size:1.25rem;line-height:1.2;color:var(--marine);white-space:nowrap}
 .indicateurs{display:flex;align-items:center;gap:.35rem;margin:0 0 0 auto;padding:0;list-style:none}
-.indicateurs li{position:relative;display:flex;align-items:center;gap:.45rem;padding:.35rem .7rem;border-radius:999px;cursor:help;white-space:nowrap;color:var(--marine)}
+.indicateurs li{position:relative;display:flex;align-items:center;gap:.3rem;padding:.35rem .5rem;border-radius:6px;cursor:help;white-space:nowrap;color:var(--marine)}
 .indicateurs li:hover,.indicateurs li:focus-visible{background:var(--surface-grise)}
 .indicateurs li:focus-visible{outline:2px solid var(--marine);outline-offset:2px}
-.ind-picto{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:0 0 auto}
+.ind-picto{display:inline-flex;flex:0 0 auto}
 .ind-picto svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ind-appels .ind-picto{background:var(--jaune);color:var(--marine)}
-.ind-idees .ind-picto{background:var(--marine);color:#fff}
-.ind-maj .ind-picto{background:var(--surface-grise);color:var(--marine)}
-.ind-util .ind-picto{background:var(--cyan);color:var(--marine)}
-.ind-val{font-family:var(--font-titre);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.ind-lib{font-size:.76rem;font-weight:500;color:var(--texte-doux)}
-.ind-maj .ind-val{font-size:.8rem;font-weight:700}
-
+.ind-appels .ind-picto{color:var(--marine)}
+.ind-idees .ind-picto{color:var(--orange)}
+.ind-util .ind-picto{color:var(--cyan)}
+.ind-maj .ind-picto{color:var(--vert)}
+.ind-val{font-family:var(--font-titre);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.ind-lib{display:none}
+.ind-maj .ind-val{font-family:var(--font-texte);font-weight:500;font-size:.8rem;color:var(--texte-doux)}
 /* Bulles (infobulles) */
 .bulle{position:absolute;z-index:60;top:calc(100% + 10px);right:0;width:280px;padding:.75rem .9rem;border-radius:8px 8px 20px 8px;background:var(--marine);color:#fff;box-shadow:var(--ombre);font-size:.8rem;line-height:1.45;font-weight:400;white-space:normal;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--duree),transform var(--duree),visibility 0s linear var(--duree);pointer-events:none}
 .bulle strong{display:block;margin-bottom:.25rem;color:var(--jaune);font-family:var(--font-titre)}
@@ -134,7 +133,7 @@ main{max-width:1320px;margin:0 auto;padding:34px 28px 60px}
 .champ input:focus,.champ textarea:focus{border-color:var(--marine);outline:none}
 .confirmation{padding:.8rem 1rem;border-radius:8px 8px 20px 8px;background:var(--jaune);color:var(--marine);font-weight:600}
 
-@media (max-width:980px){.ind-lib{display:none}.titre-page{font-size:1.05rem}}
+@media (max-width:980px){.titre-page{font-size:1.05rem}}
 @media (max-width:640px){
   .entete{gap:.7rem;padding:0 10px 0 8px}
   .marque{height:calc(var(--entete-h) + 6px);padding:0 .8rem;gap:.4rem;border-radius:0 0 18px 18px}
@@ -175,7 +174,7 @@ main{max-width:1320px;margin:0 auto;padding:34px 28px 60px}
       <span class="bulle" role="tooltip"><strong>Utilisateurs</strong>Nombre de contributeurs distincts : les personnes qui ont déposé au moins une idée.</span>
     </li>
     <li class="ind-maj" tabindex="0">
-      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
       <span class="ind-val" id="ind-maj">—</span>
       <span class="bulle" role="tooltip"><strong>Mise à jour</strong>Date de la dernière contribution ou du dernier appel publié.</span>
     </li>
@@ -225,7 +224,7 @@ const PICTOS = {
   accueil: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a7 7 0 0 1 14 0v1M19 8v6M16 11h6",
   diplome: "M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5",
   donnees: "M4 20V11M10 20V5M16 20v-8M21 20H3",
-  hybride: "M4 5h16v10H4zM2 19h20M10 9.5a1.5 1.5 0 1 0 0-.01M14 9.5a1.5 1.5 0 1 0 0-.01",
+  hybride: "M4 5h16v10H4zM2 19h20M8 10h3M13 10h3",
   parcours: "M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"
 };
 
@@ -365,7 +364,7 @@ function indicateurs() {
   $("#ind-idees").textContent = toutes.length;
   $("#ind-util").textContent = new Set(toutes.map(x => x.auteur)).size;
   const dates = toutes.map(x => x.date).concat(APPELS.filter(a => a.statut !== "a-venir").map(a => a.ouverture)).sort();
-  $("#ind-maj").textContent = "Mis à jour le " + dateCourte(dates[dates.length - 1]);
+  $("#ind-maj").textContent = dateCourte(dates[dates.length - 1]);
   $("#nb-tous").textContent = APPELS.length;
   $("#nb-ouvert").textContent = APPELS.filter(a => a.statut === "ouvert").length;
   $("#nb-clos").textContent = APPELS.filter(a => a.statut === "clos").length;
