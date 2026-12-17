@@ -17,7 +17,7 @@
 <script src="assets/contenu.js?v=2" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
 <script src="assets/portail.js?v=8" defer></script>
-<script src="assets/site.js?v=2" defer></script>
+<script src="assets/site.js?v=3" defer></script>
 </head>
 <body class="page-accueil" data-page="accueil" data-racine="">
 <a class="evitement" href="#methode">Aller aux outils</a>
@@ -40,7 +40,7 @@
   <ul class="compteurs" aria-label="Indicateurs du portail">
     <li tabindex="0" aria-describedby="bulle-nb-outils">
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span class="c-valeur" id="nb-outils">6</span><span class="c-lib">outils</span>
+      <span class="c-valeur" id="nb-outils">7</span><span class="c-lib">outils</span>
       <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Outils disponibles</strong> Le nombre d'outils accessibles depuis ce portail.</span>
     </li>
     <li tabindex="0" aria-describedby="bulle-nb-projets">
@@ -195,6 +195,14 @@
         </a>
         <span class="bulle" role="tooltip" id="bulle-promptpedia"><strong>Recueil collaboratif de prompts</strong> Promptpédia rassemble, par thématiques, des prompts utiles aux conseillers formation dans leur relation avec les entreprises et leurs collaborateurs. Chacun peut en proposer ; un membre de l'équipe Études &amp; Innovation les valide avant publication. Il diffuse les bons usages de l'intelligence artificielle, une compétence que le système de management de l'innovation doit développer.</span>
       </li>
+      <li class="outil" data-outil="glossaire">
+        <a class="carreau" href="./glossaire/" aria-describedby="bulle-glossaire">
+          <img class="symbole" src="assets/glossaire.svg" alt="" width="64" height="64">
+          <span class="nom">Glossaire <span class="nouveau">Nouveau</span></span>
+          <span class="fonction">Les mots de l'innovation</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-glossaire"><strong>Vocabulaire commun</strong> Le Glossaire explique simplement plus de 250 mots de l'innovation, de la formation et de l'OPCO : sigles, dispositifs, méthodes, acteurs, certification, intelligence artificielle.</span>
+      </li>
       <li class="outil outil-en-cours" data-outil="evalinno">
         <div class="carreau" aria-disabled="true" aria-describedby="bulle-evalinno">
           <img class="symbole" src="assets/evalinno.svg" alt="" width="64" height="64">
@@ -309,6 +317,7 @@
         <ul>
           <li><a href="horizon/" data-outil="horizon">Horizon</a></li>
           <li><a href="promptpedia/" data-outil="promptpedia">Promptpédia</a></li>
+          <li><a href="glossaire/" data-outil="glossaire">Glossaire</a></li>
           <li><span class="pied-inactif">Evalinno (en cours)</span></li>
         </ul>
       </div>
