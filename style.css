@@ -203,20 +203,9 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 .pied { position: relative; flex: 0 0 auto; padding: 1.25rem 24px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
 .pied p { margin: 0; }
 
-/* Accès administration : lien texte discret dans le pied de page */
-.acces-admin {
-  position: relative; display: inline-block; margin-top: .45rem; padding: .15rem .5rem;
-  border: 0; border-radius: 6px; background: transparent; cursor: pointer;
-  font: inherit; color: var(--texte-doux); text-decoration: underline; text-underline-offset: 2px;
-  transition: background var(--duree), color var(--duree);
-}
+/* Accès administration : simple lien discret en fin de ligne du pied de page */
 .acces-admin[hidden] { display: none; }
-.acces-admin:hover, .acces-admin:focus-visible { background: var(--marine); color: #fff; text-decoration: none; }
-.acces-admin .bulle { top: auto; bottom: calc(100% + 10px); left: 50%; right: auto; width: 240px; margin-left: -120px; text-align: left; }
-.acces-admin:hover .bulle, .acces-admin:focus-visible .bulle {
-  opacity: 1; visibility: visible; transform: none;
-  transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: .35s;
-}
+.acces-admin a { color: inherit; }
 a.video-cadre { text-decoration: none; }
 a.video-cadre:hover .video-lecture, a.video-cadre:focus-visible .video-lecture { background: var(--jaune-survol); }
 .video-cadre video { width: 100%; height: 100%; display: block; background: var(--marine); }

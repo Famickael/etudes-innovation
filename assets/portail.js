@@ -29,11 +29,14 @@
     }).catch(function () { /* base injoignable : la page d'origine reste affichée */ });
   }
 
-  /* Administration : le cadenas du pied de page ouvre la connexion ; une fois connecté,
+  /* Administration : le lien « Accès admin » du pied de page ouvre la connexion ; une fois connecté,
      la page reste la même et reçoit les outils d'édition. */
   var Admin = window.EIAdmin, cadenas = document.getElementById("acces-admin");
   if (Admin && cadenas) {
-    cadenas.addEventListener("click", function () { Admin.ouvrirConnexion(); });
+    cadenas.addEventListener("click", function (e) {
+      if (!e.target.closest("a")) return;
+      e.preventDefault(); Admin.ouvrirConnexion();
+    });
     var editionChargee = false;
     Admin.surSession(function (session) {
       cadenas.hidden = !!session;
