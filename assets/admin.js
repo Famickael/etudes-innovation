@@ -29,7 +29,7 @@
 
   function style() {
     if (!stylePret) stylePret = new Promise(function (ok) {
-      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=1" });
+      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=2" });
       l.onload = ok; l.onerror = ok;
       document.head.appendChild(l);
     });
@@ -119,7 +119,6 @@
     var bouton = h("button", { type: "submit", class: "ea-btn ea-btn-jaune", text: "Se connecter" });
     function refuser(texte) { erreur.hidden = false; erreur.textContent = texte; bouton.disabled = false; bouton.textContent = "Se connecter"; }
     var form = h("form", { novalidate: true }, [
-      h("p", { class: "ea-doux", text: "Réservée à l'équipe Études & Innovation. Utilisez votre identifiant EI Studio. Une fois connecté, vous modifiez le portail et ses outils directement dans leurs pages." }),
       champ("Identifiant", id), champ("Mot de passe", mdp), erreur,
       h("div", { class: "ea-fenetre-actions" }, [h("button", { type: "button", class: "ea-btn ea-btn-contour", text: "Annuler", onclick: function () { f.dialog.close(); } }), bouton])
     ]);
