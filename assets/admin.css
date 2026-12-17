@@ -1,0 +1,130 @@
+/* Mode admin commun (barre, fenêtres, édition dans la page). Chargé seulement pour un admin.
+   Couleurs de la charte Sismo écrites en dur : la feuille sert aussi aux outils qui n'ont pas les jetons du portail. */
+.ea-barre, .ea-fenetre, .ea-panneau, .ea-outils-carreau, .ea-ajout, .ea-lien-video {
+  --ea-marine: #111156; --ea-jaune: #ffd400; --ea-jaune-survol: #ffe14d; --ea-rose: #ff0451; --ea-trait: #d6d8e5;
+  --ea-doux: #4a4a63; --ea-surface: #eef0f7;
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+.ea-barre *, .ea-fenetre *, .ea-panneau * { box-sizing: border-box; }
+
+/* ---------- Barre ---------- */
+.ea-barre {
+  position: sticky; top: 0; z-index: 90; flex: 0 0 auto;
+  display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap;
+  padding: .45rem 16px; background: var(--ea-marine); color: #fff; font-size: .85rem; line-height: 1.3;
+}
+.ea-mode { margin: 0; display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; white-space: nowrap; }
+.ea-pastille { width: 9px; height: 9px; border-radius: 50%; background: var(--ea-jaune); box-shadow: 0 0 0 3px rgba(255, 212, 0, .25); }
+.ea-qui { font-weight: 400; opacity: .8; }
+.ea-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.ea-message { margin: 0; flex: 1 1 12rem; min-width: 0; color: #fff; opacity: .9; }
+.ea-message.ea-erreur { color: var(--ea-jaune); opacity: 1; font-weight: 700; }
+.ea-fin { margin-left: auto; display: flex; gap: .4rem; }
+
+/* ---------- Boutons ---------- */
+.ea-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  padding: .32rem .85rem; border-radius: 999px; border: 1.5px solid transparent;
+  font: 700 .82rem/1.3 "Roboto", system-ui, sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background 200ms, color 200ms, border-color 200ms;
+}
+.ea-btn-jaune { background: var(--ea-jaune); color: var(--ea-marine); }
+.ea-btn-jaune:hover { background: var(--ea-jaune-survol); }
+.ea-btn-clair { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
+.ea-btn-clair:hover { background: #fff; color: var(--ea-marine); border-color: #fff; }
+.ea-btn-contour { background: transparent; color: var(--ea-marine); border-color: var(--ea-marine); }
+.ea-btn-contour:hover { background: var(--ea-marine); color: #fff; }
+.ea-btn-danger { background: transparent; color: #b3002f; }
+.ea-btn-danger:hover { background: #ffe5ec; }
+.ea-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ea-btn:focus-visible, .ea-fermer:focus-visible, .ea-champ input:focus-visible, .ea-champ textarea:focus-visible, .ea-champ select:focus-visible { outline: 3px solid var(--ea-rose); outline-offset: 2px; }
+
+/* ---------- Fenêtres ---------- */
+.ea-fenetre {
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; color: #1b1b3a;
+  border-radius: 8px 8px 28px 8px; box-shadow: 0 10px 30px rgba(17, 17, 86, .3); overflow: auto;
+}
+.ea-fenetre::backdrop { background: rgba(17, 17, 86, .45); }
+.ea-fenetre-tete { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem .4rem; }
+.ea-fenetre-tete h2 { margin: 0; flex: 1; font: 700 1.2rem/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif; color: var(--ea-marine); }
+.ea-fermer { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--ea-surface); color: var(--ea-marine); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.ea-fenetre-corps { padding: .4rem 1.4rem 1.2rem; }
+.ea-fenetre-pied { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; padding: 0 1.4rem 1.3rem; }
+.ea-fenetre-pied:empty { display: none; }
+.ea-fenetre-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .4rem; }
+.ea-doux { margin: 0 0 1rem; color: var(--ea-doux); font-size: .9rem; }
+.ea-alerte { margin: 0 0 .9rem; padding: .6rem .8rem; border-radius: 8px; border-left: 4px solid var(--ea-rose); background: #ffe5ec; color: #7a0020; font-size: .88rem; }
+.ea-alerte[hidden] { display: none; }
+
+.ea-champ { display: block; margin: 0 0 .85rem; }
+.ea-champ-lib { display: block; margin-bottom: .3rem; font-weight: 700; font-size: .84rem; color: var(--ea-marine); }
+.ea-champ input[type="text"], .ea-champ input[type="password"], .ea-champ textarea, .ea-champ select {
+  width: 100%; padding: .5rem .7rem; border: 1px solid var(--ea-trait); border-radius: 8px; background: #fff; color: #1b1b3a;
+  font: 1rem/1.4 "Roboto", system-ui, sans-serif;
+}
+.ea-champ textarea { resize: vertical; min-height: 5rem; }
+.ea-champ textarea.ea-long { min-height: 11rem; }
+.ea-champ-note { display: block; margin-top: .25rem; font-size: .78rem; color: var(--ea-doux); }
+.ea-case { display: flex; align-items: center; gap: .5rem; margin: 0 0 .85rem; font-size: .9rem; }
+.ea-case input { width: 1.1rem; height: 1.1rem; accent-color: var(--ea-marine); }
+.ea-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.ea-grille-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; }
+
+.ea-versions { list-style: none; margin: 0; padding: 0; }
+.ea-versions li { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .6rem 0; border-top: 1px solid var(--ea-trait); font-size: .9rem; }
+.ea-versions li:first-child { border-top: 0; }
+.ea-versions strong { color: var(--ea-marine); }
+.ea-versions .ea-btn { margin-left: auto; }
+
+/* ---------- Édition dans la page (portail) ---------- */
+.en-edition .ea-editable {
+  outline: 2px dashed rgba(17, 17, 86, .28); outline-offset: 4px; border-radius: 4px; cursor: text; min-height: 1.3em;
+  transition: outline-color 200ms, background 200ms;
+}
+.en-edition .ea-editable:hover { outline-color: var(--marine, #111156); background: rgba(255, 212, 0, .14); }
+.en-edition .ea-editable:focus { outline: 3px solid var(--rose, #ff0451); background: #fff; }
+.en-edition .ea-editable:empty::before { content: attr(data-vide); color: #8a8aa3; font-style: italic; font-weight: 400; }
+.en-edition .presentation-texte p, .en-edition .repere p, .en-edition .repere h3 { margin-bottom: 1rem; }
+.en-edition .outil .bulle, .en-edition .acces-admin { display: none; }
+.en-edition .carreau, .en-edition .outil-en-cours .carreau { cursor: default; padding-top: 3.1rem; }
+.en-edition .outil .carreau:hover { transform: none; background: var(--carte, #fff); box-shadow: var(--ombre-carte, 0 5px 10px rgba(0, 0, 0, .12)); }
+.en-edition .outil .carreau:hover .nom, .en-edition .outil .carreau:hover .fonction { color: var(--marine, #111156); }
+.en-edition .outil-en-cours .carreau:hover { background: var(--surface-etiquette, #eef0f7); box-shadow: none; }
+.en-edition .outil-masque .carreau { background: repeating-linear-gradient(135deg, #fff, #fff 10px, #f1f2f7 10px, #f1f2f7 20px); opacity: .75; }
+.en-edition .nom { flex-wrap: wrap; }
+.ea-outils-carreau { position: absolute; top: .6rem; left: .6rem; right: .6rem; z-index: 5; display: flex; gap: .3rem; flex-wrap: wrap; }
+.ea-outils-carreau .ea-btn { padding: .2rem .6rem; font-size: .76rem; }
+.ea-outils-carreau .ea-pousse { margin-left: auto; }
+.ea-ajout { margin: .2rem 0 0; }
+.ea-ajout-outil { margin-top: 1rem; }
+.ea-lien-video { display: block; margin-top: .8rem; }
+
+/* ---------- Panneau admin dans un outil (Promptpédia) ---------- */
+.ea-panneau {
+  margin: 0 0 2rem; padding: 1.2rem 1.4rem 1rem; background: #fff; color: #1b1b3a;
+  border: 2px solid var(--ea-marine); border-radius: 8px 8px 28px 8px;
+}
+.ea-panneau-tete { display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.ea-panneau-tete h2 { margin: 0; font: 700 1.2rem/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif; color: var(--ea-marine); }
+.ea-reserve { padding: .15rem .6rem; border-radius: 999px; background: var(--ea-marine); color: #fff; font-size: .72rem; font-weight: 700; }
+.ea-filtres { display: flex; gap: .4rem; flex-wrap: wrap; margin-left: auto; }
+.ea-filtres .ea-btn[aria-pressed="true"] { background: var(--ea-marine); color: #fff; }
+.ea-bloc { padding: 1rem 1.1rem .4rem; margin-bottom: .9rem; border: 1px solid var(--ea-trait); border-left: 4px solid var(--ea-jaune); border-radius: 0 8px 8px 0; }
+.ea-bloc-tete { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.ea-bloc-tete h3 { margin: 0; font: 700 1.05rem "Montserrat", "Avenir Next", "Segoe UI", sans-serif; color: var(--ea-marine); }
+.ea-etiquette { padding: .15rem .6rem; border-radius: 999px; background: var(--ea-surface); color: var(--ea-marine); font-size: .72rem; font-weight: 700; }
+.ea-etiquette.ea-jaune { background: var(--ea-jaune); }
+.ea-etiquette.ea-vert { background: #e8f3e5; color: #2f5a25; }
+.ea-etiquette.ea-rouge { background: #ffe5ec; color: #7a0020; }
+.ea-meta { margin: 0 0 .8rem; font-size: .8rem; color: var(--ea-doux); }
+.ea-bloc-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .1rem 0 .8rem; }
+.ea-bloc-actions .ea-btn { padding: .45rem 1rem; font-size: .86rem; }
+.ea-vide { margin: 0 0 .6rem; padding: 1rem; text-align: center; color: var(--ea-doux); font-size: .92rem; }
+
+@media (max-width: 760px) {
+  .ea-grille, .ea-grille-3 { grid-template-columns: 1fr; }
+  .ea-qui { display: none; }
+  .ea-message { flex-basis: 100%; order: 5; }
+  .ea-panneau { padding: 1rem 1rem .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ea-btn, .en-edition .ea-editable { transition: none; } }

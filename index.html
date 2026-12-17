@@ -9,10 +9,12 @@
 <meta name="theme-color" content="#111156">
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="assets/config.js?v=3" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
-<script src="assets/portail.js?v=4" defer></script>
+<script src="assets/contenu.js?v=2" defer></script>
+<script src="assets/admin.js?v=1" defer></script>
+<script src="assets/portail.js?v=7" defer></script>
 </head>
 <body>
 <a class="evitement" href="#outils">Aller aux outils</a>
@@ -54,7 +56,7 @@
   </section>
 
   <ol class="outils">
-    <li class="outil" style="--ordre:1">
+    <li class="outil" data-outil="sismo" style="--ordre:1">
       <a class="carreau" href="https://famickael.github.io/sismo/" target="_blank" rel="noopener noreferrer" aria-describedby="bulle-sismo">
         <img class="symbole" src="assets/sismo.svg" alt="" width="64" height="64">
         <span class="nom">Sismo</span>
@@ -63,7 +65,7 @@
       <span class="bulle" role="tooltip" id="bulle-sismo"><strong>Veille et intelligence stratégique</strong> Sismo collecte et qualifie chaque jour les innovations, les connaissances et les évolutions du contexte. Chaque signal porte une fiabilité, un écho et une thématique. Il alimente l'analyse des enjeux internes et externes du système de management de l'innovation.</span>
     </li>
 
-    <li class="outil" style="--ordre:2">
+    <li class="outil" data-outil="ei-studio" style="--ordre:2">
       <a class="carreau" href="https://famickael.github.io/atelier-smi-innovation/" target="_blank" rel="noopener noreferrer" aria-describedby="bulle-ei">
         <img class="symbole" src="assets/ei-studio.svg" alt="" width="64" height="64">
         <span class="nom">EI Studio <svg class="i-verrou" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span class="lecteur">, accès sur identifiant</span></span>
@@ -72,7 +74,7 @@
       <span class="bulle" role="tooltip" id="bulle-ei"><strong>Système de management de l'innovation</strong> Accès sur identifiant. EI Studio décline les exigences de la norme ISO 56001 en éléments du système, suit leur déploiement (envisagé, en conception, en déploiement, déployé) et met en regard la projection et le réel. Il porte aussi le processus d'innovation et le portefeuille de projets.</span>
     </li>
 
-    <li class="outil" style="--ordre:3">
+    <li class="outil" data-outil="eureka" style="--ordre:3">
       <a class="carreau" href="./eureka/" aria-describedby="bulle-eureka">
         <img class="symbole" src="assets/eureka.svg" alt="" width="64" height="64">
         <span class="nom">Eurêka <span class="nouveau">Nouveau</span></span>
@@ -80,15 +82,16 @@
       </a>
       <span class="bulle" role="tooltip" id="bulle-eureka"><strong>Idéation participative</strong> Eurêka publie des appels à idées sur des enjeux définis, recueille les contributions des collaborateurs et rend visible leur nombre et leur avancement. Il nourrit l'amont du processus d'innovation : identification des opportunités et création de concepts.</span>
     </li>
-    <li class="outil" style="--ordre:4">
+    <li class="outil" data-outil="certinno" style="--ordre:4">
       <a class="carreau" href="./certinno/" aria-describedby="bulle-certinno">
         <img class="symbole" src="assets/certinno.svg" alt="" width="64" height="64">
         <span class="nom">CertInno <span class="nouveau">Nouveau</span></span>
         <span class="fonction">Certifications de l'innovation</span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certifications utiles aux métiers de l'innovation, avec pour chacune l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
+    </li>
 
-    <li class="outil" style="--ordre:5">
+    <li class="outil" data-outil="horizon" style="--ordre:5">
       <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
         <img class="symbole" src="assets/horizon.svg" alt="" width="64" height="64">
         <span class="nom">Horizon <span class="nouveau">Nouveau</span></span>
@@ -104,7 +107,7 @@
       </a>
       <span class="bulle" role="tooltip" id="bulle-promptpedia"><strong>Recueil collaboratif de prompts</strong> Promptpédia rassemble, par thématiques, des prompts utiles aux conseillers formation dans leur relation avec les entreprises et leurs collaborateurs. Chacun peut en proposer ; un membre de l'équipe Études &amp; Innovation les valide avant publication. Il diffuse les bons usages de l'intelligence artificielle, une compétence que le système de management de l'innovation doit développer.</span>
     </li>
-    <li class="outil outil-en-cours" style="--ordre:7">
+    <li class="outil outil-en-cours" data-outil="evalinno" style="--ordre:7">
       <div class="carreau" aria-disabled="true" aria-describedby="bulle-evalinno">
         <img class="symbole" src="assets/evalinno.svg" alt="" width="64" height="64">
         <span class="nom">Evalinno <span class="en-cours">En cours</span></span>
@@ -137,7 +140,7 @@
 </main>
 
 <footer class="pied">
-  <p>Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</p>
+  <p><span id="pied-texte">Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</span><span class="acces-admin" id="acces-admin"> · <a href="#acces-admin">Accès admin</a></span></p>
 </footer>
 </body>
 </html>

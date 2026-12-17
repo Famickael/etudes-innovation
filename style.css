@@ -200,8 +200,15 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   transition-delay: .5s;
 }
 
-.pied { flex: 0 0 auto; padding: 1.25rem 24px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
+.pied { position: relative; flex: 0 0 auto; padding: 1.25rem 24px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
 .pied p { margin: 0; }
+
+/* Accès administration : simple lien discret en fin de ligne du pied de page */
+.acces-admin[hidden] { display: none; }
+.acces-admin a { color: inherit; }
+a.video-cadre { text-decoration: none; }
+a.video-cadre:hover .video-lecture, a.video-cadre:focus-visible .video-lecture { background: var(--jaune-survol); }
+.video-cadre video { width: 100%; height: 100%; display: block; background: var(--marine); }
 
 /* ---------- Écrans moyens et téléphone ---------- */
 @media (max-width: 1140px) {
