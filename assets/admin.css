@@ -48,7 +48,7 @@
 .ea-fenetre-tete { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem .4rem; }
 .ea-fenetre-tete h2 { margin: 0; flex: 1; font: 700 1.2rem/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif; color: var(--ea-marine); }
 .ea-fermer { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: var(--ea-surface); color: var(--ea-marine); font-size: 1.2rem; line-height: 1; cursor: pointer; }
-.ea-fenetre-corps { padding: .4rem 1.4rem 1.2rem; }
+.ea-fenetre-corps { padding: .7rem 1.4rem 1.2rem; }
 .ea-fenetre-pied { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; padding: 0 1.4rem 1.3rem; }
 .ea-fenetre-pied:empty { display: none; }
 .ea-fenetre-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .4rem; }
