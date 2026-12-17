@@ -375,5 +375,8 @@ $("#f-corps").addEventListener("submit", e => {
 indicateurs(); cartes();
 if (location.hash && APPELS.some(a => a.id === location.hash.slice(1))) ouvrir(location.hash.slice(1));
 </script>
+<!-- Mode admin commun au portail : barre affichée seulement après connexion -->
+<script src="../assets/config.js?v=3" defer></script>
+<script src="../assets/admin.js?v=1" defer></script>
 </body>
 </html>

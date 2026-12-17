@@ -1,6 +1,6 @@
 /* Promptpédia : affichage du recueil, recherche, copie et proposition d'un prompt.
    Les propositions vont dans la table promptpedia_prompts de la base partagée (statut « en_attente »),
-   et n'apparaissent ici qu'une fois validées dans l'espace d'administration. */
+   et n'apparaissent ici qu'une fois validées par un membre de l'équipe, connecté en mode admin sur cette page. */
 (function () {
   "use strict";
   var THEMES = window.PROMPTPEDIA_THEMATIQUES || [];
@@ -276,19 +276,24 @@
 
   /* ----- Contributions validées ----- */
   dessiner();
-  if (API) {
+  function chargerContributions() {
+    if (!API) return;
     fetch(API + "?select=id,titre,thematique,prompt,contexte,public_cible,auteur&statut=eq.valide&order=cree_le.asc", {
-      headers: { apikey: cfg.supabaseKey }
+      headers: { apikey: cfg.supabaseKey }, cache: "no-store"
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (lignes) {
+      prompts = prompts.filter(function (p) { return p.origine !== "contribution"; });
       lignes.forEach(function (l) { prompts.push(Object.assign({ origine: "contribution" }, l)); });
-      if (lignes.length) {
-        $("detail-prompts").textContent = "Le recueil de départ, plus " + pluriel(lignes.length, "contribution") + " validée" + (lignes.length > 1 ? "s" : "") + " par l'équipe.";
-        dessiner();
-      }
+      $("detail-prompts").textContent = lignes.length
+        ? "Le recueil de départ, plus " + pluriel(lignes.length, "contribution") + " validée" + (lignes.length > 1 ? "s" : "") + " par l'équipe."
+        : "Le nombre de prompts consultables : le recueil de départ et les propositions validées par l'équipe.";
+      dessiner();
     }).catch(function () {
       $("detail-prompts").textContent = "Seul le recueil de départ est affiché : les contributions validées n'ont pas pu être chargées.";
     });
   }
+  chargerContributions();
+  /* Le mode admin (admin.js) recharge la liste après une validation. */
+  window.PromptpediaApp = { recharger: chargerContributions };
 
   /* ----- Présence ----- */
   if (window.EIPresence) {
