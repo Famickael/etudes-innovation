@@ -3,7 +3,7 @@
 Portail des outils de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
 
 - `index.html`, `style.css`, `assets/` : la page portail (charte du design system « Portail Innovation OPCO EP »).
-- `certinno/` : l'outil CertInno (catalogue des certifications de l'innovation, par expertise), développé à part.
+- `certinno/` : l'outil CertInno (catalogue des certificats de l'innovation, par expertise), développé à part.
 - `eureka/` : l'outil Eurêka (appels à idées), développé à part.
 - `promptpedia/` : l'outil Promptpédia (recueil collaboratif de prompts pour les conseillers formation, par thématiques). Recueil de départ dans `promptpedia/prompts.js`, thématiques dans `promptpedia/thematiques.js` ; les propositions du formulaire vont dans la table Supabase `promptpedia_prompts` (statut `en_attente`, puis `valide` ou `refuse` depuis l'espace d'administration) et seules les lignes `valide` s'affichent.
 - `glossaire/` : l'outil Glossaire (les mots de l'innovation, de la formation et de l'OPCO expliqués simplement). Page statique : domaines et termes dans `glossaire/termes.js` (un terme = nom, sigle, domaine, définition, termes liés) ; recherche sans accents, filtre par domaine, alphabet, lien direct vers une définition (`#mot-identifiant`). Définitions courtes, sans montant ni barème. Logo du carreau : `assets/glossaire.svg`.
