@@ -1,0 +1,59 @@
+{
+  "actualites": [
+    {
+      "id": "promptpedia-en-ligne",
+      "date": "2026-12",
+      "categorie": "Outils",
+      "etiquette": "Nouvel outil",
+      "titre": "Promptpédia est en ligne : le recueil collaboratif de prompts des conseillers formation",
+      "resume": "Classés par thématiques, les prompts sont proposés par chacun puis validés avant publication.",
+      "outil": "promptpedia",
+      "lien": "promptpedia/"
+    },
+    {
+      "id": "horizon-sept-metiers",
+      "date": "2026-12",
+      "categorie": "Métiers",
+      "titre": "Sept métiers de l'OPCO EP passés au crible",
+      "resume": "Perspectives d'emploi, transformation du travail et formations : les premières fiches sont dans Horizon.",
+      "outil": "horizon",
+      "lien": "horizon/"
+    },
+    {
+      "id": "certinno-22-certifications",
+      "date": "2026-12",
+      "categorie": "Compétences",
+      "titre": "22 certifications de l'innovation référencées",
+      "resume": "Management de l'innovation, design, créativité, facilitation : à retrouver dans CertInno.",
+      "outil": "certinno",
+      "lien": "certinno/"
+    },
+    {
+      "id": "studio-portefeuille-ouvert",
+      "date": "2026-12",
+      "categorie": "Projets",
+      "titre": "Le portefeuille de projets d'innovation s'ouvre à tous",
+      "resume": "Studio affiche désormais les projets d'innovation sans identifiant. Le système et le management restent réservés à l'équipe.",
+      "outil": "ei-studio",
+      "lien": "https://famickael.github.io/atelier-smi-innovation/"
+    },
+    {
+      "id": "eureka-appels-a-idees",
+      "date": "2026-12",
+      "categorie": "Outils",
+      "titre": "Eurêka recueille les idées des collaborateurs",
+      "resume": "Des appels à idées sur des enjeux définis, des contributions visibles par tous et un suivi de leur avancement.",
+      "outil": "eureka",
+      "lien": "eureka/"
+    },
+    {
+      "id": "sismo-veille",
+      "date": "2026-12",
+      "categorie": "Outils",
+      "titre": "Sismo qualifie chaque jour les signaux de l'innovation",
+      "resume": "Chaque signal porte une fiabilité, un écho et une thématique, pour nourrir l'analyse des enjeux.",
+      "outil": "sismo",
+      "lien": "https://famickael.github.io/sismo/"
+    }
+  ]
+}

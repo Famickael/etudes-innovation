@@ -1,0 +1,488 @@
+/* Portail Innovation : comportements communs à l'accueil et aux pages Actualités, Agenda, Formation.
+   Recherche, indicateurs du bandeau, ouverture d'un outil, puces des étapes, listes et planning. */
+(function () {
+  "use strict";
+  var corps = document.body;
+  var R = corps.getAttribute("data-racine") || "";
+  var page = corps.getAttribute("data-page") || "";
+  var cfg = window.EI_PRESENCE || {};
+  var mouvementReduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  var TYPES = { atelier: "Atelier", webinaire: "Webinaire", echeance: "Échéance" };
+
+  /* Outils connus hors de l'accueil (sur l'accueil, la liste vient des carreaux de la page). */
+  var OUTILS = [
+    { id: "sismo", nom: "Sismo", fonction: "Veille innovation", lien: "https://famickael.github.io/sismo/", logo: "assets/sismo.svg" },
+    { id: "ei-studio", nom: "Studio", fonction: "Portefeuille de projets d'innovation", lien: "https://famickael.github.io/atelier-smi-innovation/", logo: "assets/ei-studio.svg" },
+    { id: "eureka", nom: "Eurêka", fonction: "Appels à idées", lien: "eureka/", logo: "assets/eureka.svg" },
+    { id: "certinno", nom: "CertInno", fonction: "Certifications de l'innovation", lien: "certinno/", logo: "assets/certinno.svg" },
+    { id: "horizon", nom: "Horizon", fonction: "Avenir des métiers de l'OPCO EP", lien: "horizon/", logo: "assets/horizon.svg" },
+    { id: "promptpedia", nom: "Promptpédia", fonction: "Recueil de prompts", lien: "promptpedia/", logo: "assets/promptpedia.svg" }
+  ];
+  var PAGES = [
+    { titre: "Accueil", lien: "", texte: "portail démarche méthode" },
+    { titre: "Actualités", lien: "actualites/", texte: "nouvelles actualité" },
+    { titre: "Agenda", lien: "agenda/", texte: "rendez-vous planning dates ateliers webinaires" },
+    { titre: "Formation", lien: "formation/", texte: "se former parcours repères apprendre" }
+  ];
+  var FORMATIONS = [
+    { titre: "Comprendre l'innovation en 20 minutes", lien: "formation/#decouvrir", texte: "repères innovation processus hypothèse système de management découvrir" },
+    { titre: "Mener un appel à idées de A à Z", lien: "formation/", texte: "pratiquer idées eurêka bientôt" },
+    { titre: "Déployer un système de management de l'innovation", lien: "formation/", texte: "approfondir iso 56001 bientôt" }
+  ];
+  /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
+  var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["bande"], promptpedia: ["bande"] };
+  var NOTES = { "ei-studio@4": "Portefeuille de projets ouvert à tous" };
+
+  function el(balise, classe, texte) {
+    var e = document.createElement(balise);
+    if (classe) e.className = classe;
+    if (texte != null) e.textContent = texte;
+    return e;
+  }
+  function chemin(lien) { return /^https?:/.test(lien) ? lien : R + String(lien).replace(/^\.\//, ""); }
+  function absolu(lien) { try { return new URL(lien, location.href).href; } catch (e) { return ""; } }
+  function simplifier(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function vider(e) { while (e && e.firstChild) e.removeChild(e.firstChild); }
+  function parId(id) { return document.getElementById(id); }
+
+  /* ---------- Outils ---------- */
+  function lireOutils() {
+    var lis = document.querySelectorAll(".outils > .outil");
+    if (!lis.length) return OUTILS.map(function (o) { return { id: o.id, nom: o.nom, fonction: o.fonction, lien: chemin(o.lien), logo: R + o.logo }; });
+    return [].map.call(lis, function (li) {
+      var c = li.querySelector(".carreau"), nom = li.querySelector(".nom"), nt = li.querySelector(".nom-texte"), img = li.querySelector(".symbole");
+      var libelle = "";
+      if (nt) libelle = nt.textContent;
+      else if (nom) [].forEach.call(nom.childNodes, function (n) { if (n.nodeType === 3) libelle += n.textContent; });
+      var f = li.querySelector(".fonction");
+      return {
+        id: li.getAttribute("data-outil") || "", nom: libelle.trim(), fonction: f ? f.textContent.trim() : "",
+        lien: c && c.getAttribute("href") ? c.getAttribute("href") : "", logo: img ? img.getAttribute("src") : "",
+        enCours: li.classList.contains("outil-en-cours"), masque: li.classList.contains("outil-masque"),
+        bulle: li.querySelector(".bulle")
+      };
+    }).filter(function (o) { return o.id && o.nom && !o.masque; });
+  }
+  var outils = lireOutils();
+  function outilParId(id) { for (var i = 0; i < outils.length; i++) if (outils[i].id === id) return outils[i]; return null; }
+  function outilParLien(href) {
+    for (var i = 0; i < outils.length; i++) {
+      var o = outils[i];
+      if (!o.lien || o.enCours) continue;
+      var base = absolu(o.lien);
+      if (base && (href === base || href.indexOf(base) === 0 && /[?#]/.test(href.charAt(base.length)))) return o;
+    }
+    return null;
+  }
+
+  /* Puces des étapes, tirées des carreaux de la page (donc du contenu publié en mode administrateur). */
+  function rendrePuces() {
+    var zones = document.querySelectorAll("[data-puces]");
+    if (!zones.length || corps.classList.contains("en-edition")) return;
+    outils = lireOutils();
+    [].forEach.call(zones, vider);
+    outils.forEach(function (o) {
+      (ETAPES[o.id] || ["bande"]).forEach(function (etape) {
+        var zone = document.querySelector('[data-puces="' + etape + '"]');
+        if (!zone) return;
+        var li = el("li", "puce-item"), p, idBulle = "bulle-puce-" + o.id + "-" + etape;
+        if (o.enCours || !o.lien) p = el("span", "puce puce-en-cours");
+        else { p = el("a", "puce"); p.setAttribute("href", o.lien); p.setAttribute("data-outil", o.id); }
+        var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); img.width = 28; img.height = 28;
+        var texte = el("span", "puce-texte");
+        texte.appendChild(el("span", "puce-nom", o.nom));
+        var note = o.enCours ? "En cours de conception" : NOTES[o.id + "@" + etape];
+        if (note) texte.appendChild(el("span", "puce-note", note));
+        p.appendChild(img); p.appendChild(texte); li.appendChild(p);
+        if (o.bulle) {
+          var b = el("span", "bulle"); b.setAttribute("role", "tooltip"); b.id = idBulle;
+          [].forEach.call(o.bulle.childNodes, function (n) { b.appendChild(n.cloneNode(true)); });
+          p.setAttribute("aria-describedby", idBulle);
+          li.appendChild(b);
+        }
+        zone.appendChild(li);
+      });
+    });
+    var nb = parId("nb-outils");
+    if (nb) nb.textContent = outils.filter(function (o) { return !o.enCours; }).length;
+  }
+  if (page === "accueil") {
+    rendrePuces();
+    var liste = document.querySelector(".outils"), attente = 0;
+    var relancer = function () { cancelAnimationFrame(attente); attente = requestAnimationFrame(rendrePuces); };
+    if (liste && window.MutationObserver) {
+      new MutationObserver(relancer).observe(liste, { childList: true, subtree: true, characterData: true, attributes: true });
+      new MutationObserver(relancer).observe(corps, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
+  /* ---------- Ouverture d'un outil et passage d'une page à l'autre ---------- */
+  var racineAbsolue = absolu(R || "./");
+  var pagesPortail = PAGES.map(function (p) { return racineAbsolue + p.lien; });
+  var emplacementOutil = document.querySelector(".marque-outil");
+
+  function ouvrirOutil(o, href) {
+    if (emplacementOutil) {
+      vider(emplacementOutil);
+      if (o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); emplacementOutil.appendChild(img); }
+      emplacementOutil.appendChild(el("span", null, o.nom));
+    }
+    corps.classList.add("ouverture");
+    setTimeout(function () { location.href = href; }, 760);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (corps.classList.contains("en-edition") || corps.classList.contains("ouverture") || corps.classList.contains("transit")) return;
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    var href = a.href, sansAncre = href.split("#")[0];
+    if (!/^https?:/.test(href)) return;
+    if (sansAncre === location.href.split("#")[0]) return; /* ancre de la page courante */
+    var o = outilParLien(href) || (a.getAttribute("data-outil") && outilParId(a.getAttribute("data-outil")));
+    if (o && !o.enCours) {
+      if (mouvementReduit) return;
+      e.preventDefault(); ouvrirOutil(o, href);
+    } else if (pagesPortail.indexOf(sansAncre) >= 0 || pagesPortail.indexOf(sansAncre.replace(/index\.html$/, "")) >= 0) {
+      if (mouvementReduit) return;
+      e.preventDefault(); corps.classList.add("transit");
+      setTimeout(function () { location.href = href; }, 260);
+    }
+  });
+  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); });
+
+  /* ---------- Données ---------- */
+  var promesses = {};
+  function charger(nom) {
+    if (!promesses[nom]) {
+      promesses[nom] = fetch(R + "data/" + nom + ".json", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(nom + " " + r.status);
+        return r.json();
+      });
+    }
+    return promesses[nom];
+  }
+  function dateLocale(iso) { var p = String(iso).split("-"); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+  function moisAnnee(iso) { var d = dateLocale(iso), m = MOIS[d.getMonth()]; return m.charAt(0).toUpperCase() + m.slice(1) + " " + d.getFullYear(); }
+  function aujourdhui() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+  function carteActu(a, une) {
+    var o = outilParId(a.outil), lien = a.lien ? chemin(a.lien) : R + "actualites/";
+    var c = el("a", "actu" + (une ? " actu-une" : "")); c.setAttribute("href", lien);
+    if (o) c.setAttribute("data-outil", o.id);
+    var v = el("span", "actu-visuel");
+    if (o && o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); v.appendChild(img); }
+    var corpsCarte = el("span", "actu-corps");
+    corpsCarte.appendChild(el("span", "etiquette" + (une ? " etiquette-jaune" : ""), a.etiquette || a.categorie));
+    corpsCarte.appendChild(el("span", "actu-titre", a.titre));
+    corpsCarte.appendChild(el("span", "actu-resume", a.resume));
+    corpsCarte.appendChild(el("span", "actu-date", moisAnnee(a.date)));
+    c.appendChild(v); c.appendChild(corpsCarte);
+    return c;
+  }
+  function ligneRdv(ev) {
+    var d = dateLocale(ev.date), li = el("li", "rdv-item type-" + ev.type);
+    var date = el("span", "rdv-date");
+    date.appendChild(el("span", "rdv-jour", ("0" + d.getDate()).slice(-2)));
+    date.appendChild(el("span", "rdv-mois", MOIS_COURT[d.getMonth()]));
+    var t = el("span", "rdv-texte"), titre;
+    if (ev.lien) { titre = el("a", "rdv-titre", ev.titre); titre.setAttribute("href", chemin(ev.lien)); }
+    else titre = el("span", "rdv-titre", ev.titre);
+    t.appendChild(titre); t.appendChild(el("span", "rdv-detail", ev.detail || TYPES[ev.type] || ""));
+    li.appendChild(date); li.appendChild(t);
+    return li;
+  }
+  function aVenir(evenements) {
+    var jour = aujourdhui();
+    return evenements.filter(function (e) { return dateLocale(e.date) >= jour; })
+      .sort(function (a, b) { return dateLocale(a.date) - dateLocale(b.date); });
+  }
+  function remplirRdv(cible, evenements, max) {
+    if (!cible) return;
+    vider(cible);
+    var suite = aVenir(evenements).slice(0, max);
+    if (!suite.length) cible.appendChild(el("li", "rdv-vide", "Aucun rendez-vous à venir pour le moment."));
+    suite.forEach(function (e) { cible.appendChild(ligneRdv(e)); });
+  }
+  function noteExemple(d) { var n = parId("note-agenda"); if (n) n.hidden = !d.exemple; }
+
+  /* ---------- Accueil : trois dernières actualités, quatre prochains rendez-vous ---------- */
+  if (page === "accueil") {
+    charger("actualites").then(function (d) {
+      var zone = parId("actus-accueil"); if (!zone) return;
+      vider(zone);
+      d.actualites.slice(0, 3).forEach(function (a, i) { zone.appendChild(carteActu(a, i === 0)); });
+    }).catch(function () {});
+    charger("agenda").then(function (d) { remplirRdv(parId("rdv-accueil"), d.evenements, 4); noteExemple(d); }).catch(function () {});
+  }
+
+  /* ---------- Page Actualités : filtres et pagination ---------- */
+  if (page === "actualites") {
+    var PAR_PAGE = 9, RUBRIQUES = ["Toutes", "Outils", "Projets", "Métiers", "Compétences", "Événements"];
+    var rubrique = "Toutes", numero = 1;
+    charger("actualites").then(function (d) {
+      var filtres = parId("filtres-actus"), grille = parId("actus-grille"), vide = parId("actus-vide"), pages = parId("actus-pages");
+      function afficher() {
+        var liste = d.actualites.filter(function (a) { return rubrique === "Toutes" || a.categorie === rubrique; });
+        var nbPages = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
+        numero = Math.min(numero, nbPages);
+        vider(grille);
+        liste.slice((numero - 1) * PAR_PAGE, numero * PAR_PAGE).forEach(function (a) {
+          var li = el("li"); li.appendChild(carteActu(a, false)); grille.appendChild(li);
+        });
+        vide.hidden = liste.length > 0;
+        vider(pages); pages.hidden = nbPages < 2;
+        for (var i = 1; i <= nbPages && nbPages > 1; i++) {
+          var b = el("button", null, String(i)); b.type = "button"; b.setAttribute("aria-label", "Page " + i);
+          if (i === numero) b.setAttribute("aria-current", "page");
+          b.addEventListener("click", (function (n) { return function () { numero = n; afficher(); window.scrollTo({ top: 0, behavior: mouvementReduit ? "auto" : "smooth" }); }; })(i));
+          pages.appendChild(b);
+        }
+        [].forEach.call(filtres.children, function (b) { b.setAttribute("aria-pressed", b.textContent === rubrique ? "true" : "false"); });
+      }
+      RUBRIQUES.forEach(function (r) {
+        var b = el("button", "filtre", r); b.type = "button";
+        b.addEventListener("click", function () { rubrique = r; numero = 1; afficher(); });
+        filtres.appendChild(b);
+      });
+      afficher();
+    }).catch(function () { var v = parId("actus-vide"); if (v) { v.textContent = "Les actualités n'ont pas pu être chargées."; v.hidden = false; } });
+  }
+
+  /* ---------- Page Agenda : planning du mois ou liste ---------- */
+  if (page === "agenda") {
+    charger("agenda").then(function (d) {
+      var evenements = d.evenements.slice().sort(function (a, b) { return dateLocale(a.date) - dateLocale(b.date); });
+      var titre = parId("planning-mois"), zone = parId("planning-corps");
+      var bMois = parId("vue-mois"), bListe = parId("vue-liste"), vue = "mois";
+      var depart = aVenir(evenements)[0], ref = depart ? dateLocale(depart.date) : aujourdhui();
+      var annee = ref.getFullYear(), mois = ref.getMonth();
+      function duJour(a, m, j) { return evenements.filter(function (e) { var x = dateLocale(e.date); return x.getFullYear() === a && x.getMonth() === m && x.getDate() === j; }); }
+      function puce(e) {
+        var p = e.lien ? el("a", "evt type-" + e.type, e.titre) : el("span", "evt type-" + e.type, e.titre);
+        if (e.lien) p.setAttribute("href", chemin(e.lien));
+        p.title = e.detail || "";
+        return p;
+      }
+      function vueMois() {
+        var t = el("table", "mois"), tete = el("thead"), ligne = el("tr");
+        ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven."].forEach(function (j) { var th = el("th", null, j); th.scope = "col"; ligne.appendChild(th); });
+        tete.appendChild(ligne); t.appendChild(tete);
+        var c = el("tbody"), premier = new Date(annee, mois, 1), decalage = (premier.getDay() + 6) % 7;
+        var lundi = new Date(annee, mois, 1 - decalage), fin = new Date(annee, mois + 1, 0), jour = aujourdhui();
+        while (lundi <= fin) {
+          var tr = el("tr"), dansMois = false;
+          for (var i = 0; i < 5; i++) {
+            var x = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + i), td = el("td");
+            var ici = x.getMonth() === mois;
+            if (ici) dansMois = true; else td.className = "hors-mois";
+            if (x.getTime() === jour.getTime()) td.classList.add("aujourdhui");
+            td.appendChild(el("span", "jour-numero", String(x.getDate())));
+            duJour(x.getFullYear(), x.getMonth(), x.getDate()).forEach(function (e) { td.appendChild(puce(e)); });
+            tr.appendChild(td);
+          }
+          if (dansMois) c.appendChild(tr);
+          lundi = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + 7);
+        }
+        t.appendChild(c);
+        return t;
+      }
+      function vueListe() {
+        var ul = el("ul", "planning-liste");
+        var duMois = evenements.filter(function (e) { var x = dateLocale(e.date); return x.getFullYear() === annee && x.getMonth() === mois; });
+        if (!duMois.length) ul.appendChild(el("li", "rdv-vide", "Aucun rendez-vous ce mois-ci."));
+        duMois.forEach(function (e) { ul.appendChild(ligneRdv(e)); });
+        return ul;
+      }
+      function afficher() {
+        titre.textContent = MOIS[mois].charAt(0).toUpperCase() + MOIS[mois].slice(1) + " " + annee;
+        vider(zone); zone.appendChild(vue === "mois" ? vueMois() : vueListe());
+        bMois.setAttribute("aria-pressed", vue === "mois" ? "true" : "false");
+        bListe.setAttribute("aria-pressed", vue === "liste" ? "true" : "false");
+      }
+      function decaler(n) { var x = new Date(annee, mois + n, 1); annee = x.getFullYear(); mois = x.getMonth(); afficher(); }
+      parId("mois-precedent").addEventListener("click", function () { decaler(-1); });
+      parId("mois-suivant").addEventListener("click", function () { decaler(1); });
+      bMois.addEventListener("click", function () { vue = "mois"; afficher(); });
+      bListe.addEventListener("click", function () { vue = "liste"; afficher(); });
+      afficher();
+      remplirRdv(parId("rdv-prochains"), evenements, 6);
+      noteExemple(d);
+    }).catch(function () {
+      var z = parId("planning-corps"); if (z) z.appendChild(el("p", "vide", "L'agenda n'a pas pu être chargé."));
+    });
+  }
+
+  /* ---------- Formation : avancement gardé sur l'appareil ---------- */
+  var CLE_FORMATION = "ei-portail-formation";
+  function lireAvancement() { try { return JSON.parse(localStorage.getItem(CLE_FORMATION) || "{}") || {}; } catch (e) { return {}; } }
+  function ecrireAvancement(a) { try { localStorage.setItem(CLE_FORMATION, JSON.stringify(a)); } catch (e) {} }
+  function reperesPublies() {
+    try {
+      var c = JSON.parse(localStorage.getItem("ei-portail-contenu") || "null");
+      var items = c && c.data && c.data.reperes && c.data.reperes.items;
+      return items && items.length ? items : null;
+    } catch (e) { return null; }
+  }
+  function majParcours(total) {
+    var lus = (lireAvancement().decouvrir || []).filter(function (i) { return i < total; }).length;
+    var carte = document.querySelector('[data-parcours="decouvrir"]');
+    if (!carte) return lus;
+    var barre = carte.querySelector(".progression"), action = carte.querySelector(".parcours-action");
+    var part = total ? lus / total : 0;
+    barre.setAttribute("aria-valuenow", Math.round(part * 100));
+    barre.firstElementChild.style.transform = "scaleX(" + part + ")";
+    if (action) action.textContent = lus === 0 ? "Je commence" : lus < total ? "Je reprends le parcours" : "Je revois le parcours";
+    return lus;
+  }
+  if (page === "accueil") majParcours((reperesPublies() || [0, 0, 0, 0]).length);
+  if (page === "formation") {
+    var listeModules = parId("modules-liste"), publies = reperesPublies();
+    if (publies && listeModules) {
+      vider(listeModules);
+      publies.forEach(function (r, i) {
+        var li = el("li", "module"), d = el("details"), s = el("summary");
+        s.appendChild(el("span", "module-numero", String(i + 1)));
+        s.appendChild(el("span", "module-titre", r.titre));
+        s.appendChild(el("span", "module-etat", "À lire"));
+        d.appendChild(s); d.appendChild(el("p", null, r.texte)); li.appendChild(d); listeModules.appendChild(li);
+      });
+    }
+    var modules = listeModules ? [].slice.call(listeModules.querySelectorAll(".module")) : [];
+    var zero = parId("formation-zero");
+    var rafraichir = function () {
+      var lus = lireAvancement().decouvrir || [];
+      modules.forEach(function (m, i) {
+        var lu = lus.indexOf(i) >= 0;
+        m.classList.toggle("lu", lu);
+        m.querySelector(".module-etat").textContent = lu ? "Lu" : "À lire";
+      });
+      var n = majParcours(modules.length);
+      if (zero) zero.hidden = n === 0;
+    };
+    modules.forEach(function (m, i) {
+      m.querySelector("details").addEventListener("toggle", function (e) {
+        if (!e.target.open) return;
+        var a = lireAvancement(), lus = a.decouvrir || [];
+        if (lus.indexOf(i) < 0) { lus.push(i); a.decouvrir = lus; ecrireAvancement(a); rafraichir(); }
+      });
+    });
+    if (zero) zero.addEventListener("click", function () {
+      var a = lireAvancement(); delete a.decouvrir; ecrireAvancement(a);
+      modules.forEach(function (m) { m.querySelector("details").open = false; });
+      rafraichir();
+    });
+    rafraichir();
+  }
+
+  /* ---------- Recherche ---------- */
+  var champ = parId("recherche"), resultats = parId("recherche-resultats");
+  if (champ && resultats) {
+    var index = null, actif = -1;
+    var PICTOS = {
+      page: "M5 4h14v16H5zM9 9h6M9 13h6",
+      actu: "M4 5h13v14H4zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5",
+      agenda: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+      formation: "M3 9l9-5 9 5-9 5zM7 11.5V16c1.500 1.300 3.200 2 5 2s3.500-.700 5-2v-4.500"
+    };
+    var entree = function (genre, titre, lien, texte, plus) {
+      var e = { genre: genre, titre: titre, lien: lien, cle: simplifier(titre + " " + (texte || "") + " " + genre) };
+      if (plus) Object.keys(plus).forEach(function (k) { e[k] = plus[k]; });
+      return e;
+    };
+    var construire = function () {
+      if (index) return Promise.resolve(index);
+      var base = [];
+      lireOutils().forEach(function (o) { if (o.lien && !o.enCours) base.push(entree("Outil", o.nom, o.lien, o.fonction, { logo: o.logo, outil: o.id })); });
+      PAGES.forEach(function (p) { base.push(entree("Page", p.titre, R + p.lien || "./", p.texte, { picto: "page" })); });
+      FORMATIONS.forEach(function (f) { base.push(entree("Formation", f.titre, R + f.lien, f.texte, { picto: "formation" })); });
+      index = base;
+      return Promise.all([
+        charger("actualites").then(function (d) { d.actualites.forEach(function (a) { base.push(entree("Actualité", a.titre, a.lien ? chemin(a.lien) : R + "actualites/", a.resume + " " + a.categorie, { picto: "actu", outil: a.outil })); }); }).catch(function () {}),
+        charger("agenda").then(function (d) { aVenir(d.evenements).forEach(function (e) { var x = dateLocale(e.date); base.push(entree("Agenda · " + x.getDate() + " " + MOIS[x.getMonth()], e.titre, R + "agenda/", e.detail, { picto: "agenda" })); }); }).catch(function () {})
+      ]).then(function () { return base; });
+    };
+    var fermer = function () { resultats.hidden = true; champ.setAttribute("aria-expanded", "false"); actif = -1; };
+    var marquer = function () {
+      [].forEach.call(resultats.querySelectorAll("a"), function (a, i) { a.classList.toggle("actif", i === actif); if (i === actif) a.scrollIntoView({ block: "nearest" }); });
+    };
+    var chercher = function () {
+      var q = simplifier(champ.value).trim();
+      if (!q) return fermer();
+      construire().then(function (base) {
+        if (simplifier(champ.value).trim() !== q) return;
+        var mots = q.split(/\s+/);
+        var trouves = base.filter(function (e) { return mots.every(function (m) { return e.cle.indexOf(m) >= 0; }); }).slice(0, 8);
+        vider(resultats); actif = -1;
+        if (!trouves.length) resultats.appendChild(el("li", "rr-vide", "Aucun résultat pour « " + champ.value.trim() + " »."));
+        trouves.forEach(function (e) {
+          var li = el("li"), a = el("a"); li.setAttribute("role", "option");
+          a.setAttribute("href", e.lien || "./");
+          if (e.genre === "Outil" && e.outil) a.setAttribute("data-outil", e.outil);
+          if (e.logo) { var img = el("img"); img.setAttribute("src", e.logo); img.setAttribute("alt", ""); a.appendChild(img); }
+          else {
+            var p = el("span", "rr-picto"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), tr = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); tr.setAttribute("d", PICTOS[e.picto] || PICTOS.page);
+            svg.appendChild(tr); p.appendChild(svg); a.appendChild(p);
+          }
+          var t = el("span", "rr-texte"); t.appendChild(el("span", "rr-titre", e.titre)); t.appendChild(el("span", "rr-genre", e.genre));
+          a.appendChild(t); li.appendChild(a); resultats.appendChild(li);
+        });
+        resultats.hidden = false; champ.setAttribute("aria-expanded", "true");
+      });
+    };
+    champ.addEventListener("input", chercher);
+    champ.addEventListener("focus", function () { construire(); if (champ.value.trim()) chercher(); });
+    champ.addEventListener("keydown", function (e) {
+      var liens = resultats.querySelectorAll("a");
+      if (e.key === "Escape") { if (resultats.hidden) champ.value = ""; fermer(); }
+      else if (e.key === "ArrowDown" && liens.length) { e.preventDefault(); actif = (actif + 1) % liens.length; marquer(); }
+      else if (e.key === "ArrowUp" && liens.length) { e.preventDefault(); actif = (actif - 1 + liens.length) % liens.length; marquer(); }
+      else if (e.key === "Enter" && liens.length) { e.preventDefault(); liens[actif < 0 ? 0 : actif].click(); }
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".recherche")) fermer(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); champ.focus(); }
+    });
+  }
+
+  /* ---------- Indicateur « projets innovants » : lecture anonyme du portefeuille de Studio ---------- */
+  var nbProjets = parId("nb-projets");
+  if (nbProjets && cfg.supabaseUrl && cfg.supabaseKey) {
+    fetch(cfg.supabaseUrl + "/rest/v1/items?select=id,statut:data->>status,etape:data->>stage&id=like.pj:*", {
+      headers: { apikey: cfg.supabaseKey, Accept: "application/json" }, cache: "no-store"
+    }).then(function (r) {
+      if (!r.ok) throw new Error("projets " + r.status);
+      return r.json();
+    }).then(function (lignes) {
+      var enCours = 0, realises = 0, etude = 0, arretes = 0;
+      (lignes || []).forEach(function (l) {
+        if (l.statut === "cloture") realises++;
+        else if (l.statut === "suspendu" || l.statut === "interrompu") arretes++;
+        else if (l.etape === "developpement" || l.etape === "deploiement") enCours++;
+        else etude++;
+      });
+      nbProjets.textContent = enCours + realises + etude;
+      parId("projets-en-cours").textContent = enCours;
+      parId("projets-realises").textContent = realises;
+      parId("projets-a-l-etude").textContent = etude;
+      var note = parId("projets-note");
+      if (note && arretes) note.textContent = arretes + (arretes > 1 ? " projets suspendus ou arrêtés ne sont pas comptés. " : " projet suspendu ou arrêté n'est pas compté. ") + note.textContent;
+    }).catch(function () { /* base injoignable : l'indicateur reste sur son tiret */ });
+  }
+
+  /* ---------- Utilisateurs connectés ---------- */
+  var valeur = parId("nb-utilisateurs"), detail = parId("detail-utilisateurs"), pastille = parId("pastille-utilisateurs");
+  if (window.EIPresence && valeur) {
+    var noms = { portail: "Portail" };
+    OUTILS.forEach(function (o) { noms[o.id] = o.nom; });
+    window.EIPresence.rejoindre("portail", function (r) {
+      valeur.textContent = r.total;
+      if (pastille) pastille.classList.add("en-ligne");
+      var lignes = Object.keys(r.parOutil).sort().map(function (o) { return (noms[o] || o) + " : " + r.parOutil[o]; });
+      if (detail) detail.textContent = "Personnes connectées en ce moment, sur le portail et sur l'ensemble des outils. " + lignes.join(" · ");
+    }, { cheminVendor: R + "assets/vendor/" }).catch(function () { valeur.textContent = "–"; });
+  }
+})();

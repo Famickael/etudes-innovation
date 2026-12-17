@@ -1,8 +1,7 @@
-/* Portail : contenu publié depuis l'espace admin, puis compteurs du bandeau. */
+/* Portail : contenu publié depuis le mode administrateur. Les indicateurs du bandeau, la recherche
+   et les animations sont dans assets/site.js. */
 (function () {
   "use strict";
-  var NOMS = { portail: "Portail", sismo: "Sismo", "ei-studio": "EI Studio", eureka: "Eurêka", certinno: "CertInno", horizon: "Horizon" };
-  NOMS.promptpedia = "Promptpédia";
   var CLE_CACHE = "ei-portail-contenu";
   var cfg = window.EI_PRESENCE || {};
   var Contenu = window.EIContenu;
@@ -45,25 +44,6 @@
       var s = document.createElement("script");
       s.src = "assets/portail-edition.js?v=1";
       document.head.appendChild(s);
-    });
-  }
-
-  var valeur = document.getElementById("nb-utilisateurs");
-  var detail = document.getElementById("detail-utilisateurs");
-  var pastille = document.getElementById("pastille-utilisateurs");
-
-  function afficher(r) {
-    valeur.textContent = r.total;
-    pastille.classList.add("en-ligne");
-    var lignes = Object.keys(r.parOutil).sort().map(function (o) {
-      return (NOMS[o] || o) + " : " + r.parOutil[o];
-    });
-    detail.textContent = "Personnes connectées en ce moment, sur le portail et sur l'ensemble des outils. " + lignes.join(" · ");
-  }
-
-  if (window.EIPresence) {
-    window.EIPresence.rejoindre("portail", afficher).catch(function () {
-      valeur.textContent = "–";
     });
   }
 })();

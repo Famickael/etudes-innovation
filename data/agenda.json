@@ -1,0 +1,9 @@
+{
+  "exemple": true,
+  "evenements": [
+    { "date": "2027-01-08", "type": "atelier", "titre": "Atelier de découverte des outils", "detail": "Atelier · en visioconférence · 45 min" },
+    { "date": "2027-01-15", "type": "echeance", "titre": "Clôture d'un appel à idées", "detail": "Appel à idées · Eurêka", "lien": "eureka/" },
+    { "date": "2027-01-22", "type": "webinaire", "titre": "Webinaire « Se former à l'innovation »", "detail": "Webinaire · ouvert à tous" },
+    { "date": "2027-01-29", "type": "echeance", "titre": "Clôture d'un appel à idées", "detail": "Appel à idées · Eurêka", "lien": "eureka/" }
+  ]
+}
