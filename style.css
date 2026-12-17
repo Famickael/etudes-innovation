@@ -149,6 +149,40 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   font-family: var(--police-texte); font-size: .68rem; font-weight: 700; letter-spacing: .02em;
 }
 
+
+/* Présentation : texte à gauche, vidéo à droite */
+.presentation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem; align-items: center; margin-bottom: 2.75rem; }
+.presentation h2 { margin: 0 0 .75rem; font-family: var(--police-titre); font-weight: 700; font-size: 1.6rem; line-height: 1.25; color: var(--marine); }
+.presentation p { margin: 0 0 .75rem; color: var(--texte-doux); }
+.video { margin: 0; }
+.video-cadre {
+  position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center;
+  background: var(--marine); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon);
+  box-shadow: var(--ombre-carte); overflow: hidden;
+}
+.video-lecture { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--jaune); }
+.video-lecture svg { width: 30px; height: 30px; fill: var(--marine); margin-left: 4px; }
+.video-duree { position: absolute; right: 14px; bottom: 12px; padding: .1rem .5rem; border-radius: var(--rayon-pilule); background: rgba(255, 255, 255, .14); color: #fff; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.video figcaption { margin-top: .5rem; font-size: .8rem; color: var(--texte-doux); }
+
+/* Repères : contenu formatif */
+.reperes { margin-top: 3rem; }
+.reperes h2 { margin: 0 0 1rem; font-family: var(--police-titre); font-weight: 700; font-size: 1.35rem; color: var(--marine); }
+.reperes-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.repere { padding: 1.1rem 1.2rem; background: var(--carte); border-left: 4px solid var(--jaune); border-radius: 0 var(--rayon) var(--rayon) 0; }
+.repere h3 { margin: 0 0 .4rem; font-family: var(--police-titre); font-weight: 700; font-size: 1rem; color: var(--marine); }
+.repere p { margin: 0; font-size: .88rem; color: var(--texte-doux); }
+@media (max-width: 1140px) { .reperes-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .reperes-liste { grid-template-columns: 1fr; } }
+
+/* Carreau-bouton : toute la boîte passe en marine au survol */
+.carreau { transition: transform var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe), background var(--duree); }
+.outil:not(.outil-en-cours) .carreau:hover, .outil:not(.outil-en-cours) .carreau:focus-visible { background: var(--marine); }
+.outil:not(.outil-en-cours) .carreau:hover .nom, .outil:not(.outil-en-cours) .carreau:focus-visible .nom,
+.outil:not(.outil-en-cours) .carreau:hover .fonction, .outil:not(.outil-en-cours) .carreau:focus-visible .fonction { color: #fff; }
+.outil:not(.outil-en-cours) .carreau:hover .i-verrou, .outil:not(.outil-en-cours) .carreau:focus-visible .i-verrou { stroke: var(--jaune); }
+.outil:not(.outil-en-cours) .carreau:hover .symbole, .outil:not(.outil-en-cours) .carreau:focus-visible .symbole { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+
 /* ---------- Bulle au survol (habillage Sismo) ---------- */
 .bulle {
   position: absolute; z-index: 60; left: 1rem; right: 1rem; top: calc(100% + 10px);
@@ -174,6 +208,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   .outils { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; }
 }
 @media (max-width: 960px) {
+  .presentation { grid-template-columns: 1fr; gap: 1.5rem; }
   .outils { grid-template-columns: 1fr; max-width: 34rem; }
   .outil .bulle { display: none; }
 }
