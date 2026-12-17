@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portail Études & Innovation : accès aux outils de veille, de pilotage du système de management de l'innovation et de collecte d'idées.">
+<meta name="description" content="Portail Études & Innovation : accès aux outils de veille, de pilotage du système de management de l'innovation et de collecte d'idées et d'anticipation de l'avenir des métiers.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
 <title>Études &amp; Innovation · portail des outils</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="evitement" href="#outils">Aller aux outils</a>
@@ -21,14 +21,14 @@
   </div>
   <div class="titre-page">
     <h1 class="titre">Portail des outils</h1>
-    <p class="sous-titre">Détecter, concevoir, mobiliser</p>
+    <p class="sous-titre">Détecter, concevoir, mobiliser, anticiper</p>
   </div>
 </header>
 
 <main id="outils">
   <section class="intro" aria-labelledby="intro-titre">
     <h2 id="intro-titre">Les outils de l'équipe Études &amp; Innovation</h2>
-    <p>Trois outils couvrent le cycle de l'innovation : repérer ce qui change, structurer la démarche, recueillir les idées des équipes. Survolez un outil pour en connaître le périmètre.</p>
+    <p>Quatre outils couvrent le cycle de l'innovation : repérer ce qui change, structurer la démarche, recueillir les idées des équipes, anticiper l'évolution des métiers. Survolez un outil pour en connaître le périmètre.</p>
   </section>
 
   <ol class="outils">
@@ -66,6 +66,18 @@
         <span class="bouton">Ouvrir Eurêka</span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-eureka"><strong>Idéation participative</strong> Eurêka publie des appels à idées sur des enjeux définis, recueille les contributions des collaborateurs et rend visible leur nombre et leur avancement. Il nourrit l'amont du processus d'innovation : identification des opportunités et création de concepts.</span>
+    </li>
+
+    <li class="outil" style="--ordre:4">
+      <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
+        <img class="symbole" src="assets/horizon.svg" alt="" width="64" height="64">
+        <span class="etape">Anticiper</span>
+        <span class="nom">Horizon <span class="nouveau">Nouveau</span></span>
+        <span class="fonction">Avenir des métiers de l'OPCO EP</span>
+        <span class="resume">Les perspectives d'emploi, la transformation du travail et les formations des métiers des entreprises de proximité.</span>
+        <span class="bouton">Ouvrir Horizon</span>
+      </a>
+      <span class="bulle" role="tooltip" id="bulle-horizon"><strong>Prospective des métiers</strong> Horizon croise des données publiques datées et sourcées pour chaque métier : un score de perspectives d'emploi sur 100 avec sa marge d'erreur, un indice de transformation du travail, les missions qui évoluent et les formations qui y mènent. Il éclaire les enjeux externes du système de management de l'innovation.</span>
     </li>
   </ol>
 </main>

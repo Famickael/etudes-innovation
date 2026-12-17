@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon · Avenir des métiers de l'OPCO EP</title>
+<meta name="description" content="Horizon éclaire l'avenir des métiers des entreprises de proximité (OPCO EP) : perspectives d'emploi, transformation du travail et formations, à partir de données publiques sourcées.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+
+/* Charte : Design system de Sismo (jetons repris de tokens.css), base commune avec Eurêka et CertInno */
+:root{
+  --marine:#111156;--bleu:#282f69;--jaune:#ffd400;--rose:#ff0451;--cyan:#4eb3c5;--vert:#569148;--orange:#ff7b03;--anthracite:#353438;
+  --fond:#f4f5f8;--carte:#fff;--texte:#1b1b3a;--texte-doux:#4a4a63;--trait:#d6d8e5;--gris-rail:#7a7f93;--jaune-survol:#ffe14d;
+  --surface-pilule:#f2f3f8;--surface-grise:#ecedf3;--surface-encadre:#f6f7fb;
+  --ombre-carte:0 5px 10px rgba(0,0,0,.12);--ombre:0 10px 30px rgba(17,17,86,.22);--ombre-entete:0 2px 8px rgba(17,17,86,.08);
+  --ombre-fenetre:0 22px 54px rgba(17,17,86,.36),0 0 0 2px #111156;
+  --entete-h:72px;--rayon:8px;--rayon-fort:28px;--rayon-moyen:20px;--rayon-marque:24px;--rayon-fenetre:16px;--rayon-champ:10px;
+  --duree:220ms;--courbe:cubic-bezier(.2,.8,.2,1);--delai-apercu:600ms;
+  --font-titre:"Montserrat","Avenir Next",Avenir,"Century Gothic","Segoe UI",Roboto,sans-serif;
+  --font-texte:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:var(--font-texte);line-height:1.45;color:var(--texte);background:var(--fond);min-height:100dvh}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.evitement:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.evitement:focus{position:fixed;top:8px;left:8px;z-index:100;background:var(--jaune);color:var(--marine);padding:.5rem 1rem;border-radius:6px}
+
+/* ---------- Barre persistante ---------- */
+.entete{position:sticky;top:0;z-index:20;height:var(--entete-h);display:flex;align-items:center;gap:1.5rem;padding:0 24px 0 18px;background:#fff;color:var(--marine);box-shadow:var(--ombre-entete)}
+.marque{align-self:flex-start;display:flex;align-items:center;gap:.6rem;height:calc(var(--entete-h) + 8px);padding:0 1.4rem 0 1.2rem;background:var(--marine);color:#fff;border-radius:0 0 var(--rayon-marque) var(--rayon-marque);flex:0 0 auto;text-decoration:none}
+.marque-symbole{width:40px;height:22px;flex:0 0 auto}
+.marque-mot{margin:0;font-family:var(--font-titre);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.titre-page{margin:0;font-family:var(--font-titre);font-weight:700;font-size:1.25rem;line-height:1.2;color:var(--marine);white-space:nowrap}
+.indicateurs{display:flex;align-items:center;gap:.35rem;margin:0 0 0 auto;padding:0;list-style:none}
+.indicateurs li{position:relative;display:flex;align-items:center;gap:.3rem;padding:.35rem .5rem;border-radius:6px;cursor:help;white-space:nowrap;color:var(--marine)}
+.indicateurs li:hover,.indicateurs li:focus-visible{background:var(--surface-grise)}
+.indicateurs li:focus-visible{outline:2px solid var(--marine);outline-offset:2px}
+.ind-picto{display:inline-flex;flex:0 0 auto}
+.ind-picto svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ind-maj .ind-picto{color:var(--vert)}
+.ind-val{font-family:var(--font-titre);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.ind-lib{display:none}
+.ind-maj .ind-val{font-family:var(--font-texte);font-weight:500;font-size:.8rem;color:var(--texte-doux)}
+/* Bulles (infobulles) */
+.bulle{position:absolute;z-index:60;top:calc(100% + 10px);right:0;width:280px;padding:.75rem .9rem;border-radius:8px 8px 20px 8px;background:var(--marine);color:#fff;box-shadow:var(--ombre);font-size:.8rem;line-height:1.45;font-weight:400;white-space:normal;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--duree),transform var(--duree),visibility 0s linear var(--duree);pointer-events:none}
+.bulle strong{display:block;margin-bottom:.25rem;color:var(--jaune);font-family:var(--font-titre)}
+.indicateurs li:hover .bulle,.indicateurs li:focus .bulle{opacity:1;visibility:visible;transform:none;transition-delay:.35s,.35s,0s}
+
+/* ---------- Page ---------- */
+main{max-width:1320px;margin:0 auto;padding:34px 28px 60px}
+.barre-outils{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:22px}
+.intro{margin:0;max-width:62ch;color:var(--texte-doux);font-size:.95rem}
+.puces{display:flex;gap:.25rem;padding:.2rem;border-radius:999px;background:var(--surface-pilule)}
+.puces button{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border:0;border-radius:999px;background:transparent;color:var(--marine);font-size:.82rem;font-weight:600;cursor:pointer}
+.puces button:hover{background:rgba(17,17,86,.07)}
+.puces button[aria-pressed="true"]{background:var(--marine);color:#fff}
+.puces .nb{font-size:.72rem;font-weight:700;opacity:.7}
+
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.carte{position:relative;height:100%}
+.carte>button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;text-align:left;cursor:pointer;background:var(--carte);border-radius:var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon);box-shadow:var(--ombre-carte);overflow:hidden;transition:transform var(--duree) var(--courbe),box-shadow var(--duree) var(--courbe)}
+.carte>button:hover,.carte>button:focus-visible{transform:translateY(-3px);box-shadow:var(--ombre)}
+.carte-image{position:relative;height:150px;background:var(--teinte);color:var(--sur-teinte);overflow:hidden;flex:0 0 auto}
+.carte-image svg.illus{position:absolute;inset:0;width:100%;height:100%}
+.carte-statut{position:absolute;top:12px;left:12px;padding:.18rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700;background:#fff;color:var(--marine)}
+.carte-statut.ouvert{background:var(--jaune)}
+.carte-statut.clos{background:var(--surface-grise);color:var(--texte-doux)}
+.carte-corps{display:flex;flex-direction:column;gap:.5rem;padding:14px 16px 16px;flex:1 1 auto}
+.carte-titre{margin:0;font-family:var(--font-titre);font-weight:700;font-size:1.02rem;line-height:1.25;color:var(--marine);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.carte-bas{display:flex;align-items:center;gap:.8rem;margin-top:auto;font-size:.78rem;color:var(--texte-doux)}
+.carte-nb{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;color:var(--marine);font-variant-numeric:tabular-nums}
+.carte-nb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.carte-echeance{margin-left:auto}
+.carte.clos .carte-image{filter:saturate(.35)}
+/* explication au survol */
+.carte-apercu{position:absolute;left:12px;right:12px;top:110px;z-index:30;padding:.8rem .95rem;border-radius:8px 8px 20px 8px;background:var(--marine);color:#fff;box-shadow:var(--ombre);font-size:.82rem;line-height:1.45;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--duree),transform var(--duree),visibility 0s linear var(--duree);pointer-events:none}
+.carte-apercu strong{display:block;margin-bottom:.25rem;color:var(--jaune);font-family:var(--font-titre);font-size:.78rem}
+.carte:hover .carte-apercu,.carte:focus-within .carte-apercu{opacity:1;visibility:visible;transform:none;transition-delay:var(--delai-apercu),var(--delai-apercu),0s}
+.vide{padding:2rem;text-align:center;color:var(--texte-doux)}
+
+/* ---------- Fenêtre ---------- */
+.voile{position:fixed;inset:0;z-index:58;background:rgba(17,17,86,.28)}
+.fenetre{position:fixed;z-index:60;top:50%;left:50%;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);display:flex;flex-direction:column;background:var(--carte);border-radius:var(--rayon-fenetre);box-shadow:var(--ombre-fenetre);overflow:hidden}
+.fenetre-tete{position:relative;display:flex;align-items:flex-start;gap:1rem;padding:18px 18px 16px 22px;background:var(--marine);color:#fff}
+.fenetre-tete h2{margin:0;font-family:var(--font-titre);font-weight:700;font-size:1.3rem;line-height:1.25}
+.fenetre-tete .meta{margin:.35rem 0 0;font-size:.8rem;opacity:.85}
+.bouton-icone{display:grid;place-items:center;width:40px;height:40px;flex:0 0 auto;margin-left:auto;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.bouton-icone:hover{background:rgba(255,255,255,.14)}
+.bouton-icone svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.onglets{display:flex;gap:1.2rem;padding:0 22px;border-bottom:1px solid var(--trait)}
+.onglets button{padding:.8rem 0 .7rem;border:0;border-bottom:3px solid transparent;background:none;font-family:var(--font-titre);font-weight:700;font-size:.9rem;color:var(--texte-doux);cursor:pointer}
+.onglets button[aria-selected="true"]{color:var(--marine);border-bottom-color:var(--rose)}
+.fenetre-corps{padding:18px 22px 22px;overflow:auto}
+.fenetre-corps h3{margin:1.1rem 0 .4rem;font-family:var(--font-titre);font-size:.95rem;color:var(--marine)}
+.fenetre-corps h3:first-child{margin-top:0}
+.fenetre-corps p,.fenetre-corps li{font-size:.92rem;line-height:1.55}
+.encadre{padding:.7rem .9rem;border-left:4px solid var(--jaune);background:var(--surface-encadre);border-radius:0 8px 8px 0}
+.fiche-faits{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:0 0 1rem;padding:0;list-style:none}
+.fiche-faits li{padding:.6rem .75rem;border-radius:8px 8px 18px 8px;background:var(--fond)}
+.fiche-faits span{display:block;font-size:.72rem;color:var(--texte-doux)}
+.fiche-faits strong{font-family:var(--font-titre);color:var(--marine);font-size:.9rem}
+.fenetre-pied{display:flex;align-items:center;gap:1rem;padding:14px 22px;border-top:1px solid var(--trait);background:#fff}
+.fenetre-pied .note{margin:0;font-size:.74rem;color:var(--texte-doux)}
+.bouton{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.2rem;border:0;border-radius:999px;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.bouton svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bouton.principal{background:var(--jaune);color:var(--marine)}
+.bouton.principal:hover{background:var(--jaune-survol)}
+.bouton.secondaire{background:var(--surface-grise);color:var(--marine)}
+.bouton:disabled{opacity:.35;cursor:default}
+.fenetre-pied .bouton.principal{margin-left:auto}
+/* formulaire */
+.champ{display:grid;gap:.3rem;margin-bottom:.9rem}
+.champ label{font-weight:600;font-size:.85rem;color:var(--marine)}
+.champ .aide{font-size:.75rem;color:var(--texte-doux)}
+.champ input,.champ textarea{width:100%;padding:.6rem .75rem;border:2px solid var(--trait);border-radius:var(--rayon-champ);background:#fff}
+.champ textarea{min-height:110px;resize:vertical}
+.champ input:focus,.champ textarea:focus{border-color:var(--marine);outline:none}
+.confirmation{padding:.8rem 1rem;border-radius:8px 8px 20px 8px;background:var(--jaune);color:var(--marine);font-weight:600}
+
+@media (max-width:980px){.titre-page{font-size:1.05rem}}
+@media (max-width:640px){
+  .entete{gap:.7rem;padding:0 10px 0 8px}
+  .marque{height:calc(var(--entete-h) + 6px);padding:0 .8rem;gap:.4rem;border-radius:0 0 18px 18px}
+  .marque-mot{font-size:1.3rem}.marque-symbole{width:30px;height:16px}
+  .titre-page{display:none}
+  .indicateurs li{padding:.3rem .35rem}.ind-maj{display:none!important}
+  main{padding:20px 14px 40px}
+  .fenetre{top:auto;bottom:0;left:0;right:0;transform:none;width:auto;max-height:92dvh;border-radius:var(--rayon-fenetre) var(--rayon-fenetre) 0 0}
+  .fiche-faits{grid-template-columns:1fr}
+  .carte-apercu{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+/* ---------- Propre à Horizon ---------- */
+.marque-symbole{width:40px;height:22px}
+.ind-metiers .ind-picto{color:var(--marine)}
+.ind-branches .ind-picto{color:var(--orange)}
+.ind-formations .ind-picto{color:var(--cyan)}
+.barre-droite{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.recherche{position:relative}
+.recherche svg{position:absolute;left:.7rem;top:50%;width:16px;height:16px;transform:translateY(-50%);fill:none;stroke:var(--texte-doux);stroke-width:2.2;stroke-linecap:round}
+.recherche input{width:230px;padding:.5rem .8rem .5rem 2.1rem;border:2px solid var(--trait);border-radius:999px;background:#fff;font-size:.85rem}
+.recherche input:focus{border-color:var(--marine);outline:none}
+.filtres{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-bottom:14px}
+.filtres .groupe{display:flex;flex-wrap:wrap;gap:.25rem;padding:.2rem;border-radius:999px;background:var(--surface-pilule)}
+.filtres button{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .9rem;border:0;border-radius:999px;background:transparent;color:var(--marine);font-size:.84rem;font-weight:600;cursor:pointer}
+.filtres button:hover{background:rgba(17,17,86,.07)}
+.filtres button[aria-pressed="true"]{background:var(--marine);color:#fff}
+.filtres .nb{font-size:.72rem;font-weight:700;opacity:.7}
+.filtres .tri-lib{font-size:.78rem;color:var(--texte-doux);margin-right:.2rem}
+.definition{max-width:80ch;margin:0 0 22px;font-size:.9rem;color:var(--texte)}
+.definition strong{font-family:var(--font-titre);color:var(--marine)}
+.carte-image{height:118px;background:var(--marine);color:#fff;display:flex;align-items:flex-end;padding:0 16px 14px}
+.carte-image .horizon-fond{position:absolute;right:-6px;bottom:8px;width:120px;height:66px;opacity:.16}
+.carte-score{display:flex;align-items:baseline;gap:.3rem;font-family:var(--font-titre)}
+.carte-score b{font-size:2.3rem;font-weight:800;line-height:1;color:var(--jaune);font-variant-numeric:tabular-nums}
+.carte-score span{font-size:.8rem;font-weight:600;opacity:.8}
+.carte-fourchette{margin-left:.7rem;font-size:.74rem;opacity:.75}
+.carte-statut.principal{background:var(--jaune)}
+.carte-statut.partage{background:#fff;color:var(--marine)}
+.carte-rome{position:absolute;top:12px;right:14px;font-size:.72rem;font-weight:600;opacity:.75}
+.carte-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.pastille{display:inline-flex;align-items:center;gap:.3rem;padding:.14rem .55rem;border-radius:999px;background:var(--surface-grise);color:var(--marine);font-weight:700;font-size:.72rem;white-space:nowrap}
+.pastille svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.carte-apercu{top:126px}
+.fenetre{height:min(820px,calc(100dvh - 48px))}
+.fenetre-corps{flex:1 1 auto}
+.filtres .tri-lib{align-self:center;padding-left:.6rem}
+/* fiche */
+.fiabilite{display:inline-flex;align-items:center;gap:.3rem}
+.fiabilite i{display:inline-block;flex:0 0 auto;width:.55rem;height:.55rem;border-radius:50%;border:2px solid var(--marine)}
+.fiabilite.S i{background:var(--marine)}
+.fiabilite.I i{background:linear-gradient(90deg,var(--marine) 50%,transparent 50%)}
+.dims{display:grid;gap:.55rem;margin:0;padding:0;list-style:none}
+.dim{padding:.65rem .8rem;border-radius:8px 8px 18px 8px;background:var(--fond)}
+.dim-tete{display:flex;align-items:baseline;gap:.6rem}
+.dim-tete h4{margin:0;font-family:var(--font-titre);font-size:.88rem;color:var(--marine)}
+.dim-tete .pts{margin-left:auto;font-family:var(--font-titre);font-weight:700;font-size:.85rem;color:var(--marine);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dim-tete .pts span{font-weight:500;color:var(--texte-doux)}
+.jauge{height:8px;margin:.45rem 0 .4rem;border-radius:999px;background:var(--surface-grise);overflow:hidden}
+.jauge i{display:block;height:100%;border-radius:999px;background:var(--marine)}
+.dim .val{margin:0;font-size:.85rem}
+.dim details{margin-top:.3rem;font-size:.78rem;color:var(--texte-doux)}
+.dim summary{cursor:pointer;font-weight:600;color:var(--marine)}
+.dim details p{margin:.35rem 0 0;font-size:.78rem;line-height:1.5}
+.dim details a{color:var(--marine);font-weight:600}
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:0;padding:0;list-style:none}
+.missions>li{padding:.65rem .8rem;border-radius:8px 8px 18px 8px;background:var(--fond)}
+.missions h4{display:flex;align-items:center;gap:.4rem;margin:0 0 .35rem;font-family:var(--font-titre);font-size:.86rem;color:var(--marine)}
+.missions h4 .nb{margin-left:auto;font-variant-numeric:tabular-nums}
+.missions ul{margin:0;padding-left:1.1rem}
+.missions ul li{font-size:.82rem;line-height:1.45;margin-bottom:.2rem}
+.missions .rien{margin:0;font-size:.8rem;color:var(--texte-doux)}
+.mention-ia{display:inline-block;padding:.05rem .45rem;border-radius:999px;border:1px dashed var(--texte-doux);font-size:.68rem;font-weight:600;color:var(--texte-doux)}
+table.formations{width:100%;border-collapse:collapse;font-size:.86rem}
+.formations th{text-align:left;font-size:.72rem;font-weight:600;color:var(--texte-doux);padding:.3rem .5rem .4rem 0;border-bottom:1px solid var(--trait)}
+.formations td{padding:.55rem .5rem .55rem 0;border-bottom:1px solid var(--trait);vertical-align:top}
+.formations td.n{text-align:right;font-family:var(--font-titre);font-weight:700;color:var(--marine);white-space:nowrap;font-variant-numeric:tabular-nums}
+.formations th.n{text-align:right}
+.conventions{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.conventions li{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .7rem;align-items:baseline;padding:.6rem .8rem;border-radius:8px 8px 18px 8px;background:var(--fond)}
+.conventions .idcc{font-family:var(--font-titre);font-weight:700;font-size:.78rem;color:var(--texte-doux)}
+.conventions .nom{font-size:.88rem;color:var(--marine);font-weight:600}
+.conventions .nom a{color:inherit}
+.conventions .opco{font-size:.7rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:var(--surface-grise);color:var(--texte-doux);white-space:nowrap}
+.conventions .opco.ep{background:var(--jaune);color:var(--marine)}
+.conventions .detail{grid-column:2/-1;font-size:.75rem;color:var(--texte-doux)}
+.fenetre-pied a.bouton{text-decoration:none}
+.pied-page{max-width:1320px;margin:0 auto;padding:0 28px 40px;font-size:.75rem;color:var(--texte-doux)}
+.pied-page p{margin:.3rem 0;max-width:110ch}
+@media (max-width:640px){
+  .recherche input{width:100%}.recherche,.barre-droite{width:100%}
+  .filtres .groupe{border-radius:16px}
+  .missions{grid-template-columns:1fr}
+  .pied-page{padding:0 14px 30px}
+}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller aux métiers</a>
+
+<header class="entete">
+  <a class="marque" href="./" aria-label="Horizon, accueil">
+    <svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><path d="M13 15.5a7 7 0 0 1 14 0M3 15.5h34M11 20.5h18M20 1.8v2.8M10.6 5.6l2 2M29.4 5.6l-2 2" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="marque-mot">horizon</span>
+  </a>
+  <h1 class="titre-page">Avenir des métiers de l'OPCO EP</h1>
+  <ul class="indicateurs" aria-label="Indicateurs">
+    <li class="ind-metiers" tabindex="0">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+      <span class="ind-val" id="ind-metiers">0</span><span class="ind-lib">métiers</span>
+      <span class="bulle" role="tooltip"><strong>Métiers</strong>Métiers d'Horizon Métiers exercés dans au moins une branche rattachée à l'OPCO des entreprises de proximité, dont <span id="ind-principaux">0</span> pour lesquels cette branche est la principale.</span>
+    </li>
+    <li class="ind-branches" tabindex="0">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01"/></svg></span>
+      <span class="ind-val" id="ind-branches">0</span><span class="ind-lib">branches</span>
+      <span class="bulle" role="tooltip"><strong>Branches de l'OPCO EP</strong>Conventions collectives rattachées à l'OPCO EP dans lesquelles s'exercent ces métiers, d'après la table de France compétences (déclarations sociales de juillet 2026).</span>
+    </li>
+    <li class="ind-formations" tabindex="0">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></svg></span>
+      <span class="ind-val" id="ind-formations">0</span><span class="ind-lib">formations</span>
+      <span class="bulle" role="tooltip"><strong>Formations</strong>Diplômes et titres qui mènent à ces métiers, avec le taux d'emploi salarié de leurs sortants 12 mois après la formation (InserJeunes et InserSup).</span>
+    </li>
+    <li class="ind-maj" tabindex="0">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+      <span class="ind-val" id="ind-maj">—</span>
+      <span class="bulle" role="tooltip"><strong>Données</strong>Date de publication de la source la plus récente utilisée : les taux d'insertion InserJeunes. Les autres sources datent de 2022 à 2026.</span>
+    </li>
+  </ul>
+</header>
+
+<main id="contenu">
+  <div class="barre-outils">
+    <p class="intro">Horizon éclaire l'avenir des métiers des entreprises de proximité : perspectives d'emploi, transformation du travail, formations qui y mènent. Survolez une carte pour découvrir le métier, ouvrez-la pour lire le détail et ses sources.</p>
+    <div class="barre-droite">
+      <label class="recherche"><span class="lecteur">Rechercher un métier</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="recherche" placeholder="Rechercher un métier" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="filtres">
+    <div class="groupe" role="group" aria-label="Rattachement à l'OPCO EP" id="rattachement"></div>
+    <div class="groupe" role="group" aria-label="Trier par" id="tri"><span class="tri-lib lecteur">Trier par</span></div>
+  </div>
+  <p class="definition" id="definition"></p>
+  <ul class="grille" id="grille"></ul>
+  <p class="vide" id="vide" hidden>Aucun métier ne correspond à cette recherche.</p>
+</main>
+
+<footer class="pied-page">
+  <p>Le score de perspectives porte sur un métier, jamais sur une personne. Ce n'est pas une probabilité de trouver un emploi : il résume, sur 100, cinq indicateurs publics avec leur marge d'erreur. Le salaire reste hors du score.</p>
+  <p>Sources : BMO 2026 (France Travail) · Tensions sur le marché du travail 2025 (Dares et France Travail) · Les Métiers en 2030 (France Stratégie et Dares, 2022) · InserJeunes et InserSup · Indice d'exposition à l'IA générative 2025 (OIT) · ROME 4.0 (France Travail) · table des OPCO et conventions collectives (France compétences). Calculs repris d'Horizon Métiers.</p>
+</footer>
+
+<div class="voile" id="voile" hidden></div>
+<section class="fenetre" id="fenetre" role="dialog" aria-modal="true" aria-labelledby="f-titre" hidden>
+  <div class="fenetre-tete">
+    <div>
+      <h2 id="f-titre"></h2>
+      <p class="meta" id="f-meta"></p>
+    </div>
+    <button type="button" class="bouton-icone" id="f-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="onglets" role="tablist" id="f-onglets">
+    <button type="button" role="tab" data-o="persp" aria-controls="f-corps">Perspectives</button>
+    <button type="button" role="tab" data-o="transfo" aria-controls="f-corps">Transformation</button>
+    <button type="button" role="tab" data-o="forma" aria-controls="f-corps">Formations et branches</button>
+  </div>
+  <div class="fenetre-corps" id="f-corps" role="tabpanel" tabindex="0"></div>
+  <div class="fenetre-pied">
+    <p class="note" id="f-note"></p>
+    <a class="bouton principal" id="f-source" href="#" target="_blank" rel="noopener noreferrer">Fiche France Travail <span aria-hidden="true">↗</span><span class="lecteur"> (nouvel onglet)</span></a>
+  </div>
+</section>
+<script>
+"use strict";
+/* Données extraites d'Horizon Métiers (dépôt horizon-metiers, millésimes publics de novembre 2026), calculs du site d'origine.
+   Seuls les métiers exercés dans une branche rattachée à l'OPCO EP sont repris. */
+const METIERS = [{"id":"aide-domicile","nom":"Aide à domicile","long":"Aides à domicile et aides ménagères","rome":"K1302","desc":"Aider des personnes âgées ou fragiles à vivre chez elles : actes de la vie quotidienne, entretien du logement, présence.","score":70,"lo":62,"hi":78,"f":"I","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":12.6,"w":22,"f":"I","v":"13,8 % de l'emploi en projets de recrutement, emplois peu stables : peu","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 T2A60 Aides à domicile et auxiliaires de vie, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":19.9,"w":22,"f":"S","v":"37,3 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille T2A Aides à domicile, dont le métier représente 100 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":18.0,"w":22,"f":"I","v":"+17,7 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille T2A Aides à domicile, dont le métier représente 100 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative."},{"id":"ins","l":"Insertion des formations","p":13.4,"w":22,"f":"F","v":"68,5 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements, 3 formation(s) sur 3 rapprochée(s) d'InserJeunes (cumuls cumul 2023-2024). Emploi salarié en France uniquement. Valeur recalculée le 12 novembre 2026 : « Diplôme d'État d'accompagnant éducatif et social » ajoutée(s) depuis InserJeunes. Petits effectifs : 14 établissement(s) pour une formation."},{"id":"ten","l":"Difficultés de recrutement","p":6,"w":12,"f":"I","v":"Tension 5/5 (Dares), facteurs les plus marqués : conditions de travail contraignantes et salaires peu attractifs","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 T2A60. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":27,"lo":12,"hi":43,"n":"modérée","ia":"marginale","em":"croissance","mot":["demo"],"c":[{"l":"Exposition des tâches à l'IA générative","p":12.8,"w":43.8},{"l":"Transition écologique","p":1.3,"w":25},{"l":"Transition numérique hors IA","p":0.7,"w":18.8},{"l":"Transition démographique","p":12.5,"w":12.5}]},"sal":1530,"salA":2025,"br":[{"idcc":"2941","l":"Aide, accompagnement, soins et services à domicile (BAD)","o":"UNIFORMATION COHESION SOCIALE","c":true,"e":9515,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000025805800"},{"idcc":"3127","l":"Entreprises de services à la personne","o":"OPCO EP","c":true,"e":24571,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000027084096"},{"idcc":"3239","l":"Particuliers employeurs et emploi à domicile","o":"OPCO EP","c":true,"e":148,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000044594539"}],"fo":[{"i":"Diplôme d'État d'accompagnant éducatif et social","n":3,"d":12,"e":79},{"i":"Titre professionnel Assistant de vie aux familles","n":3,"d":7,"e":60},{"i":"CAP Accompagnant éducatif petite enfance","n":3,"d":24,"e":66.5}],"mc":{"recule":1,"se_transforme":3,"reste":5,"prend_de_la_place":2},"mi":{"prend_de_la_place":["Utiliser des logiciels spécifiques","Respecter les règles de Qualité, Hygiène, Sécurité, Santé et Environnement (QHSSE)"],"se_transforme":["Tenir le suivi de l'aide apportée, des changements d'état et des réactions aux soins, signaler les inquiétudes ou orienter vers un professionnel de santé ou du social","Apporter un soutien psychologique aux personnes, par exemple par la conversation ou la lecture à voix haute","Apporter aux personnes et à leur famille un soutien émotionnel, des informations et des conseils sur la nutrition, l'hygiène, l'exercice, les soins aux nourrissons ou l'adaptation au handicap ou à la maladie"],"recule":["Prendre les rendez-vous chez le médecin ou d'autres professionnels de santé, y accompagner les personnes ou faire d'autres courses"],"reste":["Prévoir, acheter, préparer ou servir des repas adaptés aux besoins nutritionnels et aux régimes prescrits","Soutenir les parents et prendre soin des nouveau-nés après l'accouchement","Entretenir le cadre de vie des personnes : changer le linge de lit, laver les vêtements et la vaisselle, nettoyer le logement","Aider les personnes dans leurs soins personnels et thérapeutiques : hygiène, repas, habillage, mobilité, communication, prise de médicaments par voie orale, changement de pansements, en général selon le plan de soins établi par un professionnel de santé"]}},{"id":"secretariat","nom":"Secrétaire","long":"Secrétaires et employés administratifs","rome":"M1607","desc":"Organiser le travail d'une équipe : courriers, agendas, accueil, classement et suivi des dossiers.","score":26,"lo":17,"hi":35,"f":"I","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":2.7,"w":22,"f":"I","v":"4,9 % de l'emploi en projets de recrutement, emplois peu stables : dans la moyenne","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 L0X60 Secrétaires bureautiques et assimilés + L2X61 Agents administratifs, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":14.3,"w":22,"f":"I","v":"30,2 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille L0Z Secrétaires + L2Z Employés administratifs d’entreprise, dont le métier représente 94 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi. Moyenne pondérée de plusieurs familles."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":0.1,"w":22,"f":"I","v":"-14,8 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille L0Z Secrétaires + L2Z Employés administratifs d’entreprise, dont le métier représente 94 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative. Moyenne pondérée de plusieurs familles."},{"id":"ins","l":"Insertion des formations","p":8.5,"w":22,"f":"F","v":"56,3 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements, 3 formation(s) sur 3 rapprochée(s) d'InserJeunes (cumuls cumul 2023-2024). Emploi salarié en France uniquement. Au plus la moitié des formations au niveau 6 ou plus (0 sur 3) : valeur InserJeunes conservée."},{"id":"ten","l":"Difficultés de recrutement","p":0,"w":12,"f":"I","v":"Tension 1/5 (Dares)","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 L0X60, L2X61. Classe de la valeur continue moyenne des familles pondérée par l'emploi, lue par les seuils de la Dares. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":54,"lo":35,"hi":72,"n":"forte","ia":"remplacement","em":"repli","mot":["ia"],"c":[{"l":"Exposition des tâches à l'IA générative","p":42.5,"w":43.8},{"l":"Transition écologique","p":0,"w":25},{"l":"Transition numérique hors IA","p":4.5,"w":18.8}]},"sal":1710,"salA":2025,"br":[{"idcc":"1486","l":"Bureaux d'études techniques, ingénierie, conseil, numérique et événement (Syntec)","o":"ATLAS","c":false,"e":256235,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173"},{"idcc":"2098","l":"Prestataires de services du secteur tertiaire","o":"OPCO EP","c":false,"e":46143,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635550"},{"idcc":"1147","l":"Cabinets médicaux","o":"OPCO EP","c":false,"e":66322,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635409"}],"fo":[{"i":"BTS Support à l'action managériale","n":5,"d":24,"e":60},{"i":"Titre professionnel Secrétaire assistant","n":4,"d":7,"e":68},{"i":"Bac pro Assistance à la gestion des organisations","n":4,"d":36,"e":41}],"mc":{"recule":14,"se_transforme":2,"reste":0,"prend_de_la_place":2},"mi":{"prend_de_la_place":["Renseigner, mettre à jour une documentation technique","Utiliser une messagerie sécurisée"],"se_transforme":["Traiter le courrier entrant et sortant","Trier, ouvrir et expédier le courrier"],"recule":["Filtrer les demandes de réunion ou de rendez-vous et aider à organiser les réunions","Saisir des informations sur ordinateur, relire et corriger des textes","Vérifier des chiffres, préparer des factures et enregistrer le détail des opérations financières","Préparer des rapports et des courriers courants"],"reste":[]}},{"id":"prep-pharmacie","nom":"Préparateur en pharmacie","long":"Préparateurs en pharmacie","rome":"J1307","desc":"Délivrer les médicaments et conseiller les patients en pharmacie, sous la responsabilité du pharmacien.","score":55,"lo":48,"hi":62,"f":"I","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":3.4,"w":22,"f":"I","v":"5,2 % de l'emploi en projets de recrutement, emplois peu stables : peu","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 V3X70 Techniciens médicaux et préparateurs, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":6.8,"w":22,"f":"I","v":"20,6 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille V3Z Professions paramédicales (hors infirmiers), dont le métier représente 48 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":13.5,"w":22,"f":"I","v":"+9,5 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille V3Z Professions paramédicales (hors infirmiers), dont le métier représente 48 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative."},{"id":"ins","l":"Insertion des formations","p":19.2,"w":22,"f":"I","v":"83 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements InserJeunes, 1 formation(s) sur 1 rapprochée(s) : DEUST Préparateur-technicien en pharmacie : 83,0 % (InserJeunes, cumul 2023-2024, 31 établissement(s)). Emploi salarié en France uniquement, ni indépendants ni emploi à l'étranger."},{"id":"ten","l":"Difficultés de recrutement","p":12,"w":12,"f":"I","v":"Tension 5/5 (Dares), facteurs les plus marqués : besoin d'une formation spécifique et manque de main-d'œuvre disponible","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 V3X70. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":30,"lo":16,"hi":44,"n":"modérée","ia":"assistance","em":"croissance","mot":["demo"],"c":[{"l":"Exposition des tâches à l'IA générative","p":17.5,"w":43.8},{"l":"Transition écologique","p":0,"w":25},{"l":"Transition numérique hors IA","p":0,"w":18.8},{"l":"Transition démographique","p":12.5,"w":12.5}]},"sal":2040,"salA":2025,"br":[{"idcc":"1996","l":"Pharmacie d'officine","o":"OPCO EP","c":true,"e":25597,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635528"}],"fo":[{"i":"DEUST Préparateur-technicien en pharmacie","n":5,"d":24,"e":83}],"mc":{"recule":1,"se_transforme":4,"reste":4,"prend_de_la_place":0},"mi":{"prend_de_la_place":[],"se_transforme":["Recevoir les ordonnances ou les demandes de renouvellement et vérifier que les informations sont complètes et exactes","Aider les patients en répondant à leurs questions, en trouvant les produits ou en les orientant vers le pharmacien","Commander, étiqueter et compter les stocks de médicaments, produits et fournitures, et saisir l'inventaire","Délivrer les médicaments aux patients et donner des consignes écrites et orales sur leur usage, selon la prescription"],"recule":["Tarifer et archiver les ordonnances délivrées, créer et tenir à jour les dossiers des patients, dont la liste de leurs médicaments"],"reste":["Préparer des médicaments et d'autres préparations pharmaceutiques sous la responsabilité d'un pharmacien ou d'un autre professionnel de santé","Maintenir de bonnes conditions de stockage et de protection des médicaments","Remplir et étiqueter les contenants avec les médicaments prescrits","Nettoyer et préparer le matériel et les contenants de préparation et de délivrance"]}},{"id":"boulanger","nom":"Boulanger","long":"Boulangers","rome":"D1102","desc":"Fabriquer le pain et les viennoiseries, souvent dans une boulangerie artisanale.","score":56,"lo":49,"hi":62,"f":"I","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":9.4,"w":22,"f":"I","v":"10,8 % de l'emploi en projets de recrutement, emplois peu stables : peu","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 S0X42 Boulangers, pâtissiers, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":10.2,"w":22,"f":"I","v":"25 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille S0Z Bouchers, charcutiers, boulangers, dont le métier représente 63 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":10.4,"w":22,"f":"I","v":"+3,9 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille S0Z Bouchers, charcutiers, boulangers, dont le métier représente 63 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative."},{"id":"ins","l":"Insertion des formations","p":16.6,"w":22,"f":"I","v":"76,5 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements, 2 formation(s) sur 2 rapprochée(s) d'InserJeunes (cumuls cumul 2023-2024). Emploi salarié en France uniquement. Au plus la moitié des formations au niveau 6 ou plus (0 sur 2) : valeur InserJeunes conservée."},{"id":"ten","l":"Difficultés de recrutement","p":9,"w":12,"f":"I","v":"Tension 4/5 (Dares), facteurs les plus marqués : conditions de travail contraignantes et besoin d'une formation spécifique","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 S0X42. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":6,"lo":0,"hi":22,"n":"faible","ia":"marginale","em":"croissance","mot":[],"c":[{"l":"Exposition des tâches à l'IA générative","p":6.0,"w":43.8},{"l":"Transition écologique","p":0,"w":25},{"l":"Transition numérique hors IA","p":0,"w":18.8},{"l":"Transition démographique","p":0,"w":12.5}]},"sal":1800,"salA":2025,"br":[{"idcc":"0843","l":"Boulangerie-pâtisserie artisanale","o":"OPCO EP","c":true,"e":42312,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635886"},{"idcc":"1747","l":"Activités industrielles de boulangerie et pâtisserie","o":"OCAPIAT","c":false,"e":2063,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635691"}],"fo":[{"i":"CAP Boulanger","n":3,"d":24,"e":69},{"i":"BP Boulanger","n":4,"d":24,"e":84}],"mc":{"recule":0,"se_transforme":1,"reste":7,"prend_de_la_place":0},"mi":{"prend_de_la_place":[],"se_transforme":["Contrôler la qualité des matières premières par rapport aux normes et aux spécifications"],"recule":[],"reste":["Vérifier la propreté du matériel et le fonctionnement des locaux avant la production, selon les règles de santé et de sécurité au travail","Fabriquer à la main des confiseries à partir de mélanges de sucre, de chocolat et d'autres ingrédients, avec des outils à main et quelques machines","Fabriquer pains, gâteaux, biscuits, pâtisseries, tartes et autres produits à base de farine","Mélanger les ingrédients dosés dans les cuves des pétrins, mélangeurs ou cuiseurs"]}},{"id":"vendeur","nom":"Vendeur en magasin","long":"Vendeurs en magasin","rome":"D1214","desc":"Accueillir, conseiller et servir les clients dans un magasin.","score":31,"lo":24,"hi":38,"f":"I","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":8.4,"w":22,"f":"I","v":"11,2 % de l'emploi en projets de recrutement, emplois peu stables : dans la moyenne","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 R1X60 Vendeurs en produits alimentaires + R1X61 Vendeurs en ameublement, équipement du foyer, bricolage + R1X62 Vendeurs en habillement et accessoires, articles de luxe, de sport, de loisirs et culturels, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":5.7,"w":22,"f":"I","v":"19,3 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille R1Z Vendeurs, dont le métier représente 85 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":8.1,"w":22,"f":"I","v":"-0,2 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille R1Z Vendeurs, dont le métier représente 85 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative."},{"id":"ins","l":"Insertion des formations","p":5.4,"w":22,"f":"I","v":"48,5 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements, 3 formation(s) sur 3 rapprochée(s) d'InserJeunes (cumuls cumul 2023-2024). Emploi salarié en France uniquement. Valeur recalculée le 12 novembre 2026 : « Titre professionnel Vendeur conseil en magasin » ajoutée(s) depuis InserJeunes."},{"id":"ten","l":"Difficultés de recrutement","p":3,"w":12,"f":"I","v":"Tension 2/5 (Dares)","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 R1X60, R1X61, R1X62. Classe de la valeur continue moyenne des familles pondérée par l'emploi, lue par les seuils de la Dares. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":31,"lo":13,"hi":50,"n":"modérée","ia":"assistance","em":"repli","mot":["ia"],"c":[{"l":"Exposition des tâches à l'IA générative","p":24.9,"w":43.8},{"l":"Transition écologique","p":2.5,"w":25},{"l":"Transition numérique hors IA","p":0,"w":18.8}]},"sal":1520,"salA":2025,"br":[{"idcc":"2216","l":"Commerce de détail et de gros à prédominance alimentaire","o":"L'OPCOMMERCE","c":false,"e":35641,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635085"},{"idcc":"1517","l":"Commerces de détail non alimentaires","o":"L'OPCOMMERCE","c":false,"e":56015,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635870"},{"idcc":"1483","l":"Commerce de détail de l'habillement et des articles textiles","o":"OPCO EP","c":false,"e":36915,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635594"}],"fo":[{"i":"CAP Équipier polyvalent du commerce","n":3,"d":24,"e":41.5},{"i":"Bac pro Métiers du commerce et de la vente","n":4,"d":36,"e":50},{"i":"Titre professionnel Vendeur conseil en magasin","n":4,"d":8,"e":54}],"mc":{"recule":1,"se_transforme":3,"reste":1,"prend_de_la_place":1},"mi":{"prend_de_la_place":["Respecter les règles de Qualité, Hygiène, Sécurité, Santé et Environnement (QHSSE)"],"se_transforme":["Cerner les besoins du client et le conseiller sur la gamme, le prix, la livraison, les garanties, l'usage et l'entretien des produits","Présenter et expliquer aux clients les produits et services du magasin","Participer à la gestion des stocks, comme les inventaires de produits"],"recule":["Vendre des produits et services, encaisser par différents moyens de paiement, établir les factures et enregistrer les ventes en caisse"],"reste":["Mettre en rayon et présenter les produits, emballer les produits vendus"]}},{"id":"teleconseiller","nom":"Téléconseiller","long":"Téléconseillers","rome":"D1408","desc":"Conseiller et renseigner des clients par téléphone, messagerie ou courriel.","score":43,"lo":31,"hi":55,"f":"F","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":16.5,"w":22,"f":"I","v":"21,6 % de l'emploi en projets de recrutement, emplois peu stables : dans la moyenne","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 R1X67 Télévendeurs et téléconseillers, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":5.7,"w":22,"f":"F","v":"19,3 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille R1Z Vendeurs, dont le métier ne représente que 8 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":8.1,"w":22,"f":"F","v":"-0,2 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille R1Z Vendeurs, dont le métier ne représente que 8 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative."},{"id":"ins","l":"Insertion des formations","p":9.2,"w":22,"f":"F","v":"58 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements, 2 formation(s) sur 2 rapprochée(s) d'InserJeunes (cumuls cumul 2023-2024). Emploi salarié en France uniquement. Valeur recalculée le 12 novembre 2026 : « Titre professionnel Conseiller relation client à distance » ajoutée(s) depuis InserJeunes. Petits effectifs : 5 établissement(s) pour une formation."},{"id":"ten","l":"Difficultés de recrutement","p":3,"w":12,"f":"I","v":"Tension 2/5 (Dares)","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 R1X67. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":53,"lo":39,"hi":67,"n":"forte","ia":"remplacement","em":"repli","mot":["ia","num"],"c":[{"l":"Exposition des tâches à l'IA générative","p":43.8,"w":43.8},{"l":"Transition écologique","p":0,"w":25},{"l":"Transition numérique hors IA","p":9.4,"w":18.8},{"l":"Transition démographique","p":0,"w":12.5}]},"sal":1490,"salA":2025,"br":[{"idcc":"2098","l":"Prestataires de services du secteur tertiaire","o":"OPCO EP","c":true,"e":46143,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635550"},{"idcc":"2120","l":"Banque","o":"ATLAS","c":false,"e":11843,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635780"}],"fo":[{"i":"Titre professionnel Conseiller relation client à distance","n":4,"d":7,"e":49},{"i":"BTS Négociation et digitalisation de la relation client","n":5,"d":24,"e":67}],"mc":{"recule":13,"se_transforme":1,"reste":0,"prend_de_la_place":0},"mi":{"prend_de_la_place":[],"se_transforme":["Signaler à la hiérarchie l'activité des concurrents et les questions soulevées par les contacts"],"recule":["Prendre des rendez-vous pour les commerciaux","Tenir les statistiques des appels passés et des succès obtenus","Envoyer aux clients courriers, fiches d'information et autres documents","Remettre des rapports réguliers sur l'activité de télévente et ses résultats"],"reste":[]}},{"id":"coiffeur","nom":"Coiffeur","long":"Coiffeurs","rome":"D1202","desc":"Couper, coiffer et colorer les cheveux, et conseiller les clients.","score":40,"lo":33,"hi":46,"f":"I","dims":[{"id":"rec","l":"Projets de recrutement, emplois stables","p":9.4,"w":22,"f":"I","v":"10,8 % de l'emploi en projets de recrutement, emplois peu stables : peu","s":"BMO 2026, France Travail","u":"https://www.francetravail.org/files/live/sites/peorg/files/documents/Statistiques-et-analyses/Open-data/BMO/Base-open-data-BMO-2026.xlsx","r":"Projets 2026 des FAP 228 T0X60 Coiffeurs, esthéticiens, rapportés à leur effectif en emploi (Dares, tensions 2025). Classe de contrats courts : indicateur de non-durabilité de la Dares. Intentions déclarées par les employeurs, pas embauches réalisées."},{"id":"pap","l":"Postes à pourvoir d'ici 2030","p":3.2,"w":22,"f":"S","v":"16,1 % de l'emploi de 2019 à remplacer d'ici 2030 par des départs en fin de carrière","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille T0Z Coiffeurs, esthéticiens, dont le métier représente 100 % de l'emploi salarié (Dares, 2025). Départs en fin de carrière 2019-2030, scénario de référence ; les créations nettes comptent dans l'évolution de l'emploi."},{"id":"dyn","l":"Évolution de l'emploi 2019-2030","p":8.5,"w":22,"f":"I","v":"+0,4 % d'emplois entre 2019 et 2030","s":"Les Métiers en 2030, France Stratégie et Dares (2022)","u":"https://www.strategie.gouv.fr/files/files/Publications/2021%20SP/2022-03-10%20-%20Les%20m%C3%A9tiers%20en%202030/fs-2022-pmq-cahier_de_graphiques-mars_0.xlsx","r":"Valeur de la famille T0Z Coiffeurs, esthéticiens, dont le métier représente 100 % de l'emploi salarié (Dares, 2025). Projection 2019-2030, base 2019, avant la diffusion de l'IA générative."},{"id":"ins","l":"Insertion des formations","p":9.4,"w":22,"f":"I","v":"58,5 % en emploi salarié 12 mois après la formation","s":"InserJeunes et InserSup (Depp, Dares, Sies), novembre 2026","u":"https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-cfa-formation_fine/exports/csv?use_labels=true ; https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-inserjeunes-lycee_pro-formation-fine/exports/csv?use_labels=true ; https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-insersup/exports/csv?use_labels=true","r":"Médiane des taux d'emploi à 12 mois des établissements, 2 formation(s) sur 2 rapprochée(s) d'InserJeunes (cumuls cumul 2023-2024). Emploi salarié en France uniquement. Au plus la moitié des formations au niveau 6 ou plus (0 sur 2) : valeur InserJeunes conservée."},{"id":"ten","l":"Difficultés de recrutement","p":9,"w":12,"f":"I","v":"Tension 4/5 (Dares), facteur le plus marqué : besoin d'une formation spécifique","s":"Tensions sur le marché du travail 2025, Dares et France Travail","u":"https://dares.travail-emploi.gouv.fr/donnees/les-tensions-sur-le-marche-du-travail","r":"Dares, tensions 2025, FAP 228 T0X60. Millésime 2025 : la réforme France Travail (loi pour le plein emploi) inscrit automatiquement depuis janvier 2025 les allocataires du RSA et les jeunes suivis par les missions locales ; le nombre de demandeurs augmente et la tension mesurée baisse. Données indicatives au mieux, dans le score comme sur la frise."}],"tr":{"i":11,"lo":3,"hi":19,"n":"faible","ia":"marginale","em":"croissance","mot":[],"c":[{"l":"Exposition des tâches à l'IA générative","p":6.4,"w":43.8},{"l":"Transition écologique","p":4.6,"w":25},{"l":"Transition numérique hors IA","p":0,"w":18.8},{"l":"Transition démographique","p":0,"w":12.5}]},"sal":1500,"salA":2025,"br":[{"idcc":"2596","l":"Coiffure","o":"OPCO EP","c":true,"e":63751,"u":"https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000018563755"}],"fo":[{"i":"CAP Métiers de la coiffure","n":3,"d":24,"e":46},{"i":"BP Coiffure","n":4,"d":24,"e":71}],"mc":{"recule":1,"se_transforme":0,"reste":7,"prend_de_la_place":2},"mi":{"prend_de_la_place":["Intégrer l'écoresponsabilité dans toutes les dimensions de son activité","Appliquer des mesures écologiques dans la gestion des déchets du salon"],"se_transforme":[],"recule":["Prendre les rendez-vous et encaisser les paiements"],"reste":["Conseiller sur l'entretien des cheveux, les produits de beauté et les coiffures","Poser des perruques selon les demandes des clients","Nettoyer les postes de travail et désinfecter les instruments","Coiffer en dreadlocks et en tresses, poser des extensions"]}}];
+const MAJ = "2026-11-12";
+const FIAB = {S:["Données solides","Données exhaustives ou démographiques, qui correspondent exactement au métier. Marge de 5 % des points."],
+  I:["Données indicatives","Intentions déclarées, projections, petits effectifs ou valeur d'une famille de métiers proche. Marge de 15 % des points."],
+  F:["Données fragiles","Correspondance approximative entre classifications ou lien formation-métier déclaratif. Marge de 30 % des points. Le mot qualifie la donnée, pas le métier."]};
+const NIVEAU = {3:"3 (CAP)",4:"4 (bac)",5:"5 (bac+2)",6:"6 (bac+3)",7:"7 (bac+5)"};
+const NATURE = {remplacement:"tâches automatisables",assistance:"tâches assistées par l'IA",marginale:"tâches peu concernées par l'IA"};
+const EMPLOI = {croissance:"emploi en croissance",repli:"emploi en repli",stable:"emploi stable"};
+const MOTEUR = {ia:"l'IA générative",eco:"la transition écologique",num:"le numérique",demo:"les départs en retraite"};
+const GROUPES = [["prend_de_la_place","Prennent de la place","M12 19V5M5 12l7-7 7 7"],["se_transforme","Se transforment","M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"],["recule","Reculent","M12 5v14M5 12l7 7 7-7"],["reste","Restent","M5 12h14"]];
+const RATT = [["tous","Tous les métiers","Les métiers d'Horizon Métiers exercés dans au moins une branche rattachée à l'OPCO des entreprises de proximité (artisanat, professions libérales, services de proximité)."],
+  ["principal","Branche principale","Métiers dont la première branche de rattachement relève de l'OPCO EP : l'essentiel de leurs employeurs cotise à cet opérateur."],
+  ["partage","Branche partagée","Métiers exercés en partie dans une branche de l'OPCO EP, en partie dans des branches d'autres opérateurs de compétences."]];
+const TRIS = [["score","Perspectives"],["transfo","Transformation"],["nom","Nom"]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nb = x => String(x).replace(".", ",");
+const euros = x => x.toLocaleString("fr-FR") + " €";
+const dateFr = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"});
+const sansAccent = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const rattachement = m => m.br[0].o === "OPCO EP" ? "principal" : "partage";
+const svg = (d, cls) => `<svg viewBox="0 0 24 24" aria-hidden="true"${cls ? ` class="${cls}"` : ""}><path d="${d}"/></svg>`;
+const HORIZON = `<svg class="horizon-fond" viewBox="0 0 40 22" aria-hidden="true"><path d="M13 15.5a7 7 0 0 1 14 0M3 15.5h34M11 20.5h18M20 1.8v2.8M10.6 5.6l2 2M29.4 5.6l-2 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+const STABLE = {"très peu":"très faible","peu":"faible","dans la moyenne":"dans la moyenne","nombreux":"élevée","très nombreux":"très élevée"};
+const valeur = v => v.replace(/emplois peu stables : (.+)$/, (x, n) => "part d'emplois peu stables " + (STABLE[n] || n));
+
+let filtre = "tous", tri = "score", requete = "", courant = null, onglet = "persp", retour = null;
+
+function indicateurs() {
+  $("#ind-metiers").textContent = METIERS.length;
+  $("#ind-principaux").textContent = METIERS.filter(m => rattachement(m) === "principal").length;
+  $("#ind-branches").textContent = new Set(METIERS.flatMap(m => m.br.filter(b => b.o === "OPCO EP").map(b => b.idcc))).size;
+  $("#ind-formations").textContent = new Set(METIERS.flatMap(m => m.fo.map(f => f.i))).size;
+  $("#ind-maj").textContent = dateFr(MAJ);
+}
+function filtres() {
+  $("#rattachement").innerHTML = RATT.map(([id, l]) => {
+    const n = id === "tous" ? METIERS.length : METIERS.filter(m => rattachement(m) === id).length;
+    return `<button type="button" data-r="${id}" aria-pressed="${filtre === id}">${l} <span class="nb">${n}</span></button>`;
+  }).join("");
+  $("#tri").innerHTML = '<span class="tri-lib">Trier par</span>' + TRIS.map(([id, l]) => `<button type="button" data-t="${id}" aria-pressed="${tri === id}">${l}</button>`).join("");
+  const r = RATT.find(x => x[0] === filtre);
+  $("#definition").innerHTML = `<strong>${r[1]}.</strong> ${r[2]}`;
+}
+function cartes() {
+  const q = sansAccent(requete.trim());
+  const liste = METIERS.filter(m => (filtre === "tous" || rattachement(m) === filtre)
+    && (!q || sansAccent([m.nom, m.long, m.desc, m.rome, ...m.br.map(b => b.l), ...m.fo.map(f => f.i)].join(" ")).includes(q)))
+    .sort((a, b) => tri === "nom" ? a.nom.localeCompare(b.nom, "fr") : tri === "transfo" ? b.tr.i - a.tr.i : b.score - a.score);
+  $("#grille").innerHTML = liste.map(m => {
+    const ra = rattachement(m);
+    return `<li class="carte"><button type="button" data-id="${m.id}" aria-describedby="ap-${m.id}">
+      <span class="carte-image">${HORIZON}
+        <span class="carte-statut ${ra}">${ra === "principal" ? "OPCO EP principal" : "OPCO EP partagé"}</span>
+        <span class="carte-rome">ROME ${m.rome}</span>
+        <span class="carte-score"><b>${m.score}</b><span>/100</span></span><span class="carte-fourchette">entre ${m.lo} et ${m.hi}</span>
+      </span>
+      <span class="carte-corps">
+        <span class="carte-titre">${esc(m.long)}</span>
+        <span class="carte-tags">
+          <span class="pastille">${svg("M4 18c3-6 5-9 8-9s5 3 8 9M3 18h18")}Transformation ${m.tr.n}</span>
+          ${m.sal ? `<span class="pastille">${svg("M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10h9M4 14h9")}${euros(m.sal)} net</span>` : ""}
+        </span>
+        <span class="carte-bas"><span>${m.fo.length} formation${m.fo.length > 1 ? "s" : ""}</span><span class="carte-echeance">${m.br.filter(b => b.o === "OPCO EP").length} branche${m.br.filter(b => b.o === "OPCO EP").length > 1 ? "s" : ""} OPCO EP</span></span>
+      </span></button>
+      <span class="carte-apercu" id="ap-${m.id}" role="tooltip"><strong>${esc(m.nom)}</strong>${esc(m.desc)}</span></li>`;
+  }).join("");
+  $("#vide").hidden = liste.length > 0;
+}
+function faits(items) { return `<ul class="fiche-faits">${items.map(([l, v]) => `<li><span>${l}</span><strong>${v}</strong></li>`).join("")}</ul>`; }
+function persp(m) {
+  return faits([["Score de perspectives", `${m.score}/100`], ["Fourchette", `${m.lo} à ${m.hi}`], ["Fiabilité", `<span class="fiabilite ${m.f}" title="${esc(FIAB[m.f][1])}"><i></i>${FIAB[m.f][0]}</span>`]])
+    + `<p class="encadre">Le score additionne cinq indicateurs publics, chacun ramené entre deux bornes fixes. Il décrit les perspectives d'emploi du métier, pas les chances d'une personne. Quand les fourchettes de deux métiers se recoupent, leurs scores ne se distinguent pas vraiment.</p>
+    <h3>Le détail du score</h3><ul class="dims">${m.dims.map(d => `<li class="dim">
+      <div class="dim-tete"><h4>${esc(d.l)}</h4><span class="pts">${nb(d.p)} <span>/ ${d.w} pts</span></span></div>
+      <div class="jauge" role="img" aria-label="${nb(d.p)} points sur ${d.w}"><i style="width:${Math.round(100 * d.p / d.w)}%"></i></div>
+      <p class="val">${esc(valeur(d.v))}</p>
+      <details><summary>Source et fiabilité</summary><p><span class="fiabilite ${d.f}"><i></i>${FIAB[d.f][0]}</span> · ${esc(d.s)}${d.u ? ` · <a href="${esc(d.u)}" target="_blank" rel="noopener noreferrer">fichier source<span class="lecteur"> (nouvel onglet)</span></a>` : ""}</p><p>${esc(d.r)}</p></details>
+    </li>`).join("")}</ul>
+    ${m.sal ? `<h3>Salaire</h3><p>Salaire mensuel net médian des salariés du métier : <strong>${euros(m.sal)}</strong> (${m.salA}, Dares). Il est donné à titre d'information et n'entre pas dans le score.</p>` : ""}`;
+}
+function transfo(m) {
+  const t = m.tr;
+  const moteurs = t.mot.length ? `portée surtout par ${t.mot.map(x => MOTEUR[x]).join(" et ")}` : "sans moteur dominant";
+  return faits([["Indice de transformation", `${t.i}/100`], ["Niveau", t.n.charAt(0).toUpperCase() + t.n.slice(1)], ["Face à l'IA", NATURE[t.ia]]])
+    + `<p class="encadre">L'indice mesure à quel point le travail change d'ici dix ans, ${moteurs}, avec un ${EMPLOI[t.em] || "emploi stable"}. Une transformation profonde ne signifie pas qu'un métier disparaît.</p>
+    <h3>Ce qui transforme le métier</h3><ul class="dims">${t.c.map(c => `<li class="dim"><div class="dim-tete"><h4>${esc(c.l)}</h4><span class="pts">${nb(c.p)} <span>/ ${nb(c.w)} pts</span></span></div><div class="jauge" role="img" aria-label="${nb(c.p)} points sur ${nb(c.w)}"><i style="width:${Math.round(100 * c.p / c.w)}%"></i></div></li>`).join("")}</ul>
+    <h3>Les missions <span class="mention-ia">libellés rédigés par l'IA, non relus</span></h3>
+    <p>Tâches de l'OIT et savoir-faire du ROME classés selon leur exposition à l'IA générative et aux transitions.</p>
+    <ul class="missions">${GROUPES.map(([id, l, p]) => `<li><h4>${svg(p)}${l}<span class="nb">${m.mc[id]}</span></h4>${m.mi[id].length ? `<ul>${m.mi[id].map(x => `<li>${esc(x)}</li>`).join("")}</ul>${m.mc[id] > m.mi[id].length ? `<p class="rien">et ${m.mc[id] - m.mi[id].length} autre${m.mc[id] - m.mi[id].length > 1 ? "s" : ""}</p>` : ""}` : '<p class="rien">Aucune mission dans ce groupe.</p>'}</li>`).join("")}</ul>`;
+}
+function forma(m) {
+  return `<h3>Les formations qui y mènent</h3>
+    <table class="formations"><thead><tr><th>Formation</th><th>Niveau</th><th>Durée</th><th class="n">Emploi à 12 mois</th></tr></thead><tbody>
+    ${m.fo.map(f => `<tr><td>${esc(f.i)}</td><td>${NIVEAU[f.n] || f.n}</td><td>${f.d < 12 ? f.d + " mois" : nb(f.d / 12) + " an" + (f.d >= 24 ? "s" : "")}</td><td class="n">${f.e == null ? "non mesuré" : nb(f.e) + " %"}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="note" style="font-size:.76rem;color:var(--texte-doux)">Emploi salarié en France uniquement (InserJeunes et InserSup) : l'emploi indépendant et l'emploi à l'étranger ne sont pas comptés.</p>
+    <h3>Les branches où il s'exerce</h3>
+    <ul class="conventions">${m.br.map(b => `<li><span class="idcc">IDCC ${b.idcc}</span><span class="nom"><a href="${esc(b.u)}" target="_blank" rel="noopener noreferrer">${esc(b.l)}<span class="lecteur"> (Légifrance, nouvel onglet)</span></a></span><span class="opco${b.o === "OPCO EP" ? " ep" : ""}">${esc(b.o === "OPCO EP" ? "OPCO EP" : b.o.charAt(0) + b.o.slice(1).toLowerCase())}</span><span class="detail">${b.e.toLocaleString("fr-FR")} établissements déclarent cette convention${b.c ? " · métier central de la branche" : ""}</span></li>`).join("")}</ul>
+    <p class="note" style="font-size:.76rem;color:var(--texte-doux)">Rattachement établi par l'équipe Horizon Métiers à partir des secteurs d'activité, non relu par les branches. Aucune source publique ne donne la part de l'emploi du métier dans chaque branche.</p>`;
+}
+function rendre() {
+  const m = courant;
+  document.querySelectorAll("#f-onglets button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.o === onglet)));
+  $("#f-corps").innerHTML = onglet === "persp" ? persp(m) : onglet === "transfo" ? transfo(m) : forma(m);
+  $("#f-corps").scrollTop = 0;
+}
+function ouvrir(id) {
+  courant = METIERS.find(m => m.id === id); if (!courant) return;
+  retour = document.activeElement; onglet = "persp";
+  $("#f-titre").textContent = courant.long;
+  $("#f-meta").textContent = `ROME ${courant.rome} · ${rattachement(courant) === "principal" ? "branche principale à l'OPCO EP" : "branche partagée avec d'autres OPCO"}`;
+  $("#f-note").textContent = "Données publiques datées et sourcées, calculs d'Horizon Métiers.";
+  $("#f-source").href = "https://candidat.francetravail.fr/metierscope/fiche-metier/" + courant.rome;
+  rendre();
+  $("#voile").hidden = false; $("#fenetre").hidden = false; document.body.style.overflow = "hidden";
+  history.replaceState(null, "", "#" + id);
+  $("#f-fermer").focus();
+}
+function fermer() {
+  $("#voile").hidden = true; $("#fenetre").hidden = true; document.body.style.overflow = "";
+  history.replaceState(null, "", location.pathname + location.search);
+  if (retour) retour.focus();
+}
+$("#grille").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) ouvrir(b.dataset.id); });
+$("#rattachement").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b) return; filtre = b.dataset.r; filtres(); cartes(); });
+$("#tri").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (!b) return; tri = b.dataset.t; filtres(); cartes(); });
+$("#recherche").addEventListener("input", e => { requete = e.target.value; cartes(); });
+$("#f-onglets").addEventListener("click", e => { const b = e.target.closest("button[data-o]"); if (!b) return; onglet = b.dataset.o; rendre(); });
+$("#f-onglets").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const t = [...document.querySelectorAll("#f-onglets button")], i = t.findIndex(b => b.dataset.o === onglet);
+  const n = t[(i + (e.key === "ArrowRight" ? 1 : t.length - 1)) % t.length]; onglet = n.dataset.o; rendre(); n.focus();
+});
+$("#f-fermer").addEventListener("click", fermer);
+$("#voile").addEventListener("click", fermer);
+document.addEventListener("keydown", e => {
+  if ($("#fenetre").hidden) return;
+  if (e.key === "Escape") fermer();
+  if (e.key === "Tab") {
+    const f = [...$("#fenetre").querySelectorAll("a[href],button,summary,[tabindex='0']")].filter(x => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+indicateurs(); filtres(); cartes();
+if (location.hash && METIERS.some(m => m.id === location.hash.slice(1))) ouvrir(location.hash.slice(1));
+</script>
+</body>
+</html>
