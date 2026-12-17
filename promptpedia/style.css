@@ -1,17 +1,6 @@
-/* Promptpédia — charte : design system de Sismo (jetons communs au portail et aux autres outils) */
+/* Promptpédia : ce qui lui est propre. Les jetons, les polices, l'en-tête, la marque, les indicateurs
+   et le lien vers le portail viennent de la charte commune (../assets/charte.css), chargée avant cette feuille. */
 :root {
-  --marine: #111156; --bleu: #282f69; --jaune: #ffd400; --jaune-survol: #ffe14d; --rose: #ff0451;
-  --cyan: #4eb3c5; --vert: #569148; --orange: #ff7b03;
-  --fond: #f4f5f8; --carte: #fff; --texte: #1b1b3a; --texte-doux: #4a4a63; --trait: #d6d8e5;
-  --surface-pilule: #eceef5; --surface-grise: #ecedf3; --surface-encadre: #f6f7fb;
-  --ombre-carte: 0 5px 10px rgba(0, 0, 0, .12); --ombre: 0 10px 30px rgba(17, 17, 86, .22);
-  --ombre-entete: 0 2px 8px rgba(17, 17, 86, .08);
-  --ombre-fenetre: 0 22px 54px rgba(17, 17, 86, .36), 0 0 0 2px #111156;
-  --entete-h: 72px; --rayon: 8px; --rayon-fort: 28px; --rayon-moyen: 20px; --rayon-marque: 24px;
-  --rayon-fenetre: 16px; --rayon-champ: 10px; --rayon-pilule: 999px;
-  --duree: 220ms; --courbe: cubic-bezier(.2, .8, .2, 1);
-  --police-titre: "Montserrat", "Avenir Next", Avenir, "Century Gothic", "Segoe UI", Roboto, sans-serif;
-  --police-texte: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --police-code: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -29,27 +18,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .evitement:focus { position: fixed; top: 8px; left: 8px; z-index: 100; background: var(--jaune); color: var(--marine); padding: .5rem 1rem; border-radius: 6px; }
 
 /* ---------- Bandeau ---------- */
-.entete {
-  position: sticky; top: 0; z-index: 20; flex: 0 0 auto; height: var(--entete-h);
-  display: flex; align-items: center; gap: 1.5rem; padding: 0 24px 0 18px;
-  background: #fff; color: var(--marine); box-shadow: var(--ombre-entete);
-}
-.marque {
-  position: relative; align-self: flex-start; flex: 0 0 auto;
-  display: flex; align-items: center; gap: .65rem;
-  height: calc(var(--entete-h) + 8px); padding: 0 1.4rem 0 1.1rem;
-  background: var(--marine); color: #fff; text-decoration: none;
-  border-radius: 0 0 var(--rayon-marque) var(--rayon-marque);
-}
-.marque-symbole { width: 34px; height: 34px; display: block; }
-.marque-mot { font-family: var(--police-titre); font-weight: 800; font-size: 1.5rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
-.titre-page { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--marine); white-space: nowrap; }
-.indicateurs { margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; align-items: center; gap: 1.4rem; }
-.indicateurs li { position: relative; display: inline-flex; align-items: center; gap: .4rem; cursor: help; border-radius: 6px; color: var(--marine); }
-.indicateurs li:focus-visible { outline: 2px solid var(--marine); outline-offset: 3px; }
-.i-ind { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ind-val { font-family: var(--police-titre); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.ind-lib { font-size: .82rem; color: var(--texte-doux); }
+.entete { flex: 0 0 auto; }
 
 /* ---------- Bulles (habillage Sismo) ---------- */
 .bulle {
@@ -86,7 +55,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 .bouton:hover { background: var(--marine); color: #fff; }
 .bouton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .bouton-plein { background: var(--jaune); border-color: var(--jaune); color: var(--marine); }
-.bouton-plein:hover { background: var(--marine); border-color: var(--marine); color: #fff; }
+.bouton-plein:hover { background: var(--jaune-survol); border-color: var(--jaune-survol); color: var(--marine); }
 .bouton[disabled] { opacity: .55; cursor: progress; }
 
 .filtres { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .9rem 1rem; align-items: center; margin-bottom: 1.5rem; }
@@ -96,7 +65,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   width: 100%; padding: .7rem 1rem .7rem 2.6rem; border: 1px solid var(--trait); border-radius: var(--rayon-pilule);
   background: var(--carte);
 }
-.recherche input::placeholder { color: #6b6d86; }
+.recherche input::placeholder { color: var(--texte-doux); }
 .puces { display: flex; flex-wrap: wrap; gap: .3rem; }
 .puces-themes { grid-column: 1 / -1; }
 .puce {
@@ -106,7 +75,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   font-size: .84rem; font-weight: 600; cursor: pointer;
   transition: background var(--duree), color var(--duree);
 }
-.puce:hover { background: #dcdfec; }
+.puce:hover { background: var(--trait); }
 .puce[aria-pressed="true"] { background: var(--marine); color: #fff; }
 .puce .nb { font-size: .72rem; font-weight: 700; opacity: .75; font-variant-numeric: tabular-nums; }
 .puce .bulle { right: auto; left: 0; width: 260px; }
@@ -141,7 +110,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 .etiquette-copilot { background: var(--marine); color: #fff; }
 .carte:hover .carte-ouvrir, .carte-ouvrir:focus-visible { transform: translateY(-3px); box-shadow: var(--ombre); background: var(--marine); }
 .carte:hover .carte-titre, .carte-ouvrir:focus-visible .carte-titre { color: #fff; }
-.carte:hover .carte-contexte, .carte-ouvrir:focus-visible .carte-contexte { color: #d9dbee; }
+.carte:hover .carte-contexte, .carte-ouvrir:focus-visible .carte-contexte { color: var(--lavande); }
 .carte:hover .etiquette:not(.etiquette-contribution), .carte-ouvrir:focus-visible .etiquette:not(.etiquette-contribution) { background: rgba(255, 255, 255, .16); color: #fff; }
 .carte-copier {
   position: absolute; left: 1.25rem; bottom: 1.1rem;
@@ -201,7 +170,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 .champ label { display: flex; align-items: center; gap: .45rem; margin-bottom: .35rem; font-weight: 700; font-size: .88rem; color: var(--marine); }
 .facultatif { font-weight: 400; font-size: .78rem; color: var(--texte-doux); }
 .champ input, .champ select, .champ textarea {
-  width: 100%; padding: .6rem .75rem; border: 1px solid #9a9db5; border-radius: var(--rayon-champ); background: #fff;
+  width: 100%; padding: .6rem .75rem; border: 1px solid var(--gris-rail); border-radius: var(--rayon-champ); background: #fff;
 }
 .champ textarea { resize: vertical; min-height: 9rem; font-family: var(--police-code); font-size: .86rem; line-height: 1.55; }
 .champ [aria-invalid="true"] { border-color: var(--rose); box-shadow: 0 0 0 1px var(--rose); }
@@ -212,7 +181,7 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 }
 .aide .bulle { right: auto; left: -1rem; width: 270px; }
 .champ-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.message { margin: 0; font-size: .88rem; font-weight: 600; color: #c20039; }
+.message { margin: 0; font-size: .88rem; font-weight: 600; color: var(--annonce-texte); }
 .message:empty { display: none; }
 .confirmation .fenetre-corps { text-align: center; padding: 2.2rem 22px; }
 .confirmation-picto { width: 56px; height: 56px; fill: none; stroke: var(--vert); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -242,11 +211,8 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
 @media (max-width: 640px) {
   :root { --entete-h: 56px; }
   .entete { padding: 0 12px 0 10px; gap: .7rem; }
-  .marque { height: calc(var(--entete-h) + 6px); padding: 0 .8rem; gap: .45rem; border-radius: 0 0 18px 18px; }
-  .marque-symbole { width: 26px; height: 26px; }
   .marque-mot { font-size: 1.05rem; }
-  .indicateurs { gap: .8rem; }
-  .ind-lib { display: none; }
+  .indicateurs li { padding: .3rem .2rem; }
   .bulle { width: 240px; }
   main { padding: 1.75rem 16px 1.5rem; }
   .accroche h1 { font-size: 1.3rem; }

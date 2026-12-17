@@ -2,7 +2,7 @@
 
 Portail des outils de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
 
-- `index.html`, `style.css`, `assets/` : la page portail (charte du design system de Sismo).
+- `index.html`, `style.css`, `assets/` : la page portail (charte du design system « Portail Innovation OPCO EP »).
 - `certinno/` : l'outil CertInno (catalogue des certifications de l'innovation, par expertise), développé à part.
 - `eureka/` : l'outil Eurêka (appels à idées), développé à part.
 - `promptpedia/` : l'outil Promptpédia (recueil collaboratif de prompts pour les conseillers formation, par thématiques). Recueil de départ dans `promptpedia/prompts.js`, thématiques dans `promptpedia/thematiques.js` ; les propositions du formulaire vont dans la table Supabase `promptpedia_prompts` (statut `en_attente`, puis `valide` ou `refuse` depuis l'espace d'administration) et seules les lignes `valide` s'affichent.
@@ -34,3 +34,18 @@ Il n'y a pas de page d'administration à part. Le lien discret « Accès adminis
 - **Eurêka, CertInno, Horizon** : la barre admin s'affiche ; pas encore d'élément à administrer (leurs données sont dans les pages).
 
 Le schéma des tables du portail est dans `base/portail_contenu.sql` (base gratuite `ei-studio`, organisation EI Team).
+
+## Charte commune
+
+Le portail et les outils du dépôt partagent une seule charte, tirée du design system « Portail Innovation OPCO EP » :
+
+- `assets/charte.css` : le socle. Polices (Montserrat et Roboto, servies depuis `assets/fonts/`), jetons, base, en-tête et marque, indicateurs, bulle, boutons, lien de retour au portail. Chaque page la charge avant sa propre feuille.
+- `assets/charte-fiches.css` : grille de cartes, fenêtre de détail et formulaire des pages de fiches (Eurêka, CertInno, Horizon). À charger après le socle.
+
+Règles :
+
+- Ne pas recopier un jeton ni une règle de la charte dans un outil. Ce qui est propre à un outil reste dans sa page ou dans sa feuille.
+- Le logo d'un outil est un motif au trait jaune dans une boîte de 40 × 22, suivi du nom en minuscules, dans le bloc marine de l'en-tête. Il mène à l'accueil de l'outil.
+- Chaque outil porte le lien « Portail » (`.lien-portail`) à droite de son en-tête.
+- Les indicateurs du bandeau montrent un picto et une valeur ; le libellé écrit n'apparaît que sur le portail.
+- Une couleur nouvelle passe d'abord par un jeton du design system.

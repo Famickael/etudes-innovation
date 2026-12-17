@@ -1,0 +1,89 @@
+/* Charte commune du Portail Innovation OPCO EP : le socle.
+   Source : design system « Portail Innovation OPCO EP » (tokens.css).
+   Chargée par le portail et par chaque outil du dépôt, avant leur propre feuille.
+   Contient : polices, jetons, base, en-tête et marque, indicateurs, bulle, boutons, lien vers le portail.
+   Ne pas recopier ces règles dans un outil : ce qui lui est propre reste dans sa page.
+   Les cartes, fenêtres et formulaires des pages de fiches sont dans charte-fiches.css. */
+
+/* ---------- Polices : servies par le site, aucun appel extérieur ---------- */
+@font-face{font-family:"Montserrat";src:url("fonts/Montserrat-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("fonts/Roboto-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* ---------- Jetons ---------- */
+:root{
+  --marine:#111156;--bleu:#282f69;--jaune:#ffd400;--rose:#ff0451;--cyan:#4eb3c5;--vert:#569148;--orange:#ff7b03;--anthracite:#353438;
+  --fond:#f4f5f8;--carte:#fff;--texte:#1b1b3a;--texte-doux:#4a4a63;--trait:#d6d8e5;--gris-rail:#7a7f93;--jaune-survol:#ffe14d;
+  --surface-pilule:#f2f3f8;--surface-grise:#ecedf3;--surface-encadre:#f6f7fb;
+  --ombre-carte:0 5px 10px rgba(0,0,0,.12);--ombre:0 10px 30px rgba(17,17,86,.22);--ombre-entete:0 2px 8px rgba(17,17,86,.08);
+  --ombre-fenetre:0 22px 54px rgba(17,17,86,.36),0 0 0 2px #111156;
+  --entete-h:72px;--rayon:8px;--rayon-fort:28px;--rayon-moyen:20px;--rayon-marque:24px;--rayon-fenetre:16px;--rayon-champ:10px;
+  --duree:220ms;--courbe:cubic-bezier(.2,.8,.2,1);--delai-apercu:600ms;
+  --font-titre:"Montserrat","Avenir Next",Avenir,"Century Gothic","Segoe UI",Roboto,sans-serif;
+  --font-texte:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  /* Jetons ajoutés le 17 décembre 2026 (état des lieux du design) */
+  --surface-etiquette:#eef0f7;--lavande:#c9cbe6;--rayon-pilule:999px;--delai-bulle:350ms;
+  --annonce-fond:#ffe3ea;--annonce-texte:#a10032;--succes-fond:#e6f1e3;--succes-texte:#2f5c2f;
+  /* Anciens noms, gardés pour les feuilles qui les emploient encore */
+  --police-titre:var(--font-titre);--police-texte:var(--font-texte);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:var(--font-texte);line-height:1.45;color:var(--texte);background:var(--fond);min-height:100dvh}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.evitement:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.evitement:focus{position:fixed;top:8px;left:8px;z-index:100;background:var(--jaune);color:var(--marine);padding:.5rem 1rem;border-radius:6px}
+
+/* ---------- Barre persistante ---------- */
+.entete{position:sticky;top:0;z-index:20;height:var(--entete-h);display:flex;align-items:center;gap:1.5rem;padding:0 24px 0 18px;background:#fff;color:var(--marine);box-shadow:var(--ombre-entete)}
+.marque{align-self:flex-start;display:flex;align-items:center;gap:.6rem;height:calc(var(--entete-h) + 8px);padding:0 1.4rem 0 1.2rem;background:var(--marine);color:#fff;border-radius:0 0 var(--rayon-marque) var(--rayon-marque);flex:0 0 auto;text-decoration:none}
+.marque-symbole{width:40px;height:22px;flex:0 0 auto}
+.marque-mot{margin:0;font-family:var(--font-titre);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.titre-page{margin:0;font-family:var(--font-titre);font-weight:700;font-size:1.25rem;line-height:1.2;color:var(--marine);white-space:nowrap}
+.indicateurs{display:flex;align-items:center;gap:.35rem;margin:0 0 0 auto;padding:0;list-style:none}
+.indicateurs li{position:relative;display:flex;align-items:center;gap:.3rem;padding:.35rem .5rem;border-radius:6px;cursor:help;white-space:nowrap;color:var(--marine)}
+.indicateurs li:hover,.indicateurs li:focus-visible{background:var(--surface-grise)}
+.indicateurs li:focus-visible{outline:2px solid var(--marine);outline-offset:2px}
+.ind-picto{display:inline-flex;flex:0 0 auto}
+.ind-picto svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ind-maj .ind-picto{color:var(--vert)}
+.ind-val{font-family:var(--font-titre);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.ind-lib{display:none}
+.ind-maj .ind-val{font-family:var(--font-texte);font-weight:500;font-size:.8rem;color:var(--texte-doux)}
+/* Bulles (infobulles) */
+.bulle{position:absolute;z-index:60;top:calc(100% + 10px);right:0;width:280px;padding:.75rem .9rem;border-radius:8px 8px 20px 8px;background:var(--marine);color:#fff;box-shadow:var(--ombre);font-size:.8rem;line-height:1.45;font-weight:400;white-space:normal;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity var(--duree),transform var(--duree),visibility 0s linear var(--duree);pointer-events:none}
+.bulle strong{display:block;margin-bottom:.25rem;color:var(--jaune);font-family:var(--font-titre)}
+.indicateurs li:hover .bulle,.indicateurs li:focus .bulle{opacity:1;visibility:visible;transform:none;transition-delay:.35s,.35s,0s}
+
+/* ---------- Lien vers le portail : le même dans chaque outil, à droite de l'en-tête ---------- */
+.lien-portail{position:relative;flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;min-height:36px;padding:.3rem .8rem;border:2px solid var(--marine);border-radius:var(--rayon-pilule);background:transparent;color:var(--marine);font-weight:700;font-size:.82rem;text-decoration:none;white-space:nowrap;transition:background var(--duree),color var(--duree)}
+.indicateurs+.lien-portail{margin-left:0}
+.lien-portail svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lien-portail:hover,.lien-portail:focus-visible{background:var(--marine);color:#fff}
+.lien-portail:hover .bulle,.lien-portail:focus-visible .bulle{opacity:1;visibility:visible;transform:none;transition-delay:var(--delai-bulle),var(--delai-bulle),0s}
+
+/* ---------- Boutons ---------- */
+.bouton{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.2rem;border:0;border-radius:999px;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.bouton svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bouton.principal{background:var(--jaune);color:var(--marine)}
+.bouton.principal:hover{background:var(--jaune-survol)}
+.bouton.secondaire{background:var(--surface-grise);color:var(--marine)}
+.bouton:disabled{opacity:.35;cursor:default}
+
+/* ---------- Écrans moyens et téléphone ---------- */
+.titre-page{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:980px){.titre-page{font-size:1.05rem}.lien-portail{padding:.3rem .5rem}.lien-portail .lp-lib{display:none}}
+@media (max-width:640px){
+  :root{--entete-h:56px}
+  .entete{gap:.7rem;padding:0 10px 0 8px}
+  .marque{height:calc(var(--entete-h) + 6px);padding:0 .8rem;gap:.4rem;border-radius:0 0 18px 18px}
+  .marque-mot{font-size:1.3rem}.marque-symbole{width:30px;height:16px}
+  .titre-page{display:none}
+  .indicateurs li{padding:.3rem .35rem}.ind-maj{display:none!important}
+  .lien-portail{min-height:32px;padding:.2rem .4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
