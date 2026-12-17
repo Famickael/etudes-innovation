@@ -3,122 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portail Innovation : accès aux outils de veille, de pilotage du système de management de l'innovation et de collecte d'idées, de référencement des certifications, de partage de prompts et d'anticipation de l'avenir des métiers.">
+<meta name="description" content="Portail Innovation de l'OPCO EP : la démarche d'innovation, ses outils à chaque étape, son actualité, son agenda et ses formations.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
-<link rel="stylesheet" href="assets/charte.css?v=2">
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="assets/charte.css?v=2">
+<link rel="stylesheet" href="style.css?v=9">
+<script src="assets/amorce.js?v=1"></script>
 <script src="assets/config.js?v=3" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
 <script src="assets/contenu.js?v=2" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
-<script src="assets/portail.js?v=7" defer></script>
+<script src="assets/portail.js?v=8" defer></script>
+<script src="assets/site.js?v=1" defer></script>
 </head>
-<body>
-<a class="evitement" href="#outils">Aller aux outils</a>
-
+<body class="page-accueil" data-page="accueil" data-racine="">
+<a class="evitement" href="#methode">Aller aux outils</a>
+<div class="chargement" aria-hidden="true">
+  <svg class="chargement-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111156"/><rect class="barre-1" x="11" y="37" width="12" height="12" rx="2.5" fill="#ffd400"/><rect class="barre-2" x="26" y="26" width="12" height="23" rx="2.5" fill="#ffd400"/><rect class="barre-3" x="41" y="15" width="12" height="34" rx="2.5" fill="#ffd400"/></svg>
+  <p class="chargement-mot">portail innovation</p>
+  <span class="chargement-jauge"><span></span></span>
+</div>
 <header class="entete">
-  <div class="marque">
+  <div class="marque" id="marque">
     <svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg>
     <p class="marque-mot">portail innovation</p>
+    <span class="marque-outil" aria-hidden="true"></span>
+  </div>
+  <div class="recherche" role="search">
+    <svg class="recherche-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input type="search" id="recherche" placeholder="Rechercher un outil, une actualité…" aria-label="Rechercher dans le portail" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="recherche-resultats">
+    <ul class="recherche-resultats" id="recherche-resultats" role="listbox" aria-label="Résultats de la recherche" hidden></ul>
   </div>
   <ul class="compteurs" aria-label="Indicateurs du portail">
     <li tabindex="0" aria-describedby="bulle-nb-outils">
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span class="c-valeur" id="nb-outils">5</span><span class="c-lib">outils</span>
-      <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Outils disponibles</strong> Le nombre d'outils de l'équipe accessibles depuis ce portail.</span>
+      <span class="c-valeur" id="nb-outils">6</span><span class="c-lib">outils</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Outils disponibles</strong> Le nombre d'outils accessibles depuis ce portail.</span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-projets">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+      <span class="c-valeur" id="nb-projets">–</span><span class="c-lib">projets innovants</span>
+      <span class="bulle bulle-projets" role="tooltip" id="bulle-nb-projets"><strong>Projets innovants</strong>
+        <span class="bp-ligne"><span>En cours</span><b id="projets-en-cours">–</b></span>
+        <span class="bp-ligne"><span>Réalisés</span><b id="projets-realises">–</b></span>
+        <span class="bp-ligne"><span>À l'étude</span><b id="projets-a-l-etude">–</b></span>
+        <span class="bp-note" id="projets-note">Chiffres tirés du portefeuille de projets de Studio.</span>
+      </span>
     </li>
     <li tabindex="0" aria-describedby="bulle-nb-utilisateurs">
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
       <span class="c-pastille" id="pastille-utilisateurs" aria-hidden="true"></span>
       <span class="c-valeur" id="nb-utilisateurs">–</span><span class="c-lib">utilisateurs</span>
-      <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et sur l'ensemble des outils. Le compteur s'affichera dès le raccordement du service de comptage.</span></span>
+      <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et sur l'ensemble des outils.</span></span>
     </li>
   </ul>
 </header>
+<div class="filet" aria-hidden="true"></div>
 
-<main id="outils">
-  <section class="presentation" aria-labelledby="presentation-titre">
-    <div class="presentation-texte">
-      <h2 id="presentation-titre">L'innovation chez OPCO EP</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<main id="contenu">
+  <section class="presentation heros" aria-labelledby="presentation-titre">
+    <div class="heros-texte">
+      <div class="presentation-texte">
+        <span class="etiquette etiquette-jaune">Notre démarche</span>
+        <h1 id="presentation-titre">L'innovation chez OPCO EP</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+      <div class="sponsor" id="sponsor" hidden>
+        <span class="sponsor-portrait" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 21c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg></span>
+        <span class="sponsor-texte"><span class="sponsor-role">Sponsor de la démarche</span><span class="sponsor-nom" id="sponsor-nom"></span></span>
+      </div>
+      <div class="heros-actions">
+        <a class="bouton principal" href="formation/">Je me forme</a>
+        <a class="bouton contour" href="eureka/" data-outil="eureka">Je propose une idée</a>
+      </div>
     </div>
     <figure class="video" aria-label="Vidéo de présentation, à venir">
       <div class="video-cadre">
         <span class="video-lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="video-duree" aria-hidden="true">0:00</span>
       </div>
-      <figcaption>Présentation de l'innovation à l'OPCO EP · vidéo à venir</figcaption>
+      <figcaption>Le mot du sponsor et de l'équipe · vidéo à venir</figcaption>
     </figure>
   </section>
 
-  <ol class="outils">
-    <li class="outil" data-outil="sismo" style="--ordre:1">
-      <a class="carreau" href="https://famickael.github.io/sismo/" target="_blank" rel="noopener noreferrer" aria-describedby="bulle-sismo">
-        <img class="symbole" src="assets/sismo.svg" alt="" width="64" height="64">
-        <span class="nom">Sismo</span>
-        <span class="fonction">Veille innovation</span>
-      </a>
-      <span class="bulle" role="tooltip" id="bulle-sismo"><strong>Veille et intelligence stratégique</strong> Sismo collecte et qualifie chaque jour les innovations, les connaissances et les évolutions du contexte. Chaque signal porte une fiabilité, un écho et une thématique. Il alimente l'analyse des enjeux internes et externes du système de management de l'innovation.</span>
-    </li>
-
-    <li class="outil" data-outil="ei-studio" style="--ordre:2">
-      <a class="carreau" href="https://famickael.github.io/atelier-smi-innovation/" target="_blank" rel="noopener noreferrer" aria-describedby="bulle-ei">
-        <img class="symbole" src="assets/ei-studio.svg" alt="" width="64" height="64">
-        <span class="nom">EI Studio <svg class="i-verrou" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span class="lecteur">, accès sur identifiant</span></span>
-        <span class="fonction">Système de management de l'innovation</span>
-      </a>
-      <span class="bulle" role="tooltip" id="bulle-ei"><strong>Système de management de l'innovation</strong> Accès sur identifiant. EI Studio décline les exigences de la norme ISO 56001 en éléments du système, suit leur déploiement (envisagé, en conception, en déploiement, déployé) et met en regard la projection et le réel. Il porte aussi le processus d'innovation et le portefeuille de projets.</span>
-    </li>
-
-    <li class="outil" data-outil="eureka" style="--ordre:3">
-      <a class="carreau" href="./eureka/" aria-describedby="bulle-eureka">
-        <img class="symbole" src="assets/eureka.svg" alt="" width="64" height="64">
-        <span class="nom">Eurêka <span class="nouveau">Nouveau</span></span>
-        <span class="fonction">Appels à idées</span>
-      </a>
-      <span class="bulle" role="tooltip" id="bulle-eureka"><strong>Idéation participative</strong> Eurêka publie des appels à idées sur des enjeux définis, recueille les contributions des collaborateurs et rend visible leur nombre et leur avancement. Il nourrit l'amont du processus d'innovation : identification des opportunités et création de concepts.</span>
-    </li>
-    <li class="outil" data-outil="certinno" style="--ordre:4">
-      <a class="carreau" href="./certinno/" aria-describedby="bulle-certinno">
-        <img class="symbole" src="assets/certinno.svg" alt="" width="64" height="64">
-        <span class="nom">CertInno <span class="nouveau">Nouveau</span></span>
-        <span class="fonction">Certifications de l'innovation</span>
-      </a>
-      <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certifications utiles aux métiers de l'innovation, avec pour chacune l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
-    </li>
-
-    <li class="outil" data-outil="horizon" style="--ordre:5">
-      <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
-        <img class="symbole" src="assets/horizon.svg" alt="" width="64" height="64">
-        <span class="nom">Horizon <span class="nouveau">Nouveau</span></span>
-        <span class="fonction">Avenir des métiers de l'OPCO EP</span>
-      </a>
-      <span class="bulle" role="tooltip" id="bulle-horizon"><strong>Prospective des métiers</strong> Horizon croise des données publiques datées et sourcées pour chaque métier : un score de perspectives d'emploi sur 100 avec sa marge d'erreur, un indice de transformation du travail, les missions qui évoluent et les formations qui y mènent. Il éclaire les enjeux externes du système de management de l'innovation.</span>
-    </li>
-    <li class="outil" data-outil="promptpedia">
-      <a class="carreau" href="./promptpedia/" aria-describedby="bulle-promptpedia">
-        <img class="symbole" src="assets/promptpedia.svg" alt="" width="64" height="64">
-        <span class="nom">Promptpédia <span class="nouveau">Nouveau</span></span>
-        <span class="fonction">Recueil de prompts</span>
-      </a>
-      <span class="bulle" role="tooltip" id="bulle-promptpedia"><strong>Recueil collaboratif de prompts</strong> Promptpédia rassemble, par thématiques, des prompts utiles aux conseillers formation dans leur relation avec les entreprises et leurs collaborateurs. Chacun peut en proposer ; un membre de l'équipe Études &amp; Innovation les valide avant publication. Il diffuse les bons usages de l'intelligence artificielle, une compétence que le système de management de l'innovation doit développer.</span>
-    </li>
-    <li class="outil outil-en-cours" data-outil="evalinno" style="--ordre:7">
-      <div class="carreau" aria-disabled="true" aria-describedby="bulle-evalinno">
-        <img class="symbole" src="assets/evalinno.svg" alt="" width="64" height="64">
-        <span class="nom">Evalinno <span class="en-cours">En cours</span></span>
-        <span class="fonction">Test des hypothèses</span>
+  <div class="feuille">
+  <section class="section methode" id="methode" aria-labelledby="methode-titre">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Notre méthode</span>
+      <h2 id="methode-titre">De l'idée au déploiement : le bon outil à chaque étape</h2>
+      <p class="chapeau">Repérez où vous en êtes, puis ouvrez l'outil qui convient.</p>
+    </div>
+    <ol class="etapes">
+      <li class="etape" data-etape="1">
+        <div class="etape-tete"><span class="etape-numero">1</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+        <h3>Identifier les opportunités</h3>
+        <p>Capter les signaux, comprendre les enjeux et l'avenir des métiers.</p>
+        <ul class="puces" data-puces="1" aria-label="Outils de l'étape"></ul>
+      </li>
+      <li class="etape" data-etape="2">
+        <div class="etape-tete"><span class="etape-numero">2</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+        <h3>Créer des concepts</h3>
+        <p>Recueillir les idées des collaborateurs et leur donner forme.</p>
+        <ul class="puces" data-puces="2" aria-label="Outils de l'étape"></ul>
+      </li>
+      <li class="etape" data-etape="3">
+        <div class="etape-tete"><span class="etape-numero">3</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+        <h3>Valider les concepts</h3>
+        <p>Tester les hypothèses auprès des bénéficiaires avant d'engager un projet.</p>
+        <ul class="puces" data-puces="3" aria-label="Outils de l'étape"></ul>
+      </li>
+      <li class="etape" data-etape="4">
+        <div class="etape-tete"><span class="etape-numero">4</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+        <h3>Développer les solutions</h3>
+        <p>Conduire les projets retenus et suivre leur avancement.</p>
+        <ul class="puces" data-puces="4" aria-label="Outils de l'étape"></ul>
+      </li>
+      <li class="etape" data-etape="5">
+        <div class="etape-tete"><span class="etape-numero">5</span><span class="etape-trait"></span></div>
+        <h3>Déployer les solutions</h3>
+        <p>Diffuser la solution, mesurer son adoption et la valeur créée.</p>
+        <ul class="puces" data-puces="5" aria-label="Outils de l'étape"></ul>
+      </li>
+    </ol>
+    <div class="bande">
+      <div class="bande-texte">
+        <h3>À chaque étape : des compétences et de bons usages de l'IA</h3>
+        <p>Les certifications utiles aux métiers de l'innovation et un recueil de prompts validés par l'équipe.</p>
       </div>
-      <span class="bulle" role="tooltip" id="bulle-evalinno"><strong>Évaluation des idées</strong> Evalinno, en cours de conception, permettra de tester les hypothèses d'une idée (besoin, cible, valeur attendue) face à la base de données des bénéficiaires, avant d'engager un projet. Il sert l'étape de validation des concepts du processus d'innovation.</span>
-    </li>
-  </ol>
-  <section class="reperes" aria-labelledby="reperes-titre">
+      <ul class="puces" data-puces="bande" aria-label="Outils utiles à chaque étape"></ul>
+    </div>
+
+    <h3 class="titre-edition">Carreaux des outils</h3>
+    <ol class="outils">
+      <li class="outil" data-outil="sismo">
+        <a class="carreau" href="https://famickael.github.io/sismo/" aria-describedby="bulle-sismo">
+          <img class="symbole" src="assets/sismo.svg" alt="" width="64" height="64">
+          <span class="nom">Sismo</span>
+          <span class="fonction">Veille innovation</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-sismo"><strong>Veille et intelligence stratégique</strong> Sismo collecte et qualifie chaque jour les innovations, les connaissances et les évolutions du contexte. Chaque signal porte une fiabilité, un écho et une thématique. Il alimente l'analyse des enjeux internes et externes du système de management de l'innovation.</span>
+      </li>
+      <li class="outil" data-outil="ei-studio">
+        <a class="carreau" href="https://famickael.github.io/atelier-smi-innovation/" aria-describedby="bulle-ei">
+          <img class="symbole" src="assets/ei-studio.svg" alt="" width="64" height="64">
+          <span class="nom">Studio</span>
+          <span class="fonction">Portefeuille de projets d'innovation</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-ei"><strong>Projets et système de management de l'innovation</strong> Studio présente à tous le portefeuille de projets d'innovation et leur avancement. Les espaces Système et Management, réservés à l'équipe sur identifiant, déclinent les exigences de la norme ISO 56001 et suivent leur déploiement.</span>
+      </li>
+      <li class="outil" data-outil="eureka">
+        <a class="carreau" href="./eureka/" aria-describedby="bulle-eureka">
+          <img class="symbole" src="assets/eureka.svg" alt="" width="64" height="64">
+          <span class="nom">Eurêka <span class="nouveau">Nouveau</span></span>
+          <span class="fonction">Appels à idées</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-eureka"><strong>Idéation participative</strong> Eurêka publie des appels à idées sur des enjeux définis, recueille les contributions des collaborateurs et rend visible leur nombre et leur avancement. Il nourrit l'amont du processus d'innovation : identification des opportunités et création de concepts.</span>
+      </li>
+      <li class="outil" data-outil="certinno">
+        <a class="carreau" href="./certinno/" aria-describedby="bulle-certinno">
+          <img class="symbole" src="assets/certinno.svg" alt="" width="64" height="64">
+          <span class="nom">CertInno <span class="nouveau">Nouveau</span></span>
+          <span class="fonction">Certifications de l'innovation</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certifications utiles aux métiers de l'innovation, avec pour chacune l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
+      </li>
+      <li class="outil" data-outil="horizon">
+        <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
+          <img class="symbole" src="assets/horizon.svg" alt="" width="64" height="64">
+          <span class="nom">Horizon <span class="nouveau">Nouveau</span></span>
+          <span class="fonction">Avenir des métiers de l'OPCO EP</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-horizon"><strong>Prospective des métiers</strong> Horizon croise des données publiques datées et sourcées pour chaque métier : un score de perspectives d'emploi sur 100 avec sa marge d'erreur, un indice de transformation du travail, les missions qui évoluent et les formations qui y mènent. Il éclaire les enjeux externes du système de management de l'innovation.</span>
+      </li>
+      <li class="outil" data-outil="promptpedia">
+        <a class="carreau" href="./promptpedia/" aria-describedby="bulle-promptpedia">
+          <img class="symbole" src="assets/promptpedia.svg" alt="" width="64" height="64">
+          <span class="nom">Promptpédia <span class="nouveau">Nouveau</span></span>
+          <span class="fonction">Recueil de prompts</span>
+        </a>
+        <span class="bulle" role="tooltip" id="bulle-promptpedia"><strong>Recueil collaboratif de prompts</strong> Promptpédia rassemble, par thématiques, des prompts utiles aux conseillers formation dans leur relation avec les entreprises et leurs collaborateurs. Chacun peut en proposer ; un membre de l'équipe Études &amp; Innovation les valide avant publication. Il diffuse les bons usages de l'intelligence artificielle, une compétence que le système de management de l'innovation doit développer.</span>
+      </li>
+      <li class="outil outil-en-cours" data-outil="evalinno">
+        <div class="carreau" aria-disabled="true" aria-describedby="bulle-evalinno">
+          <img class="symbole" src="assets/evalinno.svg" alt="" width="64" height="64">
+          <span class="nom">Evalinno <span class="en-cours">En cours</span></span>
+          <span class="fonction">Test des hypothèses</span>
+        </div>
+        <span class="bulle" role="tooltip" id="bulle-evalinno"><strong>Évaluation des idées</strong> Evalinno, en cours de conception, permettra de tester les hypothèses d'une idée (besoin, cible, valeur attendue) face à la base de données des bénéficiaires, avant d'engager un projet. Il sert l'étape de validation des concepts du processus d'innovation.</span>
+      </li>
+    </ol>
+  </section>
+
+  <div class="section rangee">
+    <section class="actualites" aria-labelledby="actualites-titre">
+      <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Notre actualité</span>
+      <h2 id="actualites-titre">L'innovation en mouvement</h2>
+    </div>
+      <div class="actus-accueil" id="actus-accueil" aria-live="polite"></div>
+      <a class="bouton secondaire bouton-suite" href="actualites/">Toutes les actualités <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+    <section class="agenda" aria-labelledby="agenda-titre">
+      <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Notre agenda</span>
+      <h2 id="agenda-titre">Les prochains rendez-vous</h2>
+    </div>
+      <ul class="rdv carte" id="rdv-accueil"></ul>
+      <p class="note-exemple" id="note-agenda" hidden>Dates données à titre d'exemple.</p>
+      <a class="carte-eureka" href="eureka/" data-outil="eureka">
+        <img src="assets/eureka.svg" alt="" width="44" height="44">
+        <span class="carte-eureka-texte"><strong>8 appels à idées ouverts</strong><span>Je propose une idée dans Eurêka</span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="bouton secondaire bouton-suite" href="agenda/">Tout l'agenda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+  </div>
+
+  <section class="section formations" aria-labelledby="formations-titre">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Nos formations</span>
+      <h2 id="formations-titre">Apprendre à innover, pas à pas</h2>
+      <p class="chapeau">Trois parcours courts à suivre à votre rythme. Les repères pour innover y sont intégrés.</p>
+    </div>
+    <ul class="parcours-liste">
+      <li class="parcours" data-parcours="decouvrir">
+        <span class="etiquette">Découvrir</span>
+        <h3>Comprendre l'innovation en 20 minutes</h3>
+        <p>Les repères essentiels : innovation, processus, hypothèse, système de management.</p>
+        <p class="parcours-duree">4 modules · 20 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <a class="bouton principal parcours-action" href="formation/#decouvrir">Je commence</a>
+      </li>
+      <li class="parcours parcours-a-venir" data-parcours="pratiquer">
+        <span class="etiquette">Pratiquer</span>
+        <h3>Mener un appel à idées de A à Z</h3>
+        <p>Cadrer l'enjeu, recueillir les contributions, sélectionner et faire avancer les idées.</p>
+        <p class="parcours-duree">6 modules · 45 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <span class="bouton parcours-bientot">Bientôt disponible</span>
+      </li>
+      <li class="parcours parcours-a-venir" data-parcours="approfondir">
+        <span class="etiquette">Approfondir</span>
+        <h3>Déployer un système de management de l'innovation</h3>
+        <p>Les exigences de la norme ISO 56001 et leur traduction concrète dans une organisation.</p>
+        <p class="parcours-duree">8 modules · 1 h 30</p>
+        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <span class="bouton parcours-bientot">Bientôt disponible</span>
+      </li>
+    </ul>
+    <a class="bouton secondaire bouton-suite" href="formation/">Toutes les formations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="section reperes" aria-labelledby="reperes-titre">
     <h2 id="reperes-titre">Repères pour innover</h2>
+    <p class="reperes-aide">Ces repères forment les modules du parcours « Comprendre l'innovation en 20 minutes » de la page Formation.</p>
     <ul class="reperes-liste">
       <li class="repere">
         <h3>Innovation</h3>
@@ -138,10 +279,49 @@
       </li>
     </ul>
   </section>
+  </div>
 </main>
 
 <footer class="pied">
-  <p><span id="pied-texte">Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</span><span class="acces-admin" id="acces-admin"> · <a href="#acces-admin">Accès administrateur</a></span></p>
+  <div class="pied-haut">
+    <div class="pied-marque">
+      <p class="pied-logo"><svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg><span>portail innovation</span></p>
+      <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses outils, ses projets, son actualité et ses formations.</p>
+    </div>
+    <nav class="pied-col" aria-label="Outils">
+      <h2>Outils</h2>
+      <div class="pied-outils">
+        <ul>
+          <li><a href="https://famickael.github.io/sismo/" data-outil="sismo">Sismo</a></li>
+          <li><a href="https://famickael.github.io/atelier-smi-innovation/" data-outil="ei-studio">Studio</a></li>
+          <li><a href="eureka/" data-outil="eureka">Eurêka</a></li>
+          <li><a href="certinno/" data-outil="certinno">CertInno</a></li>
+        </ul>
+        <ul>
+          <li><a href="horizon/" data-outil="horizon">Horizon</a></li>
+          <li><a href="promptpedia/" data-outil="promptpedia">Promptpédia</a></li>
+          <li><span class="pied-inactif">Evalinno (en cours)</span></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="pied-col" aria-label="Pages">
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="./">Accueil</a></li>
+        <li><a href="actualites/">Actualités</a></li>
+        <li><a href="agenda/">Agenda</a></li>
+        <li><a href="formation/">Formation</a></li>
+      </ul>
+    </nav>
+    <div class="pied-col">
+      <h2>Contact</h2>
+      <ul>
+        <li>Équipe Études &amp; Innovation</li>
+        <li><a href="eureka/" data-outil="eureka">Proposer une idée</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pied-bas"><span id="pied-texte">Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</span><span class="acces-admin" id="acces-admin"> · <a href="#acces-admin">Accès administrateur</a></span></p>
 </footer>
 </body>
 </html>
