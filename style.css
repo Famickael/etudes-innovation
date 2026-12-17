@@ -15,7 +15,6 @@ body {
 
 /* ---------- En-tête ---------- */
 .entete { flex: 0 0 auto; }
-/* Nom long : le mot du logo reste à 28 px sur grand écran et se resserre ensuite */
 .titre { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--marine); white-space: nowrap; }
 
 
