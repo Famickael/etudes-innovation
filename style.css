@@ -1,0 +1,157 @@
+/* Portail Études & Innovation — jetons repris du design system de Sismo */
+:root {
+  --marine: #111156;
+  --jaune: #ffd400;
+  --jaune-survol: #ffe14d;
+  --rose: #ff0451;
+  --fond: #f4f5f8;
+  --carte: #ffffff;
+  --texte: #1b1b3a;
+  --texte-doux: #4a4a63;
+  --trait: #d6d8e5;
+  --surface-etiquette: #eef0f7;
+  --ombre-carte: 0 5px 10px rgba(0, 0, 0, .12);
+  --ombre: 0 10px 30px rgba(17, 17, 86, .22);
+  --ombre-entete: 0 2px 8px rgba(17, 17, 86, .08);
+  --entete-h: 72px;
+  --rayon: 8px;
+  --rayon-fort: 28px;
+  --rayon-moyen: 20px;
+  --rayon-marque: 24px;
+  --rayon-pilule: 999px;
+  --duree: 220ms;
+  --courbe: cubic-bezier(.2, .8, .2, 1);
+  --police-titre: "Montserrat", "Avenir Next", Avenir, "Century Gothic", "Segoe UI", Roboto, sans-serif;
+  --police-texte: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--fond); color: var(--texte);
+  font-family: var(--police-texte); font-size: 1rem; line-height: 1.45;
+}
+.lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.evitement { position: absolute; left: -999px; }
+.evitement:focus { position: fixed; top: 8px; left: 8px; z-index: 100; background: var(--jaune); color: var(--marine); padding: .5rem 1rem; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: relative; z-index: 20; flex: 0 0 auto;
+  height: var(--entete-h);
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0 24px 0 18px;
+  background: #fff; color: var(--marine);
+  box-shadow: var(--ombre-entete);
+}
+.marque {
+  align-self: flex-start;
+  display: flex; align-items: center; gap: .65rem;
+  height: calc(var(--entete-h) + 8px);
+  padding: 0 1.4rem 0 1.1rem;
+  background: var(--marine); color: #fff;
+  border-radius: 0 0 var(--rayon-marque) var(--rayon-marque);
+}
+.marque-symbole { width: 34px; height: 34px; display: block; }
+.marque-mot { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 1.5rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.marque-mot span { color: var(--jaune); }
+.titre { margin: 0; font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--marine); white-space: nowrap; }
+.sous-titre { margin: 0; font-size: .82rem; color: var(--texte-doux); white-space: nowrap; }
+
+/* ---------- Contenu ---------- */
+main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 3rem 24px 2rem; }
+.intro { max-width: 46rem; margin-bottom: 2.25rem; }
+.intro h2 { margin: 0 0 .5rem; font-family: var(--police-titre); font-weight: 700; font-size: 1.6rem; line-height: 1.25; color: var(--marine); }
+.intro p { margin: 0; color: var(--texte-doux); }
+
+.outils {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  counter-reset: outil;
+}
+.outil { position: relative; }
+
+/* Le carreau : trois coins en rayon, le coin signature en bas à droite */
+.carreau {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .35rem;
+  padding: 1.6rem 1.6rem 1.5rem;
+  background: var(--carte); color: var(--texte); text-decoration: none;
+  border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon);
+  box-shadow: var(--ombre-carte);
+  transition: transform var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe);
+}
+.carreau:hover, .carreau:focus-visible { transform: translateY(-3px); box-shadow: var(--ombre); }
+.symbole { width: 56px; height: 56px; display: block; margin-bottom: .9rem; border-radius: 12px; }
+.etape {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texte-doux);
+}
+.etape::before {
+  counter-increment: outil; content: counter(outil);
+  display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem;
+  border-radius: var(--rayon-pilule); background: var(--surface-etiquette); color: var(--marine);
+  font-size: .7rem; letter-spacing: 0;
+}
+.nom { display: flex; align-items: center; gap: .6rem; font-family: var(--police-titre); font-weight: 800; font-size: 1.75rem; line-height: 1.15; color: var(--marine); }
+.nouveau {
+  padding: .15rem .55rem; border-radius: var(--rayon-pilule);
+  background: var(--jaune); color: var(--marine);
+  font-family: var(--police-texte); font-size: .68rem; font-weight: 700; letter-spacing: .02em;
+}
+.fonction { font-family: var(--police-titre); font-weight: 700; font-size: .95rem; color: var(--marine); }
+.resume { flex: 1 0 auto; margin-top: .3rem; font-size: .9rem; color: var(--texte-doux); }
+.bouton {
+  margin-top: 1.25rem;
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .55rem 1.1rem; border-radius: var(--rayon-pilule);
+  border: 2px solid var(--marine); color: var(--marine);
+  font-weight: 700; font-size: .9rem;
+  transition: background var(--duree), color var(--duree);
+}
+.carreau:hover .bouton, .carreau:focus-visible .bouton { background: var(--marine); color: #fff; }
+
+/* ---------- Bulle au survol (habillage Sismo) ---------- */
+.bulle {
+  position: absolute; z-index: 60; left: 1rem; right: 1rem; top: calc(100% + 10px);
+  padding: .75rem .9rem; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon);
+  background: var(--marine); color: #fff; box-shadow: var(--ombre);
+  font-size: .8rem; line-height: 1.45;
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity var(--duree), transform var(--duree), visibility 0s linear var(--duree);
+  pointer-events: none;
+}
+.bulle strong { display: block; margin-bottom: .25rem; color: var(--jaune); font-family: var(--police-titre); }
+.outil:hover .bulle, .carreau:focus-visible + .bulle {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity var(--duree), transform var(--duree), visibility 0s;
+  transition-delay: .5s;
+}
+
+.pied { flex: 0 0 auto; padding: 1.25rem 24px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
+.pied p { margin: 0; }
+
+/* ---------- Écrans moyens et téléphone ---------- */
+@media (max-width: 960px) {
+  .outils { grid-template-columns: 1fr; max-width: 34rem; }
+  .bulle { display: none; }
+}
+@media (max-width: 640px) {
+  :root { --entete-h: 56px; }
+  .entete { padding: 0 12px 0 10px; gap: .7rem; }
+  .marque { height: calc(var(--entete-h) + 6px); padding: 0 .8rem; gap: .45rem; border-radius: 0 0 18px 18px; }
+  .marque-symbole { width: 26px; height: 26px; }
+  .marque-mot { font-size: 1.05rem; }
+  .titre { font-size: .95rem; white-space: normal; }
+  .sous-titre { display: none; }
+  main { padding: 1.75rem 16px 1.5rem; }
+  .intro h2 { font-size: 1.3rem; }
+  .carreau { padding: 1.3rem 1.3rem 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .carreau:hover, .carreau:focus-visible { transform: none; }
+}
