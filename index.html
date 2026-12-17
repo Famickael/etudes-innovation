@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portail Études & Innovation : accès aux outils de veille, de pilotage du système de management de l'innovation et de collecte d'idées et de référencement des certifications.">
+<meta name="description" content="Portail Études & Innovation : accès aux outils de veille, de pilotage du système de management de l'innovation et de collecte d'idées, de référencement des certifications et d'anticipation de l'avenir des métiers.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
@@ -24,12 +24,12 @@
   </div>
   <div class="titre-page">
     <h1 class="titre">Portail des outils</h1>
-    <p class="sous-titre">Détecter, concevoir, mobiliser, qualifier</p>
+    <p class="sous-titre">Détecter, concevoir, mobiliser, qualifier, anticiper</p>
   </div>
   <ul class="compteurs" aria-label="Indicateurs du portail">
     <li tabindex="0" aria-describedby="bulle-nb-outils">
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span class="c-valeur" id="nb-outils">3</span><span class="c-lib">outils</span>
+      <span class="c-valeur" id="nb-outils">5</span><span class="c-lib">outils</span>
       <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Outils disponibles</strong> Le nombre d'outils de l'équipe accessibles depuis ce portail.</span>
     </li>
     <li tabindex="0" aria-describedby="bulle-nb-utilisateurs">
@@ -44,7 +44,7 @@
 <main id="outils">
   <section class="intro" aria-labelledby="intro-titre">
     <h2 id="intro-titre">Les outils de l'équipe Études &amp; Innovation</h2>
-    <p>Ces outils couvrent le cycle de l'innovation : repérer ce qui change, structurer la démarche, recueillir les idées des équipes, faire reconnaître les compétences. Survolez un outil pour en connaître le périmètre.</p>
+    <p>Ces outils couvrent le cycle de l'innovation : repérer ce qui change, structurer la démarche, recueillir les idées des équipes, faire reconnaître les compétences, anticiper l'évolution des métiers. Survolez un outil pour en connaître le périmètre.</p>
   </section>
 
   <ol class="outils">
@@ -93,6 +93,17 @@
         <span class="bouton">Ouvrir CertInno</span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certifications utiles aux métiers de l'innovation, avec pour chacune l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
+
+    <li class="outil" style="--ordre:5">
+      <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
+        <img class="symbole" src="assets/horizon.svg" alt="" width="64" height="64">
+        <span class="etape">Anticiper</span>
+        <span class="nom">Horizon <span class="nouveau">Nouveau</span></span>
+        <span class="fonction">Avenir des métiers de l'OPCO EP</span>
+        <span class="resume">Les perspectives d'emploi, la transformation du travail et les formations des métiers des entreprises de proximité.</span>
+        <span class="bouton">Ouvrir Horizon</span>
+      </a>
+      <span class="bulle" role="tooltip" id="bulle-horizon"><strong>Prospective des métiers</strong> Horizon croise des données publiques datées et sourcées pour chaque métier : un score de perspectives d'emploi sur 100 avec sa marge d'erreur, un indice de transformation du travail, les missions qui évoluent et les formations qui y mènent. Il éclaire les enjeux externes du système de management de l'innovation.</span>
     </li>
   </ol>
 </main>
