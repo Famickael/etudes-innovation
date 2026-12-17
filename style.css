@@ -200,21 +200,19 @@ main { flex: 1 0 auto; width: 100%; max-width: 1180px; margin: 0 auto; padding: 
   transition-delay: .5s;
 }
 
-.pied { position: relative; flex: 0 0 auto; padding: 1.25rem 56px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
+.pied { position: relative; flex: 0 0 auto; padding: 1.25rem 24px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
 .pied p { margin: 0; }
 
-/* Accès administration : discret, en bas à droite */
+/* Accès administration : lien texte discret dans le pied de page */
 .acces-admin {
-  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit;
-  color: var(--texte-doux); opacity: .45;
-  transition: opacity var(--duree), background var(--duree), color var(--duree);
+  position: relative; display: inline-block; margin-top: .45rem; padding: .15rem .5rem;
+  border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+  font: inherit; color: var(--texte-doux); text-decoration: underline; text-underline-offset: 2px;
+  transition: background var(--duree), color var(--duree);
 }
 .acces-admin[hidden] { display: none; }
-.acces-admin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.acces-admin:hover, .acces-admin:focus-visible { opacity: 1; background: var(--marine); color: #fff; }
-.acces-admin .bulle { top: auto; bottom: calc(100% + 10px); left: auto; right: 0; width: 240px; text-align: left; }
+.acces-admin:hover, .acces-admin:focus-visible { background: var(--marine); color: #fff; text-decoration: none; }
+.acces-admin .bulle { top: auto; bottom: calc(100% + 10px); left: 50%; right: auto; width: 240px; margin-left: -120px; text-align: left; }
 .acces-admin:hover .bulle, .acces-admin:focus-visible .bulle {
   opacity: 1; visibility: visible; transform: none;
   transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: .35s;
