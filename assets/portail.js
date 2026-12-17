@@ -13,17 +13,6 @@
   }
   compterOutils();
 
-  /* Aperçu depuis l'espace admin : la page reçoit le brouillon et n'interroge pas la base. */
-  var apercu = /[?&]apercu=1/.test(location.search) && window.parent !== window;
-  if (apercu && Contenu) {
-    window.addEventListener("message", function (e) {
-      if (e.origin !== location.origin || !e.data || e.data.type !== "ei-apercu") return;
-      Contenu.appliquer(document, e.data.contenu);
-    });
-    window.parent.postMessage({ type: "ei-apercu-pret" }, location.origin);
-    return;
-  }
-
   /* Contenu publié : la dernière version connue s'affiche tout de suite, puis la base fait foi. */
   if (Contenu && cfg.supabaseUrl && cfg.supabaseKey) {
     var cache = null;
@@ -38,6 +27,22 @@
       Contenu.appliquer(document, ligne.data);
       try { localStorage.setItem(CLE_CACHE, JSON.stringify(ligne)); } catch (e) {}
     }).catch(function () { /* base injoignable : la page d'origine reste affichée */ });
+  }
+
+  /* Administration : le cadenas du pied de page ouvre la connexion ; une fois connecté,
+     la page reste la même et reçoit les outils d'édition. */
+  var Admin = window.EIAdmin, cadenas = document.getElementById("acces-admin");
+  if (Admin && cadenas) {
+    cadenas.addEventListener("click", function () { Admin.ouvrirConnexion(); });
+    var editionChargee = false;
+    Admin.surSession(function (session) {
+      cadenas.hidden = !!session;
+      if (!session || editionChargee) return;
+      editionChargee = true;
+      var s = document.createElement("script");
+      s.src = "assets/portail-edition.js?v=1";
+      document.head.appendChild(s);
+    });
   }
 
   var valeur = document.getElementById("nb-utilisateurs");

@@ -25,7 +25,8 @@
     var outils = [].map.call(doc.querySelectorAll(".outils > .outil"), function (li) {
       var c = li.querySelector(".carreau"), nom = li.querySelector(".nom"), img = li.querySelector(".symbole");
       var bulle = li.querySelector(".bulle"), fort = bulle && bulle.querySelector("strong");
-      var nomTexte = nom && nom.firstChild && nom.firstChild.nodeType === 3 ? nom.firstChild.textContent.trim() : txt(nom);
+      var nt = nom && nom.querySelector(".nom-texte");
+      var nomTexte = nt ? txt(nt) : nom && nom.firstChild && nom.firstChild.nodeType === 3 ? nom.firstChild.textContent.trim() : txt(nom);
       var bt = txt(bulle), ft = txt(fort);
       if (ft && bt.indexOf(ft) === 0) bt = bt.slice(ft.length).trim();
       return {
@@ -103,12 +104,14 @@
     s.appendChild(r); s.appendChild(p); return s;
   }
 
-  function creerOutil(doc, o, racine) {
-    var enCours = o.etat === "en-cours" || !o.lien;
-    var li = el(doc, "li", "outil" + (enCours ? " outil-en-cours" : ""));
+  /* edition = vrai : rendu pour le mode admin (carreau non cliquable, outils masqués visibles). */
+  function creerOutil(doc, o, racine, edition) {
+    var enCours = o.etat === "en-cours" || (!edition && !o.lien);
+    var li = el(doc, "li", "outil" + (enCours ? " outil-en-cours" : "") + (edition && o.etat === "masque" ? " outil-masque" : ""));
     li.setAttribute("data-outil", o.id);
     var idBulle = "bulle-" + o.id, c;
-    if (enCours) { c = el(doc, "div", "carreau"); c.setAttribute("aria-disabled", "true"); }
+    if (edition) c = el(doc, "div", "carreau");
+    else if (enCours) { c = el(doc, "div", "carreau"); c.setAttribute("aria-disabled", "true"); }
     else {
       c = el(doc, "a", "carreau"); c.setAttribute("href", o.lien);
       if (/^https:/.test(o.lien)) { c.setAttribute("target", "_blank"); c.setAttribute("rel", "noopener noreferrer"); }
@@ -116,9 +119,11 @@
     if (o.bulleTexte) c.setAttribute("aria-describedby", idBulle);
     var img = el(doc, "img", "symbole");
     img.setAttribute("src", (racine || "") + o.logo); img.setAttribute("alt", ""); img.setAttribute("width", "64"); img.setAttribute("height", "64");
-    var nom = el(doc, "span", "nom", o.nom + " ");
+    var nom = el(doc, "span", "nom");
+    nom.appendChild(el(doc, "span", "nom-texte", o.nom));
     if (o.verrou) { nom.appendChild(verrou(doc)); nom.appendChild(el(doc, "span", "lecteur", ", accès sur identifiant")); }
-    if (enCours) nom.appendChild(el(doc, "span", "en-cours", "En cours"));
+    if (edition && o.etat === "masque") nom.appendChild(el(doc, "span", "en-cours", "Masqué"));
+    else if (enCours) nom.appendChild(el(doc, "span", "en-cours", "En cours"));
     else if (o.etat === "nouveau") nom.appendChild(el(doc, "span", "nouveau", "Nouveau"));
     c.appendChild(img); c.appendChild(nom); c.appendChild(el(doc, "span", "fonction", o.fonction));
     li.appendChild(c);
@@ -196,7 +201,7 @@
   }
 
   window.EIContenu = {
-    extraire: extraire, normaliser: normaliser, appliquer: appliquer, lirePublie: lirePublie,
+    extraire: extraire, normaliser: normaliser, appliquer: appliquer, lirePublie: lirePublie, creerOutil: creerOutil,
     lienValide: lienValide, logoValide: logoValide, identifiant: identifiant
   };
 })();

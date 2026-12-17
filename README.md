@@ -23,12 +23,14 @@ EIPresence.rejoindre("sismo", function () {}, { cheminVendor: "vendor/" });
 
 Noms d'outil reconnus : `portail`, `sismo`, `ei-studio`, `eureka`, `certinno`, `horizon`, `promptpedia`.
 
-## Administration (`admin/`)
+## Mode admin (édition dans les pages)
 
-Un cadenas discret en bas à droite du portail ouvre `admin/`. La connexion utilise les comptes d'EI Studio (identifiant et mot de passe, Supabase Auth) ; seuls les membres de la table `members` entrent. La session se ferme avec l'onglet.
+Il n'y a pas de page d'administration à part. Le cadenas discret en bas à droite du portail ouvre une fenêtre de connexion (comptes d'EI Studio, Supabase Auth ; seuls les membres de la table `members` entrent). Une fois connecté, l'admin voit les mêmes pages que tout le monde, avec une barre « Mode admin » en haut et des éléments supplémentaires selon la page. La session suit l'admin d'un outil à l'autre (même navigateur) jusqu'à « Se déconnecter ».
 
-- **Page du portail** et **Outils** : CMS intégré. `index.html` porte le contenu d'origine ; l'espace admin publie un document JSON dans la table `portail_contenu`, que `assets/contenu.js` applique par-dessus au chargement (texte seulement, liens contrôlés). Un carreau présent dans `index.html` mais inconnu du document reste affiché à la fin : chaque `<li class="outil">` porte donc un `data-outil="identifiant"`.
-- **Promptpédia** : tri des propositions de la table `promptpedia_prompts` (valider, corriger, refuser, supprimer).
-- **Historique** : les 30 dernières versions remplacées (`portail_contenu_historique`), restaurables comme brouillon.
+- `assets/admin.js` + `assets/admin.css` : module commun (`EIAdmin`) : connexion, barre, fenêtres. Un outil s'y branche avec `EIAdmin.surSession(function (session, client) { … })` et ajoute ses boutons avec `EIAdmin.action("Libellé", fonction)`. Il suffit de charger `../assets/config.js` puis `../assets/admin.js`.
+- **Portail** (`assets/portail-edition.js`, chargé seulement pour un admin) : « Modifier la page » rend les textes modifiables sur place (présentation, repères, pied de page, nom et sous-titre des carreaux) et ajoute à chaque carreau l'ordre et ses réglages (lien, affichage, cadenas, logo, infobulle). « Enregistrer et publier » écrit un document JSON dans la table `portail_contenu`, que `assets/contenu.js` applique par-dessus `index.html` pour tous les visiteurs (texte seulement, liens contrôlés). « Historique » recharge une des 30 dernières versions ou revient à la page d'origine.
+- Un carreau présent dans `index.html` mais inconnu du document publié reste affiché à la fin : chaque `<li class="outil">` porte donc un `data-outil="identifiant"`.
+- **Promptpédia** (`promptpedia/admin.js`) : un panneau « Propositions des utilisateurs » s'ajoute en haut du recueil pour valider, corriger, refuser ou supprimer les lignes de `promptpedia_prompts`.
+- **Eurêka, CertInno, Horizon** : la barre admin s'affiche ; pas encore d'élément à administrer (leurs données sont dans les pages).
 
-Le schéma des tables du CMS est dans `admin/base.sql` (base gratuite `ei-studio`, organisation EI Team).
+Le schéma des tables du portail est dans `base/portail_contenu.sql` (base gratuite `ei-studio`, organisation EI Team).

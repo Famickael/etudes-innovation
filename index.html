@@ -9,11 +9,12 @@
 <meta name="theme-color" content="#111156">
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="assets/config.js?v=3" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
-<script src="assets/contenu.js?v=1" defer></script>
-<script src="assets/portail.js?v=5" defer></script>
+<script src="assets/contenu.js?v=2" defer></script>
+<script src="assets/admin.js?v=1" defer></script>
+<script src="assets/portail.js?v=6" defer></script>
 </head>
 <body>
 <a class="evitement" href="#outils">Aller aux outils</a>
@@ -140,11 +141,11 @@
 
 <footer class="pied">
   <p id="pied-texte">Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</p>
-  <a class="acces-admin" href="./admin/" aria-describedby="bulle-admin">
+  <button type="button" class="acces-admin" id="acces-admin" aria-describedby="bulle-admin">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
-    <span class="lecteur">Administration du portail</span>
+    <span class="lecteur">Connexion administrateur</span>
     <span class="bulle" role="tooltip" id="bulle-admin"><strong>Administration</strong> Réservée à l'équipe Études &amp; Innovation, sur identifiant.</span>
-  </a>
+  </button>
 </footer>
 </body>
 </html>
