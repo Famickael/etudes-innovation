@@ -6,9 +6,10 @@ Portail des outils de l'équipe Études & Innovation, publié par GitHub Pages d
 - `certinno/` : l'outil CertInno (catalogue des certifications de l'innovation, par expertise), développé à part.
 - `eureka/` : l'outil Eurêka (appels à idées), développé à part.
 - `promptpedia/` : l'outil Promptpédia (recueil collaboratif de prompts pour les conseillers formation, par thématiques). Recueil de départ dans `promptpedia/prompts.js`, thématiques dans `promptpedia/thematiques.js` ; les propositions du formulaire vont dans la table Supabase `promptpedia_prompts` (statut `en_attente`, puis `valide` ou `refuse` depuis l'espace d'administration) et seules les lignes `valide` s'affichent.
+- `glossaire/` : l'outil Glossaire (les mots de l'innovation, de la formation et de l'OPCO expliqués simplement). Page statique : domaines et termes dans `glossaire/termes.js` (un terme = nom, sigle, domaine, définition, termes liés) ; recherche sans accents, filtre par domaine, alphabet, lien direct vers une définition (`#mot-identifiant`). Définitions courtes, sans montant ni barème. Logo du carreau : `assets/glossaire.svg`.
 - `horizon/` : l'outil Horizon (avenir des métiers de l'OPCO EP), version simplifiée d'Horizon Métiers : page statique, données publiques extraites du dépôt `horizon-metiers` (millésimes de novembre 2026), sans veille ni historique des mises à jour.
 
-Liens : Sismo (`https://famickael.github.io/sismo/`), EI Studio (`https://famickael.github.io/atelier-smi-innovation/`), Eurêka (`./eureka/`), CertInno (`./certinno/`), Horizon (`./horizon/`), Promptpédia (`./promptpedia/`).
+Liens : Sismo (`https://famickael.github.io/sismo/`), EI Studio (`https://famickael.github.io/atelier-smi-innovation/`), Eurêka (`./eureka/`), CertInno (`./certinno/`), Horizon (`./horizon/`), Promptpédia (`./promptpedia/`), Glossaire (`./glossaire/`).
 
 ## Compteurs du bandeau
 
@@ -21,7 +22,7 @@ Pour qu'un outil soit compté, il charge `config.js`, `presence.js` et `vendor/s
 EIPresence.rejoindre("sismo", function () {}, { cheminVendor: "vendor/" });
 ```
 
-Noms d'outil reconnus : `portail`, `sismo`, `ei-studio`, `eureka`, `certinno`, `horizon`, `promptpedia`.
+Noms d'outil reconnus : `portail`, `sismo`, `ei-studio`, `eureka`, `certinno`, `horizon`, `promptpedia`, `glossaire`.
 
 ## Mode admin (édition dans les pages)
 
