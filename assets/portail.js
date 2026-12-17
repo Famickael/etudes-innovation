@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var NOMS = { portail: "Portail", sismo: "Sismo", "ei-studio": "EI Studio", eureka: "Eurêka", certinno: "CertInno", horizon: "Horizon" };
+  NOMS.promptpedia = "Promptpédia";
 
   var nbOutils = document.querySelectorAll(".outils > .outil:not(.outil-en-cours)").length;
   document.getElementById("nb-outils").textContent = nbOutils;
