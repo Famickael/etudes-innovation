@@ -29,7 +29,7 @@
     }).catch(function () { /* base injoignable : la page d'origine reste affichée */ });
   }
 
-  /* Administration : le lien « Accès admin » du pied de page ouvre la connexion ; une fois connecté,
+  /* Administration : le lien « Accès administrateur » du pied de page ouvre la connexion ; une fois connecté,
      la page reste la même et reçoit les outils d'édition. */
   var Admin = window.EIAdmin, cadenas = document.getElementById("acces-admin");
   if (Admin && cadenas) {

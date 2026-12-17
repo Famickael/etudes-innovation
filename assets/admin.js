@@ -69,7 +69,7 @@
     zoneMessage = h("p", { class: "ea-message", role: "status" });
     var surPortail = !!document.getElementById("acces-admin");
     barre = h("div", { class: "ea-barre", role: "region", "aria-label": "Mode administration" }, [
-      h("p", { class: "ea-mode" }, [h("span", { class: "ea-pastille", "aria-hidden": "true" }), "Mode admin", h("span", { class: "ea-qui", text: qui() })]),
+      h("p", { class: "ea-mode" }, [h("span", { class: "ea-pastille", "aria-hidden": "true" }), "Mode administrateur", h("span", { class: "ea-qui", text: qui() })]),
       zoneActions, zoneMessage,
       h("div", { class: "ea-fin" }, [
         surPortail ? null : h("a", { class: "ea-btn ea-btn-clair", href: RACINE, text: "Portail" }),
