@@ -20,6 +20,7 @@
     { id: "certinno", nom: "CertInno", fonction: "Certificats de l'innovation", lien: "certinno/", logo: "assets/certinno.svg" },
     { id: "horizon", nom: "Horizon", fonction: "Avenir des métiers de l'OPCO EP", lien: "horizon/", logo: "assets/horizon.svg" },
     { id: "promptpedia", nom: "Promptpédia", fonction: "Recueil de prompts", lien: "promptpedia/", logo: "assets/promptpedia.svg" },
+    { id: "eclaireurs", nom: "Éclaireurs", fonction: "Pratiques des TPE-PME en transition", lien: "eclaireurs/", logo: "assets/eclaireurs.svg" },
     { id: "glossaire", nom: "Glossaire", fonction: "Les mots de l'innovation", lien: "glossaire/", logo: "assets/glossaire.svg" }
   ];
   var PAGES = [
@@ -34,7 +35,7 @@
     { titre: "Déployer un système de management de l'innovation", lien: "formation/", texte: "approfondir iso 56001 bientôt" }
   ];
   /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
-  var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"] };
+  var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"], eclaireurs: ["bande"] };
   var NOTES = { "ei-studio@4": "Portefeuille de projets ouvert à tous" };
 
   function el(balise, classe, texte) {
