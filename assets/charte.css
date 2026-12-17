@@ -40,9 +40,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 /* ---------- Barre persistante ---------- */
 .entete{position:sticky;top:0;z-index:20;height:var(--entete-h);display:flex;align-items:center;gap:1.5rem;padding:0 24px 0 18px;background:#fff;color:var(--marine);box-shadow:var(--ombre-entete)}
-.marque{align-self:flex-start;display:flex;align-items:center;gap:.6rem;height:calc(var(--entete-h) + 8px);padding:0 1.4rem 0 1.2rem;background:var(--marine);color:#fff;border-radius:0 0 var(--rayon-marque) var(--rayon-marque);flex:0 0 auto;text-decoration:none}
-.marque-symbole{width:40px;height:22px;flex:0 0 auto}
-.marque-mot{margin:0;font-family:var(--font-titre);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.marque{align-self:flex-start;display:flex;align-items:center;gap:.55rem;height:calc(var(--entete-h) + 8px);padding:0 1.25rem 0 1.1rem;background:var(--marine);color:#fff;border-radius:0 0 var(--rayon-marque) var(--rayon-marque);flex:0 0 auto;text-decoration:none}
+.marque-symbole{width:34px;height:19px;flex:0 0 auto}
+.marque-mot{margin:0;font-family:var(--font-titre);font-weight:800;font-size:1.5rem;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .titre-page{margin:0;font-family:var(--font-titre);font-weight:700;font-size:1.25rem;line-height:1.2;color:var(--marine);white-space:nowrap}
 .indicateurs{display:flex;align-items:center;gap:.35rem;margin:0 0 0 auto;padding:0;list-style:none}
 .indicateurs li{position:relative;display:flex;align-items:center;gap:.3rem;padding:.35rem .5rem;border-radius:6px;cursor:help;white-space:nowrap;color:var(--marine)}
