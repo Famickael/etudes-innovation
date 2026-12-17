@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glossaire · Les mots de l'innovation et de la formation</title>
+<meta name="description" content="Le Glossaire explique simplement les mots de l'innovation, de la formation professionnelle et de l'OPCO EP : sigles, dispositifs, méthodes, acteurs, certification, intelligence artificielle.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/charte.css?v=2">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="../assets/config.js?v=3" defer></script>
+<script src="../assets/presence.js?v=2" defer></script>
+<script src="termes.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+<script src="../assets/admin.js?v=3" defer></script>
+</head>
+<body>
+<a class="evitement" href="#glossaire">Aller au glossaire</a>
+
+<header class="entete">
+  <a class="marque" href="./" aria-label="Glossaire, accueil">
+    <svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g transform="translate(2.4 -6.6) scale(.55)" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 47l12-30 12 30"/><path d="M15.5 37h15"/><path d="M43 21h10"/><path d="M43 32h10"/><path d="M43 43h6"/></g></svg>
+    <span class="marque-mot">glossaire</span>
+  </a>
+  <p class="titre-page">Les mots de l'innovation</p>
+  <ul class="indicateurs" aria-label="Indicateurs du glossaire">
+    <li tabindex="0" aria-describedby="bulle-nb-termes">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
+      <span class="ind-val" id="nb-termes">–</span><span class="ind-lib">termes</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-termes"><strong>Termes définis</strong> Le nombre de mots et d'expressions expliqués dans le glossaire.</span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-sigles">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l4-12 4 12M5.5 14h5"/><path d="M15 6h5l-5 12h5"/></svg></span>
+      <span class="ind-val" id="nb-sigles">–</span><span class="ind-lib">sigles</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-sigles"><strong>Sigles</strong> Le nombre de sigles et d'abréviations développés : CPF, VAE, RNCP, SMI, LLM…</span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-util">
+      <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg></span>
+      <span class="ind-val" id="nb-util">–</span><span class="ind-lib">en ligne</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-util"><strong>Utilisateurs connectés</strong> Le nombre de personnes présentes en ce moment sur le portail et sur l'ensemble des outils. Le comptage est anonyme et ne conserve aucune donnée.</span>
+    </li>
+  </ul>
+  <a class="lien-portail" href="../" aria-describedby="bulle-portail">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span class="lp-lib">Portail</span>
+    <span class="bulle" role="tooltip" id="bulle-portail"><strong>Retour au portail</strong> Revenir à la page d'accueil du portail innovation et à ses autres outils.</span>
+  </a>
+</header>
+
+<main id="glossaire">
+  <section class="accroche" aria-labelledby="accroche-titre">
+    <div>
+      <h1 id="accroche-titre">Les mots de l'innovation, de la formation et de l'OPCO, expliqués simplement</h1>
+      <p>Cherchez un mot ou un sigle, choisissez un domaine ou parcourez l'alphabet. Chaque définition renvoie vers les notions voisines.</p>
+    </div>
+    <div class="accroche-action">
+      <button type="button" class="bouton bouton-plein" id="hasard" aria-describedby="bulle-hasard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></svg>Un mot au hasard
+      </button>
+      <span class="bulle" role="tooltip" id="bulle-hasard"><strong>Découvrir un mot</strong> Affiche une définition tirée au sort, pour enrichir votre vocabulaire en quelques secondes.</span>
+    </div>
+  </section>
+
+  <section class="filtres" aria-label="Filtrer le glossaire">
+    <div class="recherche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <label class="lecteur" for="champ-recherche">Rechercher dans le glossaire</label>
+      <input type="search" id="champ-recherche" placeholder="Rechercher : CPF, prototype, branche, prompt…" autocomplete="off">
+    </div>
+    <div class="puces" id="puces-domaines" role="group" aria-label="Filtrer par domaine"></div>
+  </section>
+
+  <nav class="alphabet" id="alphabet" aria-label="Aller à une lettre"></nav>
+
+  <p class="etat" id="etat" role="status" aria-live="polite"></p>
+  <div id="liste"></div>
+  <p class="vide" id="vide" hidden><strong>Aucun terme ne correspond</strong>Essayez un autre mot, vérifiez l'orthographe ou revenez à tous les domaines.</p>
+  <noscript><p class="vide"><strong>Le glossaire a besoin de JavaScript</strong>Activez JavaScript dans votre navigateur pour afficher les définitions.</p></noscript>
+</main>
+
+<footer class="pied">
+  <p>Équipe Études &amp; Innovation · aucun cookie. Les définitions sont simplifiées et ne donnent aucun montant : pour une règle à jour, reportez-vous aux textes et aux sites officiels.</p>
+</footer>
+
+<button type="button" class="haut" id="haut" hidden aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>
