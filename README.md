@@ -21,3 +21,13 @@ EIPresence.rejoindre("sismo", function () {}, { cheminVendor: "vendor/" });
 ```
 
 Noms d'outil reconnus : `portail`, `sismo`, `ei-studio`, `eureka`, `certinno`, `horizon`.
+
+## Administration (`admin/`)
+
+Un cadenas discret en bas à droite du portail ouvre `admin/`. La connexion utilise les comptes d'EI Studio (identifiant et mot de passe, Supabase Auth) ; seuls les membres de la table `members` entrent. La session se ferme avec l'onglet.
+
+- **Page du portail** et **Outils** : CMS intégré. `index.html` porte le contenu d'origine ; l'espace admin publie un document JSON dans la table `portail_contenu`, que `assets/contenu.js` applique par-dessus au chargement (texte seulement, liens contrôlés). Un carreau présent dans `index.html` mais inconnu du document reste affiché à la fin : chaque `<li class="outil">` porte donc un `data-outil="identifiant"`.
+- **Promptpédia** : tri des propositions de la table `promptpedia_prompts` (valider, corriger, refuser, supprimer).
+- **Historique** : les 30 dernières versions remplacées (`portail_contenu_historique`), restaurables comme brouillon.
+
+Le schéma des tables du CMS est dans `admin/base.sql` (base gratuite `ei-studio`, organisation EI Team).

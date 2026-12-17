@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<title>Administration · Portail Innovation</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="admin.css?v=1">
+<script src="../assets/config.js?v=3" defer></script>
+<script src="../assets/vendor/supabase-2.120.1.js" defer></script>
+<script src="../assets/contenu.js?v=1" defer></script>
+<script src="admin.js?v=1" defer></script>
+</head>
+<body class="admin">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a class="marque" href="../" aria-label="portail innovation, retour au portail">
+    <img class="marque-symbole" src="../assets/symbole.svg" alt="" width="34" height="34">
+    <p class="marque-mot">portail innovation</p>
+  </a>
+  <p class="titre">Administration</p>
+  <div class="compte" id="compte" hidden>
+    <span class="compte-nom" id="compte-nom"></span>
+    <button type="button" class="btn btn-contour" id="deconnexion">Se déconnecter</button>
+  </div>
+</header>
+
+<main id="contenu">
+  <!-- Connexion -->
+  <section class="connexion" id="connexion" aria-labelledby="connexion-titre" hidden>
+    <h1 id="connexion-titre">Connexion à l'administration</h1>
+    <p class="doux">Réservée à l'équipe Études &amp; Innovation. Utilisez votre identifiant EI Studio.</p>
+    <form id="form-connexion" novalidate>
+      <label class="champ"><span class="champ-lib">Identifiant</span>
+        <input id="identifiant" name="identifiant" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="champ"><span class="champ-lib">Mot de passe</span>
+        <input id="motdepasse" name="motdepasse" type="password" autocomplete="current-password" required></label>
+      <p class="message erreur" id="connexion-erreur" role="alert" hidden></p>
+      <button type="submit" class="btn btn-principal" id="connexion-bouton">Se connecter</button>
+    </form>
+    <p class="doux petit"><a href="../">Retour au portail</a></p>
+  </section>
+
+  <!-- Espace admin -->
+  <section id="espace" hidden>
+    <div class="onglets" role="tablist" aria-label="Rubriques de l'administration">
+      <button type="button" role="tab" id="onglet-page" aria-controls="panneau-page" aria-selected="true">Page du portail</button>
+      <button type="button" role="tab" id="onglet-outils" aria-controls="panneau-outils" aria-selected="false" tabindex="-1">Outils</button>
+      <button type="button" role="tab" id="onglet-prompts" aria-controls="panneau-prompts" aria-selected="false" tabindex="-1">Promptpédia <span class="pastille-nb" id="nb-attente" hidden></span></button>
+      <button type="button" role="tab" id="onglet-historique" aria-controls="panneau-historique" aria-selected="false" tabindex="-1">Historique</button>
+    </div>
+
+    <div class="barre" id="barre">
+      <p class="barre-etat" id="etat" role="status">Chargement…</p>
+      <div class="barre-actions">
+        <button type="button" class="btn btn-contour" id="apercu-bouton" aria-expanded="false" aria-controls="apercu">Aperçu</button>
+        <button type="button" class="btn btn-contour" id="annuler" disabled>Annuler mes modifications</button>
+        <button type="button" class="btn btn-principal" id="publier" disabled>Publier</button>
+      </div>
+    </div>
+
+    <div class="apercu" id="apercu" hidden>
+      <p class="doux petit">Aperçu du portail avec vos modifications, avant publication.</p>
+      <iframe id="apercu-cadre" title="Aperçu du portail"></iframe>
+    </div>
+
+    <div role="tabpanel" id="panneau-page" aria-labelledby="onglet-page"></div>
+    <div role="tabpanel" id="panneau-outils" aria-labelledby="onglet-outils" hidden></div>
+    <div role="tabpanel" id="panneau-prompts" aria-labelledby="onglet-prompts" hidden></div>
+    <div role="tabpanel" id="panneau-historique" aria-labelledby="onglet-historique" hidden></div>
+  </section>
+
+  <p class="message" id="indisponible" hidden>L'administration n'est pas disponible : le service de données n'est pas raccordé.</p>
+</main>
+
+<footer class="pied">
+  <p>Équipe Études &amp; Innovation · espace réservé, la session se ferme avec l'onglet</p>
+</footer>
+</body>
+</html>
