@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var NOMS = { portail: "Portail", sismo: "Sismo", "ei-studio": "EI Studio", eureka: "Eurêka", certinno: "CertInno", horizon: "Horizon" };
+  NOMS.promptpedia = "Promptpédia";
   var CLE_CACHE = "ei-portail-contenu";
   var cfg = window.EI_PRESENCE || {};
   var Contenu = window.EIContenu;
