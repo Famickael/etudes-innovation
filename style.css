@@ -132,8 +132,8 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
 .pied { position: relative; z-index: 2; }
 
 /* ---------- Notre méthode : les cinq étapes et leurs outils ---------- */
-.etapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.etape { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
+.etapes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.etape { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
 .etape-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .etape-numero { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; background: var(--marine); color: var(--jaune); font-family: var(--font-titre); font-weight: 800; font-size: 1rem; }
 .etape-trait { flex: 1; height: 2px; border-radius: 2px; background: var(--trait); }
@@ -141,6 +141,11 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
 .etape h3 { font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
 .etape > p { font-size: .875rem; color: var(--texte-doux); }
 .etape .puces { margin-top: auto; padding-top: 12px; }
+.etape .puces-fixes + .puces { margin-top: 0; padding-top: 0; }
+.etape .puces-fixes:has(+ .puces:empty) { margin-bottom: 0; }
+.puce-picto { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 7px; background: var(--marine); color: var(--jaune); }
+.puce-picto svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.etape h3 { overflow-wrap: anywhere; }
 .puces { display: flex; flex-direction: column; gap: 8px; }
 .puce-item { position: relative; }
 .puce { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px 8px 8px; border-radius: var(--rayon) var(--rayon) 16px var(--rayon); background: var(--surface-etiquette); color: var(--marine); text-decoration: none; transition: background var(--duree), color var(--duree), transform var(--duree) var(--courbe); }
@@ -165,7 +170,7 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 
 /* Bulle au survol d'un outil */
 .puce-item .bulle, .outil .bulle { position: absolute; z-index: 60; top: calc(100% + 8px); left: 0; right: auto; width: 290px; padding: .75rem .9rem; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--marine); color: #fff; box-shadow: var(--ombre); font-size: .8rem; line-height: 1.45; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--duree), transform var(--duree), visibility 0s linear var(--duree); pointer-events: none; }
-.etape:nth-child(n+4) .bulle, .bande .bulle { left: auto; right: 0; }
+.etape:nth-child(n+5) .bulle, .bande .bulle { left: auto; right: 0; }
 .bande .bulle { top: auto; bottom: calc(100% + 8px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5), var(--ombre); }
 .puce-item:hover .bulle, .puce:focus-visible + .bulle, .outil:hover .bulle, .carreau:focus-visible + .bulle { opacity: 1; visibility: visible; transform: none; transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: .5s; }
 

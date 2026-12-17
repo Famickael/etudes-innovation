@@ -10,14 +10,14 @@
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/charte.css?v=2">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script src="assets/amorce.js?v=1"></script>
 <script src="assets/config.js?v=3" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
 <script src="assets/contenu.js?v=2" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
 <script src="assets/portail.js?v=8" defer></script>
-<script src="assets/site.js?v=1" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body class="page-accueil" data-page="accueil" data-racine="">
 <a class="evitement" href="#methode">Aller aux outils</a>
@@ -97,6 +97,15 @@
       <p class="chapeau">Repérez où vous en êtes, puis ouvrez l'outil qui convient.</p>
     </div>
     <ol class="etapes">
+      <li class="etape" data-etape="0">
+        <div class="etape-tete"><span class="etape-numero">0</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+        <h3>Se former</h3>
+        <p>Acquérir les repères de l'innovation et obtenir des certificats.</p>
+        <ul class="puces puces-fixes">
+          <li class="puce-item"><a class="puce" href="formation/"><span class="puce-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/></svg></span><span class="puce-texte"><span class="puce-nom">Parcours</span><span class="puce-note">Formations du portail</span></span></a></li>
+        </ul>
+        <ul class="puces" data-puces="0" aria-label="Outils de l'étape"></ul>
+      </li>
       <li class="etape" data-etape="1">
         <div class="etape-tete"><span class="etape-numero">1</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Identifier les opportunités</h3>
@@ -130,8 +139,8 @@
     </ol>
     <div class="bande">
       <div class="bande-texte">
-        <h3>À chaque étape : des compétences et de bons usages de l'IA</h3>
-        <p>Les certifications utiles aux métiers de l'innovation et un recueil de prompts validés par l'équipe.</p>
+        <h3>À chaque étape : de bons usages de l'IA</h3>
+        <p>Un recueil de prompts proposés par chacun et validés par l'équipe avant publication.</p>
       </div>
       <ul class="puces" data-puces="bande" aria-label="Outils utiles à chaque étape"></ul>
     </div>
@@ -166,9 +175,9 @@
         <a class="carreau" href="./certinno/" aria-describedby="bulle-certinno">
           <img class="symbole" src="assets/certinno.svg" alt="" width="64" height="64">
           <span class="nom">CertInno <span class="nouveau">Nouveau</span></span>
-          <span class="fonction">Certifications de l'innovation</span>
+          <span class="fonction">Certificats de l'innovation</span>
         </a>
-        <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certifications utiles aux métiers de l'innovation, avec pour chacune l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
+        <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certificats que les collaborateurs peuvent obtenir pour les métiers de l'innovation, avec pour chacun l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
       </li>
       <li class="outil" data-outil="horizon">
         <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
