@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#111156">
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="assets/config.js?v=3" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
 <script src="assets/portail.js?v=3" defer></script>
@@ -38,20 +38,27 @@
 </header>
 
 <main id="outils">
-  <section class="intro" aria-labelledby="intro-titre">
-    <h2 id="intro-titre">Les outils de l'équipe Études &amp; Innovation</h2>
-    <p>Ces outils couvrent le cycle de l'innovation : repérer ce qui change, structurer la démarche, recueillir les idées des équipes, faire reconnaître les compétences, anticiper l'évolution des métiers. Survolez un outil pour en connaître le périmètre.</p>
+  <section class="presentation" aria-labelledby="presentation-titre">
+    <div class="presentation-texte">
+      <h2 id="presentation-titre">L'innovation chez OPCO EP</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+    <figure class="video" aria-label="Vidéo de présentation, à venir">
+      <div class="video-cadre">
+        <span class="video-lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="video-duree" aria-hidden="true">0:00</span>
+      </div>
+      <figcaption>Présentation de l'innovation à l'OPCO EP · vidéo à venir</figcaption>
+    </figure>
   </section>
 
   <ol class="outils">
     <li class="outil" style="--ordre:1">
       <a class="carreau" href="https://famickael.github.io/sismo/" target="_blank" rel="noopener noreferrer" aria-describedby="bulle-sismo">
         <img class="symbole" src="assets/sismo.svg" alt="" width="64" height="64">
-        <span class="etape">Détecter</span>
         <span class="nom">Sismo</span>
         <span class="fonction">Veille innovation</span>
-        <span class="resume">Les signaux qui transforment la formation des adultes, l'accompagnement et le travail, mis à jour chaque jour.</span>
-        <span class="bouton">Ouvrir Sismo <span aria-hidden="true">↗</span><span class="lecteur"> (nouvel onglet)</span></span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-sismo"><strong>Veille et intelligence stratégique</strong> Sismo collecte et qualifie chaque jour les innovations, les connaissances et les évolutions du contexte. Chaque signal porte une fiabilité, un écho et une thématique. Il alimente l'analyse des enjeux internes et externes du système de management de l'innovation.</span>
     </li>
@@ -59,11 +66,8 @@
     <li class="outil" style="--ordre:2">
       <a class="carreau" href="https://famickael.github.io/atelier-smi-innovation/" target="_blank" rel="noopener noreferrer" aria-describedby="bulle-ei">
         <img class="symbole" src="assets/ei-studio.svg" alt="" width="64" height="64">
-        <span class="etape">Concevoir et piloter</span>
         <span class="nom">EI Studio <svg class="i-verrou" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span class="lecteur">, accès sur identifiant</span></span>
         <span class="fonction">Système de management de l'innovation</span>
-        <span class="resume">La conception et le pilotage du système selon la norme ISO 56001, du niveau de l'organisme jusqu'aux projets.</span>
-        <span class="bouton">Ouvrir EI Studio <span aria-hidden="true">↗</span><span class="lecteur"> (nouvel onglet)</span></span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-ei"><strong>Système de management de l'innovation</strong> Accès sur identifiant. EI Studio décline les exigences de la norme ISO 56001 en éléments du système, suit leur déploiement (envisagé, en conception, en déploiement, déployé) et met en regard la projection et le réel. Il porte aussi le processus d'innovation et le portefeuille de projets.</span>
     </li>
@@ -71,48 +75,57 @@
     <li class="outil" style="--ordre:3">
       <a class="carreau" href="./eureka/" aria-describedby="bulle-eureka">
         <img class="symbole" src="assets/eureka.svg" alt="" width="64" height="64">
-        <span class="etape">Mobiliser</span>
         <span class="nom">Eurêka <span class="nouveau">Nouveau</span></span>
         <span class="fonction">Appels à idées</span>
-        <span class="resume">Les appels à idées ouverts aux collaborateurs, les idées déposées et leur suivi.</span>
-        <span class="bouton">Ouvrir Eurêka</span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-eureka"><strong>Idéation participative</strong> Eurêka publie des appels à idées sur des enjeux définis, recueille les contributions des collaborateurs et rend visible leur nombre et leur avancement. Il nourrit l'amont du processus d'innovation : identification des opportunités et création de concepts.</span>
     </li>
     <li class="outil" style="--ordre:4">
       <a class="carreau" href="./certinno/" aria-describedby="bulle-certinno">
         <img class="symbole" src="assets/certinno.svg" alt="" width="64" height="64">
-        <span class="etape">Qualifier</span>
         <span class="nom">CertInno <span class="nouveau">Nouveau</span></span>
         <span class="fonction">Certifications de l'innovation</span>
-        <span class="resume">Les certifications et badges numériques de l'innovation, classés par expertise : management de l'innovation, design, créativité, facilitation.</span>
-        <span class="bouton">Ouvrir CertInno</span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certifications utiles aux métiers de l'innovation, avec pour chacune l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
 
     <li class="outil" style="--ordre:5">
       <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
         <img class="symbole" src="assets/horizon.svg" alt="" width="64" height="64">
-        <span class="etape">Anticiper</span>
         <span class="nom">Horizon <span class="nouveau">Nouveau</span></span>
         <span class="fonction">Avenir des métiers de l'OPCO EP</span>
-        <span class="resume">Les perspectives d'emploi, la transformation du travail et les formations des métiers des entreprises de proximité.</span>
-        <span class="bouton">Ouvrir Horizon</span>
       </a>
       <span class="bulle" role="tooltip" id="bulle-horizon"><strong>Prospective des métiers</strong> Horizon croise des données publiques datées et sourcées pour chaque métier : un score de perspectives d'emploi sur 100 avec sa marge d'erreur, un indice de transformation du travail, les missions qui évoluent et les formations qui y mènent. Il éclaire les enjeux externes du système de management de l'innovation.</span>
     </li>
     <li class="outil outil-en-cours" style="--ordre:6">
       <div class="carreau" aria-disabled="true" aria-describedby="bulle-evalinno">
         <img class="symbole" src="assets/evalinno.svg" alt="" width="64" height="64">
-        <span class="etape">Évaluer</span>
         <span class="nom">Evalinno <span class="en-cours">En cours</span></span>
         <span class="fonction">Test des hypothèses</span>
-        <span class="resume">La confrontation des hypothèses portées par les idées aux données des bénéficiaires : entreprises, branches, collaborateurs.</span>
-        <span class="bouton">Bientôt disponible</span>
       </div>
       <span class="bulle" role="tooltip" id="bulle-evalinno"><strong>Évaluation des idées</strong> Evalinno, en cours de conception, permettra de tester les hypothèses d'une idée (besoin, cible, valeur attendue) face à la base de données des bénéficiaires, avant d'engager un projet. Il sert l'étape de validation des concepts du processus d'innovation.</span>
     </li>
   </ol>
+  <section class="reperes" aria-labelledby="reperes-titre">
+    <h2 id="reperes-titre">Repères pour innover</h2>
+    <ul class="reperes-liste">
+      <li class="repere">
+        <h3>Innovation</h3>
+        <p>Une entité nouvelle ou modifiée, produit, service, processus ou modèle, qui crée ou redistribue de la valeur. Une idée ne devient innovation qu'une fois mise en œuvre et adoptée.</p>
+      </li>
+      <li class="repere">
+        <h3>Système de management de l'innovation</h3>
+        <p>L'organisation qui permet d'innover de façon régulière plutôt que par hasard : une vision, une stratégie, des rôles, des ressources et des processus. La norme ISO 56001 en fixe les exigences.</p>
+      </li>
+      <li class="repere">
+        <h3>Processus d'innovation</h3>
+        <p>Le chemin d'une opportunité jusqu'à sa diffusion : identifier, créer des concepts, les valider, développer les solutions, puis les déployer. Chaque étape réduit l'incertitude avant d'engager davantage.</p>
+      </li>
+      <li class="repere">
+        <h3>Hypothèse</h3>
+        <p>Ce que l'on croit vrai sans l'avoir encore vérifié : un besoin, un public, une valeur attendue. La tester tôt, auprès des bénéficiaires, évite d'investir dans une fausse bonne idée.</p>
+      </li>
+    </ul>
+  </section>
 </main>
 
 <footer class="pied">
