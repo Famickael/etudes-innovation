@@ -16,7 +16,7 @@
   var OUTILS = [
     { id: "sismo", nom: "Sismo", fonction: "Veille innovation", lien: "https://famickael.github.io/sismo/", logo: "assets/sismo.svg" },
     { id: "ei-studio", nom: "Studio", fonction: "Portefeuille de projets d'innovation", lien: "https://famickael.github.io/atelier-smi-innovation/", logo: "assets/ei-studio.svg" },
-    { id: "eureka", nom: "Eurêka", fonction: "Appels à idées", lien: "eureka/", logo: "assets/eureka.svg" },
+    { id: "eureka", nom: "Eurêka", fonction: "Appels à idées", lien: "eureka/", logo: "assets/eureka.svg?v=2" },
     { id: "certinno", nom: "CertInno", fonction: "Badges de l'innovation", lien: "certinno/", logo: "assets/certinno.svg" },
     { id: "horizon", nom: "Horizon", fonction: "Avenir des métiers de l'OPCO EP", lien: "horizon/", logo: "assets/horizon.svg" },
     { id: "promptpedia", nom: "Promptpédia", fonction: "Recueil de prompts", lien: "promptpedia/", logo: "assets/promptpedia.svg" },
