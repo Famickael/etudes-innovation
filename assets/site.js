@@ -133,7 +133,10 @@
     if (emplacementOutil) {
       vider(emplacementOutil);
       if (o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); emplacementOutil.appendChild(img); }
-      emplacementOutil.appendChild(el("span", null, o.nom));
+      var motOutil = el("span", null, o.nom);
+      /* Le symbole de CertInno est plus étroit que les autres : le mot se cale là où le module l'affichera. */
+      if (o.id === "certinno") motOutil.style.marginLeft = "-7px";
+      emplacementOutil.appendChild(motOutil);
     }
     corps.classList.add("ouverture");
     try { sessionStorage.setItem("ei-portail-ouverture", String(Date.now())); } catch (e) {}
@@ -341,7 +344,10 @@
       v.className += a.imageLogo ? " actu-visuel-logo" : " actu-visuel-photo";
     } else if (o && o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); v.appendChild(img); }
     var corpsCarte = el("span", "actu-corps");
-    corpsCarte.appendChild(el("span", "etiquette" + (une ? " etiquette-jaune" : ""), a.etiquette || a.categorie));
+    var etiquettes = el("span", "actu-etiquettes");
+    etiquettes.appendChild(el("span", "etiquette" + (une ? " etiquette-jaune" : ""), a.etiquette || a.categorie));
+    if (a.region) etiquettes.appendChild(el("span", "etiquette etiquette-region", a.region));
+    corpsCarte.appendChild(etiquettes);
     corpsCarte.appendChild(el("span", "actu-titre", a.titre));
     corpsCarte.appendChild(el("span", "actu-resume", a.resume));
     corpsCarte.appendChild(el("span", "actu-date", moisAnnee(a.date)));
@@ -429,11 +435,11 @@
   /* ---------- Page Actualités : filtres et pagination ---------- */
   if (page === "actualites") {
     var PAR_PAGE = 9, RUBRIQUES = ["Toutes", "Modules", "Projets", "Métiers", "Compétences", "Événements"];
-    var rubrique = "Toutes", numero = 1;
+    var rubrique = "Toutes", region = "", numero = 1;
     charger("actualites").then(function (d) {
       var filtres = parId("filtres-actus"), grille = parId("actus-grille"), vide = parId("actus-vide"), pages = parId("actus-pages");
       function afficher() {
-        var liste = d.actualites.filter(function (a) { return rubrique === "Toutes" || a.categorie === rubrique; });
+        var liste = d.actualites.filter(function (a) { return (rubrique === "Toutes" || a.categorie === rubrique) && (!region || a.region === region); });
         var nbPages = Math.max(1, Math.ceil(liste.length / PAR_PAGE));
         numero = Math.min(numero, nbPages);
         vider(grille);
@@ -449,6 +455,19 @@
           pages.appendChild(b);
         }
         [].forEach.call(filtres.children, function (b) { b.setAttribute("aria-pressed", b.textContent === rubrique ? "true" : "false"); });
+        if (filtresRegions) [].forEach.call(filtresRegions.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", (b.getAttribute("data-region") || "") === region ? "true" : "false"); });
+      }
+      /* Régions : seules celles qui ont au moins une actualité sont proposées. */
+      var filtresRegions = parId("filtres-regions"), regions = [];
+      d.actualites.forEach(function (a) { if (a.region && regions.indexOf(a.region) < 0) regions.push(a.region); });
+      regions.sort(function (x, y) { return x.localeCompare(y, "fr"); });
+      if (filtresRegions && regions.length) {
+        filtresRegions.hidden = false;
+        [""].concat(regions).forEach(function (r) {
+          var b = el("button", "filtre filtre-region", r || "Toutes les régions"); b.type = "button"; b.setAttribute("data-region", r);
+          b.addEventListener("click", function () { region = r; numero = 1; afficher(); });
+          filtresRegions.appendChild(b);
+        });
       }
       RUBRIQUES.forEach(function (r) {
         var b = el("button", "filtre", r); b.type = "button";
@@ -698,7 +717,7 @@
       FORMATIONS.forEach(function (f) { base.push(entree("Découverte", f.titre, R + f.lien, f.texte, { picto: "formation" })); });
       index = base;
       return Promise.all([
-        charger("actualites").then(function (d) { d.actualites.forEach(function (a) { base.push(entree("Actualité", a.titre, a.lien ? chemin(a.lien) : R + "actualites/", a.resume + " " + a.categorie, { picto: "actu", outil: a.outil })); }); }).catch(function () {}),
+        charger("actualites").then(function (d) { d.actualites.forEach(function (a) { base.push(entree("Actualité", a.titre, a.lien ? chemin(a.lien) : R + "actualites/", a.resume + " " + a.categorie + " " + (a.region || ""), { picto: "actu", outil: a.outil })); }); }).catch(function () {}),
         charger("agenda").then(function (d) { aVenir(d.evenements).forEach(function (e) { var x = dateLocale(e.date); base.push(entree("Agenda · " + x.getDate() + " " + MOIS[x.getMonth()], e.titre, R + "agenda/", e.detail, { picto: "agenda" })); }); }).catch(function () {})
       ]).then(function () { return base; });
     };
