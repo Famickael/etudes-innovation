@@ -10,19 +10,24 @@
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/charte.css?v=6">
-<link rel="stylesheet" href="style.css?v=14">
-<script src="assets/amorce.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script src="assets/amorce.js?v=4"></script>
 <script src="assets/config.js?v=4" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
 <script src="assets/contenu.js?v=4" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
 <script src="assets/portail.js?v=8" defer></script>
-<script src="assets/site.js?v=8" defer></script>
+<script src="assets/site.js?v=9" defer></script>
 </head>
 <body class="page-accueil" data-page="accueil" data-racine="">
 <a class="evitement" href="#methode">Aller aux modules</a>
 <div class="chargement" aria-hidden="true">
-  <svg class="chargement-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111156"/><g fill="#ffd400"><rect class="ep-fut" x="13" y="20" width="4.5" height="24" rx="1.5"/><rect class="ep-barre ep-barre-1" x="13" y="20" width="14" height="4.5" rx="1.5"/><rect class="ep-barre ep-barre-2" x="13" y="29.75" width="12" height="4.5" rx="1.5"/><rect class="ep-barre ep-barre-3" x="13" y="39.5" width="14" height="4.5" rx="1.5"/><rect class="ep-fut" x="33" y="20" width="4.5" height="24" rx="1.5"/></g><circle class="ep-boucle" cx="42.5" cy="27.5" r="7.25" fill="none" stroke="#ffd400" stroke-width="4.5"/><path class="ep-ampoule" d="M32 9.5a14 14 0 0 0-8.4 25.2c1.7 1.3 2.6 3 2.6 4.9h11.6c0-1.9.9-3.6 2.6-4.9A14 14 0 0 0 32 9.5z" fill="#ffd400" fill-opacity="0" stroke="#ffd400" stroke-width="4.5" stroke-linejoin="round"/></svg>
+  <span class="chargement-scene">
+    <img class="ch-logo" src="assets/opco-ep.png" alt="" width="293" height="190">
+    <span class="ch-tuile"></span>
+    <span class="ch-carre"></span>
+    <svg class="ch-ampoule" viewBox="0 0 24 24"><g fill="none" stroke="#ffd400" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g></svg>
+  </span>
   <p class="chargement-mot">portail innovation</p>
   <span class="chargement-jauge"><span></span></span>
 </div>
@@ -100,6 +105,60 @@
   </section>
 
   <div class="feuille">
+  <div class="section rangee">
+    <section class="actualites" aria-labelledby="actualites-titre">
+      <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Notre actualité</span>
+      <h2 id="actualites-titre">L'innovation en mouvement</h2>
+    </div>
+      <div class="actus-accueil" id="actus-accueil" aria-live="polite"></div>
+      <a class="bouton secondaire bouton-suite" href="actualites/">Toutes les actualités <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+    <section class="agenda" aria-labelledby="agenda-titre">
+      <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Notre agenda</span>
+      <h2 id="agenda-titre">Les prochains rendez-vous</h2>
+    </div>
+      <ul class="rdv carte" id="rdv-accueil"></ul>
+      <a class="bouton secondaire bouton-suite" href="agenda/">Tout l'agenda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+  </div>
+
+  <section class="section formations" aria-labelledby="formations-titre">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Nos découvertes</span>
+      <h2 id="formations-titre">Découvrir l'innovation, pas à pas</h2>
+      <p class="chapeau">Trois parcours courts à suivre à votre rythme. Les repères pour innover y sont intégrés.</p>
+    </div>
+    <ul class="parcours-liste">
+      <li class="parcours" data-parcours="decouvrir">
+        <span class="etiquette">Découvrir</span>
+        <h3>Comprendre l'innovation en 20 minutes</h3>
+        <p>Les repères essentiels : innovation, processus, hypothèse, système de management.</p>
+        <p class="parcours-duree">4 séquences · 20 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <a class="bouton principal parcours-action" href="decouverte/#decouvrir">Je commence</a>
+      </li>
+      <li class="parcours parcours-a-venir" data-parcours="pratiquer">
+        <span class="etiquette">Pratiquer</span>
+        <h3>Mener un appel à idées de A à Z</h3>
+        <p>Cadrer l'enjeu, recueillir les contributions, sélectionner et faire avancer les idées.</p>
+        <p class="parcours-duree">6 séquences · 45 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <span class="bouton parcours-bientot">Bientôt disponible</span>
+      </li>
+      <li class="parcours parcours-a-venir" data-parcours="approfondir">
+        <span class="etiquette">Approfondir</span>
+        <h3>Déployer un système de management de l'innovation</h3>
+        <p>Les exigences de la norme ISO 56001 et leur traduction concrète dans une organisation.</p>
+        <p class="parcours-duree">8 séquences · 1 h 30</p>
+        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <span class="bouton parcours-bientot">Bientôt disponible</span>
+      </li>
+    </ul>
+    <a class="bouton secondaire bouton-suite" href="decouverte/">Toutes les découvertes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
   <section class="section methode" id="methode" aria-labelledby="methode-titre">
     <div class="titre-section">
       <span class="etiquette etiquette-jaune">Notre méthode</span>
@@ -231,66 +290,6 @@
         <span class="bulle" role="tooltip" id="bulle-evalinno"><strong>Évaluation des idées</strong> Evalinno, en cours de conception, permettra de tester les hypothèses d'une idée (besoin, cible, valeur attendue) face à la base de données des bénéficiaires, avant d'engager un projet. Il sert l'étape de validation des concepts du processus d'innovation.</span>
       </li>
     </ol>
-  </section>
-
-  <div class="section rangee">
-    <section class="actualites" aria-labelledby="actualites-titre">
-      <div class="titre-section">
-      <span class="etiquette etiquette-jaune">Notre actualité</span>
-      <h2 id="actualites-titre">L'innovation en mouvement</h2>
-    </div>
-      <div class="actus-accueil" id="actus-accueil" aria-live="polite"></div>
-      <a class="bouton secondaire bouton-suite" href="actualites/">Toutes les actualités <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </section>
-    <section class="agenda" aria-labelledby="agenda-titre">
-      <div class="titre-section">
-      <span class="etiquette etiquette-jaune">Notre agenda</span>
-      <h2 id="agenda-titre">Les prochains rendez-vous</h2>
-    </div>
-      <ul class="rdv carte" id="rdv-accueil"></ul>
-      <p class="note-exemple" id="note-agenda" hidden>Dates données à titre d'exemple.</p>
-      <a class="carte-eureka" href="eureka/" data-outil="eureka">
-        <img src="assets/eureka.svg?v=2" alt="" width="44" height="44">
-        <span class="carte-eureka-texte"><strong>8 appels à idées ouverts</strong><span>Je propose une idée dans Eurêka</span></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="bouton secondaire bouton-suite" href="agenda/">Tout l'agenda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </section>
-  </div>
-
-  <section class="section formations" aria-labelledby="formations-titre">
-    <div class="titre-section">
-      <span class="etiquette etiquette-jaune">Nos découvertes</span>
-      <h2 id="formations-titre">Découvrir l'innovation, pas à pas</h2>
-      <p class="chapeau">Trois parcours courts à suivre à votre rythme. Les repères pour innover y sont intégrés.</p>
-    </div>
-    <ul class="parcours-liste">
-      <li class="parcours" data-parcours="decouvrir">
-        <span class="etiquette">Découvrir</span>
-        <h3>Comprendre l'innovation en 20 minutes</h3>
-        <p>Les repères essentiels : innovation, processus, hypothèse, système de management.</p>
-        <p class="parcours-duree">4 séquences · 20 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="decouverte/#decouvrir">Je commence</a>
-      </li>
-      <li class="parcours parcours-a-venir" data-parcours="pratiquer">
-        <span class="etiquette">Pratiquer</span>
-        <h3>Mener un appel à idées de A à Z</h3>
-        <p>Cadrer l'enjeu, recueillir les contributions, sélectionner et faire avancer les idées.</p>
-        <p class="parcours-duree">6 séquences · 45 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <span class="bouton parcours-bientot">Bientôt disponible</span>
-      </li>
-      <li class="parcours parcours-a-venir" data-parcours="approfondir">
-        <span class="etiquette">Approfondir</span>
-        <h3>Déployer un système de management de l'innovation</h3>
-        <p>Les exigences de la norme ISO 56001 et leur traduction concrète dans une organisation.</p>
-        <p class="parcours-duree">8 séquences · 1 h 30</p>
-        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <span class="bouton parcours-bientot">Bientôt disponible</span>
-      </li>
-    </ul>
-    <a class="bouton secondaire bouton-suite" href="decouverte/">Toutes les découvertes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </section>
 
   <section class="section reperes" aria-labelledby="reperes-titre">

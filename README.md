@@ -61,7 +61,9 @@ Règles :
 
 ## Logo et animations du portail (18/12/2026)
 
-- Logo du portail : une ampoule au trait (`favicon.svg`, `assets/symbole.svg`, `assets/symbole-trait.svg` en marine). Au lancement, « EP » se transforme en ampoule (`.chargement` dans chaque page, animation dans `style.css`). Le « EP » est dessiné à la main : à remplacer par le logo officiel dès qu'un fichier SVG est fourni.
+- Logo du portail : une ampoule au trait (`favicon.svg`, `assets/symbole.svg`, `assets/symbole-trait.svg` en marine). Au lancement, le logo d'OPCO EP (`assets/opco-ep.png`, fourni par le propriétaire) s'efface, son carré jaune vient au centre et devient l'ampoule (`.chargement` dans chaque page, animation dans `style.css`). L'animation joue une fois par onglet, pas à l'actualisation (`assets/amorce.js`).
+- Menu : la pilule marine glisse d'une rubrique à l'autre au clic (`.menu-pilule`, `assets/site.js`). Les compteurs du bandeau reprennent leurs dernières valeurs connues (sessionStorage `ei-portail-compteurs`) pour que le bandeau ne bouge pas d'une page à l'autre.
+- Actualités : champ facultatif `image` (chemin dans le dépôt) dans `data/actualites.json`, avec `imageLogo: true` pour un logo sur fond blanc ; cinq actualités à l'accueil.
 - D'une page du portail à l'autre : fondu sortant, filet jaune, fondu entrant et éléments grisés (classes `transit`, `arrive`, `squelette` posées par `assets/amorce.js` et `assets/site.js`).
 - Du portail vers un module : le bloc marine glisse à droite et prend le logo et le nom du module (classe `ouverture`). Le module reprend le mouvement avec `assets/arrivee.js` (à charger dans l'en-tête de chaque module) et les règles `.arrivee` de `assets/charte.css`.
 - Menu « Modules » : au survol, panneau pleine largeur des étapes et de leurs modules, construit par `assets/site.js`.

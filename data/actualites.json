@@ -1,6 +1,17 @@
 {
   "actualites": [
     {
+      "id": "assises-regionales-ia",
+      "date": "2025-06",
+      "categorie": "Événements",
+      "etiquette": "Intelligence artificielle",
+      "titre": "Assises régionales de l'IA : près de 200 acteurs réunis dans les Hauts-de-France",
+      "resume": "Co-organisées par OPCO EP et le C2RP le 5 juin 2025, elles ont porté sur l'usage concret de l'IA dans les TPE-PME et sur ses effets sur les emplois et les compétences.",
+      "image": "assets/opco-ep.png",
+      "imageLogo": true,
+      "lien": "https://www.opcoep.fr/ressources/centre-ressources/presse/CP-assises-de-l-ia-opcoep.pdf"
+    },
+    {
       "id": "promptpedia-en-ligne",
       "date": "2026-12",
       "categorie": "Modules",
