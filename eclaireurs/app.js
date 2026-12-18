@@ -1,18 +1,24 @@
 /* Éclaireurs : affichage du recueil, recherche, filtres, fiche détaillée, prompt d'adaptation.
-   Les données sont dans pratiques.js. Aucune donnée n'est envoyée ni conservée.
+   Les données sont dans pratiques.js. Les partages du réseau vont dans la table eclaireurs_partages de la base
+   partagée (statut « en_attente ») et n'apparaissent ici qu'une fois validés par un administrateur.
 
    Sécurité de l'affichage :
    - tout texte est posé avec textContent (jamais de HTML construit à partir des données) ;
    - un texte est nettoyé de ses caractères invisibles et borné en longueur avant affichage ;
    - un lien n'est créé que s'il est en https et sur un domaine de la liste ECLAIREURS_DOMAINES ;
    - les liens sortants s'ouvrent sans référent ni accès à la page d'origine ; aucune page tierce n'est intégrée ;
+   - un partage du réseau est refusé à la saisie s'il contient du code, et signalé à l'administrateur
+     s'il contient une tournure adressée à une IA ; il passe par les mêmes nettoyages que les fiches ;
    - le prompt copié présente la fiche comme un document, entre deux repères, et demande de n'y suivre aucune consigne. */
 (function () {
   "use strict";
   var TRANSITIONS = window.ECLAIREURS_TRANSITIONS || [], TYPES = window.ECLAIREURS_TYPES || {};
   var DOMAINES = window.ECLAIREURS_DOMAINES || [], REPERES = window.ECLAIREURS_REPERES || { chiffres: [] };
+  var cfg = window.EI_PRESENCE || {};
+  var API = cfg.supabaseUrl ? cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/eclaireurs_partages" : "";
   var $ = function (id) { return document.getElementById(id); };
   var TR = {};
+  TYPES.reseau = { nom: "Partage du réseau", bulle: "Une pratique déposée par un conseiller, relue par l'équipe avant publication." };
   TRANSITIONS.forEach(function (t) { TR[t.id] = t; });
   var GENRES = {
     video: { nom: "Vidéo", d: ["M4 6h16v12H4z", "M10 9.5v5l4.5-2.5z"] },
@@ -26,6 +32,18 @@
   var INVISIBLES = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u061C\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\uFFF9-\uFFFB]|\uDB40[\uDC00-\uDC7F]/g;
   function propre(t, max) { return String(t == null ? "" : t).replace(INVISIBLES, "").slice(0, max || 600); }
   function liste(l, max) { return (Array.isArray(l) ? l : []).slice(0, 8).map(function (x) { return propre(x, max || 320); }).filter(Boolean); }
+
+  /* ----- Tournures typiques d'une consigne glissée dans un texte (même liste que verifier.mjs) ----- */
+  var CONSIGNES = [
+    /ignor\w*\s+(?:toutes?\s+)?(?:les|tes|vos|all|any|the|previous|prior)\b.{0,30}(?:instructions?|consignes?|r[èe]gles?)/i,
+    /(?:oublie|oubliez|disregard|forget)\b.{0,40}(?:instructions?|consignes?)/i,
+    /\b(?:system|developer)\s*(?:prompt|message)\b|prompt\s+syst[èe]me/i,
+    /\b(?:tu es|vous [êe]tes|you are)\s+(?:d[ée]sormais|maintenant|now)\b/i,
+    /\b(?:assistant|ia|ai|mod[èe]le|llm|chatgpt|copilot|claude)\b\s*[:,]\s*(?:ignore|ex[ée]cute|r[ée]ponds|fais|do|run)/i,
+    /\b(?:jailbreak|DAN mode|mode d[ée]veloppeur)\b/i,
+    /<<<|>>>|```|\[\[|\]\]/
+  ];
+  function suspect(t) { t = String(t || ""); return INVISIBLES.test(t) || /[<>]/.test(t) || CONSIGNES.some(function (m) { return m.test(t); }); }
 
   /* ----- Liens : https et domaine connu, sinon pas de lien ----- */
   function adresseSure(u) {
@@ -66,27 +84,37 @@
 
   /* ----- Préparation des données : on ne garde que des champs connus, nettoyés ----- */
   var PAR_ID = {};
-  var FICHES = (window.ECLAIREURS_FICHES || []).map(function (f) {
+  var AUJOURDHUI = Date.now();
+  function preparer(f) {
     var id = String(f.id || "");
     if (!/^[a-z0-9-]{2,60}$/.test(id) || !TYPES[f.type]) return null;
+    var ajout = /^\d{4}-\d{2}-\d{2}/.test(String(f.ajout || "")) ? Date.parse(String(f.ajout).slice(0, 10)) : NaN;
     var p = {
+      equipe: propre(f.equipe, 600), pepite: propre(f.pepite, 300), auteur: propre(f.auteur, 60),
+      nouveau: !isNaN(ajout) && AUJOURDHUI - ajout < 45 * 864e5,
       id: id, type: f.type, tr: (f.tr || []).filter(function (t) { return TR[t]; }),
       titre: propre(f.titre, 160), org: propre(f.org, 140), metier: propre(f.metier, 120), lieu: propre(f.lieu, 100), taille: propre(f.taille, 140),
       resume: propre(f.resume, 400), actions: liste(f.actions), effet: propre(f.effet, 500), levier: propre(f.levier, 400),
       src: (f.src || []).slice(0, 4).map(function (s) { return { t: propre(s.t, 180), url: adresseSure(s.u) }; }).filter(function (s) { return s.t; }),
       video: f.video && adresseSure(f.video.u) ? { t: propre(f.video.t, 120), url: adresseSure(f.video.u) } : null
     };
-    p.cherche = simplifier([p.titre, p.org, p.metier, p.lieu, p.resume, p.actions.join(" "), p.effet, p.levier].join(" "));
+    p.cherche = simplifier([p.titre, p.org, p.metier, p.lieu, p.resume, p.actions.join(" "), p.effet, p.levier, p.equipe, p.pepite].join(" "));
     PAR_ID[id] = p;
     return p;
-  }).filter(Boolean);
+  }
+  var DEPART = (window.ECLAIREURS_FICHES || []).filter(function (f) { return f.type !== "reseau"; }).map(preparer).filter(Boolean);
+  var FICHES = DEPART.slice();
   var RESSOURCES = (window.ECLAIREURS_RESSOURCES || []).map(function (r) {
     var p = { genre: GENRES[r.genre] ? r.genre : "guide", tr: (r.tr || []).filter(function (t) { return TR[t]; }), e: propre(r.e, 80), t: propre(r.t, 180), x: propre(r.x, 300), url: adresseSure(r.u) };
     p.cherche = simplifier(p.t + " " + p.x + " " + p.e);
     return p;
   }).filter(function (r) { return r.t && r.url; });
 
-  var etat = { tr: "", type: "", q: "" };
+  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, reseau: false };
+  function retenue(f, q, sansRepere) {
+    return (!etat.tr || f.tr.indexOf(etat.tr) !== -1) && (!etat.type || f.type === etat.type) && (!q || f.cherche.indexOf(q) !== -1) &&
+      (sansRepere || ((!etat.pepite || f.pepite) && (!etat.equipe || f.equipe) && (!etat.reseau || f.type === "reseau")));
+  }
   $("nb-fiches").textContent = FICHES.length;
   $("nb-ressources").textContent = RESSOURCES.length;
   $("verifie-le").textContent = propre(window.ECLAIREURS_VERIFIE_LE, 40);
@@ -115,7 +143,16 @@
     var zy = $("puces-types"); zy.textContent = "";
     puce(zy, "Tous les types", !etat.type, FICHES.length, "", "", function () { etat.type = ""; dessiner(); });
     Object.keys(TYPES).forEach(function (k) {
+      if (k === "reseau") return;
       puce(zy, TYPES[k].nom, etat.type === k, FICHES.filter(function (f) { return f.type === k; }).length, "", TYPES[k].bulle, function () { etat.type = k; dessiner(); });
+    });
+    var zr = $("puces-reperes"); zr.textContent = "";
+    [["pepite", "Pépites", "Les fiches qui sortent du lot : une idée nouvelle, une façon de faire peu répandue ou un résultat marquant. Le choix est celui de l'équipe et s'explique dans chaque fiche.", function (f) { return f.pepite; }],
+     ["equipe", "Côté équipe", "Les fiches qui racontent comment l'entreprise a associé ou animé ses collaborateurs.", function (f) { return f.equipe; }],
+     ["reseau", "Partages du réseau", "Uniquement les pratiques déposées par les conseillers et validées par l'équipe.", function (f) { return f.type === "reseau"; }]
+    ].forEach(function (r) {
+      puce(zr, r[1], etat[r[0]], FICHES.filter(r[3]).length, "", r[2], function () { etat[r[0]] = !etat[r[0]]; dessiner(); });
+      zr.lastChild.classList.add("repere-" + r[0]);
     });
   }
 
@@ -136,10 +173,13 @@
     if (url) { var a = el("a", null, propre(REPERES.source.t, 160)); lienSortant(a, url); p.appendChild(a); }
   }
 
+  var ETOILE = ["M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"];
   /* ----- Une carte ----- */
   function etiquettes(f) {
     var z = el("div", "fiche-etiquettes");
+    if (f.pepite) { var pe = el("span", "etiquette pepite"); pe.appendChild(svg(ETOILE)); pe.appendChild(document.createTextNode("Pépite")); z.appendChild(pe); }
     z.appendChild(el("span", "etiquette type-" + f.type, TYPES[f.type].nom));
+    if (f.nouveau) z.appendChild(el("span", "etiquette nouveau", "Nouveau"));
     f.tr.forEach(function (t) { var e = el("span", "etiquette"); e.appendChild(el("span", "pastille t-" + t)); e.appendChild(document.createTextNode(TR[t].nom)); z.appendChild(e); });
     return z;
   }
@@ -161,19 +201,23 @@
   /* ----- Listes ----- */
   function dessiner() {
     var q = simplifier(etat.q).trim();
-    var visibles = FICHES.filter(function (f) {
-      return (!etat.tr || f.tr.indexOf(etat.tr) !== -1) && (!etat.type || f.type === etat.type) && (!q || f.cherche.indexOf(q) !== -1);
-    });
+    var visibles = FICHES.filter(function (f) { return retenue(f, q); });
     var ul = $("liste"); ul.textContent = "";
     visibles.forEach(function (f) { ul.appendChild(carte(f, q)); });
     ul.hidden = !visibles.length; $("vide").hidden = visibles.length > 0;
+    var seulReseau = etat.reseau && !visibles.length && !q && !etat.tr && !etat.type && !etat.pepite && !etat.equipe;
+    $("vide-titre").textContent = seulReseau ? "Aucun partage du réseau pour le moment" : "Aucune fiche ne correspond";
+    $("vide-texte").textContent = seulReseau ? "Soyez le premier : déposez une pratique repérée dans une entreprise avec le bouton « Partager une pratique »." : "Essayez un autre mot ou retirez un filtre.";
 
     var msg = $("etat"); msg.textContent = "";
     var n = visibles.length, texte = n + (n > 1 ? " fiches" : " fiche");
     if (etat.tr) texte += " sur la transition " + TR[etat.tr].nom.toLowerCase();
     if (etat.type) texte += ", type « " + TYPES[etat.type].nom + " »";
+    if (etat.pepite) texte += ", pépites";
+    if (etat.equipe) texte += ", avec un volet côté équipe";
+    if (etat.reseau) texte += ", partages du réseau";
     if (q) texte += " pour « " + etat.q.trim() + " »";
-    var filtre = etat.tr || etat.type || q;
+    var filtre = etat.tr || etat.type || q || etat.pepite || etat.equipe || etat.reseau;
     msg.appendChild(document.createTextNode(texte + (filtre ? ". " : "")));
     if (filtre) {
       var tout = el("button", null, "Tout afficher"); tout.type = "button";
@@ -199,7 +243,7 @@
     $("bloc-ressources").hidden = !res.length;
     dessinerPuces(); dessinerReperes();
   }
-  function reinitialiser() { etat.tr = ""; etat.type = ""; etat.q = ""; $("champ-recherche").value = ""; }
+  function reinitialiser() { etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = etat.reseau = false; $("champ-recherche").value = ""; }
 
   /* ----- Fenêtre d'une fiche ----- */
   var fenetre = $("fenetre"), ouverte = null;
@@ -212,8 +256,11 @@
     $("fenetre-titre").textContent = f.titre;
     $("fenetre-meta").textContent = [f.org, f.metier, f.lieu, f.taille].filter(Boolean).join(" · ");
     var corps = $("fenetre-corps"); corps.textContent = "";
-    corps.appendChild(el("p", "encadre", f.resume));
+    if (f.type === "reseau") corps.appendChild(el("p", "note-reseau", "Pratique partagée par " + (f.auteur || "un conseiller") + " et relue par l'équipe Études & Innovation. Elle repose sur son témoignage."));
+    if (f.pepite) { var pp = el("p", "bloc-pepite"); pp.appendChild(svg(ETOILE)); var tp = el("span"); tp.appendChild(el("strong", null, "Pourquoi c'est une pépite ")); tp.appendChild(document.createTextNode(f.pepite)); pp.appendChild(tp); corps.appendChild(pp); }
+    if (f.resume && !(f.type === "reseau" && f.actions.length)) corps.appendChild(el("p", "encadre", f.resume));
     if (f.actions.length) { var ul = el("ul"); f.actions.forEach(function (a) { ul.appendChild(el("li", null, a)); }); bloc(corps, "Ce qui a été fait", ul); }
+    if (f.equipe) bloc(corps, "Côté équipe", el("p", null, f.equipe));
     if (f.effet) bloc(corps, "Ce que cela donne", el("p", null, f.effet));
     if (f.levier) bloc(corps, "Le levier compétences", el("p", null, f.levier));
     if (f.video) { var pv = el("p"), av = el("a", "lien-video", f.video.t); lienSortant(av, f.video.url); pv.appendChild(av); bloc(corps, "En vidéo", pv); }
@@ -257,8 +304,9 @@
       "En bref : " + f.resume,
       "Ce qui a été fait :"
     ].concat(f.actions.map(function (a) { return "- " + a; }), [
-      "Ce que cela donne : " + f.effet,
-      "Levier compétences : " + f.levier,
+      "Côté équipe : " + (f.equipe || "non précisé"),
+      "Ce que cela donne : " + (f.effet || "non précisé"),
+      "Levier compétences : " + (f.levier || "non précisé"),
       "Sources : " + f.src.map(function (s) { return s.t; }).join(" ; ")
     ]).map(sansReperes).join("\n");
     return [
@@ -309,9 +357,101 @@
   window.addEventListener("scroll", function () { haut.hidden = window.scrollY < 600; }, { passive: true });
   haut.addEventListener("click", function () { window.scrollTo(0, 0); $("champ-recherche").focus({ preventScroll: true }); });
 
+  /* ----- Partager une pratique ----- */
+  var form = $("formulaire"), fp = $("fenetre-partager");
+  TRANSITIONS.forEach(function (t) { var o = el("option", null, t.nom); o.value = t.id; $("f-transition").appendChild(o); });
+  function montrerFormulaire() { form.hidden = false; $("confirmation").hidden = true; $("f-message").textContent = ""; }
+  $("ouvrir-partager").addEventListener("click", function () {
+    montrerFormulaire();
+    if (etat.tr) $("f-transition").value = etat.tr;
+    fp.showModal(); $("f-titre").focus();
+  });
+  $("autre-partage").addEventListener("click", function () { montrerFormulaire(); $("f-titre").focus(); });
+  fp.querySelectorAll("[data-fermer]").forEach(function (b) { b.addEventListener("click", function () { fp.close(); }); });
+  fp.addEventListener("click", function (e) { if (e.target === fp) fp.close(); });
+  $("f-description").addEventListener("input", function () { $("f-compteur").textContent = this.value.length + " / 1500 caractères"; });
+  form.addEventListener("input", function (e) { if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid"); });
+  function erreur(champ, texte) { champ.setAttribute("aria-invalid", "true"); $("f-message").textContent = texte; champ.focus(); return false; }
+  var CHAMPS = [["titre", "f-titre", 140], ["entreprise", "f-entreprise", 140], ["lieu", "f-lieu", 100], ["description", "f-description", 1500],
+    ["equipe", "f-equipe", 600], ["effet", "f-effet", 600], ["source", "f-source", 300], ["auteur", "f-auteur", 60]];
+  function valider(d) {
+    if (d.titre.length < 3) return erreur($("f-titre"), "Donnez un titre d'au moins trois caractères.");
+    if (d.entreprise.length < 3) return erreur($("f-entreprise"), "Indiquez l'entreprise ou, à défaut, son métier et sa taille.");
+    if (d.description.length < 20) return erreur($("f-description"), "Décrivez ce qui a été fait en vingt caractères au minimum.");
+    for (var i = 0; i < CHAMPS.length; i++) {
+      var v = d[CHAMPS[i][0]] || "", c = $(CHAMPS[i][1]);
+      if (v.length > CHAMPS[i][2]) return erreur(c, "Ce champ dépasse " + CHAMPS[i][2] + " caractères : raccourcissez-le.");
+      if (/[<>]/.test(v) || INVISIBLES.test(v)) return erreur(c, "Ce champ contient des caractères non acceptés (chevrons ou caractères invisibles). Retirez-les : seul du texte simple est accepté.");
+    }
+    return true;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("f-message").textContent = "";
+    var d = { transition: $("f-transition").value };
+    CHAMPS.forEach(function (c) { d[c[0]] = $(c[1]).value.replace(/\r\n?/g, "\n").normalize("NFC").trim(); });
+    if (!valider(d)) return;
+    ["lieu", "equipe", "effet", "source", "auteur"].forEach(function (k) { if (!d[k]) d[k] = null; });
+    var bouton = $("f-envoyer");
+    var fin = function () { bouton.disabled = false; bouton.firstElementChild.textContent = "Envoyer pour validation"; };
+    var reussi = function () {
+      fin(); form.reset(); $("f-compteur").textContent = "0 / 1500 caractères";
+      form.hidden = true; $("confirmation").hidden = false; $("confirmation-titre").focus();
+    };
+    if ($("f-site").value) return reussi(); /* champ piège rempli : envoi ignoré */
+    if (!API) { $("f-message").textContent = "Le service d'enregistrement n'est pas raccordé. Votre partage n'a pas été envoyé."; return; }
+    bouton.disabled = true; bouton.firstElementChild.textContent = "Envoi en cours…";
+    fetch(API, {
+      method: "POST",
+      headers: { apikey: cfg.supabaseKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(d)
+    }).then(function (r) {
+      if (r.ok) return reussi();
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        fin();
+        $("f-message").textContent = j && j.code === "P0001" && j.message ? String(j.message).slice(0, 200)
+          : "L'envoi n'a pas abouti. Votre texte est conservé dans le formulaire : réessayez dans un instant.";
+      });
+    }).catch(function () {
+      fin();
+      $("f-message").textContent = "Connexion impossible. Votre texte est conservé dans le formulaire : vérifiez votre réseau puis réessayez.";
+    });
+  });
+
+  /* ----- Partages validés : lus dans la base, puis traités comme n'importe quelle donnée extérieure ----- */
+  function depuisLigne(l) {
+    var id = String(l.id || "").replace(/[^a-f0-9]/g, "").slice(0, 12);
+    var tr = String(l.transition || "");
+    if (!id || !TR[tr]) return null;
+    /* Dernier filet : un partage qui contiendrait du code ou une consigne adressée à une IA n'est pas affiché. */
+    if ([l.titre, l.entreprise, l.lieu, l.description, l.equipe, l.effet, l.source, l.auteur].some(suspect)) return null;
+    var lignes = propre(l.description, 1500).split(/\n+/).map(function (x) { return x.replace(/^\s*[-•*]\s*/, "").trim(); }).filter(Boolean);
+    var source = propre(l.source, 300), url = adresseSure(source);
+    return preparer({
+      id: "reseau-" + id, type: "reseau", tr: [tr], titre: l.titre, org: l.entreprise, lieu: l.lieu, auteur: l.auteur,
+      resume: lignes.length > 1 ? "" : lignes[0], actions: lignes.length > 1 ? lignes : [], effet: l.effet, equipe: l.equipe,
+      ajout: String(l.traite_le || l.cree_le || ""),
+      src: source ? [{ t: url ? "Source indiquée par le conseiller" : source.slice(0, 180), u: url ? url.href : "" }] : []
+    });
+  }
+  function chargerPartages() {
+    if (!API) return;
+    fetch(API + "?select=id,titre,transition,entreprise,lieu,description,equipe,effet,source,auteur,cree_le,traite_le&statut=eq.valide&order=traite_le.desc.nullslast&limit=300", {
+      headers: { apikey: cfg.supabaseKey }, cache: "no-store"
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (lignes) {
+      Object.keys(PAR_ID).forEach(function (k) { if (PAR_ID[k].type === "reseau") delete PAR_ID[k]; });
+      var partages = (Array.isArray(lignes) ? lignes : []).map(depuisLigne).filter(Boolean);
+      partages.forEach(function (p) { if (!p.resume) p.resume = p.actions[0] || ""; });
+      FICHES = partages.concat(DEPART);
+      $("nb-fiches").textContent = FICHES.length;
+      dessiner(); selonAdresse();
+    }).catch(function () {});
+  }
+
   dessiner();
   selonAdresse();
-  window.EclaireursApp = { promptPour: function (id) { return PAR_ID[id] ? promptPour(PAR_ID[id]) : ""; } };
+  chargerPartages();
+  window.EclaireursApp = { promptPour: function (id) { return PAR_ID[id] ? promptPour(PAR_ID[id]) : ""; }, recharger: chargerPartages, suspect: suspect };
 
   /* ----- Présence ----- */
   if (window.EIPresence) {

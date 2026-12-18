@@ -46,7 +46,7 @@ function transitions(ou, tr) {
   if (!Array.isArray(tr) || !tr.length || tr.some((t) => !TR.has(t))) erreurs.push(`${ou} : transition inconnue ou absente`);
 }
 
-const CHAMPS = new Set(["id", "type", "tr", "titre", "org", "metier", "lieu", "taille", "resume", "actions", "effet", "levier", "src", "video"]);
+const CHAMPS = new Set(["id", "type", "tr", "titre", "org", "metier", "lieu", "taille", "resume", "actions", "effet", "levier", "src", "video", "equipe", "pepite", "ajout"]);
 const ids = new Set();
 FICHES.forEach((f, i) => {
   const ou = `fiche ${f.id || i}`;
@@ -63,8 +63,11 @@ FICHES.forEach((f, i) => {
   else f.actions.forEach((a, j) => texte(`${ou}.actions[${j}]`, a, 320));
   if (!Array.isArray(f.src) || !f.src.length || f.src.length > 4) erreurs.push(`${ou} : 1 à 4 sources attendues`);
   else f.src.forEach((s, j) => { texte(`${ou}.src[${j}].t`, s.t, 180); adresse(`${ou}.src[${j}].u`, s.u); });
+  texte(`${ou}.equipe`, f.equipe, 600, false); texte(`${ou}.pepite`, f.pepite, 300, false);
+  if (f.ajout != null && !/^\d{4}-\d{2}-\d{2}$/.test(f.ajout)) erreurs.push(`${ou} : date d'ajout invalide`);
+  if (f.type === "reseau") erreurs.push(`${ou} : le type « reseau » est réservé aux partages validés en base`);
   if (f.video) { texte(`${ou}.video.t`, f.video.t, 120); adresse(`${ou}.video.u`, f.video.u); }
-  if (/\d\s?(?:€|euros?\b|k€|M€)/i.test([f.resume, f.effet, f.levier, ...(f.actions || [])].join(" "))) erreurs.push(`${ou} : montant en euros (interdit)`);
+  if (/\d\s?(?:€|euros?\b|k€|M€)/i.test([f.resume, f.effet, f.levier, f.equipe, f.pepite, ...(f.actions || [])].join(" "))) erreurs.push(`${ou} : montant en euros (interdit)`);
 });
 RESSOURCES.forEach((r, i) => {
   const ou = `ressource ${i + 1}`;

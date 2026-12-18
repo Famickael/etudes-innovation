@@ -107,3 +107,34 @@ dialog.fenetre::backdrop { background: rgba(17, 17, 86, .28); }
   .reperes { padding: 1rem; }
   .fenetre-pied .bouton { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ---------- Pépites, nouveautés, partages du réseau ---------- */
+.accroche-actions { display: flex; flex-wrap: wrap; gap: .6rem; flex: 0 0 auto; }
+.bouton-contour { border: 2px solid var(--marine); background: transparent; color: var(--marine); padding: calc(.6rem - 2px) 1.1rem; }
+.bouton-contour:hover { background: var(--marine); color: #fff; }
+.puces-reperes .bulle { left: auto; right: 0; }
+.etiquette svg, .bloc-pepite svg { flex: 0 0 auto; width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.etiquette.pepite { background: var(--marine); color: var(--jaune); }
+.etiquette.nouveau { background: var(--rose); color: #fff; }
+.etiquette.type-reseau { background: var(--cyan); color: var(--marine); }
+.bloc-pepite { display: flex; gap: .6rem; margin: 0 0 1rem; padding: .7rem .9rem; border-radius: 8px 8px 20px 8px; background: var(--marine); color: #fff; }
+.bloc-pepite svg { width: 18px; height: 18px; margin-top: .15rem; color: var(--jaune); }
+.bloc-pepite strong { color: var(--jaune); font-family: var(--font-titre); }
+.note-reseau { margin: 0 0 1rem; font-size: .82rem; color: var(--texte-doux); }
+.vide span { display: block; }
+
+/* ---------- Formulaire de partage (les champs de base viennent de la charte des fiches) ---------- */
+.champ-ligne { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.champ select { width: 100%; padding: .6rem .75rem; border: 2px solid var(--trait); border-radius: var(--rayon-champ); background: #fff; color: inherit; }
+.champ select:focus { border-color: var(--marine); outline: none; }
+.champ textarea { min-height: 0; }
+.champ [aria-invalid="true"] { border-color: var(--rose); }
+.facultatif { margin-left: .3rem; font-size: .72rem; font-weight: 400; color: var(--texte-doux); }
+.compteur { margin: 0; font-size: .72rem; color: var(--texte-doux); text-align: right; }
+.champ-piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.message-formulaire { min-height: 1.2rem; margin: 0; font-size: .85rem; font-weight: 600; color: var(--rose); }
+#formulaire { display: flex; flex-direction: column; min-height: 0; }
+#formulaire[hidden] { display: none; }
+#confirmation h3 { font-size: 1.1rem; }
+@media (max-width: 860px) { .puces-reperes .bulle { left: 0; right: auto; } }
+@media (max-width: 640px) { .champ-ligne { grid-template-columns: 1fr; } .accroche-actions .bouton { flex: 1 1 auto; justify-content: center; } }
