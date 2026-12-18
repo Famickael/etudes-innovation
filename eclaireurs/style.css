@@ -96,7 +96,7 @@ dialog.fenetre::backdrop { background: rgba(17, 17, 86, .28); }
 
 .pied { flex: 0 0 auto; padding: 1.25rem 24px; text-align: center; font-size: .78rem; color: var(--texte-doux); }
 .pied p { margin: 0 auto; max-width: 90ch; }
-.haut { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--marine); color: #fff; box-shadow: var(--ombre); cursor: pointer; }
+.haut { position: fixed; right: 20px; bottom: 80px; z-index: 30; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--marine); color: #fff; box-shadow: var(--ombre); cursor: pointer; }
 .haut svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .haut:hover { background: var(--bleu); }
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 80; margin: 0; padding: .65rem 1.1rem; border-radius: var(--rayon-pilule); background: var(--marine); color: #fff; font-size: .88rem; font-weight: 600; box-shadow: var(--ombre); opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity var(--duree), transform var(--duree), visibility 0s linear var(--duree); }
@@ -122,12 +122,16 @@ dialog.fenetre::backdrop { background: rgba(17, 17, 86, .28); }
 .bouton-contour { border: 2px solid var(--marine); background: transparent; color: var(--marine); padding: calc(.6rem - 2px) 1.1rem; }
 .bouton-contour:hover { background: var(--marine); color: #fff; }
 .puces-reperes .bulle { left: auto; right: 0; }
-.etiquette svg, .bloc-pepite svg { flex: 0 0 auto; width: 13px; height: 13px; fill: currentColor; stroke: none; }
-.etiquette.pepite { background: var(--marine); color: var(--jaune); }
+/* Pépite : quart d'anneau jaune dans le coin de la carte, comme dans Sismo (motif d'opcoep.fr). */
+.carte.pepite > button::before { content: ""; position: absolute; z-index: 0; top: -46px; right: -46px; width: 92px; height: 92px; border: 15px solid var(--jaune); border-radius: 50%; pointer-events: none; }
+.carte.pepite > button { position: relative; }
+.carte.pepite .carte-corps { position: relative; z-index: 1; }
+.carte.pepite .fiche-etiquettes { padding-right: 44px; }
+.signe-pepite { flex: 0 0 auto; width: 15px; height: 15px; background: radial-gradient(circle at 100% 0, transparent 0 6px, var(--jaune) 6.5px 13.5px, transparent 14px); }
 .etiquette.nouveau { background: var(--rose); color: #fff; }
 .etiquette.type-reseau { background: var(--cyan); color: var(--marine); }
 .bloc-pepite { display: flex; gap: .6rem; margin: 0 0 1rem; padding: .7rem .9rem; border-radius: 8px 8px 20px 8px; background: var(--marine); color: #fff; }
-.bloc-pepite svg { width: 18px; height: 18px; margin-top: .15rem; color: var(--jaune); }
+.bloc-pepite .signe-pepite { width: 18px; height: 18px; margin-top: .15rem; background: radial-gradient(circle at 100% 0, transparent 0 6px, var(--jaune) 6px 16px, transparent 16px); }
 .bloc-pepite strong { color: var(--jaune); font-family: var(--font-titre); }
 .note-reseau { margin: 0 0 1rem; font-size: .82rem; color: var(--texte-doux); }
 .vide span { display: block; }
@@ -147,3 +151,17 @@ dialog.fenetre::backdrop { background: rgba(17, 17, 86, .28); }
 #confirmation h3 { font-size: 1.1rem; }
 @media (max-width: 860px) { .puces-reperes .bulle { left: 0; right: auto; } }
 @media (max-width: 640px) { .champ-ligne { grid-template-columns: 1fr; } .accroche-actions .bouton { flex: 1 1 auto; justify-content: center; } }
+
+
+/* ---------- Filtres nommés, bouton de partage flottant ---------- */
+.filtres { align-items: flex-end; }
+.recherche { flex: 1 1 100%; }
+.filtre { display: flex; flex-direction: column; gap: .3rem; min-width: 0; max-width: 100%; }
+.filtre-nom { padding-left: .5rem; font-family: var(--font-titre); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--texte-doux); }
+.partager-flottant { position: fixed; right: 20px; bottom: 20px; z-index: 31; }
+.partager-flottant .bouton { box-shadow: var(--ombre); }
+.partager-flottant .bulle { top: auto; bottom: calc(100% + 10px); }
+.partager-flottant:hover > .bulle, .partager-flottant:focus-within > .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: var(--delai-bulle); }
+main { padding-bottom: 4.5rem; }
+@media (max-width: 640px) { .partager-flottant { right: 12px; bottom: 12px; } .partager-flottant .bulle { display: none; } .haut { right: 12px; bottom: 68px; } }
+@media print { .partager-flottant { display: none; } }

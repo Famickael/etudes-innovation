@@ -11,11 +11,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/charte.css?v=2">
 <link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="../assets/config.js?v=3" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="pratiques.js?v=2" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
 <script src="admin.js?v=2" defer></script>
 </head>
@@ -60,12 +60,6 @@
     </div>
     <div class="accroche-actions">
       <div class="accroche-action">
-        <button type="button" class="bouton bouton-plein" id="ouvrir-partager" aria-describedby="bulle-partager">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Partager une pratique
-        </button>
-        <span class="bulle" role="tooltip" id="bulle-partager"><strong>Déposer une pratique</strong> Vous avez repéré une idée intéressante dans une entreprise ? Décrivez-la en deux minutes. L'équipe Études &amp; Innovation la relit avant de la publier.</span>
-      </div>
-      <div class="accroche-action">
       <button type="button" class="bouton bouton-contour" id="hasard" aria-describedby="bulle-hasard">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Une pratique au hasard
       </button>
@@ -80,9 +74,9 @@
       <label class="lecteur" for="champ-recherche">Rechercher dans le recueil</label>
       <input type="search" id="champ-recherche" placeholder="Rechercher : boulangerie, tutorat, déchets, IA…" autocomplete="off" maxlength="80">
     </div>
-    <div class="puces" id="puces-transitions" role="group" aria-label="Filtrer par transition"></div>
-    <div class="puces puces-types" id="puces-types" role="group" aria-label="Filtrer par type de fiche"></div>
-    <div class="puces puces-reperes" id="puces-reperes" role="group" aria-label="Afficher seulement"></div>
+    <div class="filtre"><span class="filtre-nom" id="nom-transitions">Transition</span><div class="puces" id="puces-transitions" role="group" aria-labelledby="nom-transitions"></div></div>
+    <div class="filtre"><span class="filtre-nom" id="nom-types">Type de fiche</span><div class="puces puces-types" id="puces-types" role="group" aria-labelledby="nom-types"></div></div>
+    <div class="filtre"><span class="filtre-nom" id="nom-reperes">Afficher seulement</span><div class="puces puces-reperes" id="puces-reperes" role="group" aria-labelledby="nom-reperes"></div></div>
   </section>
 
   <section class="reperes" aria-labelledby="reperes-titre">
@@ -92,7 +86,7 @@
   </section>
 
   <section aria-labelledby="fiches-titre">
-    <h2 class="titre-section" id="fiches-titre">Les pratiques</h2>
+    <h2 class="titre-section" id="fiches-titre">Pratiques</h2>
     <p class="etat" id="etat" role="status" aria-live="polite"></p>
     <ul class="grille" id="liste"></ul>
     <p class="plus-zone"><button type="button" class="bouton bouton-contour" id="plus" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="plus-texte">Afficher plus de pratiques</span> <span class="plus-reste" id="plus-reste"></span></button></p>
@@ -100,8 +94,8 @@
   </section>
 
   <section aria-labelledby="ressources-titre" id="bloc-ressources">
-    <h2 class="titre-section" id="ressources-titre">Pour aller plus loin</h2>
-    <p class="intro-section">Vidéos, guides, études et accompagnements. Les liens ouvrent le site de l'organisme dans un nouvel onglet.</p>
+    <h2 class="titre-section" id="ressources-titre">Ressources</h2>
+    <p class="intro-section" id="ressources-etat" role="status" aria-live="polite">Vidéos, guides, études et accompagnements.</p>
     <ul class="ressources" id="ressources"></ul>
   </section>
   <noscript><p class="vide"><strong>Le recueil a besoin de JavaScript</strong>Activez JavaScript dans votre navigateur pour afficher les fiches.</p></noscript>
@@ -198,6 +192,12 @@
   </div>
 </dialog>
 
+<div class="partager-flottant">
+  <button type="button" class="bouton bouton-plein" id="ouvrir-partager" aria-describedby="bulle-partager">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Partager une pratique
+  </button>
+  <span class="bulle" role="tooltip" id="bulle-partager"><strong>Déposer une pratique</strong> Vous avez repéré une idée intéressante dans une entreprise ? Décrivez-la en deux minutes. L'équipe Études &amp; Innovation la relit avant de la publier.</span>
+</div>
 <button type="button" class="haut" id="haut" hidden aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>

@@ -122,10 +122,10 @@
     FICHES.forEach(function (f, i) { if (f.place == null) f.place = i; });
     FICHES.sort(function (a, b) { return niveau(a) - niveau(b) || interet(b) - interet(a) || a.place - b.place; });
   }
-  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, reseau: false, pages: 1 };
+  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, pages: 1 };
   function retenue(f, q, sansRepere) {
     return (!etat.tr || f.tr.indexOf(etat.tr) !== -1) && (!etat.type || f.type === etat.type) && (!q || f.cherche.indexOf(q) !== -1) &&
-      (sansRepere || ((!etat.pepite || f.pepite) && (!etat.equipe || f.equipe) && (!etat.reseau || f.type === "reseau")));
+      (sansRepere || ((!etat.pepite || f.pepite) && (!etat.equipe || f.equipe)));
   }
   $("nb-fiches").textContent = FICHES.length;
   $("nb-ressources").textContent = RESSOURCES.length;
@@ -155,16 +155,15 @@
     var zy = $("puces-types"); zy.textContent = "";
     puce(zy, "Tous les types", !etat.type, FICHES.length, "", "", function () { etat.type = ""; dessiner(); });
     Object.keys(TYPES).forEach(function (k) {
-      if (k === "reseau") return;
       puce(zy, TYPES[k].nom, etat.type === k, FICHES.filter(function (f) { return f.type === k; }).length, "", TYPES[k].bulle, function () { etat.type = k; dessiner(); });
     });
     var zr = $("puces-reperes"); zr.textContent = "";
     [["pepite", "Pépites", "Les fiches qui sortent du lot : une idée nouvelle, une façon de faire peu répandue ou un résultat marquant. Le choix est celui de l'équipe et s'explique dans chaque fiche.", function (f) { return f.pepite; }],
-     ["equipe", "Côté équipe", "Les fiches qui racontent comment l'entreprise a associé ou animé ses collaborateurs.", function (f) { return f.equipe; }],
-     ["reseau", "Partages du réseau", "Uniquement les pratiques déposées par les conseillers et validées par l'équipe.", function (f) { return f.type === "reseau"; }]
+     ["equipe", "Équipe associée", "Les fiches qui expliquent comment le dirigeant a embarqué ses salariés dans la démarche : atelier, référent, binôme, défi collectif, formation en interne.", function (f) { return f.equipe; }]
     ].forEach(function (r) {
       puce(zr, r[1], etat[r[0]], FICHES.filter(r[3]).length, "", r[2], function () { etat[r[0]] = !etat[r[0]]; dessiner(); });
       zr.lastChild.classList.add("repere-" + r[0]);
+      if (r[0] === "pepite") zr.lastChild.insertBefore(el("span", "signe-pepite"), zr.lastChild.firstChild);
     });
   }
 
@@ -185,11 +184,9 @@
     if (url) { var a = el("a", null, propre(REPERES.source.t, 160)); lienSortant(a, url); p.appendChild(a); }
   }
 
-  var ETOILE = ["M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"];
   /* ----- Une carte ----- */
   function etiquettes(f) {
     var z = el("div", "fiche-etiquettes");
-    if (f.pepite) { var pe = el("span", "etiquette pepite"); pe.appendChild(svg(ETOILE)); pe.appendChild(document.createTextNode("Pépite")); z.appendChild(pe); }
     z.appendChild(el("span", "etiquette type-" + f.type, TYPES[f.type].nom));
     if (f.nouveau) z.appendChild(el("span", "etiquette nouveau", "Nouveau"));
     f.tr.forEach(function (t) { var e = el("span", "etiquette"); e.appendChild(el("span", "pastille t-" + t)); e.appendChild(document.createTextNode(TR[t].nom)); z.appendChild(e); });
@@ -198,6 +195,7 @@
   function carte(f, q) {
     var li = el("li", "carte"), b = el("button"), corps = el("div", "carte-corps");
     li.id = "fiche-" + f.id; b.type = "button";
+    if (f.pepite) { li.classList.add("pepite"); corps.appendChild(el("span", "lecteur", "Pépite. ")); }
     corps.appendChild(etiquettes(f));
     var h = el("h3", "carte-titre"); surligner(h, f.titre, q); corps.appendChild(h);
     var o = el("p", "fiche-org"); surligner(o, f.org, q); corps.appendChild(o);
@@ -226,7 +224,7 @@
     var plus = $("plus"); plus.hidden = reste <= 0;
     $("plus-texte").textContent = "Afficher plus de pratiques";
     $("plus-reste").textContent = reste > 0 ? Math.min(pas, reste) + " de plus · " + reste + " restante" + (reste > 1 ? "s" : "") : "";
-    var seulReseau = etat.reseau && !visibles.length && !q && !etat.tr && !etat.type && !etat.pepite && !etat.equipe;
+    var seulReseau = etat.type === "reseau" && !visibles.length && !q && !etat.tr && !etat.pepite && !etat.equipe;
     $("vide-titre").textContent = seulReseau ? "Aucun partage du réseau pour le moment" : "Aucune fiche ne correspond";
     $("vide-texte").textContent = seulReseau ? "Soyez le premier : déposez une pratique repérée dans une entreprise avec le bouton « Partager une pratique »." : "Essayez un autre mot ou retirez un filtre.";
 
@@ -235,10 +233,9 @@
     if (etat.tr) texte += " sur la transition " + TR[etat.tr].nom.toLowerCase();
     if (etat.type) texte += ", type « " + TYPES[etat.type].nom + " »";
     if (etat.pepite) texte += ", pépites";
-    if (etat.equipe) texte += ", avec un volet côté équipe";
-    if (etat.reseau) texte += ", partages du réseau";
+    if (etat.equipe) texte += ", où l'équipe a été associée";
     if (q) texte += " pour « " + etat.q.trim() + " »";
-    var filtre = etat.tr || etat.type || q || etat.pepite || etat.equipe || etat.reseau;
+    var filtre = etat.tr || etat.type || q || etat.pepite || etat.equipe;
     msg.appendChild(document.createTextNode(texte + (filtre ? ". " : "")));
     if (filtre) {
       var tout = el("button", null, "Tout afficher"); tout.type = "button";
@@ -262,6 +259,7 @@
       a.appendChild(m); li.appendChild(a); zr.appendChild(li);
     });
     $("bloc-ressources").hidden = !res.length;
+    $("ressources-etat").textContent = "Vidéos, guides, études et accompagnements." + (res.length < RESSOURCES.length ? " " + res.length + " sur " + RESSOURCES.length + " correspondent à votre recherche." : "");
     dessinerPuces(); dessinerReperes();
   }
   var colonnes = 1, attenteTaille;
@@ -278,7 +276,7 @@
       if (c !== colonnes) dessiner();
     }, 150);
   });
-  function reinitialiser() { etat.pages = 1; etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = etat.reseau = false; $("champ-recherche").value = ""; }
+  function reinitialiser() { etat.pages = 1; etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = false; $("champ-recherche").value = ""; }
 
   /* ----- Fenêtre d'une fiche ----- */
   var fenetre = $("fenetre"), ouverte = null;
@@ -292,10 +290,10 @@
     $("fenetre-meta").textContent = [f.org, f.metier, f.lieu, f.taille].filter(Boolean).join(" · ");
     var corps = $("fenetre-corps"); corps.textContent = "";
     if (f.type === "reseau") corps.appendChild(el("p", "note-reseau", "Pratique partagée par " + (f.auteur || "un conseiller") + " et relue par l'équipe Études & Innovation. Elle repose sur son témoignage."));
-    if (f.pepite) { var pp = el("p", "bloc-pepite"); pp.appendChild(svg(ETOILE)); var tp = el("span"); tp.appendChild(el("strong", null, "Pourquoi c'est une pépite ")); tp.appendChild(document.createTextNode(f.pepite)); pp.appendChild(tp); corps.appendChild(pp); }
+    if (f.pepite) { var pp = el("p", "bloc-pepite"); pp.appendChild(el("span", "signe-pepite")); var tp = el("span"); tp.appendChild(el("strong", null, "Pourquoi c'est une pépite ")); tp.appendChild(document.createTextNode(f.pepite)); pp.appendChild(tp); corps.appendChild(pp); }
     if (f.resume && !(f.type === "reseau" && f.actions.length)) corps.appendChild(el("p", "encadre", f.resume));
     if (f.actions.length) { var ul = el("ul"); f.actions.forEach(function (a) { ul.appendChild(el("li", null, a)); }); bloc(corps, "Ce qui a été fait", ul); }
-    if (f.equipe) bloc(corps, "Côté équipe", el("p", null, f.equipe));
+    if (f.equipe) bloc(corps, "Comment l'équipe a été associée", el("p", null, f.equipe));
     if (f.effet) bloc(corps, "Ce que cela donne", el("p", null, f.effet));
     if (f.levier) bloc(corps, "Le levier compétences", el("p", null, f.levier));
     if (f.video) { var pv = el("p"), av = el("a", "lien-video", f.video.t); lienSortant(av, f.video.url); pv.appendChild(av); bloc(corps, "En vidéo", pv); }
@@ -339,7 +337,7 @@
       "En bref : " + f.resume,
       "Ce qui a été fait :"
     ].concat(f.actions.map(function (a) { return "- " + a; }), [
-      "Côté équipe : " + (f.equipe || "non précisé"),
+      "Comment l'équipe a été associée : " + (f.equipe || "non précisé"),
       "Ce que cela donne : " + (f.effet || "non précisé"),
       "Levier compétences : " + (f.levier || "non précisé"),
       "Sources : " + f.src.map(function (s) { return s.t; }).join(" ; ")
