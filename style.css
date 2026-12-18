@@ -82,18 +82,30 @@ a.marque:hover .marque-mot { color: var(--jaune); }
    éléments restent grisés (écran squelette) le temps du chargement. */
 .transit main, .transit .pied { opacity: 0; transition: opacity .28s ease; pointer-events: none; }
 .arrive main, .arrive .pied { animation: fondu-entree .4s ease both; }
+/* Bloc marine : l'arrondi change en douceur entre l'accueil (carré en haut de page) et les autres pages */
+.js .page-accueil.transit .marque { border-radius: 0 0 24px 24px; transition: border-radius .32s ease; }
+.arrive .page-accueil .marque { animation: marque-carree .5s ease both; }
+@keyframes marque-carree { from { border-radius: 0 0 24px 24px; } }
+/* Largeurs du bandeau réservées par amorce.js */
+@media (min-width: 1181px) {
+  .marque { min-width: var(--l-marque, 0); }
+  .menu li:nth-child(1) a { min-width: var(--l-m1, 0); } .menu li:nth-child(2) a { min-width: var(--l-m2, 0); } .menu li:nth-child(3) a { min-width: var(--l-m3, 0); }
+  .menu li:nth-child(4) a { min-width: var(--l-m4, 0); } .menu li:nth-child(5) a { min-width: var(--l-m5, 0); }
+  .menu a { justify-content: center; }
+  .ouverture .marque { min-width: 0; }
+  .compteurs { width: var(--l-compteurs, auto); justify-content: flex-end; }
+}
 @keyframes fondu-entree { from { opacity: 0; } }
 .arrive .filet { opacity: 1; animation: filet-fin .7s ease-out forwards; }
 @keyframes filet-fin { from { transform: scaleX(.85); } 70% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
-.squelette main :is(h1, h2, h3, h4, p, figcaption, td, th, .etiquette, .bouton, .puce, .sommaire a, .filtre, .mention, .lien-demarche, .module-nom, .module-fonction, .module-desc, .actu-date, .rdv-date, .chiffres strong, .chiffres span, .frise strong, .frise span, .leviers li, .issues li, .jalons strong, .num, summary) {
+.squelette main :is(h1, h2, h3, h4, p, figcaption, td, th, .etiquette, .bouton, .puce, .actu-titre, .actu-resume, .rdv-titre, .rdv-detail, .parcours-titre, .cal-evenement, .sommaire a, .filtre, .mention, .lien-demarche, .module-nom, .module-fonction, .module-desc, .actu-date, .rdv-date, .chiffres strong, .chiffres span, .frise strong, .frise span, .leviers li, .issues li, .jalons strong, .num, summary) {
   color: transparent !important; background-color: var(--squelette, #dfe2ee) !important; background-image: none !important; box-shadow: none !important; border-color: transparent !important; border-radius: 6px; text-decoration-color: transparent !important; animation: squelette-pouls 1s ease-in-out infinite alternate;
 }
-.squelette main :is(h1, h2, h3, h4, p, figcaption) { width: fit-content; max-width: 100%; }
 .squelette main :is(img, svg, .video-cadre, .actu-visuel) { opacity: .12; }
 .squelette main :is(.heros, .bande, .intention, .chiffres) { --squelette: rgba(255, 255, 255, .16); }
 .squelette main :is(h1, h2, h3, h4, p, .etiquette, .bouton, .puce) > * { visibility: hidden; }
 @keyframes squelette-pouls { from { opacity: 1; } to { opacity: .55; } }
-.squelette-fin main * { transition: color .3s ease, background-color .3s ease, opacity .3s ease; }
+.squelette-fin main * { transition: color .32s ease, background-color .32s ease, opacity .32s ease, box-shadow .32s ease, border-color .32s ease, visibility 0s !important; }
 
 /* Menu « Modules » : au survol, un panneau sur toute la largeur du bandeau rappelle les étapes et leurs modules */
 .mega { position: absolute; top: var(--entete-h); left: 0; right: 0; z-index: 25; padding: 28px var(--marge) 32px; background: var(--carte); box-shadow: 0 18px 30px rgba(17, 17, 86, .16); border-top: 1px solid var(--trait); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s var(--courbe), visibility 0s linear .2s; }

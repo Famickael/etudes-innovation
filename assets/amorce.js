@@ -17,6 +17,16 @@
     window.addEventListener("pagehide", function () { try { sessionStorage.setItem("ei-portail-depart", String(Date.now())); } catch (e) {} });
   } catch (e) { /* navigateur ancien : on s'en tient à l'onglet */ }
   if (vu) h.classList.add("deja-vu");
+  /* Largeurs du bandeau relevées sur la page précédente : réservées d'emblée, pour que le bandeau ne
+     bouge pas le temps que les polices s'affichent. */
+  try {
+    var l = JSON.parse(sessionStorage.getItem("ei-portail-bandeau") || "null");
+    if (l && l.ecran === window.innerWidth && l.marque > 0 && l.marque < 600) {
+      h.style.setProperty("--l-marque", l.marque.toFixed(2) + "px");
+      if (l.compteurs > 0 && l.compteurs < 700) h.style.setProperty("--l-compteurs", Number(l.compteurs).toFixed(2) + "px");
+      (l.liens || []).slice(0, 5).forEach(function (w, i) { if (w > 0 && w < 400) h.style.setProperty("--l-m" + (i + 1), Number(w).toFixed(2) + "px"); });
+    }
+  } catch (e) {}
   /* Arrivée depuis une autre page du portail : fondu d'entrée et éléments grisés le temps du chargement. */
   var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (interne && !reduit) h.classList.add("arrive", "squelette");

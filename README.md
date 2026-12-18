@@ -62,6 +62,7 @@ Règles :
 ## Logo et animations du portail (18/12/2026)
 
 - Logo du portail : une ampoule au trait (`favicon.svg`, `assets/symbole.svg`, `assets/symbole-trait.svg` en marine). Au lancement, le logo d'OPCO EP (`assets/opco-ep.png`, fourni par le propriétaire) s'efface, son carré jaune vient au centre et devient l'ampoule (`.chargement` dans chaque page, animation dans `style.css`). L'animation joue une fois par onglet, pas à l'actualisation (`assets/amorce.js`).
+- Bandeau stable d'une page à l'autre : polices incluses dans `assets/polices.css` (pages du portail seulement, `font-src data:` dans leur politique de sécurité) et largeurs du bandeau relevées puis réservées à la page suivante (sessionStorage `ei-portail-bandeau`, variables `--l-*` posées par `assets/amorce.js`). Le grisé attend que la page, les polices et les données soient prêtes, puis révèle le contenu du haut vers le bas.
 - Menu : la pilule marine glisse d'une rubrique à l'autre au clic (`.menu-pilule`, `assets/site.js`). Les compteurs du bandeau reprennent leurs dernières valeurs connues (sessionStorage `ei-portail-compteurs`) pour que le bandeau ne bouge pas d'une page à l'autre.
 - Actualités : champ facultatif `image` (chemin dans le dépôt) dans `data/actualites.json`, avec `imageLogo: true` pour un logo sur fond blanc ; cinq actualités à l'accueil.
 - D'une page du portail à l'autre : fondu sortant, filet jaune, fondu entrant et éléments grisés (classes `transit`, `arrive`, `squelette` posées par `assets/amorce.js` et `assets/site.js`).

@@ -2,6 +2,7 @@
    Recherche, indicateurs du bandeau, ouverture d'un outil, puces des étapes, listes et planning. */
 (function () {
   "use strict";
+  var racineHtml = document.documentElement, promesses = {};
   var corps = document.body;
   var R = corps.getAttribute("data-racine") || "";
   var page = corps.getAttribute("data-page") || "";
@@ -198,16 +199,50 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposerPilule);
   }
 
+  /* Largeurs du bandeau, notées une fois les polices prêtes : amorce.js les réserve à la page suivante,
+     pour que rien ne bouge dans le bandeau pendant le chargement. */
+  function noterBandeau() {
+    try {
+      var m = document.getElementById("marque"), liens = listeMenu ? listeMenu.querySelectorAll("a") : [];
+      if (!m || !bandeau0 || corps.classList.contains("en-edition") || corps.classList.contains("ouverture")) return;
+      var cpt = document.querySelector(".compteurs");
+      var l = { ecran: window.innerWidth, marque: m.getBoundingClientRect().width, compteurs: cpt ? cpt.scrollWidth : 0, liens: [].map.call(liens, function (a) { return a.getBoundingClientRect().width; }) };
+      if (l.marque > 0) sessionStorage.setItem("ei-portail-bandeau", JSON.stringify(l));
+    } catch (e) {}
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(noterBandeau, 60); });
+  window.addEventListener("resize", function () {
+    ["--l-marque", "--l-compteurs", "--l-m1", "--l-m2", "--l-m3", "--l-m4", "--l-m5"].forEach(function (v) { racineHtml.style.removeProperty(v); });
+    setTimeout(noterBandeau, 200);
+  });
+
   /* ---------- Écran squelette : les éléments grisés laissent place au contenu une fois la page prête ---------- */
-  var racineHtml = document.documentElement;
   if (racineHtml.classList.contains("squelette")) {
-    var debutSquelette = Date.now(), finSquelette = function () {
+    /* Le grisé reste jusqu'à ce que tout soit prêt (page, polices, actualités, agenda), puis le contenu
+       se révèle en une fois, du haut vers le bas : chaque élément attend selon sa hauteur à l'écran. */
+    var debutSquelette = Date.now(), reveleSquelette = false, finSquelette = function () {
+      if (reveleSquelette) return; reveleSquelette = true;
       setTimeout(function () {
+        var h = window.innerHeight || 800, retardes = [];
+        [].forEach.call(document.querySelectorAll("main *"), function (e) {
+          var haut = e.getBoundingClientRect().top;
+          if (haut > h * 1.2) return;
+          e.style.transitionDelay = Math.round(Math.max(0, Math.min(1, haut / h)) * 520) + "ms"; retardes.push(e);
+        });
         racineHtml.classList.add("squelette-fin"); racineHtml.classList.remove("squelette");
-        setTimeout(function () { racineHtml.classList.remove("squelette-fin", "arrive"); }, 450);
-      }, Math.max(0, 520 - (Date.now() - debutSquelette)));
+        setTimeout(function () {
+          racineHtml.classList.remove("squelette-fin", "arrive");
+          retardes.forEach(function (e) { e.style.transitionDelay = ""; });
+        }, 950);
+      }, Math.max(0, 650 - (Date.now() - debutSquelette)));
     };
-    if (document.readyState === "complete") finSquelette(); else window.addEventListener("load", finSquelette);
+    var pretSquelette = function () {
+      var attentes = Object.keys(promesses).map(function (c) { return promesses[c].catch(function () {}); });
+      if (document.fonts && document.fonts.ready) attentes.push(document.fonts.ready);
+      Promise.all(attentes).then(function () { requestAnimationFrame(finSquelette); }, finSquelette);
+    };
+    if (document.readyState === "complete") pretSquelette(); else window.addEventListener("load", pretSquelette);
+    setTimeout(finSquelette, 2500);
     setTimeout(function () { racineHtml.classList.remove("squelette"); }, 4000);
   }
 
@@ -281,7 +316,7 @@
   }
 
   /* ---------- Données ---------- */
-  var promesses = {};
+
   function charger(nom) {
     if (!promesses[nom]) {
       promesses[nom] = fetch(R + "data/" + nom + ".json", { cache: "no-cache" }).then(function (r) {
@@ -342,7 +377,9 @@
   /* ---------- Compteurs du bandeau : dernières valeurs connues, pour que rien ne bouge d'une page à l'autre ---------- */
   var memoire = {};
   try { memoire = JSON.parse(sessionStorage.getItem("ei-portail-compteurs") || "{}") || {}; } catch (e) { memoire = {}; }
-  function retenir(cle, valeurVue) { memoire[cle] = String(valeurVue); try { sessionStorage.setItem("ei-portail-compteurs", JSON.stringify(memoire)); } catch (e) {} }
+  function retenir(cle, valeurVue) {
+    if (memoire[cle] !== String(valeurVue)) { racineHtml.style.removeProperty("--l-compteurs"); setTimeout(noterBandeau, 80); }
+    memoire[cle] = String(valeurVue); try { sessionStorage.setItem("ei-portail-compteurs", JSON.stringify(memoire)); } catch (e) {} }
   ["nb-projets", "projets-en-cours", "projets-realises", "projets-a-l-etude", "nb-utilisateurs"].forEach(function (id) {
     var e = parId(id); if (e && /^\d{1,4}$/.test(memoire[id] || "")) e.textContent = memoire[id];
   });
