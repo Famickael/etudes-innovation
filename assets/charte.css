@@ -87,3 +87,14 @@ button,input,textarea,select{font:inherit;color:inherit}
   .lien-portail{min-height:32px;padding:.2rem .4rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Arrivée dans un module depuis le portail (assets/arrivee.js) */
+.arrivee .entete{position:sticky}
+.arrivee .entete::before{content:"";position:absolute;left:34px;top:24px;width:24px;height:24px;background:url(symbole-trait.svg) center/contain no-repeat;opacity:1}
+.arrivee .marque{transform:translateX(52px)}
+.arrivee .entete>:not(.marque){opacity:0}
+.arrivee main,.arrivee .contenu{opacity:0;transform:translateY(10px)}
+.arrivee-fin .marque{transform:none;transition:transform .55s var(--courbe)}
+.arrivee-fin .entete::before{opacity:0;transition:opacity .3s ease}
+.arrivee-fin .entete>:not(.marque){opacity:1;transition:opacity .4s ease .25s}
+.arrivee-fin main,.arrivee-fin .contenu{opacity:1;transform:none;transition:opacity .45s ease .15s,transform .45s var(--courbe) .15s}

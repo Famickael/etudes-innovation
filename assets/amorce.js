@@ -18,4 +18,7 @@
     window.addEventListener("pagehide", function () { try { sessionStorage.setItem("ei-portail-depart", String(Date.now())); } catch (e) {} });
   } catch (e) { /* navigateur ancien : on s'en tient à l'onglet */ }
   if (accueil ? interne : vu) h.classList.add("deja-vu");
+  /* Arrivée depuis une autre page du portail : fondu d'entrée et éléments grisés le temps du chargement. */
+  var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (interne && !reduit) h.classList.add("arrive", "squelette");
 })();

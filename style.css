@@ -14,17 +14,28 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Chargement initial : le logo du portail, barres qui montent ---------- */
 .chargement {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  background: var(--fond); animation: chargement-fin .45s ease 2.1s forwards;
+  background: var(--fond); animation: chargement-fin .45s ease 2.9s forwards;
 }
 .deja-vu .chargement { display: none; }
 .chargement-logo { width: 132px; height: 132px; border-radius: 29px; box-shadow: var(--ombre); }
-.chargement-logo rect[class] { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: barre-monte .42s var(--courbe) forwards; }
-.chargement-logo .barre-1 { animation-delay: .25s; }
-.chargement-logo .barre-2 { animation-delay: .55s; }
-.chargement-logo .barre-3 { animation-delay: .85s; }
-.chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 1.2s forwards; }
+/* Lancement : « EP » se transforme en ampoule, le logo du portail */
+.chargement-logo .ep-barre, .chargement-logo .ep-fut, .chargement-logo .ep-boucle { transform-box: fill-box; }
+.chargement-logo .ep-barre { transform-origin: 0 0; animation: ep-barre-1 .75s var(--courbe) .85s forwards; }
+.chargement-logo .ep-barre-2 { animation-name: ep-barre-2; }
+.chargement-logo .ep-barre-3 { animation-name: ep-barre-3; }
+.chargement-logo .ep-fut { transform-origin: 50% 50%; animation: ep-fut .45s ease .85s forwards; }
+.chargement-logo .ep-boucle { transform-origin: 50% 50%; animation: ep-boucle .75s var(--courbe) .85s forwards, ep-efface .2s ease 1.55s forwards; }
+.chargement-logo .ep-ampoule { opacity: 0; animation: apparait .2s ease 1.5s forwards, ep-eclat .7s ease 1.7s forwards; }
+@keyframes ep-barre-1 { to { transform: translate(12px, 26.5px); } }
+@keyframes ep-barre-2 { to { transform: translate(12px, 16.75px) scaleX(1.1667); } }
+@keyframes ep-barre-3 { to { transform: translate(14.5px, 13.5px) scaleX(.643); } }
+@keyframes ep-fut { to { transform: scaleY(0); opacity: 0; } }
+@keyframes ep-boucle { to { transform: translate(-10.5px, -4px) scale(1.93); stroke-width: 2.33px; } }
+@keyframes ep-efface { to { opacity: 0; } }
+@keyframes ep-eclat { 35% { fill-opacity: .55; } 100% { fill-opacity: .16; } }
+.chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 1.9s forwards; }
 .chargement-jauge { width: 220px; height: 6px; border-radius: 999px; background: var(--trait); overflow: hidden; }
-.chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 1.9s ease-out .05s forwards; }
+.chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 2.7s ease-out .05s forwards; }
 @keyframes barre-monte { to { transform: scaleY(1); } }
 @keyframes apparait { to { opacity: 1; } }
 @keyframes jauge { to { transform: scaleX(1); } }
@@ -32,7 +43,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- En-tête ---------- */
 .entete { flex: 0 0 auto; gap: 1rem; }
-.marque { transition: padding var(--duree) var(--courbe); }
 /* Menu du bandeau */
 .menu { flex: 0 0 auto; }
 .menu ul { display: flex; align-items: center; gap: 2px; }
@@ -41,23 +51,66 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .menu a[aria-current="page"] { background: var(--marine); color: #fff; }
 .menu-bouton { display: none; flex: 0 0 auto; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--surface-etiquette); color: var(--marine); cursor: pointer; }
 .menu-bouton svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.ouverture .menu, .ouverture .menu-bouton { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 .marque-mot { display: block; max-width: 16rem; overflow: hidden; transition: max-width .45s var(--courbe), opacity .25s ease; }
 .marque-outil { display: inline-flex; align-items: center; gap: .5rem; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; font-family: var(--font-titre); font-weight: 800; font-size: 1.375rem; line-height: 1; transition: max-width .45s var(--courbe), opacity .3s ease .12s; }
+.marque-outil span { text-transform: lowercase; }
 .marque-outil img { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); flex: 0 0 auto; }
 a.marque:hover .marque-mot { color: var(--jaune); }
 
-/* Ouverture d'un outil : « portail innovation » s'efface, le logo reste, l'outil prend place dans l'onglet marine */
-.ouverture .marque-mot { max-width: 0; opacity: 0; }
-.ouverture .marque-outil { max-width: 18rem; opacity: 1; margin-left: .35rem; }
-.ouverture .recherche, .ouverture .compteurs { opacity: .35; pointer-events: none; }
-.recherche, .compteurs { transition: opacity var(--duree); }
-.ouverture main, .ouverture .pied { opacity: .45; transition: opacity .3s ease; pointer-events: none; }
+/* Logo du portail : ampoule au trait, jaune sur le bloc marine */
+.symbole-portail { width: 24px; height: 24px; color: var(--jaune); transition: transform .55s var(--courbe), color .35s ease .1s; }
+.pied-logo .symbole-portail { width: 26px; height: 26px; }
 
-/* Filet jaune sous le bandeau : chargement d'un outil ou d'une page du portail */
+/* Ouverture d'un module : le bloc marine glisse vers la droite et prend le logo et le nom du module ;
+   le logo du portail reste à sa place et passe en marine pour rester lisible sur le blanc. */
+.marque { transition: padding var(--duree) var(--courbe), transform .55s var(--courbe); }
+.ouverture .marque { transform: translateX(52px); }
+.ouverture .marque .symbole-portail { transform: translateX(-52px); color: var(--marine); }
+.ouverture .marque-mot { max-width: 0; opacity: 0; }
+.ouverture .marque-outil { max-width: 18rem; opacity: 1; margin-left: -24px; }
+.ouverture .recherche, .ouverture .compteurs, .ouverture .menu, .ouverture .menu-bouton { opacity: 0; pointer-events: none; }
+.recherche, .compteurs, .menu { transition: opacity var(--duree); }
+.ouverture main, .ouverture .pied { opacity: 0; transform: translateY(-6px); transition: opacity .4s ease .15s, transform .4s ease .15s; pointer-events: none; }
+
+/* Filet jaune sous le bandeau : chargement d'un module ou d'une page du portail */
 .filet { position: fixed; top: var(--entete-h); left: 0; right: 0; z-index: 19; height: 4px; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; pointer-events: none; }
 .ouverture .filet { opacity: 1; transform: scaleX(.92); transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
-.transit .filet { opacity: 1; transform: scaleX(.85); transition: transform .28s ease-out; }
+.transit .filet { opacity: 1; transform: scaleX(.85); transition: transform .32s ease-out; }
+
+/* D'une page du portail à l'autre : la page s'efface en fondu, la suivante apparaît en fondu, et ses
+   éléments restent grisés (écran squelette) le temps du chargement. */
+.transit main, .transit .pied { opacity: 0; transition: opacity .28s ease; pointer-events: none; }
+.arrive main, .arrive .pied { animation: fondu-entree .4s ease both; }
+@keyframes fondu-entree { from { opacity: 0; } }
+.arrive .filet { opacity: 1; animation: filet-fin .7s ease-out forwards; }
+@keyframes filet-fin { from { transform: scaleX(.85); } 70% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+.squelette main :is(h1, h2, h3, h4, p, figcaption, td, th, .etiquette, .bouton, .puce, .sommaire a, .filtre, .mention, .lien-demarche, .module-nom, .module-fonction, .module-desc, .actu-date, .rdv-date, .chiffres strong, .chiffres span, .frise strong, .frise span, .leviers li, .issues li, .jalons strong, .num, summary) {
+  color: transparent !important; background-color: var(--squelette, #dfe2ee) !important; background-image: none !important; box-shadow: none !important; border-color: transparent !important; border-radius: 6px; text-decoration-color: transparent !important; animation: squelette-pouls 1s ease-in-out infinite alternate;
+}
+.squelette main :is(h1, h2, h3, h4, p, figcaption) { width: fit-content; max-width: 100%; }
+.squelette main :is(img, svg, .video-cadre, .actu-visuel) { opacity: .12; }
+.squelette main :is(.heros, .bande, .intention, .chiffres, .carte-eureka) { --squelette: rgba(255, 255, 255, .16); }
+.squelette main :is(h1, h2, h3, h4, p, .etiquette, .bouton, .puce) > * { visibility: hidden; }
+@keyframes squelette-pouls { from { opacity: 1; } to { opacity: .55; } }
+.squelette-fin main * { transition: color .3s ease, background-color .3s ease, opacity .3s ease; }
+
+/* Menu « Modules » : au survol, un panneau sur toute la largeur du bandeau rappelle les étapes et leurs modules */
+.mega { position: absolute; top: var(--entete-h); left: 0; right: 0; z-index: 25; padding: 28px var(--marge) 32px; background: var(--carte); box-shadow: 0 18px 30px rgba(17, 17, 86, .16); border-top: 1px solid var(--trait); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .2s var(--courbe), visibility 0s linear .2s; }
+.mega-ouvert .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s var(--courbe); }
+.mega-etapes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.mega-etape { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mega-tete { display: flex; align-items: center; gap: 8px; }
+.mega-numero { display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--marine); color: var(--jaune); font-family: var(--font-titre); font-weight: 800; font-size: .82rem; }
+.mega-trait { flex: 1; height: 2px; background: var(--trait); }
+.mega-etape h3 { font-family: var(--font-titre); font-weight: 700; font-size: .9rem; line-height: 1.25; color: var(--marine); min-height: 2.5em; }
+.mega-modules { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.mega-module { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 8px; border-radius: var(--rayon); background: var(--surface-etiquette); color: var(--marine); font-family: var(--font-titre); font-weight: 700; font-size: .84rem; text-decoration: none; transition: background var(--duree), color var(--duree); }
+.mega-module img { width: 24px; height: 24px; border-radius: 6px; flex: 0 0 auto; }
+a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); color: #fff; }
+.mega-module-inactif { color: var(--texte-doux); background: transparent; outline: 1.5px dashed var(--trait); outline-offset: -1.5px; }
+.mega-pied { margin-top: 20px; font-size: .85rem; }
+.mega-pied a { color: var(--marine); font-weight: 700; }
+.ouverture .mega, .transit .mega { display: none; }
 
 /* Recherche, centrée entre la marque et les indicateurs */
 .recherche { position: relative; flex: 0 1 300px; min-width: 0; margin: 0 auto; display: flex; align-items: center; height: 42px; padding: 0 16px; gap: 10px; border-radius: var(--rayon-pilule); background: var(--fond); border: 1.5px solid transparent; }
@@ -294,7 +347,7 @@ a.rdv-titre:hover { text-decoration: underline; }
 .acces-admin a { color: inherit; }
 
 /* ---------- Pages intérieures ---------- */
-.page { padding: 32px var(--marge) 80px; animation: page-entree .35s var(--courbe) both; }
+.page { padding: 32px var(--marge) 80px; }
 @keyframes page-entree { from { opacity: 0; transform: translateY(8px); } }
 .ariane { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; font-size: .85rem; color: var(--texte-doux); }
 .ariane a { color: var(--marine); font-weight: 700; text-decoration: none; }
@@ -490,6 +543,7 @@ a.evt:hover { text-decoration: underline; }
   .modules-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 html:not(.js) .menu-bouton { display: none; }
+@media (max-width: 1180px) { .mega { display: none; } }
 @media (max-width: 960px) {
   :root { --ecart-section: 56px; }
   .heros { grid-template-columns: 1fr; padding-top: 48px; }
@@ -526,7 +580,9 @@ html:not(.js) .menu-bouton { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chargement { animation-duration: .01s; animation-delay: .2s; }
-  .chargement-logo rect[class], .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
+  .chargement-logo .ep-barre, .chargement-logo .ep-fut, .chargement-logo .ep-boucle { animation: none; opacity: 0; }
+  .chargement-logo .ep-ampoule, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
+  .squelette main, .arrive main { animation: none; }
   .page, .actus-grille .actu { animation: none; }
   body:not(.en-edition) .heros { position: static; }
 }

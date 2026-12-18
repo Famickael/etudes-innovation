@@ -135,7 +135,8 @@
       emplacementOutil.appendChild(el("span", null, o.nom));
     }
     corps.classList.add("ouverture");
-    setTimeout(function () { location.href = href; }, 760);
+    try { sessionStorage.setItem("ei-portail-ouverture", String(Date.now())); } catch (e) {}
+    setTimeout(function () { location.href = href; }, 820);
   }
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -152,10 +153,62 @@
     } else if (pagesPortail.indexOf(sansAncre) >= 0 || pagesPortail.indexOf(sansAncre.replace(/index\.html$/, "")) >= 0) {
       if (mouvementReduit) return;
       e.preventDefault(); corps.classList.add("transit");
-      setTimeout(function () { location.href = href; }, 260);
+      setTimeout(function () { location.href = href; }, 300);
     }
   });
-  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); });
+  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); });
+  var bandeau0 = document.querySelector(".entete");
+
+  /* ---------- Écran squelette : les éléments grisés laissent place au contenu une fois la page prête ---------- */
+  var racineHtml = document.documentElement;
+  if (racineHtml.classList.contains("squelette")) {
+    var debutSquelette = Date.now(), finSquelette = function () {
+      setTimeout(function () {
+        racineHtml.classList.add("squelette-fin"); racineHtml.classList.remove("squelette");
+        setTimeout(function () { racineHtml.classList.remove("squelette-fin", "arrive"); }, 450);
+      }, Math.max(0, 520 - (Date.now() - debutSquelette)));
+    };
+    if (document.readyState === "complete") finSquelette(); else window.addEventListener("load", finSquelette);
+    setTimeout(function () { racineHtml.classList.remove("squelette"); }, 4000);
+  }
+
+  /* ---------- Menu « Modules » : panneau des étapes et de leurs modules ---------- */
+  var lienModules = document.querySelector('.menu a[href$="modules/"]'), bandeau = document.querySelector(".entete");
+  if (lienModules && bandeau) {
+    var NOMS_ETAPES = [["0", "Découvrir"], ["1", "Identifier les opportunités"], ["2", "Créer des concepts"], ["3", "Valider les concepts"], ["4", "Développer les solutions"], ["5", "Déployer les solutions"], ["bande", "À chaque étape"]];
+    var mega = el("div", "mega"), listeEtapes = el("ol", "mega-etapes"), tousModules = lireOutils().concat(outilParId("evalinno") ? [] : [{ id: "evalinno", nom: "Evalinno", enCours: true }]);
+    mega.id = "mega-modules";
+    NOMS_ETAPES.forEach(function (e) {
+      var li = el("li", "mega-etape"), tete = el("div", "mega-tete"), ul = el("ul", "mega-modules");
+      tete.appendChild(el("span", "mega-numero", e[0] === "bande" ? "+" : e[0])); tete.appendChild(el("span", "mega-trait"));
+      li.appendChild(tete); li.appendChild(el("h3", null, e[1]));
+      tousModules.forEach(function (o) {
+        if (o.masque || (ETAPES[o.id] || ["bande"]).indexOf(e[0]) < 0) return;
+        var item = el("li"), lien = el(o.enCours || !o.lien ? "span" : "a", "mega-module" + (o.enCours || !o.lien ? " mega-module-inactif" : ""));
+        if (lien.tagName === "A") { lien.setAttribute("href", o.lien); lien.setAttribute("data-outil", o.id); }
+        if (o.logo) { var im = el("img"); im.setAttribute("src", o.logo); im.setAttribute("alt", ""); lien.appendChild(im); }
+        lien.appendChild(el("span", null, o.nom + (o.enCours ? " (en cours)" : "")));
+        item.appendChild(lien); ul.appendChild(item);
+      });
+      li.appendChild(ul); listeEtapes.appendChild(li);
+    });
+    mega.appendChild(listeEtapes);
+    var piedMega = el("p", "mega-pied"), tous = el("a", null, "Voir tous les modules");
+    tous.setAttribute("href", lienModules.getAttribute("href")); piedMega.appendChild(tous); mega.appendChild(piedMega);
+    bandeau.appendChild(mega);
+    lienModules.setAttribute("aria-haspopup", "true"); lienModules.setAttribute("aria-controls", "mega-modules");
+    var delaiMega = null, ouvrirMega = function (oui) {
+      clearTimeout(delaiMega);
+      delaiMega = setTimeout(function () { bandeau.classList.toggle("mega-ouvert", oui); lienModules.setAttribute("aria-expanded", oui ? "true" : "false"); }, oui ? 80 : 220);
+    };
+    [lienModules, mega].forEach(function (z) {
+      z.addEventListener("mouseenter", function () { ouvrirMega(true); });
+      z.addEventListener("mouseleave", function () { ouvrirMega(false); });
+      z.addEventListener("focusin", function () { ouvrirMega(true); });
+      z.addEventListener("focusout", function () { ouvrirMega(false); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { clearTimeout(delaiMega); bandeau.classList.remove("mega-ouvert"); } });
+  }
 
   /* ---------- Menu du bandeau sur petit écran ---------- */
   var boutonMenu = document.querySelector(".menu-bouton"), entete = document.querySelector(".entete");
