@@ -122,7 +122,7 @@
     FICHES.forEach(function (f, i) { if (f.place == null) f.place = i; });
     FICHES.sort(function (a, b) { return niveau(a) - niveau(b) || interet(b) - interet(a) || a.place - b.place; });
   }
-  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, pages: 1 };
+  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, pages: 1, pagesRes: 1 };
   function retenue(f, q, sansRepere) {
     return (!etat.tr || f.tr.indexOf(etat.tr) !== -1) && (!etat.type || f.type === etat.type) && (!q || f.cherche.indexOf(q) !== -1) &&
       (sansRepere || ((!etat.pepite || f.pepite) && (!etat.equipe || f.equipe)));
@@ -143,7 +143,7 @@
       s.appendChild(el("strong", null, nom)); s.appendChild(document.createTextNode(bulle));
       b.appendChild(s);
     }
-    b.addEventListener("click", function () { etat.pages = 1; action(); });
+    b.addEventListener("click", function () { etat.pages = etat.pagesRes = 1; action(); });
     zone.appendChild(b);
   }
   function dessinerPuces() {
@@ -222,8 +222,6 @@
       if (window.EclaireursApp && window.EclaireursApp.surCarte) window.EclaireursApp.surCarte(li, f);
     });
     var plus = $("plus"); plus.hidden = reste <= 0;
-    $("plus-texte").textContent = "Afficher plus de pratiques";
-    $("plus-reste").textContent = reste > 0 ? Math.min(pas, reste) + " de plus · " + reste + " restante" + (reste > 1 ? "s" : "") : "";
     var seulReseau = etat.type === "reseau" && !visibles.length && !q && !etat.tr && !etat.pepite && !etat.equipe;
     $("vide-titre").textContent = seulReseau ? "Aucun partage du réseau pour le moment" : "Aucune fiche ne correspond";
     $("vide-texte").textContent = seulReseau ? "Soyez le premier : déposez une pratique repérée dans une entreprise avec le bouton « Partager une pratique »." : "Essayez un autre mot ou retirez un filtre.";
@@ -245,7 +243,10 @@
 
     var res = RESSOURCES.filter(function (r) { return (!etat.tr || r.tr.indexOf(etat.tr) !== -1) && (!q || r.cherche.indexOf(q) !== -1); });
     var zr = $("ressources"); zr.textContent = "";
-    res.forEach(function (r) {
+    var colRes = Math.max(1, getComputedStyle(zr).gridTemplateColumns.split(" ").filter(Boolean).length);
+    var resMontrees = res.slice(0, colRes * RANGEES * etat.pagesRes);
+    $("plus-ressources").hidden = resMontrees.length >= res.length;
+    resMontrees.forEach(function (r) {
       var li = el("li"), a = el("a", "ressource"), g = GENRES[r.genre];
       lienSortant(a, r.url);
       var picto = el("span", "ressource-picto"); picto.appendChild(svg(g.d)); a.appendChild(picto);
@@ -263,6 +264,12 @@
     dessinerPuces(); dessinerReperes();
   }
   var colonnes = 1, attenteTaille;
+  $("plus-ressources").addEventListener("click", function () {
+    var avant = $("ressources").children.length;
+    etat.pagesRes += 1; dessiner();
+    var suite = $("ressources").children[avant], lien = suite && suite.querySelector("a");
+    if (lien) lien.focus({ preventScroll: true });
+  });
   $("plus").addEventListener("click", function () {
     var avant = $("liste").children.length;
     etat.pages += 1; dessiner();
@@ -276,7 +283,7 @@
       if (c !== colonnes) dessiner();
     }, 150);
   });
-  function reinitialiser() { etat.pages = 1; etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = false; $("champ-recherche").value = ""; }
+  function reinitialiser() { etat.pages = etat.pagesRes = 1; etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = false; $("champ-recherche").value = ""; }
 
   /* ----- Fenêtre d'une fiche ----- */
   var fenetre = $("fenetre"), ouverte = null;
@@ -383,7 +390,7 @@
   $("champ-recherche").addEventListener("input", function (e) {
     clearTimeout(attente);
     var v = propre(e.target.value, 80);
-    attente = setTimeout(function () { etat.q = v; etat.pages = 1; dessiner(); }, 120);
+    attente = setTimeout(function () { etat.q = v; etat.pages = etat.pagesRes = 1; dessiner(); }, 120);
   });
   $("hasard").addEventListener("click", function () { if (FICHES.length) ouvrir(FICHES[Math.floor(Math.random() * FICHES.length)].id, true); });
   var haut = $("haut");
