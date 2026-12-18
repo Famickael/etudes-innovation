@@ -17,22 +17,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--fond); animation: chargement-fin .45s ease 2.9s forwards;
 }
 .deja-vu .chargement { display: none; }
-.chargement-logo { width: 132px; height: 132px; border-radius: 29px; box-shadow: var(--ombre); }
-/* Lancement : « EP » se transforme en ampoule, le logo du portail */
-.chargement-logo .ep-barre, .chargement-logo .ep-fut, .chargement-logo .ep-boucle { transform-box: fill-box; }
-.chargement-logo .ep-barre { transform-origin: 0 0; animation: ep-barre-1 .75s var(--courbe) .85s forwards; }
-.chargement-logo .ep-barre-2 { animation-name: ep-barre-2; }
-.chargement-logo .ep-barre-3 { animation-name: ep-barre-3; }
-.chargement-logo .ep-fut { transform-origin: 50% 50%; animation: ep-fut .45s ease .85s forwards; }
-.chargement-logo .ep-boucle { transform-origin: 50% 50%; animation: ep-boucle .75s var(--courbe) .85s forwards, ep-efface .2s ease 1.55s forwards; }
-.chargement-logo .ep-ampoule { opacity: 0; animation: apparait .2s ease 1.5s forwards, ep-eclat .7s ease 1.7s forwards; }
-@keyframes ep-barre-1 { to { transform: translate(12px, 26.5px); } }
-@keyframes ep-barre-2 { to { transform: translate(12px, 16.75px) scaleX(1.1667); } }
-@keyframes ep-barre-3 { to { transform: translate(14.5px, 13.5px) scaleX(.643); } }
-@keyframes ep-fut { to { transform: scaleY(0); opacity: 0; } }
-@keyframes ep-boucle { to { transform: translate(-10.5px, -4px) scale(1.93); stroke-width: 2.33px; } }
-@keyframes ep-efface { to { opacity: 0; } }
-@keyframes ep-eclat { 35% { fill-opacity: .55; } 100% { fill-opacity: .16; } }
+/* Lancement : le logo d'OPCO EP s'efface, son carré jaune vient au centre et devient l'ampoule du portail */
+.chargement-scene { position: relative; width: 293px; height: 190px; flex: 0 0 auto; }
+.ch-logo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: apparait .3s ease .05s forwards, ch-efface .4s ease 1s forwards; }
+.ch-tuile { position: absolute; left: 80.5px; top: 29px; width: 132px; height: 132px; border-radius: 29px; background: var(--marine); box-shadow: var(--ombre); opacity: 0; transform: scale(.4); animation: ch-tuile .5s var(--courbe) 1.05s forwards; }
+.ch-carre { position: absolute; left: 84px; top: 17.5px; width: 23px; height: 23px; background: #ffdc13; opacity: 0; animation: apparait .01s linear .36s forwards, ch-carre .6s var(--courbe) 1s forwards, ch-efface .25s ease 1.6s forwards; }
+.ch-ampoule { position: absolute; left: 108.5px; top: 57px; width: 76px; height: 76px; opacity: 0; transform: scale(.7); animation: ch-ampoule .4s var(--courbe) 1.55s forwards; }
+@keyframes ch-efface { to { opacity: 0; } }
+@keyframes ch-tuile { to { opacity: 1; transform: none; } }
+@keyframes ch-carre { to { transform: translate(51px, 66px) scale(1.9); border-radius: 50%; background: #ffd400; } }
+@keyframes ch-ampoule { to { opacity: 1; transform: none; } }
 .chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 1.9s forwards; }
 .chargement-jauge { width: 220px; height: 6px; border-radius: 999px; background: var(--trait); overflow: hidden; }
 .chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 2.7s ease-out .05s forwards; }
@@ -49,6 +43,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .menu a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .7rem; border-radius: var(--rayon-pilule); color: var(--marine); font-family: var(--font-titre); font-weight: 700; font-size: .875rem; text-decoration: none; white-space: nowrap; transition: background var(--duree), color var(--duree); }
 .menu a:hover { background: var(--surface-etiquette); }
 .menu a[aria-current="page"] { background: var(--marine); color: #fff; }
+.menu ul { position: relative; }
+.menu a { position: relative; z-index: 1; }
+.menu-pilule { position: absolute; left: 0; top: 50%; width: 0; height: 40px; margin-top: -20px; border-radius: var(--rayon-pilule); background: var(--marine); opacity: 0; pointer-events: none; }
+.menu-pilule.animee { transition: transform .34s var(--courbe), width .34s var(--courbe), opacity .22s ease; }
+.pilule-prete .menu a[aria-current="page"], .pilule-prete .menu a.vise { background: transparent; }
+.pilule-prete .menu a.vise { color: #fff; }
+.pilule-prete .menu a.quitte { color: var(--marine); }
 .menu-bouton { display: none; flex: 0 0 auto; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--surface-etiquette); color: var(--marine); cursor: pointer; }
 .menu-bouton svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .marque-mot { display: block; max-width: 16rem; overflow: hidden; transition: max-width .45s var(--courbe), opacity .25s ease; }
@@ -89,7 +90,7 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 }
 .squelette main :is(h1, h2, h3, h4, p, figcaption) { width: fit-content; max-width: 100%; }
 .squelette main :is(img, svg, .video-cadre, .actu-visuel) { opacity: .12; }
-.squelette main :is(.heros, .bande, .intention, .chiffres, .carte-eureka) { --squelette: rgba(255, 255, 255, .16); }
+.squelette main :is(.heros, .bande, .intention, .chiffres) { --squelette: rgba(255, 255, 255, .16); }
 .squelette main :is(h1, h2, h3, h4, p, .etiquette, .bouton, .puce) > * { visibility: hidden; }
 @keyframes squelette-pouls { from { opacity: 1; } to { opacity: .55; } }
 .squelette-fin main * { transition: color .3s ease, background-color .3s ease, opacity .3s ease; }
@@ -135,7 +136,7 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 .compteurs li { position: relative; display: inline-flex; align-items: center; gap: .4rem; cursor: help; border-radius: 6px; color: var(--marine); }
 .compteurs li:focus-visible { outline: 2px solid var(--marine); outline-offset: 3px; }
 .i-compteur { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.c-valeur { font-family: var(--font-titre); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.c-valeur { min-width: 2ch; text-align: center; font-family: var(--font-titre); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .c-lib { font-size: .82rem; color: var(--texte-doux); white-space: nowrap; }
 .c-pastille { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(86, 145, 72, .2); }
 .c-pastille.en-ligne { display: inline-block; }
@@ -285,6 +286,10 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .actu-visuel { display: grid; place-items: center; background: var(--marine); min-height: 150px; }
 .actu-visuel img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .3); transition: transform var(--duree) var(--courbe); }
 .actu:hover .actu-visuel img { transform: scale(1.06); }
+.actu-visuel-photo img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; border-radius: 0; box-shadow: none; }
+.actu-visuel-logo { background: #fff; }
+.actu .actu-visuel.actu-visuel-logo img { width: auto; height: 96px; border-radius: 0; box-shadow: none; }
+.actu .actu-visuel.actu-visuel-photo img { width: 100%; height: 100%; border-radius: 0; }
 .actu-corps { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 20px; }
 .actu-titre { font-family: var(--font-titre); font-weight: 700; font-size: 1.125rem; line-height: 1.25; color: var(--marine); }
 .actu-resume { font-size: .875rem; color: var(--texte-doux); }
@@ -310,14 +315,6 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 a.rdv-titre:hover { text-decoration: underline; }
 .rdv-detail { font-size: .8rem; color: var(--texte-doux); }
 .rdv-vide { padding: 18px 0; font-size: .88rem; color: var(--texte-doux); }
-.carte-eureka { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 18px; background: var(--marine); color: #fff; text-decoration: none; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); transition: transform var(--duree) var(--courbe), box-shadow var(--duree); }
-.carte-eureka:hover, .carte-eureka:focus-visible { transform: translateY(-2px); box-shadow: var(--ombre); }
-.carte-eureka img { width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
-.carte-eureka-texte { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.carte-eureka strong { font-family: var(--font-titre); font-weight: 700; font-size: .9375rem; }
-.carte-eureka-texte span { font-size: .8rem; color: rgba(255, 255, 255, .82); }
-.carte-eureka svg { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: var(--jaune); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--duree) var(--courbe); }
-.carte-eureka:hover svg { transform: translateX(3px); }
 
 /* ---------- Formations ---------- */
 .parcours-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -349,9 +346,6 @@ a.rdv-titre:hover { text-decoration: underline; }
 /* ---------- Pages intérieures ---------- */
 .page { padding: 32px var(--marge) 80px; }
 @keyframes page-entree { from { opacity: 0; transform: translateY(8px); } }
-.ariane { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; font-size: .85rem; color: var(--texte-doux); }
-.ariane a { color: var(--marine); font-weight: 700; text-decoration: none; }
-.ariane a:hover { text-decoration: underline; }
 .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .filtre { min-height: 38px; padding: .4rem 1rem; border: 0; border-radius: var(--rayon-pilule); background: var(--carte); box-shadow: inset 0 0 0 1.5px var(--trait); color: var(--marine); font-weight: 700; font-size: .85rem; cursor: pointer; transition: background var(--duree), color var(--duree), box-shadow var(--duree); }
 .filtre:hover { box-shadow: inset 0 0 0 1.5px var(--marine); }
@@ -540,6 +534,8 @@ a.evt:hover { text-decoration: underline; }
   .menu-ouvert .menu { display: block; }
   .menu ul { flex-direction: column; align-items: stretch; }
   .menu a { min-height: 44px; border-radius: var(--rayon); }
+  .menu-pilule { display: none; }
+  .pilule-prete .menu a[aria-current="page"] { background: var(--marine); color: #fff; }
   .modules-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 html:not(.js) .menu-bouton { display: none; }
@@ -580,8 +576,8 @@ html:not(.js) .menu-bouton { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chargement { animation-duration: .01s; animation-delay: .2s; }
-  .chargement-logo .ep-barre, .chargement-logo .ep-fut, .chargement-logo .ep-boucle { animation: none; opacity: 0; }
-  .chargement-logo .ep-ampoule, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
+  .ch-logo, .ch-carre { animation: none; opacity: 0; }
+  .ch-tuile, .ch-ampoule, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
   .squelette main, .arrive main { animation: none; }
   .page, .actus-grille .actu { animation: none; }
   body:not(.en-edition) .heros { position: static; }

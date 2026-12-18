@@ -153,11 +153,50 @@
     } else if (pagesPortail.indexOf(sansAncre) >= 0 || pagesPortail.indexOf(sansAncre.replace(/index\.html$/, "")) >= 0) {
       if (mouvementReduit) return;
       e.preventDefault(); corps.classList.add("transit");
-      setTimeout(function () { location.href = href; }, 300);
+      glisserPilule(sansAncre.replace(/index\.html$/, ""));
+      setTimeout(function () { location.href = href; }, 340);
     }
   });
-  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); });
+  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); reposerPilule(); });
   var bandeau0 = document.querySelector(".entete");
+
+  /* ---------- Menu : la pilule marine glisse d'une rubrique à l'autre ---------- */
+  var listeMenu = document.querySelector(".menu ul"), pilule = null, lienCourant = null;
+  function placerPilule(a) {
+    if (!pilule) return;
+    if (!a) { pilule.style.opacity = "0"; return; }
+    pilule.style.width = a.offsetWidth + "px";
+    pilule.style.transform = "translateX(" + a.offsetLeft + "px)";
+    pilule.style.opacity = "1";
+  }
+  function reposerPilule() {
+    if (!pilule) return;
+    [].forEach.call(listeMenu.querySelectorAll(".vise, .quitte"), function (a) { a.classList.remove("vise", "quitte"); });
+    placerPilule(lienCourant);
+  }
+  function glisserPilule(adresse) {
+    if (!pilule) return;
+    var cible = null;
+    [].forEach.call(listeMenu.querySelectorAll("a[href]"), function (a) { if (a.href.split("#")[0].replace(/index\.html$/, "") === adresse) cible = a; });
+    if (lienCourant && lienCourant !== cible) lienCourant.classList.add("quitte");
+    if (!cible) { pilule.style.opacity = "0"; return; }
+    if (!lienCourant) { /* depuis l'accueil : la pilule naît sur la rubrique visée */
+      pilule.classList.remove("animee"); placerPilule(cible); pilule.style.opacity = "0";
+      void pilule.offsetWidth; pilule.classList.add("animee");
+    }
+    cible.classList.add("vise");
+    placerPilule(cible);
+  }
+  if (listeMenu && bandeau0) {
+    pilule = el("li", "menu-pilule"); pilule.setAttribute("aria-hidden", "true");
+    listeMenu.appendChild(pilule);
+    lienCourant = listeMenu.querySelector('a[aria-current="page"]');
+    placerPilule(lienCourant);
+    bandeau0.classList.add("pilule-prete");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { pilule.classList.add("animee"); }); });
+    window.addEventListener("resize", reposerPilule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposerPilule);
+  }
 
   /* ---------- Écran squelette : les éléments grisés laissent place au contenu une fois la page prête ---------- */
   var racineHtml = document.documentElement;
@@ -259,9 +298,13 @@
   function carteActu(a, une) {
     var o = outilParId(a.outil), lien = a.lien ? chemin(a.lien) : R + "actualites/";
     var c = el("a", "actu" + (une ? " actu-une" : "")); c.setAttribute("href", lien);
+    if (/^https?:/.test(a.lien || "") && !o) { c.setAttribute("target", "_blank"); c.setAttribute("rel", "noopener"); }
     if (o) c.setAttribute("data-outil", o.id);
     var v = el("span", "actu-visuel");
-    if (o && o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); v.appendChild(img); }
+    if (a.image && /^[a-z0-9_\/.-]+\.(png|jpe?g|webp|svg)$/i.test(a.image) && a.image.indexOf("..") < 0) {
+      var photo = el("img"); photo.setAttribute("src", R + a.image); photo.setAttribute("alt", a.imageAlt || ""); v.appendChild(photo);
+      v.className += a.imageLogo ? " actu-visuel-logo" : " actu-visuel-photo";
+    } else if (o && o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); v.appendChild(img); }
     var corpsCarte = el("span", "actu-corps");
     corpsCarte.appendChild(el("span", "etiquette" + (une ? " etiquette-jaune" : ""), a.etiquette || a.categorie));
     corpsCarte.appendChild(el("span", "actu-titre", a.titre));
@@ -296,12 +339,20 @@
   }
   function noteExemple(d) { var n = parId("note-agenda"); if (n) n.hidden = !d.exemple; }
 
-  /* ---------- Accueil : trois dernières actualités, quatre prochains rendez-vous ---------- */
+  /* ---------- Compteurs du bandeau : dernières valeurs connues, pour que rien ne bouge d'une page à l'autre ---------- */
+  var memoire = {};
+  try { memoire = JSON.parse(sessionStorage.getItem("ei-portail-compteurs") || "{}") || {}; } catch (e) { memoire = {}; }
+  function retenir(cle, valeurVue) { memoire[cle] = String(valeurVue); try { sessionStorage.setItem("ei-portail-compteurs", JSON.stringify(memoire)); } catch (e) {} }
+  ["nb-projets", "projets-en-cours", "projets-realises", "projets-a-l-etude", "nb-utilisateurs"].forEach(function (id) {
+    var e = parId(id); if (e && /^\d{1,4}$/.test(memoire[id] || "")) e.textContent = memoire[id];
+  });
+
+  /* ---------- Accueil : cinq dernières actualités, quatre prochains rendez-vous ---------- */
   if (page === "accueil") {
     charger("actualites").then(function (d) {
       var zone = parId("actus-accueil"); if (!zone) return;
       vider(zone);
-      d.actualites.slice(0, 3).forEach(function (a, i) { zone.appendChild(carteActu(a, i === 0)); });
+      d.actualites.slice(0, 5).forEach(function (a, i) { zone.appendChild(carteActu(a, i === 0)); });
     }).catch(function () {});
     charger("agenda").then(function (d) { remplirRdv(parId("rdv-accueil"), d.evenements, 4); noteExemple(d); }).catch(function () {});
   }
@@ -556,6 +607,7 @@
       parId("projets-en-cours").textContent = enCours;
       parId("projets-realises").textContent = realises;
       parId("projets-a-l-etude").textContent = etude;
+      retenir("nb-projets", enCours + realises + etude); retenir("projets-en-cours", enCours); retenir("projets-realises", realises); retenir("projets-a-l-etude", etude);
       var note = parId("projets-note");
       if (note && arretes) note.textContent = arretes + (arretes > 1 ? " projets suspendus ou arrêtés ne sont pas comptés. " : " projet suspendu ou arrêté n'est pas compté. ") + note.textContent;
     }).catch(function () { /* base injoignable : l'indicateur reste sur son tiret */ });
@@ -579,7 +631,7 @@
     var noms = { portail: "Portail" };
     OUTILS.forEach(function (o) { noms[o.id] = o.nom; });
     window.EIPresence.rejoindre("portail", function (r) {
-      valeur.textContent = r.total;
+      valeur.textContent = r.total; retenir("nb-utilisateurs", r.total);
       if (pastille) pastille.classList.add("en-ligne");
       var lignes = Object.keys(r.parOutil).sort().map(function (o) { return (noms[o] || o) + " : " + r.parOutil[o]; });
       if (detail) detail.textContent = "Personnes connectées en ce moment, sur le portail et dans l'ensemble de ses modules. " + lignes.join(" · ");
