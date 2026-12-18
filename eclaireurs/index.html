@@ -11,11 +11,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/charte.css?v=2">
 <link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script src="../assets/config.js?v=3" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="pratiques.js?v=2" defer></script>
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
 <script src="admin.js?v=2" defer></script>
 </head>
@@ -53,28 +53,32 @@
 </header>
 
 <main id="recueil">
+  <section class="filtres" aria-label="Filtrer le recueil">
+    <div class="filtres-haut">
+      <div class="recherche-bloc">
+        <div class="recherche">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <label class="lecteur" for="champ-recherche">Rechercher dans le recueil</label>
+          <input type="search" id="champ-recherche" placeholder="Rechercher : boulangerie, tutorat, déchets, IA…" autocomplete="off" maxlength="80">
+        </div>
+        <button type="button" class="ouvrir-filtres" id="ouvrir-filtres" aria-expanded="false" aria-controls="filtres-annexes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filtres<span class="nb-filtres" id="nb-filtres" hidden></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="puces" id="puces-transitions" role="group" aria-label="Filtrer par transition"></div>
+    </div>
+    <div class="filtres-annexes" id="filtres-annexes" inert>
+      <div class="filtres-contenu">
+        <div class="filtre"><span class="filtre-nom" id="nom-types">Type de fiche</span><div class="puces puces-types" id="puces-types" role="group" aria-labelledby="nom-types"></div></div>
+        <div class="filtre"><span class="filtre-nom" id="nom-reperes">Afficher seulement</span><div class="puces puces-reperes" id="puces-reperes" role="group" aria-labelledby="nom-reperes"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="reperes" aria-labelledby="reperes-titre">
     <h2 id="reperes-titre">Où en sont les entreprises de proximité</h2>
     <ul class="reperes-liste" id="reperes"></ul>
     <p class="reperes-source" id="reperes-source"></p>
-  </section>
-
-  <section class="filtres" aria-label="Filtrer le recueil">
-    <div class="filtres-haut">
-      <div class="recherche">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <label class="lecteur" for="champ-recherche">Rechercher dans le recueil</label>
-        <input type="search" id="champ-recherche" placeholder="Rechercher : boulangerie, tutorat, déchets, IA…" autocomplete="off" maxlength="80">
-      </div>
-      <div class="puces" id="puces-transitions" role="group" aria-label="Filtrer par transition"></div>
-    </div>
-    <button type="button" class="ouvrir-filtres" id="ouvrir-filtres" aria-expanded="false" aria-controls="filtres-annexes">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Filtres<span class="nb-filtres" id="nb-filtres" hidden></span>
-    </button>
-    <div class="filtres-annexes" id="filtres-annexes" hidden>
-      <div class="filtre"><span class="filtre-nom" id="nom-types">Type de fiche</span><div class="puces puces-types" id="puces-types" role="group" aria-labelledby="nom-types"></div></div>
-      <div class="filtre"><span class="filtre-nom" id="nom-reperes">Afficher seulement</span><div class="puces puces-reperes" id="puces-reperes" role="group" aria-labelledby="nom-reperes"></div></div>
-    </div>
   </section>
 
   <section aria-labelledby="fiches-titre">
