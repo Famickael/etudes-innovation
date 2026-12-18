@@ -1,0 +1,23 @@
+{
+  "_note": "Trois derniers appels à idées ouverts, repris de la liste APPELS de eureka/index.html : à tenir à jour avec elle.",
+  "appels": [
+    {
+      "id": "evenements-durables",
+      "titre": "Réduire l'empreinte environnementale de nos événements",
+      "echeance": "2027-03-15",
+      "teinte": "#2e9d6a"
+    },
+    {
+      "id": "ia-conseillers",
+      "titre": "L'IA générative au service des conseillers",
+      "echeance": "2027-02-28",
+      "teinte": "#c2185b"
+    },
+    {
+      "id": "adhesion-tpe",
+      "titre": "Simplifier le parcours des très petites entreprises",
+      "echeance": "2027-01-31",
+      "teinte": "#2f80c2"
+    }
+  ]
+}

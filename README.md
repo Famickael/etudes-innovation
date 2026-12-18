@@ -68,3 +68,11 @@ Règles :
 - D'une page du portail à l'autre : fondu sortant, filet jaune, fondu entrant et éléments grisés (classes `transit`, `arrive`, `squelette` posées par `assets/amorce.js` et `assets/site.js`).
 - Du portail vers un module : le bloc marine glisse à droite et prend le logo et le nom du module (classe `ouverture`). Le module reprend le mouvement avec `assets/arrivee.js` (à charger dans l'en-tête de chaque module) et les règles `.arrivee` de `assets/charte.css`.
 - Menu « Modules » : au survol, panneau pleine largeur des étapes et de leurs modules, construit par `assets/site.js`.
+
+## Accueil et découvertes (18 décembre 2026)
+
+- Lancement : environ 4,9 s, une fois par onglet. Le logo s'efface, le carré jaune se déplace, s'arrondit, reçoit un culot puis se creuse pour devenir l'ampoule.
+- `data/appels.json` : les derniers appels à idées affichés à l'accueil. Ils sont recopiés de la liste `APPELS` de `eureka/index.html` : mettre les deux à jour ensemble.
+- « Notre méthode » à l'accueil : sur grand écran, les étapes défilent de gauche à droite avec deux flèches.
+- `data/decouvertes.json` : les trois découvertes (séquences, activités, vidéos, phrase de fin). Activités de type `choix` (une bonne réponse) ou `associer` (ranger chaque phrase dans une famille). L'avancement est gardé dans le navigateur (`ei-portail-formation`). Le champ `platform`, vide pour l'instant, reçoit l'adresse https de PlatfOrm : un bouton « J'ouvre PlatfOrm » apparaît alors en fin de découverte. Les cartes de l'accueil et de la page Découverte (titre, résumé, `data-total`) sont écrites dans les pages : les tenir à jour avec ce fichier.
+- Les vidéos sont des liens YouTube ouverts dans un nouvel onglet (aucune vidéo intégrée).
