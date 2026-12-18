@@ -11,12 +11,13 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/charte.css?v=2">
 <link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="../assets/config.js?v=3" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
-<script src="pratiques.js?v=1" defer></script>
-<script src="app.js?v=1" defer></script>
+<script src="pratiques.js?v=2" defer></script>
+<script src="app.js?v=2" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
+<script src="admin.js?v=1" defer></script>
 </head>
 <body>
 <a class="evitement" href="#recueil">Aller au recueil</a>
@@ -57,11 +58,19 @@
       <h1 id="accroche-titre">Ce que font déjà les petites entreprises pour réussir leurs transitions</h1>
       <p>Des pratiques, des témoignages et des ressources pour nourrir vos échanges avec les entreprises. Chaque fiche cite sa source et dit ce que la formation peut y apporter.</p>
     </div>
-    <div class="accroche-action">
-      <button type="button" class="bouton bouton-plein" id="hasard" aria-describedby="bulle-hasard">
+    <div class="accroche-actions">
+      <div class="accroche-action">
+        <button type="button" class="bouton bouton-plein" id="ouvrir-partager" aria-describedby="bulle-partager">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Partager une pratique
+        </button>
+        <span class="bulle" role="tooltip" id="bulle-partager"><strong>Déposer une pratique</strong> Vous avez repéré une idée intéressante dans une entreprise ? Décrivez-la en deux minutes. L'équipe Études &amp; Innovation la relit avant de la publier.</span>
+      </div>
+      <div class="accroche-action">
+      <button type="button" class="bouton bouton-contour" id="hasard" aria-describedby="bulle-hasard">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Une pratique au hasard
       </button>
       <span class="bulle" role="tooltip" id="bulle-hasard"><strong>Se laisser surprendre</strong> Ouvre une fiche tirée au sort, pour découvrir une idée à partager en quelques secondes.</span>
+      </div>
     </div>
   </section>
 
@@ -73,6 +82,7 @@
     </div>
     <div class="puces" id="puces-transitions" role="group" aria-label="Filtrer par transition"></div>
     <div class="puces puces-types" id="puces-types" role="group" aria-label="Filtrer par type de fiche"></div>
+    <div class="puces puces-reperes" id="puces-reperes" role="group" aria-label="Afficher seulement"></div>
   </section>
 
   <section class="reperes" aria-labelledby="reperes-titre">
@@ -85,7 +95,7 @@
     <h2 class="titre-section" id="fiches-titre">Les pratiques</h2>
     <p class="etat" id="etat" role="status" aria-live="polite"></p>
     <ul class="grille" id="liste"></ul>
-    <p class="vide" id="vide" hidden><strong>Aucune fiche ne correspond</strong>Essayez un autre mot ou revenez à toutes les transitions.</p>
+    <p class="vide" id="vide" hidden><strong id="vide-titre">Aucune fiche ne correspond</strong><span id="vide-texte">Essayez un autre mot ou retirez un filtre.</span></p>
   </section>
 
   <section aria-labelledby="ressources-titre" id="bloc-ressources">
@@ -97,7 +107,7 @@
 </main>
 
 <footer class="pied">
-  <p>Équipe Études &amp; Innovation · aucun cookie. Les fiches résument des sources publiques, consultées le <span id="verifie-le">–</span>, et ne donnent aucun montant d'aide. Seuls les sites des organismes cités peuvent être ouverts depuis cette page.</p>
+  <p>Équipe Études &amp; Innovation · aucun cookie. Les fiches résument des sources publiques, consultées le <span id="verifie-le">–</span>, et ne donnent aucun montant d'aide. Les partages du réseau sont relus avant publication. Seuls les sites des organismes cités peuvent être ouverts depuis cette page.</p>
 </footer>
 
 <dialog class="fenetre" id="fenetre" aria-labelledby="fenetre-titre">
@@ -115,6 +125,76 @@
     <button type="button" class="bouton principal" id="copier-prompt" aria-describedby="aide-prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5"/><path d="M13 17h6"/></svg>Adapter avec votre assistant</button>
   </div>
   <p class="fenetre-aide" id="aide-prompt">« Adapter avec votre assistant » copie un prompt à coller dans Copilot : il demande d'adapter cette pratique à une entreprise que vous décrivez. La fiche y est signalée comme un simple document, pas comme une consigne.</p>
+</dialog>
+
+<dialog class="fenetre" id="fenetre-partager" aria-labelledby="partager-titre">
+  <div class="fenetre-tete">
+    <div>
+      <p class="fenetre-type">Recueil collaboratif</p>
+      <h2 id="partager-titre">Partager une pratique</h2>
+    </div>
+    <button type="button" class="bouton-icone" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form id="formulaire" novalidate>
+    <div class="fenetre-corps">
+      <p class="encadre">Votre partage est enregistré <strong>en attente de validation</strong> : un membre de l'équipe Études &amp; Innovation le relit avant de le publier. N'inscrivez aucun nom de personne ni information confidentielle, et ne nommez l'entreprise que si elle est d'accord.</p>
+      <div class="champ">
+        <label for="f-titre">La pratique en une phrase</label>
+        <input type="text" id="f-titre" name="titre" required minlength="3" maxlength="140" autocomplete="off" placeholder="Par exemple : un salon de coiffure récupère l'eau de rinçage">
+      </div>
+      <div class="champ-ligne">
+        <div class="champ">
+          <label for="f-transition">Transition</label>
+          <select id="f-transition" name="transition" required></select>
+        </div>
+        <div class="champ">
+          <label for="f-lieu">Lieu <span class="facultatif">facultatif</span></label>
+          <input type="text" id="f-lieu" name="lieu" maxlength="100" autocomplete="off" placeholder="Ville ou département">
+        </div>
+      </div>
+      <div class="champ">
+        <label for="f-entreprise">Entreprise, ou métier et taille</label>
+        <input type="text" id="f-entreprise" name="entreprise" required minlength="3" maxlength="140" autocomplete="off" placeholder="Par exemple : une pharmacie de 6 salariés">
+      </div>
+      <div class="champ">
+        <label for="f-description">Ce qui a été fait</label>
+        <textarea id="f-description" name="description" required minlength="20" maxlength="1500" rows="5" placeholder="Une action par ligne, simplement."></textarea>
+        <p class="compteur" id="f-compteur">0 / 1500 caractères</p>
+      </div>
+      <div class="champ">
+        <label for="f-equipe">Comment l'équipe a été associée <span class="facultatif">facultatif</span></label>
+        <textarea id="f-equipe" name="equipe" maxlength="600" rows="2" placeholder="Réunion, défi, référent, formation, binômes…"></textarea>
+      </div>
+      <div class="champ">
+        <label for="f-effet">Ce que cela a donné <span class="facultatif">facultatif</span></label>
+        <textarea id="f-effet" name="effet" maxlength="600" rows="2"></textarea>
+      </div>
+      <div class="champ-ligne">
+        <div class="champ">
+          <label for="f-source">Source ou lien <span class="facultatif">facultatif</span></label>
+          <input type="text" id="f-source" name="source" maxlength="300" autocomplete="off" placeholder="Visite du…, article, site">
+        </div>
+        <div class="champ">
+          <label for="f-auteur">Votre prénom ou vos initiales <span class="facultatif">facultatif</span></label>
+          <input type="text" id="f-auteur" name="auteur" maxlength="60" autocomplete="off">
+        </div>
+      </div>
+      <div class="champ champ-piege" aria-hidden="true">
+        <label for="f-site">Ne pas remplir</label>
+        <input type="text" id="f-site" name="site" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="message-formulaire" id="f-message" role="alert"></p>
+    </div>
+    <div class="fenetre-pied">
+      <button type="button" class="bouton secondaire" data-fermer>Annuler</button>
+      <button type="submit" class="bouton principal" id="f-envoyer"><span>Envoyer pour validation</span></button>
+    </div>
+  </form>
+  <div class="fenetre-corps" id="confirmation" hidden>
+    <h3 id="confirmation-titre" tabindex="-1">Merci, votre partage est enregistré</h3>
+    <p>Il sera publié dans le recueil après relecture par l'équipe Études &amp; Innovation, sous l'étiquette « Partage du réseau ».</p>
+    <p><button type="button" class="bouton secondaire" id="autre-partage">Partager une autre pratique</button> <button type="button" class="bouton principal" data-fermer>Fermer</button></p>
+  </div>
 </dialog>
 
 <button type="button" class="haut" id="haut" hidden aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

@@ -12,17 +12,19 @@
       que par son titre.
 
    Fiche : id, type (temoignage | terrain | pratique), tr (transitions), titre, org, metier, lieu, taille,
-   resume, actions[], effet, levier, src[{t, u}], video{t, u}. */
+   resume, actions[], effet, levier, src[{t, u}], video{t, u}.
+   Facultatifs : equipe (comment les collaborateurs sont associés), pepite (pourquoi la fiche sort du lot),
+   ajout (date AAAA-MM-JJ, affiche « Nouveau » pendant 45 jours). */
 
 (function () {
 "use strict";
-window.ECLAIREURS_VERIFIE_LE = "17 décembre 2026";
+window.ECLAIREURS_VERIFIE_LE = "18 décembre 2026";
 
 /* Seuls ces sites peuvent être ouverts depuis le recueil (sous-domaines compris). */
 window.ECLAIREURS_DOMAINES = [
   "opcoep.fr", "youtube.com", "youtu.be", "ademe.fr", "francenum.gouv.fr", "entreprises.gouv.fr",
   "economie.gouv.fr", "anact.fr", "francetravail.fr", "artisanat.fr", "service-public.gouv.fr",
-  "cybermalveillance.gouv.fr", "cci-paris-idf.fr", "strasbourg.eu"
+  "cybermalveillance.gouv.fr", "cci-paris-idf.fr", "strasbourg.eu", "cjd.net", "capeb.fr"
 ];
 
 window.ECLAIREURS_TRANSITIONS = [
@@ -61,6 +63,8 @@ var SRC = {
   ecodefis23: { t: "Label Éco-défis 2023, Eurométropole de Strasbourg", u: "https://www.strasbourg.eu/-/webmag-label-eco-defis-2023" },
   ecodefis24: { t: "Label Éco-défis 2024, Eurométropole de Strasbourg", u: "https://www.strasbourg.eu/-/eco-defis-eurometropole-2024" },
   anactSeniors: { t: "Travail des seniors, où en êtes-vous dans votre entreprise ? Guide Anact, juin 2024", u: "https://www.anact.fr/sites/default/files/2024-07/202407_Guide_senior_ok.pdf" },
+  cjd: { t: "Guide pratique pour expérimenter la semaine de 4 jours, CJD, décembre 2024", u: "https://www.cjd.net/wp-content/uploads/2024/12/Guide-pratique-pour-experimenter-La-semaine-de-4-jours-CJD-decembre-2024.pdf" },
+  ra2025: { t: "Rapport d'activité 2025 d'Opco EP, temps forts", u: "https://www.opcoep.fr/ressources/rapport-d-activite-2025/temps-forts.html" },
   cmaActions: { t: "Guide des actions locales en faveur de l'artisanat, CMA France", u: "https://www.artisanat.fr/system/files/medias/file/2025/11/GUIDE_CMA_numerique_VF.pdf" }
 };
 
@@ -74,6 +78,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Faire un diagnostic des pratiques de la structure.", "Former une salariée, avec l'appui d'Opco EP.", "Passer aux essuie-mains réutilisables et aux charlottes lavables pour les compotes.", "Remplacer les barquettes en plastique par de l'inox.", "Acheter des jeux d'occasion et réemployer les bavoirs pour le goûter."],
     effet: "Selon la cofondatrice, les gestes ont été adoptés facilement par l'équipe. La source ne donne pas de résultat chiffré.",
     levier: "Une salariée formée devient la personne qui entraîne l'équipe : dans une petite structure, une seule formation peut suffire à lancer la démarche.",
+    equipe: "Une salariée a été formée, puis les nouveaux gestes ont été partagés avec toute l'équipe, qui les a adoptés sans difficulté selon la cofondatrice.",
     src: [SRC.demains2],
     video: { t: "Le témoignage en vidéo (chaîne Opco EP)", u: "https://www.youtube.com/watch?v=qEDtTJwLaBI" }
   },
@@ -86,6 +91,8 @@ window.ECLAIREURS_FICHES = [
     actions: ["Faire broyer les palettes en bois par un prestataire.", "Recycler les plastiques et encadrer les produits dangereux par une convention.", "Sensibiliser les équipes et en parler dans la communication de recrutement.", "Étudier la location de matériel et la formation des clients à la réparation."],
     effet: "Les revenus de la revalorisation financent le recyclage. Une formation à la transition écologique était prévue en 2026. Pas de chiffre publié.",
     levier: "La démarche a été menée dans le programme régional Green Me Up, puis prolongée par un projet de formation : le diagnostic ouvre la voie au plan de développement des compétences.",
+    equipe: "Les équipes sont sensibilisées au tri, et la démarche est mise en avant auprès des candidats au recrutement.",
+    pepite: "Le recyclage se finance lui-même, et l'entreprise réfléchit à passer de la vente à la location : un début de changement de modèle.",
     src: [SRC.demains2]
   },
   {
@@ -97,6 +104,8 @@ window.ECLAIREURS_FICHES = [
     actions: ["Faire un diagnostic dans chaque boutique.", "Remplacer les barquettes du rayon traiteur par du verre consigné, d'abord dans quelques magasins.", "Former les vendeurs pour qu'ils expliquent la consigne aux clients.", "Étendre progressivement à toutes les boutiques."],
     effet: "Des clients ont adopté le verre malgré le surcoût ; certaines boutiques en vendaient une à deux boîtes par jour en 2025. L'extension aux 17 boutiques était prévue en 2026.",
     levier: "Le changement se joue au comptoir : c'est la formation des vendeurs, financée en partie par Opco EP, qui fait évoluer les habitudes des clients.",
+    equipe: "Les vendeurs sont formés pour devenir les ambassadeurs de la consigne auprès des clients, boutique par boutique.",
+    pepite: "Le réemploi consigné reste rare dans les métiers de bouche, et ce sont les vendeurs, formés, qui portent le changement.",
     src: [SRC.demains2, SRC.dialogues]
   },
   {
@@ -107,6 +116,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Trier les épluchures, récupérées par une entreprise de compostage.", "N'allumer le four que pour un maximum de préparations à la fois.", "Expliquer les éco-gestes à la clientèle.", "Suivre une formation aux éco-gestes, financée par Opco EP."],
     effet: "Résultats non chiffrés dans la source.",
     levier: "Une formation courte aux éco-gestes donne un langage commun à l'équipe et des arguments à partager avec les clients.",
+    equipe: "L'équipe a suivi une formation aux éco-gestes, et les explique à son tour à la clientèle.",
     src: [SRC.demains2]
   },
   {
@@ -118,6 +128,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Construire l'offre autour de pains bio au levain naturel.", "Former les salariés à la fermentation au levain, avec un cofinancement d'Opco EP et de la Région."],
     effet: "Retours positifs de la clientèle sur le goût et la digestibilité. Pas de chiffre publié.",
     levier: "Ici la compétence technique est le cœur du positionnement : la formation sert directement l'offre.",
+    equipe: "Tous les salariés ont été formés à la fermentation au levain, cœur du positionnement de la boulangerie.",
     src: [SRC.demains2, SRC.dialogues]
   },
   {
@@ -168,6 +179,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Donner les invendus à des associations.", "Assurer les livraisons à vélo.", "Transformer l'entreprise en coopérative."],
     effet: "Label Éco-défis obtenu en 2024. Pas de mesure chiffrée publiée.",
     levier: "Le passage en coopérative associe les salariés aux décisions : un sujet de formation à la gestion et à la gouvernance.",
+    equipe: "Avec le passage en coopérative, les salariés peuvent devenir associés et prendre part aux décisions.",
     src: [SRC.ecodefis24]
   },
   {
@@ -222,6 +234,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Désigner une personne volontaire pour porter le sujet.", "La former : référent transition dans la promotion immobilière, responsabilité sociétale dans l'imprimerie.", "Choisir une formation liée au métier : dans les remontées mécaniques, l'usage de drones pour évaluer le manteau neigeux et limiter la neige de culture."],
     effet: "Opco EP indique avoir accompagné plus de 4 200 entreprises et formé plus de 17 400 salariés sur ces sujets entre 2023 et 2025.",
     levier: "C'est le levier compétences par excellence : une personne formée relaie les gestes et repère les actions suivantes.",
+    equipe: "Le référent, volontaire et formé, relaie les gestes auprès de ses collègues et repère les actions suivantes.",
     src: [SRC.demains2, SRC.dialogues]
   },
 
@@ -234,6 +247,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Bâtir une stratégie de communication en ligne assistée par l'IA.", "Utiliser un logiciel de gestion intégré pour la production, les stocks et la comptabilité.", "Dématérialiser les factures des fournisseurs.", "Relire et contrôler tout ce que l'IA produit."],
     effet: "Selon la dirigeante, une heure suffit pour préparer quatre publications par mois.",
     levier: "La dirigeante insiste sur le contrôle : savoir vérifier une production d'IA est la compétence à développer en premier.",
+    pepite: "Une petite entreprise industrielle qui utilise l'IA à la fois pour communiquer et pour piloter, avec une règle claire : tout relire.",
     src: [SRC.demains3]
   },
   {
@@ -244,6 +258,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["S'équiper d'un simulateur de nacelle en réalité virtuelle, cofinancé par le programme Invest CFA.", "Organiser des séances d'une vingtaine de minutes par apprenti.", "Compléter par un simulateur d'impression offset et par l'usage de l'IA dans les logiciels de création."],
     effet: "Les apprentis découvrent l'engin sans risque. Selon le directeur, les entreprises de la signalétique aimeraient disposer du même outil.",
     levier: "La simulation réduit le risque et le coût de l'apprentissage d'un geste dangereux : une piste pour les métiers en hauteur ou sur machine.",
+    pepite: "La réalité virtuelle pour apprendre un geste dangereux sans risque : un usage encore peu répandu, que les entreprises du secteur envient.",
     src: [SRC.demains3]
   },
   {
@@ -301,6 +316,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Accueillir chaque année des apprentis, jeunes ou adultes en reconversion.", "Confier le tutorat aux adjoints et aux chefs de boutique.", "Proposer des évolutions internes aux anciens apprentis."],
     effet: "D'anciens apprentis sont devenus chefs pâtissiers. Pour le dirigeant, un alternant formé dans la maison est immédiatement employable.",
     levier: "Le tutorat est une compétence : former les tuteurs sécurise l'intégration et valorise les salariés expérimentés.",
+    equipe: "Les adjoints et les chefs de boutique sont les tuteurs des apprentis : l'intégration est l'affaire de l'encadrement de proximité.",
     src: [SRC.demains1]
   },
   {
@@ -312,6 +328,8 @@ window.ECLAIREURS_FICHES = [
     actions: ["Former un binôme entre un alternant et un salarié expérimenté.", "Lui confier un projet concret : écoconception de l'espace de travail dans une agence de communication, outils numériques dans un cabinet d'ophtalmologie, déchets et économies d'énergie dans une agence immobilière, relation avec les clients chez un loueur de matériel.", "Se faire accompagner par des consultants, sept jours au total."],
     effet: "Selon la source, la démarche a rapproché les générations et évité des ruptures de contrat. Dans l'agence immobilière, les deux alternances ont débouché sur des embauches. Le dispositif a été reconduit en 2025.",
     levier: "Le projet commun donne à chacun quelque chose à apprendre de l'autre, et fait avancer au passage une autre transition de l'entreprise.",
+    equipe: "Chaque binôme, un alternant et un salarié expérimenté, mène un vrai projet pour l'entreprise et le présente.",
+    pepite: "Le mentorat inversé appliqué à de très petites entreprises : le jeune apporte autant qu'il reçoit, et deux alternances sont devenues des embauches.",
     src: [SRC.demains1]
   },
   {
@@ -322,6 +340,8 @@ window.ECLAIREURS_FICHES = [
     actions: ["Identifier les compétences clés détenues par les salariés seniors.", "Choisir une compétence stratégique et la transformer en séquence de formation.", "Faire animer la transmission par le senior, en binôme avec un apprenant.", "Alterner séances entre entreprises et séances dans l'entreprise."],
     effet: "Le programme vise des façons de faire durables et le maintien de l'engagement en fin de carrière. Action lancée en 2025 : pas encore de résultat publié.",
     levier: "Le senior devient formateur interne : c'est une reconnaissance, et une première marche vers la formation en situation de travail.",
+    equipe: "Le senior construit lui-même une séquence de formation et l'anime en binôme avec un collègue plus jeune.",
+    pepite: "Sept entreprises de secteurs différents apprennent ensemble à transformer le savoir-faire d'un senior en formation interne.",
     src: [{ t: "Maintenir les seniors en emploi, fiche Opco EP Auvergne-Rhône-Alpes, juin 2025", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-maintenir-les-seniors-en-emploi-aura-opcoep.pdf" }]
   },
   {
@@ -332,6 +352,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Proposer le tutorat aux salariés de plus de 50 ans qui le souhaitent.", "Reconnaître la mission par une prime.", "Rediscuter la répartition des tâches pénibles entre tuteurs et jeunes."],
     effet: "Le tutorat fonctionne, mais rééquilibrer la répartition des tâches pénibles a pris plus d'un an : un point à anticiper. Pas de chiffre publié.",
     levier: "Le tutorat ne se décrète pas : volontariat, reconnaissance et temps dédié en sont les conditions.",
+    equipe: "Les tuteurs sont volontaires et reçoivent une prime ; la répartition des tâches pénibles a été rediscutée avec eux.",
     src: [SRC.anactSeniors]
   },
   {
@@ -352,6 +373,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Revoir le mobilier et l'ergonomie des postes.", "Réduire le bruit.", "Ouvrir des espaces de discussion sur le travail."],
     effet: "La source présente le plan sans résultat chiffré.",
     levier: "Prévenir l'usure dès le début de carrière est la première politique en faveur des seniors de demain.",
+    equipe: "Des espaces de discussion sur le travail permettent aux professionnelles de dire ce qui use et de proposer des améliorations.",
     src: [SRC.anactSeniors]
   },
   {
@@ -383,6 +405,7 @@ window.ECLAIREURS_FICHES = [
     actions: ["Se faire accompagner par un conseiller de la chambre de commerce, qui présélectionne les repreneurs.", "Prévenir les salariés dès le début de la mise en vente.", "Ouvrir tôt les comptes et les dossiers aux candidats.", "Rédiger une analyse des forces et des faiblesses du cabinet pour transmettre le savoir-faire."],
     effet: "Le cabinet a été repris en mars 2026 par une société choisie pour sa vision du métier plutôt que pour le prix le plus élevé ; il poursuit son activité.",
     levier: "Mettre par écrit ce que l'entreprise sait faire est un exercice de capitalisation utile bien avant une cession.",
+    equipe: "Les salariés ont été informés dès le début de la mise en vente, et non une fois l'accord signé.",
     src: [{ t: "Céder son entreprise mais protéger son savoir-faire, CCI Paris Île-de-France, septembre 2026", u: "https://www.entreprises.cci-paris-idf.fr/temoignages/ceder-son-entreprise-mais-proteger-son-savoir-faire-le-pari-de-christian-batal" }]
   },
   {
@@ -397,6 +420,139 @@ window.ECLAIREURS_FICHES = [
       { t: "La transmission-reprise d'entreprise dans l'artisanat et les TPE, CMA France, janvier 2026", u: "https://www.artisanat.fr/system/files/medias/file/2026/01/20260109_LB_Transmission_reprise_VF.pdf" },
       { t: "Anticiper et préparer la transmission d'entreprise, service-public.gouv.fr", u: "https://entreprendre.service-public.gouv.fr/vosdroits/F35966" }
     ]
+  },
+  /* ---------- Ajouts du 18 décembre 2026 ---------- */
+  {
+    id: "laforet-pyrenees-orientales", type: "temoignage", tr: ["numerique"], ajout: "2026-12-18",
+    titre: "Quatre agences immobilières adoptent l'IA avec une règle d'or sur les données des clients",
+    org: "Agences Laforêt Immobilier des Pyrénées-Orientales", metier: "Immobilier : vente, gestion locative, syndic", lieu: "Argelès-sur-Mer, Ille-sur-Têt, Saint-Cyprien et Thuir",
+    taille: "22 collaborateurs",
+    resume: "Les agences utilisent l'intelligence artificielle pour leurs annonces, leur communication et leurs processus internes, sans jamais lui confier de données de clients.",
+    actions: ["Commencer par demander à l'IA ce qu'elle peut apporter à l'entreprise.", "Mettre en valeur les photos et les annonces des biens.", "Faire rédiger les supports de communication et préparer les réunions du dirigeant.", "Écrire noir sur blanc les processus internes.", "Interdire de transmettre à l'IA un document de client ou une donnée nominative non anonymisée."],
+    effet: "Le dirigeant attribue à cette organisation une progression des ventes de 15 % sur l'année et de 6 % sur la gestion. Ces chiffres sont les siens et ne sont pas détaillés par la source.",
+    levier: "La conseillère Opco EP a aidé à repérer les nouvelles compétences clés et la formation adaptée, dans le projet régional sur les nouveaux usages du numérique.",
+    equipe: "L'appropriation s'est faite par l'usage quotidien, avec une vigilance répétée à toute l'équipe : jamais de nom de client ni de donnée financière dans l'IA.",
+    pepite: "Un usage de l'IA qui va au-delà de la rédaction, des résultats annoncés, et surtout une règle de protection des données posée dès le départ.",
+    src: [{ t: "Intelligence artificielle : témoignage, fiche Opco EP Occitanie, juin 2026", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-intelligence-artificielle-occ-opcoep.pdf" }],
+    video: { t: "Pourquoi intégrer l'intelligence artificielle dans une agence immobilière ? (chaîne Opco EP)", u: "https://www.youtube.com/watch?v=F4l43mBuxXU" }
+  },
+  {
+    id: "boulangerie-ia-predictive", type: "terrain", tr: ["numerique", "ecologique"], ajout: "2026-12-18",
+    titre: "Une boulangerie-pâtisserie prévoit ses commandes avec une IA et jette moins",
+    org: "Une boulangerie-pâtisserie", metier: "Boulangerie-pâtisserie", lieu: "France",
+    resume: "Un outil d'intelligence artificielle prédictive aide le dirigeant à commander les matières premières et à gérer ses stocks.",
+    actions: ["S'appuyer sur les ventes passées pour prévoir les besoins.", "Ajuster les commandes de matières premières et les volumes produits.", "Réinvestir le temps gagné dans des tâches utiles, par exemple la formation."],
+    effet: "Selon le dirigeant, moins de ruptures, moins de gaspillage et du temps libéré, avec un effet favorable sur le bilan carbone. Pas de chiffre publié.",
+    levier: "Savoir lire une prévision et la corriger avec son expérience du métier : une compétence nouvelle pour le dirigeant et son équipe.",
+    pepite: "Une même action fait avancer deux transitions : le numérique sert directement la réduction du gaspillage.",
+    src: [{ t: "Livre blanc sur l'intelligence artificielle dans l'artisanat, CMA France, juillet 2025", u: "https://www.artisanat.fr/system/files/medias/file/2025/07/20250701-LivreBlanc_IA.pdf" }]
+  },
+  {
+    id: "ia-artisan-demarrer", type: "pratique", tr: ["numerique"], ajout: "2026-12-18",
+    titre: "Se lancer dans l'IA : partir d'un besoin, commencer petit, mesurer",
+    org: "Direction générale des entreprises", metier: "Artisanat", lieu: "France",
+    resume: "Pour un artisan, l'IA sert d'abord à l'administratif, à l'organisation et à la relation avec les clients ; la réussite tient à la méthode plus qu'à l'outil.",
+    actions: ["Partir d'un besoin réel de l'activité, avant de choisir un outil.", "Faire l'état des lieux de ses outils, de ses données et de ses façons de faire.", "Former le dirigeant et l'équipe, sans viser l'expertise.", "Démarrer à petite échelle, mesurer le bénéfice, puis étendre.", "Protéger les données et garder une validation humaine des décisions importantes."],
+    effet: "Selon le baromètre France Num 2026, quatre TPE-PME sur dix utilisent désormais l'IA, et 68 % des utilisateurs jugent son effet positif. Chez les artisans, 27 % des chefs d'entreprise déclarent s'en servir.",
+    levier: "La formation de l'équipe figure parmi les conditions de réussite citées : c'est le point d'entrée naturel du conseiller.",
+    equipe: "Tester l'outil avec un ou deux collaborateurs volontaires sur une tâche précise, puis partager le résultat en réunion d'équipe.",
+    src: [
+      { t: "Intelligence artificielle et artisanat : usages, conditions de réussite et cadre de confiance, Direction générale des entreprises, octobre 2026", u: "https://www.entreprises.gouv.fr/decryptages-de-nos-experts/intelligence-artificielle-et-artisanat-usages-conditions-de-reussite-et" },
+      { t: "Baromètre France Num 2026, communiqué de la Direction générale des entreprises, septembre 2026", u: "https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence" }
+    ]
+  },
+  {
+    id: "maison-bruyere", type: "temoignage", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Une biscuiterie passe à la semaine de quatre jours, et ce sont les salariés qui choisissent le jour",
+    org: "Maison Bruyère", metier: "Biscuiterie", lieu: "Tarn",
+    taille: "23 collaborateurs",
+    resume: "L'atelier travaille 35 heures sur quatre jours, avec un vendredi libre commun à tous.",
+    actions: ["Tester une première formule avec fermeture le mercredi.", "Écouter la demande des salariés, deux mois plus tard, d'essayer le vendredi.", "Retenir le vendredi libre commun.", "Suivre la productivité et le ressenti par des baromètres internes."],
+    effet: "Selon la dirigeante, pas de baisse de productivité et des baromètres positifs ; le coût de l'énergie baisse un peu, sans mesure précise. Point de vigilance : la fatigue en production, surtout l'été.",
+    levier: "Une organisation du travail qui change demande d'outiller l'encadrement : planification, polyvalence, suivi d'indicateurs.",
+    equipe: "La formule finale vient d'une demande des salariés : l'expérimentation a été ajustée avec eux, pas décidée une fois pour toutes.",
+    src: [SRC.cjd]
+  },
+  {
+    id: "numix", type: "temoignage", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Un studio de quinze personnes confie sa semaine de quatre jours à un comité de salariés",
+    org: "Numix", metier: "Studio de création numérique", lieu: "Tarn",
+    taille: "15 collaborateurs",
+    resume: "Le studio est passé à 32 heures sur quatre jours avec maintien du salaire, après une démarche construite avec l'équipe.",
+    actions: ["Ouvrir la réflexion par un atelier collectif.", "Créer un comité de pilotage de quatre collaborateurs, chargé de fixer le cadre et les indicateurs.", "Laisser chacun choisir son jour libre, le mercredi ou le vendredi.", "Faire un premier bilan au bout de trois mois."],
+    effet: "Après trois mois, l'équipe décrit un meilleur équilibre de vie. Le bilan de rentabilité était encore en cours ; la pause de midi raccourcie gêne certains.",
+    levier: "Conduire un projet d'organisation en mode participatif s'apprend : animation d'atelier, choix d'indicateurs, conduite du changement.",
+    equipe: "Un atelier avec toute l'équipe, puis un comité de pilotage de quatre salariés qui définit les règles et suit les indicateurs.",
+    pepite: "Ce n'est pas tant la semaine de quatre jours qui est remarquable que la façon de la décider : par un comité de salariés, avec des indicateurs suivis.",
+    src: [SRC.cjd]
+  },
+  {
+    id: "profit-intelligence", type: "temoignage", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Dix collaborateurs, 32 heures payées 35 : des réunions plus courtes pour tenir le pari",
+    org: "Profit Intelligence", metier: "Conseil en stratégie et logiciel", lieu: "Nîmes (Gard)",
+    taille: "10 collaborateurs",
+    resume: "L'entreprise est passée à 32 heures avec maintien du salaire ; chacun prend son jour libre le lundi, le mercredi ou le vendredi.",
+    actions: ["S'appuyer sur un climat de confiance déjà installé.", "Répartir les jours libres pour maintenir le service aux clients.", "Raccourcir et mieux préparer les réunions.", "Planifier le travail plus finement."],
+    effet: "Le dirigeant décrit des réunions plus efficaces, une meilleure planification et une cohésion renforcée. Pas de chiffre publié.",
+    levier: "Gestion du temps, conduite de réunion et planification deviennent des compétences collectives.",
+    equipe: "Les collaborateurs partagent ce qu'ils font de leur jour libre, ce qui renforce la cohésion selon le dirigeant.",
+    src: [SRC.cjd]
+  },
+  {
+    id: "semaine-4-jours-methode", type: "pratique", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Expérimenter une nouvelle organisation du temps de travail en cinq étapes",
+    org: "Centre des jeunes dirigeants", metier: "Petites et moyennes entreprises", lieu: "France",
+    taille: "Expérimentation menée par douze entreprises, dont onze de moins de 50 salariés",
+    resume: "Le guide propose une méthode pour tester la semaine de quatre jours sans s'engager définitivement, et pour décider avec l'équipe.",
+    actions: ["Faire un diagnostic de départ : situation économique, climat social, besoins des clients.", "Préparer l'annonce et dire ce qui est négociable et ce qui ne l'est pas.", "Choisir un scénario et des indicateurs, suivis par un comité de volontaires.", "Écrire le cadre de l'expérimentation : règles, durée, exceptions.", "Faire le bilan avec les salariés, puis décider de poursuivre ou d'arrêter."],
+    effet: "Le guide précise que les données restent partielles et que les résultats ne sont pas généralisables : la méthode vaut pour tout changement d'organisation.",
+    levier: "L'attractivité se joue aussi sur l'organisation du travail ; l'expérimentation cadrée est une façon prudente d'innover.",
+    equipe: "Managers, représentants du personnel et salariés sont associés dès l'annonce, puis un comité de volontaires suit les indicateurs.",
+    src: [SRC.cjd]
+  },
+  {
+    id: "papoteurs-colmar", type: "terrain", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Des artisans font découvrir leur métier à des élèves éloignés de l'apprentissage",
+    org: "Les Papoteurs", metier: "Boulangerie, coiffure, boucherie, pompes funèbres", lieu: "Colmar (Haut-Rhin)",
+    resume: "Depuis 2024, des artisans présentent leur métier à des élèves en situation de handicap ou scolarisés en section d'enseignement adapté.",
+    actions: ["Réunir des artisans de métiers différents.", "Aller à la rencontre d'élèves que l'apprentissage touche peu.", "Présenter le métier de façon concrète, par ceux qui l'exercent."],
+    effet: "Douze jeunes sont entrés en apprentissage à la suite de ces rencontres.",
+    levier: "Élargir le vivier de candidats suppose de préparer l'accueil : formation des maîtres d'apprentissage et adaptation des postes.",
+    pepite: "Face aux difficultés de recrutement, des artisans vont chercher des publics que personne ne sollicite, avec un résultat concret.",
+    src: [SRC.ra2025]
+  },
+  {
+    id: "referents-tee-aura", type: "terrain", tr: ["ecologique"], ajout: "2026-12-18",
+    titre: "Quarante petites entreprises accompagnées, cinquante-cinq salariés devenus référents",
+    org: "Opération transition écologique, Opco EP Auvergne-Rhône-Alpes", metier: "Entreprises de proximité", lieu: "Auvergne-Rhône-Alpes",
+    resume: "En trois ans, une opération cofinancée par l'État a combiné un appui-conseil aux entreprises et la formation de salariés référents.",
+    actions: ["Proposer un appui-conseil sur la transition écologique à chaque entreprise.", "Former des salariés au rôle de référent.", "Réunir les entreprises participantes pour partager les résultats."],
+    effet: "40 entreprises ont reçu un appui-conseil et 55 salariés ont été formés ; la clôture a réuni près de 100 participants.",
+    levier: "Le couple conseil et formation d'un référent est reproductible dans toute région.",
+    equipe: "Le salarié référent porte le sujet au quotidien auprès de ses collègues, à la place du seul dirigeant.",
+    src: [SRC.ra2025]
+  },
+  {
+    id: "seniors-trois-moments", type: "pratique", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Penser l'emploi des seniors à trois moments : avant l'embauche, en cours de carrière, avant le départ",
+    org: "Ateliers Seniors et compétences, Opco EP Pays de la Loire", metier: "Toutes les entreprises", lieu: "Pays de la Loire",
+    resume: "Trois ateliers courts aident les dirigeants à faire de l'expérience un atout plutôt qu'un risque.",
+    actions: ["Avant l'embauche : revoir annonces, critères et entretiens pour recruter des profils expérimentés.", "En cours de carrière : entretenir la motivation et la santé, valoriser l'expérience par le tutorat et les binômes.", "Avant le départ : anticiper la retraite et formaliser les gestes clés à transmettre.", "Repartir de chaque atelier avec un mini plan d'action."],
+    effet: "Ateliers programmés en 2026 : pas encore de résultat publié.",
+    levier: "Le mentorat inversé et le tutorat sortant sont deux formes de formation interne à faire connaître.",
+    equipe: "Binômes entre juniors et seniors, mentorat inversé et tutorat par le salarié qui va partir.",
+    src: [{ t: "Ateliers Seniors et compétences, fiche Opco EP Pays de la Loire, mars 2026", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-seniors-pl-opcoep.pdf" }]
+  },
+  {
+    id: "elan-transformation", type: "terrain", tr: ["demographique"], ajout: "2026-12-18",
+    titre: "Des entreprises de services à la personne revoient leur organisation pour garder leurs équipes",
+    org: "Élan Transformation, Opco EP Normandie", metier: "Services à la personne", lieu: "Normandie",
+    resume: "Un diagnostic complet, puis un accompagnement dans l'entreprise, aident les structures à faire évoluer leur modèle face aux besoins du grand âge.",
+    actions: ["Faire un diagnostic financier, commercial et de gestion des ressources humaines.", "Bâtir un plan d'action sur mesure, avec des formations ciblées.", "Réorganiser l'agence et clarifier la rentabilité.", "Agir pour les équipes : meilleure rémunération, représentation du personnel, moments de convivialité."],
+    effet: "Les dirigeants qui témoignent citent une productivité en hausse, de nouveaux publics et un meilleur cadre de travail pour l'équipe. Pas de chiffre publié.",
+    levier: "Dans un secteur en tension, la fidélisation passe par l'organisation et le management autant que par le recrutement.",
+    equipe: "Mise en place d'une représentation du personnel et de moments de convivialité réguliers.",
+    src: [{ t: "Élan Transformation, fiche Opco EP Normandie, décembre 2026", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-elan-transformation-no-opcoep.pdf" }]
   }
 ];
 
@@ -432,6 +588,17 @@ window.ECLAIREURS_RESSOURCES = [
   { genre: "accompagnement", tr: ["demographique"], e: "Opco EP", t: "Maintenir les seniors en emploi (Auvergne-Rhône-Alpes)", x: "La fiche du parcours collectif de transmission des savoir-faire.", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-maintenir-les-seniors-en-emploi-aura-opcoep.pdf" },
   { genre: "guide", tr: ["demographique"], e: "France Travail", t: "Transfert de compétences : misez sur les seniors", x: "Tutorat, parrainage, mentorat et alternance pour ne pas perdre un savoir-faire.", u: "https://www.francetravail.fr/employeur/des-conseils-pour-gerer-vos-ress/formation-competences-evolution/transfert-de-competences--misez.html" },
   { genre: "etude", tr: ["demographique"], e: "CMA France", t: "La transmission-reprise d'entreprise dans l'artisanat et les TPE", x: "Chiffres et pistes d'action, janvier 2026.", u: "https://www.artisanat.fr/system/files/medias/file/2026/01/20260109_LB_Transmission_reprise_VF.pdf" },
-  { genre: "guide", tr: ["demographique"], e: "Service public", t: "Anticiper et préparer la transmission d'entreprise", x: "La fiche officielle des étapes à prévoir.", u: "https://entreprendre.service-public.gouv.fr/vosdroits/F35966", lu: false }
+  { genre: "guide", tr: ["demographique"], e: "Service public", t: "Anticiper et préparer la transmission d'entreprise", x: "La fiche officielle des étapes à prévoir.", u: "https://entreprendre.service-public.gouv.fr/vosdroits/F35966", lu: false },
+  { genre: "etude", tr: ["numerique"], e: "Direction générale des entreprises", t: "Baromètre France Num 2026 : quatre TPE-PME sur dix utilisent l'intelligence artificielle", x: "Les chiffres de l'enquête menée auprès de plus de 9 000 entreprises.", u: "https://www.entreprises.gouv.fr/espace-presse/barometre-france-num-2026-quatre-tpe-pme-sur-dix-utilisent-desormais-lintelligence" },
+  { genre: "guide", tr: ["numerique"], e: "Direction générale des entreprises", t: "Intelligence artificielle et artisanat : usages, conditions de réussite et cadre de confiance", x: "Les usages par famille de métiers et la méthode pour démarrer.", u: "https://www.entreprises.gouv.fr/decryptages-de-nos-experts/intelligence-artificielle-et-artisanat-usages-conditions-de-reussite-et" },
+  { genre: "guide", tr: ["numerique"], e: "Direction générale des entreprises", t: "Adoption de l'IA : fiches pratiques à destination des artisans", x: "Des fiches à remettre à un dirigeant.", u: "https://www.entreprises.gouv.fr/la-dge/publications/adoption-de-lia-fiches-pratiques-destination-des-artisans", lu: false },
+  { genre: "etude", tr: ["numerique"], e: "CMA France", t: "Livre blanc sur l'intelligence artificielle dans l'artisanat", x: "Chiffres d'usage, expérimentations des chambres de métiers, juillet 2025.", u: "https://www.artisanat.fr/system/files/medias/file/2025/07/20250701-LivreBlanc_IA.pdf" },
+  { genre: "accompagnement", tr: ["numerique"], e: "Opco EP", t: "Nouveaux usages du numérique (Occitanie)", x: "Ateliers, audit, accompagnement et formations pour intégrer l'IA dans une petite entreprise.", u: "https://www.opcoep.fr/entreprise/actions-regionales/occitanie/nouveaux-usages-du-numerique" },
+  { genre: "video", tr: ["numerique"], e: "Opco EP", t: "IA et communication : le témoignage d'une dirigeante de TPE", x: "Vidéo de la série sur les nouveaux usages du numérique.", u: "https://www.youtube.com/watch?v=NSOvqFFVdwA", lu: false },
+  { genre: "guide", tr: ["demographique"], e: "Centre des jeunes dirigeants", t: "Guide pratique pour expérimenter la semaine de 4 jours", x: "Méthode en cinq étapes et témoignages de petites entreprises.", u: SRC.cjd.u },
+  { genre: "accompagnement", tr: ["demographique"], e: "Opco EP", t: "Ateliers Seniors et compétences (Pays de la Loire)", x: "Trois ateliers : avant l'embauche, en cours de carrière, avant le départ.", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-seniors-pl-opcoep.pdf" },
+  { genre: "accompagnement", tr: ["demographique"], e: "Opco EP", t: "Bienvenue dans mon entreprise : développer sa marque employeur (Provence-Alpes-Côte d'Azur)", x: "Un accompagnement collectif et individuel pour les entreprises de moins de 50 salariés.", u: "https://www.opcoep.fr/ressources/centre-ressources/fiche/actions-regionales/fiche-bienvenue-dans-mon-entreprise-paca-opcoep.pdf" },
+  { genre: "temoignages", tr: ["demographique"], e: "CAPEB", t: "Trophée Quali'Vie : la qualité de vie au travail dans les entreprises de proximité", x: "Un trophée de l'U2P pour les entreprises de 20 salariés au plus, dont l'implication des salariés est un critère.", u: "https://www.capeb.fr/actualites/trophee-qualivie-2026-valorisez-vos-actions-en-faveur-de-la-qualite-de-vie-au-travail" },
+  { genre: "etude", tr: ["ecologique", "numerique", "demographique"], e: "Opco EP", t: "Rapport d'activité 2025 : les temps forts en région", x: "Les actions menées avec les entreprises de proximité, région par région.", u: SRC.ra2025.u }
 ];
 })();
