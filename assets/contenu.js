@@ -54,8 +54,36 @@
           return { titre: txt(li.querySelector("h3")), texte: txt(li.querySelector("p")) };
         })
       },
-      pied: txt(doc.getElementById("pied-texte"))
+      pied: txt(doc.getElementById("pied-texte")),
+      textes: lireTextes(doc)
     };
+  }
+
+  /* Textes libres : tout élément marqué data-texte="cle" est modifiable en mode administrateur,
+     sur l'accueil comme sur les autres pages du portail (une même clé = un même texte). */
+  function cleTexte(k) { return typeof k === "string" && /^[a-z0-9][a-z0-9-]{0,59}$/.test(k); }
+  function lireTextes(doc) {
+    var t = {};
+    [].forEach.call(doc.querySelectorAll("[data-texte]"), function (e) {
+      var k = e.getAttribute("data-texte");
+      if (cleTexte(k)) t[k] = txt(e);
+    });
+    return t;
+  }
+  function normaliserTextes(t) {
+    var r = {}, n = 0;
+    if (t && typeof t === "object") Object.keys(t).forEach(function (k) {
+      var v = chaine(t[k], 1500);
+      if (cleTexte(k) && v && n < 300) { r[k] = v; n++; }
+    });
+    return r;
+  }
+  function appliquerTextes(doc, textes) {
+    var t = normaliserTextes(textes);
+    [].forEach.call(doc.querySelectorAll("[data-texte]"), function (e) {
+      var v = t[e.getAttribute("data-texte")];
+      if (v) e.textContent = v;
+    });
   }
 
   /* Ramène un document quelconque au format attendu, avec des longueurs bornées. */
@@ -85,7 +113,8 @@
           i = i || {}; return { titre: chaine(i.titre, 80), texte: chaine(i.texte, 500) };
         }).filter(function (i) { return i.titre || i.texte; }).slice(0, 8)
       },
-      pied: chaine(c.pied, 300)
+      pied: chaine(c.pied, 300),
+      textes: normaliserTextes(c.textes)
     };
   }
 
@@ -188,6 +217,7 @@
       });
     }
     if (c.pied && (e = doc.getElementById("pied-texte"))) e.textContent = c.pied;
+    appliquerTextes(doc, c.textes);
   }
 
   /* Lit le document publié (lecture publique, sans connexion). Rend null s'il n'y en a pas. */
@@ -202,6 +232,7 @@
 
   window.EIContenu = {
     extraire: extraire, normaliser: normaliser, appliquer: appliquer, lirePublie: lirePublie, creerOutil: creerOutil,
-    lienValide: lienValide, logoValide: logoValide, identifiant: identifiant
+    lienValide: lienValide, logoValide: logoValide, identifiant: identifiant,
+    lireTextes: lireTextes, appliquerTextes: appliquerTextes
   };
 })();

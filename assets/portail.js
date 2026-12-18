@@ -42,7 +42,7 @@
       if (!session || editionChargee) return;
       editionChargee = true;
       var s = document.createElement("script");
-      s.src = "assets/portail-edition.js?v=1";
+      s.src = "assets/portail-edition.js?v=2";
       document.head.appendChild(s);
     });
   }

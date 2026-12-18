@@ -62,6 +62,7 @@
       editable(li.querySelector("h3"), "Notion"); editable(li.querySelector("p"), "Explication (videz les deux textes pour retirer le repère)");
     });
     editable(document.getElementById("pied-texte"), "Texte du pied de page");
+    [].forEach.call(document.querySelectorAll("[data-texte]"), function (e) { editable(e, "Texte"); });
 
     var ajoutP = bloc.querySelector(".ea-ajout") || boutonAjout("Ajouter un paragraphe", function () {
       if (bloc.querySelectorAll("p").length >= 6) return A.message("Six paragraphes au maximum.", true);
@@ -124,7 +125,7 @@
   function logos() {
     var l = { "assets/symbole.svg": 1 };
     outils.forEach(function (o) { if (C.logoValide(o.logo)) l[o.logo] = 1; });
-    ["sismo", "ei-studio", "eureka", "certinno", "horizon", "promptpedia", "evalinno"].forEach(function (n) { l["assets/" + n + ".svg"] = 1; });
+    ["sismo", "ei-studio", "eureka", "certinno", "horizon", "promptpedia", "evalinno", "glossaire", "eclaireurs"].forEach(function (n) { l["assets/" + n + ".svg"] = 1; });
     return Object.keys(l).sort();
   }
   function reglages(o) {
@@ -199,6 +200,8 @@
     var page = C.extraire(document), erreurs = [];
     page.presentation.videoLien = champVideo.value.trim();
     page.outils = outils;
+    /* Les textes des autres pages du portail (page « Notre démarche ») sont gardés tels que publiés. */
+    page.textes = Object.assign({}, publie && publie.data && publie.data.textes, page.textes);
     if (page.presentation.videoLien && !C.lienValide(page.presentation.videoLien)) erreurs.push("le lien de la vidéo");
     outils.forEach(function (o) {
       if (!String(o.nom).trim()) erreurs.push("le nom d'un carreau");
