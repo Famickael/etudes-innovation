@@ -24,7 +24,8 @@
     { id: "glossaire", nom: "Glossaire", fonction: "Les mots de l'innovation", lien: "glossaire/", logo: "assets/glossaire.svg" }
   ];
   var PAGES = [
-    { titre: "Accueil", lien: "", texte: "portail démarche méthode" },
+    { titre: "Accueil", lien: "", texte: "portail méthode bienvenue" },
+    { titre: "Notre démarche", lien: "demarche/", texte: "politique stratégie objectifs gouvernance comité innovation engagements rôles feuille de route" },
     { titre: "Actualités", lien: "actualites/", texte: "nouvelles actualité" },
     { titre: "Agenda", lien: "agenda/", texte: "rendez-vous planning dates ateliers webinaires" },
     { titre: "Formation", lien: "formation/", texte: "se former parcours repères apprendre" }
@@ -473,6 +474,18 @@
       var note = parId("projets-note");
       if (note && arretes) note.textContent = arretes + (arretes > 1 ? " projets suspendus ou arrêtés ne sont pas comptés. " : " projet suspendu ou arrêté n'est pas compté. ") + note.textContent;
     }).catch(function () { /* base injoignable : l'indicateur reste sur son tiret */ });
+  }
+
+  /* ---------- « Proposer une amélioration » : courriel prérempli vers l'équipe ---------- */
+  var contact = String((window.EI_PORTAIL || {}).contact || "").trim();
+  if (/^[^\s@<>?&]+@[^\s@<>?&]+\.[a-z]{2,}$/i.test(contact)) {
+    var courriel = "mailto:" + contact +
+      "?subject=" + encodeURIComponent("Portail innovation : proposition d'amélioration") +
+      "&body=" + encodeURIComponent("Ce que je propose d'améliorer (démarche, outil ou portail) :\n\nPourquoi :\n\nMa suggestion :\n");
+    [].forEach.call(document.querySelectorAll("[data-contact]"), function (bloc) {
+      [].forEach.call(bloc.querySelectorAll("a[data-courriel]"), function (a) { a.setAttribute("href", courriel); });
+      bloc.hidden = false;
+    });
   }
 
   /* ---------- Utilisateurs connectés ---------- */

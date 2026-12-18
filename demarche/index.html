@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="La démarche d'innovation d'Opco EP : pourquoi nous innovons, notre politique, notre stratégie, nos objectifs 2027-2028 et qui fait quoi.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<title>Notre démarche · Portail Innovation</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/charte.css?v=2">
+<link rel="stylesheet" href="../style.css?v=11">
+<script src="../assets/amorce.js?v=1"></script>
+<script src="../assets/config.js?v=4" defer></script>
+<script src="../assets/presence.js?v=2" defer></script>
+<script src="../assets/contenu.js?v=3" defer></script>
+<script src="../assets/admin.js?v=3" defer></script>
+<script src="../assets/page-textes.js?v=1" defer></script>
+<script src="../assets/site.js?v=5" defer></script>
+</head>
+<body class="page-interieure" data-page="demarche" data-racine="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="chargement" aria-hidden="true">
+  <svg class="chargement-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111156"/><rect class="barre-1" x="11" y="37" width="12" height="12" rx="2.5" fill="#ffd400"/><rect class="barre-2" x="26" y="26" width="12" height="23" rx="2.5" fill="#ffd400"/><rect class="barre-3" x="41" y="15" width="12" height="34" rx="2.5" fill="#ffd400"/></svg>
+  <p class="chargement-mot">portail innovation</p>
+  <span class="chargement-jauge"><span></span></span>
+</div>
+<header class="entete">
+  <a class="marque" id="marque" href="../" aria-label="Portail innovation, retour à l'accueil">
+    <svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg>
+    <span class="marque-mot">portail innovation</span>
+    <span class="marque-outil" aria-hidden="true"></span>
+  </a>
+  <div class="recherche" role="search">
+    <svg class="recherche-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input type="search" id="recherche" placeholder="Rechercher un outil, une actualité…" aria-label="Rechercher dans le portail" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="recherche-resultats">
+    <ul class="recherche-resultats" id="recherche-resultats" role="listbox" aria-label="Résultats de la recherche" hidden></ul>
+  </div>
+  <ul class="compteurs" aria-label="Indicateurs du portail">
+    <li tabindex="0" aria-describedby="bulle-nb-outils">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span class="c-valeur" id="nb-outils">7</span><span class="c-lib">outils</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Outils disponibles</strong> Le nombre d'outils accessibles depuis ce portail.</span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-projets">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+      <span class="c-valeur" id="nb-projets">–</span><span class="c-lib">projets innovants</span>
+      <span class="bulle bulle-projets" role="tooltip" id="bulle-nb-projets"><strong>Projets innovants</strong>
+        <span class="bp-ligne"><span>En cours</span><b id="projets-en-cours">–</b></span>
+        <span class="bp-ligne"><span>Réalisés</span><b id="projets-realises">–</b></span>
+        <span class="bp-ligne"><span>À l'étude</span><b id="projets-a-l-etude">–</b></span>
+        <span class="bp-note" id="projets-note">Chiffres tirés du portefeuille de projets de Studio.</span>
+      </span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-utilisateurs">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
+      <span class="c-pastille" id="pastille-utilisateurs" aria-hidden="true"></span>
+      <span class="c-valeur" id="nb-utilisateurs">–</span><span class="c-lib">utilisateurs</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et sur l'ensemble des outils.</span></span>
+    </li>
+  </ul>
+</header>
+<div class="filet" aria-hidden="true"></div>
+
+<main id="contenu" class="page page-demarche">
+  <nav class="ariane" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Notre démarche</span></nav>
+  <div class="titre-section">
+    <span class="etiquette etiquette-jaune"><span data-texte="dem-sur">Notre démarche</span></span>
+    <h1 data-texte="dem-titre" id="page-titre">L'innovation à Opco EP : le cap, les règles et les rôles</h1>
+    <p class="chapeau" data-texte="dem-chapeau">Pourquoi nous innovons, ce à quoi la direction s'engage, où nous concentrons nos efforts, ce que nous visons et qui décide.</p>
+  </div>
+  <nav class="sommaire" aria-label="Sommaire de la page">
+    <a href="#pourquoi">Pourquoi nous innovons</a><a href="#politique">Notre politique</a><a href="#strategie">Notre stratégie</a><a href="#objectifs">Nos objectifs</a><a href="#gouvernance">Qui fait quoi</a><a href="#progres">Comment nous progressons</a>
+  </nav>
+
+  <section class="dem-section" id="pourquoi" aria-labelledby="pourquoi-h">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune"><span data-texte="dem-pourquoi-sur">Notre intention</span></span>
+      <h2 data-texte="dem-pourquoi-titre" id="pourquoi-h">Pourquoi nous innovons</h2>
+    </div>
+    <blockquote class="intention"><p data-texte="dem-intention">Opco EP innove pour que chaque entreprise de proximité, chaque salarié et chaque alternant trouve une réponse utile face aux transformations de son métier. Nous transformons les idées du terrain en solutions éprouvées, que nous intégrons à notre offre de services.</p></blockquote>
+    <div class="definition carte"><h3 data-texte="dem-definition-titre">Ce que nous appelons innover</h3><p data-texte="dem-definition">Pour Opco EP, innover, c'est apporter à un besoin avéré une réponse nouvelle dans son contexte, qui crée de la valeur pour les entreprises, les salariés ou les alternants, et dont l'usage, la valeur ou la faisabilité restent encore à prouver.</p></div>
+    <div class="oui-non">
+      <div class="oui carte"><h3 data-texte="dem-oui-titre">Ce qui relève de l'innovation</h3><ul><li data-texte="dem-oui-1">Un problème important et documenté.</li><li data-texte="dem-oui-2">Une réponse qui n'est pas encore stabilisée.</li><li data-texte="dem-oui-3">Une incertitude sur l'usage, la valeur ou la faisabilité.</li><li data-texte="dem-oui-4">Un test nécessaire avant de généraliser.</li></ul></div>
+      <div class="non carte"><h3 data-texte="dem-non-titre">Ce qui n'en relève pas</h3><ul><li data-texte="dem-non-1">Une correction technique.</li><li data-texte="dem-non-2">Une optimisation courante.</li><li data-texte="dem-non-3">Le déploiement d'une solution déjà décidée.</li><li data-texte="dem-non-4">Un projet organisationnel sans hypothèse à tester.</li></ul></div>
+    </div>
+    <h3 class="sous-titre" data-texte="dem-raisons-titre">Trois raisons d'innover</h3>
+    <ol class="cartes-3"><li class="carte carte-num"><span class="num" aria-hidden="true">1</span><p class="progres-texte" data-texte="dem-raison-1">Anticiper plutôt que subir les mutations des métiers.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">2</span><p class="progres-texte" data-texte="dem-raison-2">Atteindre les publics encore éloignés de nos services.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">3</span><p class="progres-texte" data-texte="dem-raison-3">Tenir l'engagement d'expérimenter inscrit dans le 7e axe de la convention d'objectifs et de moyens 2026-2028.</p></li></ol>
+  </section>
+
+  <section class="dem-section" id="politique" aria-labelledby="politique-h">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune"><span data-texte="dem-politique-sur">Nos engagements</span></span>
+      <h2 data-texte="dem-politique-titre" id="politique-h">Notre politique d'innovation</h2>
+      <p class="chapeau" data-texte="dem-politique-chapeau">La direction d'Opco EP s'engage à faire de l'innovation une capacité collective, au service des entreprises de proximité, de leurs salariés et de leurs alternants, et des engagements pris dans la convention d'objectifs et de moyens 2026-2028.</p>
+    </div>
+    <ol class="engagements"><li class="carte carte-num"><span class="num" aria-hidden="true">1</span><h3 data-texte="dem-engagement-1-titre">Partir des besoins réels.</h3><p data-texte="dem-engagement-1">Toute initiative part d'un besoin documenté des bénéficiaires, des branches ou des territoires.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">2</span><h3 data-texte="dem-engagement-2-titre">Prouver avant de déployer.</h3><p data-texte="dem-engagement-2">Une réponse nouvelle est testée auprès des bénéficiaires, avec une hypothèse, un protocole de mesure et une durée, avant d'être généralisée.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">3</span><h3 data-texte="dem-engagement-3-titre">Décider de façon transparente.</h3><p data-texte="dem-engagement-3">Le comité innovation arbitre le portefeuille selon des critères publiés. Chaque jalon aboutit à une décision tracée : poursuivre, pivoter ou arrêter.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">4</span><h3 data-texte="dem-engagement-4-titre">Associer tout le monde.</h3><p data-texte="dem-engagement-4">Chaque collaborateur peut proposer une idée et contribuer aux tests. Les partenaires de l'emploi et de la formation sont associés quand c'est utile.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">5</span><h3 data-texte="dem-engagement-5-titre">Apprendre des succès comme des échecs.</h3><p data-texte="dem-engagement-5">Chaque projet se termine par un retour d'expérience partagé. Un arrêt bien documenté est un résultat.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">6</span><h3 data-texte="dem-engagement-6-titre">Donner des moyens protégés.</h3><p data-texte="dem-engagement-6">La direction alloue un budget, du temps et des compétences dédiés à l'innovation, distincts de l'activité courante.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">7</span><h3 data-texte="dem-engagement-7-titre">Améliorer le cadre lui-même.</h3><p data-texte="dem-engagement-7">La direction revoit chaque année le dispositif, ses résultats et cette politique.</p></li></ol>
+    <p class="suite" data-texte="dem-politique-suite">Cette politique encadre la stratégie et les objectifs d'innovation. Elle est communiquée à tous les collaborateurs et disponible sur le portail innovation.</p>
+    <p class="mention" data-texte="dem-politique-mention">Proposition du service Études &amp; Innovation, soumise à la validation de la direction (janvier 2027).</p>
+  </section>
+
+  <section class="dem-section" id="strategie" aria-labelledby="strategie-h">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune"><span data-texte="dem-strategie-sur">Nos priorités</span></span>
+      <h2 data-texte="dem-strategie-titre" id="strategie-h">Notre stratégie</h2>
+      <p class="chapeau" data-texte="dem-strategie-chapeau">Quatre champs prioritaires, deux façons d'agir et trois leviers communs à tous les projets.</p>
+      <p class="mention" data-texte="dem-strategie-mention">En attente de validation par la direction</p>
+    </div>
+    <h3 class="sous-titre" data-texte="dem-champs-titre">Quatre champs prioritaires</h3>
+    <ol class="cartes-4"><li class="carte carte-num"><span class="num" aria-hidden="true">1</span><h4 data-texte="dem-champ-1-titre">Entreprises &amp; mutations</h4><p data-texte="dem-champ-1">Accompagner les branches et les entreprises de proximité face aux transitions.</p><p class="projets" data-texte="dem-champ-1-projets">Projets : TPE innovantes dans leurs transitions, serious game TEE.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">2</span><h4 data-texte="dem-champ-2-titre">Parcours &amp; compétences</h4><p data-texte="dem-champ-2">Faciliter et sécuriser les parcours en alternance et en formation.</p><p class="projets" data-texte="dem-champ-2-projets">Projet : sécurisation des parcours.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">3</span><h4 data-texte="dem-champ-3-titre">Territoires &amp; partenariats</h4><p data-texte="dem-champ-3">Tester de nouvelles réponses territoriales fondées sur la coopération.</p><p class="projets" data-texte="dem-champ-3-projets">Projet seniors pressenti, à qualifier en 2027.</p></li><li class="carte carte-num"><span class="num" aria-hidden="true">4</span><h4 data-texte="dem-champ-4-titre">Usage &amp; expérience</h4><p data-texte="dem-champ-4">Rendre l'offre plus simple et activable à partir des usages réels.</p><p class="projets" data-texte="dem-champ-4-projets">Projet : étude primo-accédants.</p></li></ol>
+    <p class="note" data-texte="dem-champs-note">Chaque champ est relié à un axe de la convention d'objectifs et de moyens. Cette correspondance est proposée et reste à valider.</p>
+    <h3 class="sous-titre" data-texte="dem-moteurs-titre">Deux moteurs</h3>
+    <ul class="cartes-2"><li class="carte"><h4 data-texte="dem-moteur-1-titre">Le service porte</h4><p data-texte="dem-moteur-1">Des projets nationaux cadrés, pilotés et financés par Études &amp; Innovation.</p></li><li class="carte"><h4 data-texte="dem-moteur-2-titre">Le service accompagne</h4><p data-texte="dem-moteur-2">Des initiatives des régions, avec un appui méthodologique.</p></li></ul>
+    <h3 class="sous-titre" data-texte="dem-leviers-titre">Trois leviers transverses</h3>
+    <ul class="leviers"><li data-texte="dem-levier-1">Données, études et évaluation</li><li data-texte="dem-levier-2">Méthodes</li><li data-texte="dem-levier-3">Capitalisation</li></ul>
+  </section>
+
+  <section class="dem-section" id="objectifs" aria-labelledby="objectifs-h">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune"><span data-texte="dem-objectifs-sur">Notre cap</span></span>
+      <h2 data-texte="dem-objectifs-titre" id="objectifs-h">Nos objectifs 2027-2028</h2>
+      <p class="chapeau" data-texte="dem-objectifs-chapeau">Quatre cibles pour 2028, avec un palier en 2027. Elles sont proposées et seront confirmées après la mesure initiale.</p>
+      <p class="mention" data-texte="dem-objectifs-mention">En attente de validation par la direction</p>
+    </div>
+    <ul class="chiffres"><li><strong data-texte="dem-objectif-1-chiffre">65 %</strong><span class="chiffre-texte" data-texte="dem-objectif-1">des TPE accompagnées ont engagé au moins une action trois mois après.</span><span class="chiffre-palier" data-texte="dem-objectif-1-palier">50 % visés en 2027</span></li><li><strong data-texte="dem-objectif-2-chiffre">85 %</strong><span class="chiffre-texte" data-texte="dem-objectif-2">des testeurs réalisent la démarche cible sans aide.</span><span class="chiffre-palier" data-texte="dem-objectif-2-palier">70 % visés en 2027</span></li><li><strong data-texte="dem-objectif-3-chiffre">−10 %</strong><span class="chiffre-texte" data-texte="dem-objectif-3">de ruptures de contrat sur un périmètre comparable.</span><span class="chiffre-palier" data-texte="dem-objectif-3-palier">−5 % visés en 2027</span></li><li><strong data-texte="dem-objectif-4-chiffre">100 %</strong><span class="chiffre-texte" data-texte="dem-objectif-4">des pilotes concluants ont une décision de transfert documentée.</span><span class="chiffre-palier" data-texte="dem-objectif-4-palier">80 % visés en 2027</span></li></ul>
+    <p class="objectif-2027 carte"><strong data-texte="dem-objectif-2027-sur">Objectif 2027</strong> <span data-texte="dem-objectif-2027">Deux à trois expérimentations démarrées, chacune conclue par une décision.</span></p>
+    <h3 class="sous-titre" data-texte="dem-frise-titre">Feuille de route</h3>
+    <ol class="frise"><li><strong data-texte="dem-frise-1">Cadrer</strong><span data-texte="dem-frise-1-date">Janvier et février 2027</span></li><li><strong data-texte="dem-frise-2">Installer</strong><span data-texte="dem-frise-2-date">Mars et avril 2027</span></li><li><strong data-texte="dem-frise-3">Expérimenter</strong><span data-texte="dem-frise-3-date">Mai à août 2027</span></li><li><strong data-texte="dem-frise-4">Consolider</strong><span data-texte="dem-frise-4-date">Septembre à décembre 2027</span></li><li><strong data-texte="dem-frise-5">Pérenniser</strong><span data-texte="dem-frise-5-date">2028</span></li></ol>
+  </section>
+
+  <section class="dem-section" id="gouvernance" aria-labelledby="gouvernance-h">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune"><span data-texte="dem-gouvernance-sur">Notre organisation</span></span>
+      <h2 data-texte="dem-gouvernance-titre" id="gouvernance-h">Qui fait quoi</h2>
+      <p class="chapeau" data-texte="dem-gouvernance-chapeau">Cinq rôles, chacun avec son rythme. Seules des fonctions sont citées tant que la composition n'est pas validée.</p>
+      <p class="mention" data-texte="dem-gouvernance-mention">En attente de validation par la direction</p>
+    </div>
+    <ul class="roles"><li class="carte"><span class="etiquette" data-texte="dem-role-1-rythme">À nommer</span><h3 data-texte="dem-role-1-titre">Direction · sponsor</h3><p data-texte="dem-role-1">Fixe le cap, sécurise les moyens et tranche les décisions structurantes.</p></li><li class="carte"><span class="etiquette" data-texte="dem-role-2-rythme">Trimestriel</span><h3 data-texte="dem-role-2-titre">Comité innovation</h3><p data-texte="dem-role-2">Priorise le portefeuille, décide aux jalons et désigne le propriétaire métier.</p><p class="note" data-texte="dem-role-2-note">Composition pressentie : directions métiers, un représentant du service branches, un représentant d'Études &amp; Innovation.</p></li><li class="carte"><span class="etiquette" data-texte="dem-role-3-rythme">Par projet</span><h3 data-texte="dem-role-3-titre">Propriétaire métier</h3><p data-texte="dem-role-3">Porte le besoin et reprend la solution une fois transférée.</p></li><li class="carte"><span class="etiquette" data-texte="dem-role-4-rythme">En continu</span><h3 data-texte="dem-role-4-titre">Études &amp; Innovation</h3><p data-texte="dem-role-4">Qualifie, accompagne, évalue, documente et anime le portefeuille.</p></li><li class="carte"><span class="etiquette" data-texte="dem-role-5-rythme">Mensuel</span><h3 data-texte="dem-role-5-titre">Ambassadeurs innovation</h3><p data-texte="dem-role-5">Font remonter les besoins du terrain, contribuent aux tests et diffusent les apprentissages.</p><p class="note" data-texte="dem-role-5-note">Environ huit collaborateurs de différents métiers, un représentant MO et un délégué régional.</p></li></ul>
+    <h3 class="sous-titre" data-texte="dem-jalons-titre">Comment une idée est décidée</h3>
+    <p class="note" data-texte="dem-jalons-chapeau">Six jalons, chacun avec sa question. À chaque jalon, le comité innovation trace sa décision.</p>
+    <ol class="jalons"><li><span class="num" aria-hidden="true">1</span><strong data-texte="dem-jalon-1">À instruire ?</strong></li><li><span class="num" aria-hidden="true">2</span><strong data-texte="dem-jalon-2">À explorer ?</strong></li><li><span class="num" aria-hidden="true">3</span><strong data-texte="dem-jalon-3">À tester ?</strong></li><li><span class="num" aria-hidden="true">4</span><strong data-texte="dem-jalon-4">Poursuivre ?</strong></li><li><span class="num" aria-hidden="true">5</span><strong data-texte="dem-jalon-5">Valeur démontrée ?</strong></li><li><span class="num" aria-hidden="true">6</span><strong data-texte="dem-jalon-6">Déployer ?</strong></li></ol>
+    <ul class="issues" aria-label="Trois issues possibles"><li class="issue-oui"><span data-texte="dem-issue-1">Poursuivre</span></li><li class="issue-pivot"><span data-texte="dem-issue-2">Pivoter</span></li><li class="issue-non"><span data-texte="dem-issue-3">Arrêter</span></li></ul>
+    <p class="regle"><span data-texte="dem-regle">Aucune expérimentation ne démarre sans sponsor, hypothèse, protocole de mesure, durée et décisionnaire identifiés.</span></p>
+    <h3 class="sous-titre" data-texte="dem-corr-titre">Les sept étapes du dispositif et les étapes du portail</h3>
+    <p class="note" data-texte="dem-corr-chapeau">Le dispositif décrit sept étapes ; l'accueil du portail range les outils en six. Voici la correspondance proposée entre les deux.</p>
+    <table class="correspondance"><thead><tr><th scope="col"><span data-texte="dem-corr-col-1">Dans le dispositif</span></th><th scope="col"><span data-texte="dem-corr-col-2">Sur l'accueil du portail</span></th></tr></thead><tbody><tr><td><span data-texte="dem-corr-1-a">Détecter, Qualifier</span></td><td><span data-texte="dem-corr-1-b">1 · Identifier les opportunités</span></td></tr><tr><td><span data-texte="dem-corr-2-a">Explorer</span></td><td><span data-texte="dem-corr-2-b">2 · Créer des concepts</span></td></tr><tr><td><span data-texte="dem-corr-3-a">Expérimenter, Évaluer</span></td><td><span data-texte="dem-corr-3-b">3 · Valider les concepts</span></td></tr><tr><td><span data-texte="dem-corr-4-a">Décider</span></td><td><span data-texte="dem-corr-4-b">4 · Développer les solutions, puis 5 · Déployer les solutions</span></td></tr><tr><td><span data-texte="dem-corr-5-a">Capitaliser</span></td><td><span data-texte="dem-corr-5-b">À chaque étape, et 0 · Se former</span></td></tr></tbody></table>
+    <div class="a-preciser carte"><h3 data-texte="dem-charte-titre">Ce qui sera précisé dans la charte innovation (1er trimestre 2027)</h3><ul><li data-texte="dem-charte-1">Le pouvoir d'arbitrage et les seuils budgétaires.</li><li data-texte="dem-charte-2">L'articulation avec le conseil d'administration et les instances paritaires.</li><li data-texte="dem-charte-3">Les modalités de transfert après expérimentation.</li></ul></div>
+  </section>
+
+  <section class="dem-section" id="progres" aria-labelledby="progres-h">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune"><span data-texte="dem-progres-sur">Notre amélioration</span></span>
+      <h2 data-texte="dem-progres-titre" id="progres-h">Comment nous progressons</h2>
+      <p class="chapeau" data-texte="dem-progres-chapeau">La démarche s'améliore elle-même, à trois rythmes.</p>
+    </div>
+    <ul class="cartes-3"><li class="carte"><span class="etiquette" data-texte="dem-progres-1-rythme">À chaque clôture de projet</span><p class="progres-texte" data-texte="dem-progres-1">Un retour d'expérience partagé.</p></li><li class="carte"><span class="etiquette" data-texte="dem-progres-2-rythme">Chaque trimestre</span><p class="progres-texte" data-texte="dem-progres-2">Une revue du portefeuille de projets.</p></li><li class="carte"><span class="etiquette" data-texte="dem-progres-3-rythme">Chaque année</span><p class="progres-texte" data-texte="dem-progres-3">Une revue du dispositif par la direction.</p></li></ul>
+    <p class="amelioration" data-contact hidden><span data-texte="amelioration-texte">Une idée pour améliorer la démarche, un outil ou le portail ?</span> <a href="#progres" data-courriel data-texte="amelioration-lien">Proposer une amélioration</a></p>
+  </section>
+
+  <p class="mention-norme" data-texte="dem-norme">Cette page rend visibles les éléments que la norme ISO 56001 demande de communiquer : intention, politique, stratégie, objectifs et rôles.</p>
+</main>
+
+<footer class="pied">
+  <div class="pied-haut">
+    <div class="pied-marque">
+      <p class="pied-logo"><svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg><span>portail innovation</span></p>
+      <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses outils, ses projets, son actualité et ses formations.</p>
+    </div>
+    <nav class="pied-col" aria-label="Outils">
+      <h2>Outils</h2>
+      <div class="pied-outils">
+        <ul>
+          <li><a href="https://famickael.github.io/sismo/" data-outil="sismo">Sismo</a></li>
+          <li><a href="https://famickael.github.io/atelier-smi-innovation/" data-outil="ei-studio">Studio</a></li>
+          <li><a href="../eureka/" data-outil="eureka">Eurêka</a></li>
+          <li><a href="../certinno/" data-outil="certinno">CertInno</a></li>
+        </ul>
+        <ul>
+          <li><a href="../horizon/" data-outil="horizon">Horizon</a></li>
+          <li><a href="../promptpedia/" data-outil="promptpedia">Promptpédia</a></li>
+          <li><a href="../eclaireurs/" data-outil="eclaireurs">Éclaireurs</a></li>
+          <li><a href="../glossaire/" data-outil="glossaire">Glossaire</a></li>
+          <li><span class="pied-inactif">Evalinno (en cours)</span></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="pied-col" aria-label="Pages">
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../demarche/">Notre démarche</a></li>
+        <li><a href="../actualites/">Actualités</a></li>
+        <li><a href="../agenda/">Agenda</a></li>
+        <li><a href="../formation/">Formation</a></li>
+      </ul>
+    </nav>
+    <div class="pied-col">
+      <h2>Contact</h2>
+      <ul>
+        <li>Équipe Études &amp; Innovation</li>
+        <li><a href="../eureka/" data-outil="eureka">Proposer une idée</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pied-bas"><span id="pied-texte">Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</span></p>
+</footer>
+</body>
+</html>
