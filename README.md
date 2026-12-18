@@ -1,6 +1,6 @@
 # Études & Innovation
 
-Portail des outils de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
+Portail des modules de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
 
 - `index.html`, `style.css`, `assets/` : la page portail (charte du design system « Portail Innovation OPCO EP »).
 - `certinno/` : l'outil CertInno (catalogue des certificats de l'innovation, par expertise), développé à part.
@@ -51,3 +51,17 @@ Règles :
 - Chaque outil porte le lien « Portail » (`.lien-portail`) à droite de son en-tête.
 - Les indicateurs du bandeau montrent un picto et une valeur ; le libellé écrit n'apparaît que sur le portail.
 - Une couleur nouvelle passe d'abord par un jeton du design system.
+
+## Vocabulaire à l'écran (décision du 18/12/2026)
+
+- On écrit « module » (du portail), jamais « outil ».
+- On n'écrit pas « formation » pour ce que propose le portail (PlatfOrm est le LMS interne) : on parle de « découverte ». La page est `decouverte/` ; `formation/` ne fait que renvoyer vers elle.
+- On écrit « badge », pas « certificat ».
+- Menu du bandeau et rubriques du pied de page : Démarche, Découverte, Actualités, Agenda, Modules (`modules/` présente tous les modules de la même façon). Ils sont recopiés dans chaque page du portail.
+
+## Logo et animations du portail (18/12/2026)
+
+- Logo du portail : une ampoule au trait (`favicon.svg`, `assets/symbole.svg`, `assets/symbole-trait.svg` en marine). Au lancement, « EP » se transforme en ampoule (`.chargement` dans chaque page, animation dans `style.css`). Le « EP » est dessiné à la main : à remplacer par le logo officiel dès qu'un fichier SVG est fourni.
+- D'une page du portail à l'autre : fondu sortant, filet jaune, fondu entrant et éléments grisés (classes `transit`, `arrive`, `squelette` posées par `assets/amorce.js` et `assets/site.js`).
+- Du portail vers un module : le bloc marine glisse à droite et prend le logo et le nom du module (classe `ouverture`). Le module reprend le mouvement avec `assets/arrivee.js` (à charger dans l'en-tête de chaque module) et les règles `.arrivee` de `assets/charte.css`.
+- Menu « Modules » : au survol, panneau pleine largeur des étapes et de leurs modules, construit par `assets/site.js`.

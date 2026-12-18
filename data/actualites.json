@@ -3,8 +3,8 @@
     {
       "id": "promptpedia-en-ligne",
       "date": "2026-12",
-      "categorie": "Outils",
-      "etiquette": "Nouvel outil",
+      "categorie": "Modules",
+      "etiquette": "Nouveau module",
       "titre": "Promptpédia est en ligne : le recueil collaboratif de prompts des conseillers formation",
       "resume": "Classés par thématiques, les prompts sont proposés par chacun puis validés avant publication.",
       "outil": "promptpedia",
@@ -20,11 +20,11 @@
       "lien": "horizon/"
     },
     {
-      "id": "certinno-certificats-a-l-honneur",
+      "id": "certinno-badges-a-l-honneur",
       "date": "2026-12",
       "categorie": "Compétences",
-      "titre": "CertInno met les collaborateurs certifiés à l'honneur",
-      "resume": "Les certificats que chacun peut obtenir, et celles et ceux qui les ont décrochés.",
+      "titre": "CertInno met à l'honneur les collaborateurs qui ont décroché un badge",
+      "resume": "Les badges que chacun peut obtenir, entre ateliers et modules en ligne sur PlatfOrm, et celles et ceux qui les ont décrochés.",
       "outil": "certinno",
       "lien": "certinno/"
     },
@@ -40,7 +40,7 @@
     {
       "id": "eureka-appels-a-idees",
       "date": "2026-12",
-      "categorie": "Outils",
+      "categorie": "Modules",
       "titre": "Eurêka recueille les idées des collaborateurs",
       "resume": "Des appels à idées sur des enjeux définis, des contributions visibles par tous et un suivi de leur avancement.",
       "outil": "eureka",
@@ -49,7 +49,7 @@
     {
       "id": "sismo-veille",
       "date": "2026-12",
-      "categorie": "Outils",
+      "categorie": "Modules",
       "titre": "Sismo qualifie chaque jour les signaux de l'innovation",
       "resume": "Chaque signal porte une fiabilité, un écho et une thématique, pour nourrir l'analyse des enjeux.",
       "outil": "sismo",

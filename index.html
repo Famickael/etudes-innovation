@@ -3,45 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portail Innovation de l'OPCO EP : la démarche d'innovation, ses outils à chaque étape, son actualité, son agenda et ses formations.">
+<meta name="description" content="Portail Innovation de l'OPCO EP : la démarche d'innovation, ses modules à chaque étape, son actualité, son agenda et ses découvertes.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
 <title>Portail Innovation</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/charte.css?v=2">
-<link rel="stylesheet" href="style.css?v=11">
-<script src="assets/amorce.js?v=1"></script>
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/charte.css?v=6">
+<link rel="stylesheet" href="style.css?v=14">
+<script src="assets/amorce.js?v=3"></script>
 <script src="assets/config.js?v=4" defer></script>
 <script src="assets/presence.js?v=2" defer></script>
-<script src="assets/contenu.js?v=3" defer></script>
+<script src="assets/contenu.js?v=4" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
 <script src="assets/portail.js?v=8" defer></script>
-<script src="assets/site.js?v=5" defer></script>
+<script src="assets/site.js?v=7" defer></script>
 </head>
 <body class="page-accueil" data-page="accueil" data-racine="">
-<a class="evitement" href="#methode">Aller aux outils</a>
+<a class="evitement" href="#methode">Aller aux modules</a>
 <div class="chargement" aria-hidden="true">
-  <svg class="chargement-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111156"/><rect class="barre-1" x="11" y="37" width="12" height="12" rx="2.5" fill="#ffd400"/><rect class="barre-2" x="26" y="26" width="12" height="23" rx="2.5" fill="#ffd400"/><rect class="barre-3" x="41" y="15" width="12" height="34" rx="2.5" fill="#ffd400"/></svg>
+  <svg class="chargement-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111156"/><g fill="#ffd400"><rect class="ep-fut" x="13" y="20" width="4.5" height="24" rx="1.5"/><rect class="ep-barre ep-barre-1" x="13" y="20" width="14" height="4.5" rx="1.5"/><rect class="ep-barre ep-barre-2" x="13" y="29.75" width="12" height="4.5" rx="1.5"/><rect class="ep-barre ep-barre-3" x="13" y="39.5" width="14" height="4.5" rx="1.5"/><rect class="ep-fut" x="33" y="20" width="4.5" height="24" rx="1.5"/></g><circle class="ep-boucle" cx="42.5" cy="27.5" r="7.25" fill="none" stroke="#ffd400" stroke-width="4.5"/><path class="ep-ampoule" d="M32 9.5a14 14 0 0 0-8.4 25.2c1.7 1.3 2.6 3 2.6 4.9h11.6c0-1.9.9-3.6 2.6-4.9A14 14 0 0 0 32 9.5z" fill="#ffd400" fill-opacity="0" stroke="#ffd400" stroke-width="4.5" stroke-linejoin="round"/></svg>
   <p class="chargement-mot">portail innovation</p>
   <span class="chargement-jauge"><span></span></span>
 </div>
 <header class="entete">
   <div class="marque" id="marque">
-    <svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg>
+    <svg class="marque-symbole symbole-portail" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g></svg>
     <p class="marque-mot">portail innovation</p>
     <span class="marque-outil" aria-hidden="true"></span>
   </div>
+  <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="demarche/">Démarche</a></li>
+      <li><a href="decouverte/">Découverte</a></li>
+      <li><a href="actualites/">Actualités</a></li>
+      <li><a href="agenda/">Agenda</a></li>
+      <li><a href="modules/">Modules</a></li>
+    </ul>
+  </nav>
   <div class="recherche" role="search">
     <svg class="recherche-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-    <input type="search" id="recherche" placeholder="Rechercher un outil, une actualité…" aria-label="Rechercher dans le portail" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="recherche-resultats">
+    <input type="search" id="recherche" placeholder="Rechercher…" aria-label="Rechercher dans le portail" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="recherche-resultats">
     <ul class="recherche-resultats" id="recherche-resultats" role="listbox" aria-label="Résultats de la recherche" hidden></ul>
   </div>
   <ul class="compteurs" aria-label="Indicateurs du portail">
     <li tabindex="0" aria-describedby="bulle-nb-outils">
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span class="c-valeur" id="nb-outils">7</span><span class="c-lib">outils</span>
-      <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Outils disponibles</strong> Le nombre d'outils accessibles depuis ce portail.</span>
+      <span class="c-valeur" id="nb-outils">8</span><span class="c-lib">modules</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Modules disponibles</strong> Le nombre de modules accessibles depuis ce portail.</span>
     </li>
     <li tabindex="0" aria-describedby="bulle-nb-projets">
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
@@ -57,7 +67,7 @@
       <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
       <span class="c-pastille" id="pastille-utilisateurs" aria-hidden="true"></span>
       <span class="c-valeur" id="nb-utilisateurs">–</span><span class="c-lib">utilisateurs</span>
-      <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et sur l'ensemble des outils.</span></span>
+      <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et dans l'ensemble de ses modules.</span></span>
     </li>
   </ul>
 </header>
@@ -69,17 +79,15 @@
       <div class="presentation-texte">
         <span class="etiquette etiquette-jaune">Notre démarche</span>
         <h1 id="presentation-titre">L'innovation chez OPCO EP</h1>
-        <p>Bienvenue sur le portail innovation d'Opco EP.</p>
-        <p>Opco EP innove pour que chaque entreprise de proximité, chaque salarié et chaque alternant trouve une réponse utile face aux transformations de son métier. Ce portail réunit les outils, les méthodes et les rendez-vous qui permettent à chacun de repérer un besoin, de proposer une idée, de la tester et de la voir devenir un service.</p>
-        <p>Vous avez une idée ? Commencez par un appel à idées dans Eurêka.</p>
+        <p>La transition numérique, l'essor de l'intelligence artificielle, la transition écologique et énergétique, transforment en profondeur nos façons de produire, consommer, communiquer et travailler.</p>
+        <p>Opco EP innove pour que chaque entreprise de proximité, chaque salarié et chaque alternant puisse faire face aux transitions de son métier. Ce portail réunit les modules, les méthodes et les rendez-vous qui permettent à chacun d'innover.</p>
       </div>
       <div class="sponsor" id="sponsor" hidden>
         <span class="sponsor-portrait" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4.5 21c.8-4 3.6-6 7.5-6s6.7 2 7.5 6"/></svg></span>
         <span class="sponsor-texte"><span class="sponsor-role">Sponsor de la démarche</span><span class="sponsor-nom" id="sponsor-nom"></span></span>
       </div>
       <div class="heros-actions">
-        <a class="bouton principal" href="formation/">Je me forme</a>
-        <a class="bouton contour" href="eureka/" data-outil="eureka">Je propose une idée</a>
+        <a class="bouton principal" href="eureka/" data-outil="eureka">Je propose une idée</a>
         <a class="lien-demarche" href="demarche/"><span data-texte="accueil-lien-demarche">Lire notre démarche</span><span aria-hidden="true"> ›</span></a>
       </div>
     </div>
@@ -95,48 +103,48 @@
   <section class="section methode" id="methode" aria-labelledby="methode-titre">
     <div class="titre-section">
       <span class="etiquette etiquette-jaune">Notre méthode</span>
-      <h2 id="methode-titre">De l'idée au déploiement : le bon outil à chaque étape</h2>
-      <p class="chapeau">Repérez où vous en êtes, puis ouvrez l'outil qui convient.</p>
+      <h2 id="methode-titre">De l'idée au déploiement : le bon module à chaque étape</h2>
+      <p class="chapeau">Repérez où vous en êtes, puis ouvrez le module qui convient.</p>
     </div>
     <ol class="etapes">
       <li class="etape" data-etape="0">
         <div class="etape-tete"><span class="etape-numero">0</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
-        <h3>Se former</h3>
-        <p>Acquérir les repères de l'innovation et obtenir des certificats.</p>
+        <h3>Découvrir</h3>
+        <p>Acquérir les repères de l'innovation et obtenir des badges.</p>
         <ul class="puces puces-fixes">
-          <li class="puce-item"><a class="puce" href="formation/"><span class="puce-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/></svg></span><span class="puce-texte"><span class="puce-nom">Parcours</span><span class="puce-note">Formations du portail</span></span></a></li>
+          <li class="puce-item"><a class="puce" href="decouverte/"><span class="puce-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/></svg></span><span class="puce-texte"><span class="puce-nom">Parcours</span><span class="puce-note">Découvertes du portail</span></span></a></li>
         </ul>
-        <ul class="puces" data-puces="0" aria-label="Outils de l'étape"></ul>
+        <ul class="puces" data-puces="0" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="1">
         <div class="etape-tete"><span class="etape-numero">1</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Identifier les opportunités</h3>
         <p>Capter les signaux, comprendre les enjeux et l'avenir des métiers.</p>
-        <ul class="puces" data-puces="1" aria-label="Outils de l'étape"></ul>
+        <ul class="puces" data-puces="1" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="2">
         <div class="etape-tete"><span class="etape-numero">2</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Créer des concepts</h3>
         <p>Recueillir les idées des collaborateurs et leur donner forme.</p>
-        <ul class="puces" data-puces="2" aria-label="Outils de l'étape"></ul>
+        <ul class="puces" data-puces="2" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="3">
         <div class="etape-tete"><span class="etape-numero">3</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Valider les concepts</h3>
         <p>Tester les hypothèses auprès des bénéficiaires avant d'engager un projet.</p>
-        <ul class="puces" data-puces="3" aria-label="Outils de l'étape"></ul>
+        <ul class="puces" data-puces="3" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="4">
         <div class="etape-tete"><span class="etape-numero">4</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Développer les solutions</h3>
         <p>Conduire les projets retenus et suivre leur avancement.</p>
-        <ul class="puces" data-puces="4" aria-label="Outils de l'étape"></ul>
+        <ul class="puces" data-puces="4" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="5">
         <div class="etape-tete"><span class="etape-numero">5</span><span class="etape-trait"></span></div>
         <h3>Déployer les solutions</h3>
         <p>Diffuser la solution, mesurer son adoption et la valeur créée.</p>
-        <ul class="puces" data-puces="5" aria-label="Outils de l'étape"></ul>
+        <ul class="puces" data-puces="5" aria-label="Modules de l'étape"></ul>
       </li>
     </ol>
     <div class="bande">
@@ -144,11 +152,11 @@
         <h3>À chaque étape : deux recueils pour s'inspirer</h3>
         <p>Des prompts validés par l'équipe pour bien utiliser l'IA, et des pratiques de petites entreprises qui avancent dans leurs transitions.</p>
       </div>
-      <ul class="puces" data-puces="bande" aria-label="Outils utiles à chaque étape"></ul>
+      <ul class="puces" data-puces="bande" aria-label="Modules utiles à chaque étape"></ul>
     </div>
-    <p class="amelioration" data-contact hidden><span data-texte="amelioration-texte">Une idée pour améliorer la démarche, un outil ou le portail ?</span> <a href="#contenu" data-courriel data-texte="amelioration-lien">Proposer une amélioration</a></p>
+    <p class="amelioration" data-contact hidden><span data-texte="amelioration-texte">Une idée pour améliorer la démarche, un module ou le portail ?</span> <a href="#contenu" data-courriel data-texte="amelioration-lien">Proposer une amélioration</a></p>
 
-    <h3 class="titre-edition">Carreaux des outils</h3>
+    <h3 class="titre-edition">Carreaux des modules</h3>
     <ol class="outils">
       <li class="outil" data-outil="sismo">
         <a class="carreau" href="https://famickael.github.io/sismo/" aria-describedby="bulle-sismo">
@@ -178,9 +186,9 @@
         <a class="carreau" href="./certinno/" aria-describedby="bulle-certinno">
           <img class="symbole" src="assets/certinno.svg" alt="" width="64" height="64">
           <span class="nom">CertInno <span class="nouveau">Nouveau</span></span>
-          <span class="fonction">Certificats de l'innovation</span>
+          <span class="fonction">Badges de l'innovation</span>
         </a>
-        <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les certificats que les collaborateurs peuvent obtenir pour les métiers de l'innovation, avec pour chacun l'organisme, le niveau, les modalités et la preuve numérique délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
+        <span class="bulle" role="tooltip" id="bulle-certinno"><strong>Compétences et reconnaissance</strong> CertInno référence les badges que les collaborateurs peuvent obtenir pour les métiers de l'innovation, avec pour chacun le niveau, les moyens de l'obtenir (ateliers, modules en ligne sur PlatfOrm) et la preuve délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span>
       </li>
       <li class="outil" data-outil="horizon">
         <a class="carreau" href="./horizon/" aria-describedby="bulle-horizon">
@@ -252,8 +260,8 @@
 
   <section class="section formations" aria-labelledby="formations-titre">
     <div class="titre-section">
-      <span class="etiquette etiquette-jaune">Nos formations</span>
-      <h2 id="formations-titre">Apprendre à innover, pas à pas</h2>
+      <span class="etiquette etiquette-jaune">Nos découvertes</span>
+      <h2 id="formations-titre">Découvrir l'innovation, pas à pas</h2>
       <p class="chapeau">Trois parcours courts à suivre à votre rythme. Les repères pour innover y sont intégrés.</p>
     </div>
     <ul class="parcours-liste">
@@ -261,15 +269,15 @@
         <span class="etiquette">Découvrir</span>
         <h3>Comprendre l'innovation en 20 minutes</h3>
         <p>Les repères essentiels : innovation, processus, hypothèse, système de management.</p>
-        <p class="parcours-duree">4 modules · 20 min</p>
+        <p class="parcours-duree">4 séquences · 20 min</p>
         <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="formation/#decouvrir">Je commence</a>
+        <a class="bouton principal parcours-action" href="decouverte/#decouvrir">Je commence</a>
       </li>
       <li class="parcours parcours-a-venir" data-parcours="pratiquer">
         <span class="etiquette">Pratiquer</span>
         <h3>Mener un appel à idées de A à Z</h3>
         <p>Cadrer l'enjeu, recueillir les contributions, sélectionner et faire avancer les idées.</p>
-        <p class="parcours-duree">6 modules · 45 min</p>
+        <p class="parcours-duree">6 séquences · 45 min</p>
         <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
         <span class="bouton parcours-bientot">Bientôt disponible</span>
       </li>
@@ -277,12 +285,12 @@
         <span class="etiquette">Approfondir</span>
         <h3>Déployer un système de management de l'innovation</h3>
         <p>Les exigences de la norme ISO 56001 et leur traduction concrète dans une organisation.</p>
-        <p class="parcours-duree">8 modules · 1 h 30</p>
+        <p class="parcours-duree">8 séquences · 1 h 30</p>
         <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
         <span class="bouton parcours-bientot">Bientôt disponible</span>
       </li>
     </ul>
-    <a class="bouton secondaire bouton-suite" href="formation/">Toutes les formations <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="bouton secondaire bouton-suite" href="decouverte/">Toutes les découvertes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </section>
 
   <section class="section reperes" aria-labelledby="reperes-titre">
@@ -313,11 +321,11 @@
 <footer class="pied">
   <div class="pied-haut">
     <div class="pied-marque">
-      <p class="pied-logo"><svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg><span>portail innovation</span></p>
-      <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses outils, ses projets, son actualité et ses formations.</p>
+      <p class="pied-logo"><svg class="marque-symbole symbole-portail" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g></svg><span>portail innovation</span></p>
+      <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses modules, ses projets, son actualité et ses découvertes.</p>
     </div>
-    <nav class="pied-col" aria-label="Outils">
-      <h2>Outils</h2>
+    <nav class="pied-col" aria-label="Modules">
+      <h2>Modules</h2>
       <div class="pied-outils">
         <ul>
           <li><a href="https://famickael.github.io/sismo/" data-outil="sismo">Sismo</a></li>
@@ -334,14 +342,15 @@
         </ul>
       </div>
     </nav>
-    <nav class="pied-col" aria-label="Pages">
-      <h2>Pages</h2>
+    <nav class="pied-col" aria-label="Rubriques">
+      <h2>Rubriques</h2>
       <ul>
         <li><a href="./">Accueil</a></li>
-        <li><a href="demarche/">Notre démarche</a></li>
+        <li><a href="demarche/">Démarche</a></li>
+        <li><a href="decouverte/">Découverte</a></li>
         <li><a href="actualites/">Actualités</a></li>
         <li><a href="agenda/">Agenda</a></li>
-        <li><a href="formation/">Formation</a></li>
+        <li><a href="modules/">Modules</a></li>
       </ul>
     </nav>
     <div class="pied-col">
