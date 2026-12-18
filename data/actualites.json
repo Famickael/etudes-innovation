@@ -1,15 +1,15 @@
 {
   "actualites": [
     {
-      "id": "assises-regionales-ia",
-      "date": "2025-06",
+      "id": "martinique-connect-et-vous-ia",
+      "date": "2026-10",
       "categorie": "Événements",
       "etiquette": "Intelligence artificielle",
-      "titre": "Assises régionales de l'IA : près de 200 acteurs réunis dans les Hauts-de-France",
-      "resume": "Co-organisées par OPCO EP et le C2RP le 5 juin 2025, elles ont porté sur l'usage concret de l'IA dans les TPE-PME et sur ses effets sur les emplois et les compétences.",
+      "titre": "En Martinique, OPCO EP sensibilise les entreprises de proximité aux usages de l'IA",
+      "resume": "Le 29 septembre 2026, la rencontre « Connect & Vous » a réuni près de 30 dirigeants et représentants d'entreprises au Lamentin autour de la productivité grâce à l'IA, de ses limites et de ses risques.",
       "image": "assets/opco-ep.png",
       "imageLogo": true,
-      "lien": "https://www.opcoep.fr/ressources/centre-ressources/presse/CP-assises-de-l-ia-opcoep.pdf"
+      "lien": "https://www.memento.fr/article_07-10-2026-en-martinique-opco-ep-sensibilise-les-entreprises-de-proximite-aux-usages-de-l-intelligence-artificielle"
     },
     {
       "id": "promptpedia-en-ligne",
