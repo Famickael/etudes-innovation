@@ -47,7 +47,7 @@ main { flex: 1 0 auto; width: 100%; }
 .etat button { padding: 0; border: 0; background: none; color: var(--marine); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .grille { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-bottom: 1.25rem; }
 .plus-zone { display: flex; justify-content: center; min-height: 1.25rem; margin: 0 0 2.5rem; }
-.plus-reste { font-weight: 400; font-size: .8rem; opacity: .8; }
+.ressources + .plus-zone { margin: 1.25rem 0 0; }
 /* Réglage du niveau d'apparition, visible en mode administrateur seulement. */
 .carte { display: flex; flex-direction: column; }
 .carte > button { flex: 1 1 auto; height: auto; }
