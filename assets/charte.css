@@ -90,7 +90,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 /* Arrivée dans un module depuis le portail (assets/arrivee.js) */
 .arrivee .entete{position:sticky}
-.arrivee .entete::before{content:"";position:absolute;left:34px;top:24px;width:24px;height:24px;background:url(symbole-trait.svg) center/contain no-repeat;opacity:1}
+.arrivee .entete::before{content:"";position:absolute;left:34.8px;top:28px;width:24px;height:24px;background:url(symbole-trait.svg) center/contain no-repeat;opacity:1}
 .arrivee .marque{transform:translateX(52px)}
 .arrivee .entete>:not(.marque){opacity:0}
 .arrivee main,.arrivee .contenu{opacity:0;transform:translateY(10px)}
