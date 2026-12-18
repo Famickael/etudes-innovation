@@ -190,3 +190,12 @@ main { padding-bottom: 4.5rem; }
   .partager-flottant .bouton-blanc svg { margin: 0; }
   .haut { bottom: 72px; }
 }
+
+/* ---------- Pied de la fiche : explication au survol ---------- */
+.fenetre-pied { overflow: visible; }
+.pied-action { position: relative; display: flex; }
+.pied-action:last-child { margin-left: auto; }
+.pied-action .bulle { top: auto; bottom: calc(100% + 10px); }
+.pied-action:first-child .bulle { right: auto; left: 0; }
+.pied-action:hover > .bulle, .pied-action:focus-within > .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: var(--delai-bulle); }
+@media (max-width: 640px) { .pied-action { flex: 1 1 auto; } .pied-action .bouton { flex: 1 1 auto; } }

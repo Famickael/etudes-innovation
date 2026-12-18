@@ -389,7 +389,12 @@
       navigator.clipboard.writeText(texte).then(function () { toast(ok); }, function () { toast("Copie impossible sur ce navigateur"); });
     } else { toast("Copie impossible sur ce navigateur"); }
   }
-  $("copier-lien").addEventListener("click", function () { if (ouverte) copier(location.origin + location.pathname + "#fiche-" + ouverte.id, "Lien copié"); });
+  $("copier-lien").addEventListener("click", function () {
+    if (!ouverte) return;
+    var s = ouverte.src.filter(function (x) { return x.url; })[0];
+    if (s) copier(String(s.url.href || s.url), "Lien de la source copié");
+    else copier(location.origin + location.pathname + "#fiche-" + ouverte.id, "Pas de lien de source : lien de la fiche copié");
+  });
   $("copier-prompt").addEventListener("click", function () { if (ouverte) copier(promptPour(ouverte), "Prompt copié : collez-le dans votre assistant"); });
 
   /* ----- Recherche, hasard, retour en haut ----- */
