@@ -247,24 +247,12 @@ main { padding-bottom: 4.5rem; }
 }
 @media print { .dock, .fiche-fenetre, .c-ranger { display: none; } }
 
-/* ---------- Couleur par transition : la page suit la transition choisie ---------- */
-body { --teinte: var(--jaune); --teinte-fonce: var(--marine); --teinte-claire: var(--fond); --tr-demographique: #8e44ad;
-  background-color: var(--teinte-claire); transition: background-color .45s var(--courbe, ease); }
-body[data-tr="ecologique"] { --teinte: #569148; --teinte-fonce: #2c5a2a; --teinte-claire: #f0f6ee; }
-body[data-tr="numerique"] { --teinte: #4eb3c5; --teinte-fonce: #1c6475; --teinte-claire: #edf6f8; }
-body[data-tr="demographique"] { --teinte: #8e44ad; --teinte-fonce: #5a2878; --teinte-claire: #f6f0f9; }
+/* ---------- Couleur par transition : seul le fond de la page prend une teinte légère ---------- */
+body { --teinte-claire: var(--fond); --tr-demographique: #8e44ad; background-color: var(--teinte-claire); transition: background-color .45s var(--courbe, ease); }
+body[data-tr="ecologique"] { --teinte-claire: #eef5ec; }
+body[data-tr="numerique"] { --teinte-claire: #eaf5f8; }
+body[data-tr="demographique"] { --teinte-claire: #f4edf8; }
 .t-demographique { background: var(--tr-demographique); }
-.reperes { background-color: var(--teinte-fonce); transition: background-color .45s var(--courbe, ease); }
-.titre-section::after { background-color: var(--teinte); transition: background-color .45s var(--courbe, ease); }
-#puces-transitions button[aria-pressed="true"] { background: var(--teinte-fonce); }
-body[data-tr] .recherche input { border-color: var(--teinte); }
-body[data-tr] .recherche input, .ouvrir-filtres, .plus-zone .bouton, .carte > button { transition: border-color .45s var(--courbe, ease), background-color var(--duree), color var(--duree), transform var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe); }
-body[data-tr] .ouvrir-filtres { border-color: var(--teinte); color: var(--teinte-fonce); }
-body[data-tr] .plus-zone .bouton { border-color: var(--teinte-fonce); color: var(--teinte-fonce); }
-body[data-tr] .plus-zone .bouton:hover { background: var(--teinte-fonce); color: #fff; }
-body[data-tr] .carte > button:not(.c-ranger) { box-shadow: var(--ombre-carte), inset 0 4px 0 var(--teinte); }
-body[data-tr] .carte-titre, body[data-tr] .titre-section, body[data-tr] .ressource-titre { color: var(--teinte-fonce); }
-body[data-tr] mark { background: var(--teinte); color: #fff; }
 
 /* Fondu au changement de transition */
 #liste, #ressources, #reperes, #etat { transition: opacity .19s ease; }
@@ -295,6 +283,6 @@ body[data-tr] mark { background: var(--teinte); color: #fff; }
 .fiche-fenetre.en-morph { visibility: hidden; }
 .puce-ouvrir.attend, .carte > button.attend { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  body, .reperes, .titre-section::after, #liste, #ressources, #reperes, #etat, .filtres-annexes, .ouvrir-filtres .chevron { transition: none; }
+  body, #liste, #ressources, #reperes, #etat, .filtres-annexes, .ouvrir-filtres .chevron { transition: none; }
   .fondu-entree { animation: none; }
 }
