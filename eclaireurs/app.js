@@ -15,7 +15,8 @@
   var TRANSITIONS = window.ECLAIREURS_TRANSITIONS || [], TYPES = window.ECLAIREURS_TYPES || {};
   var DOMAINES = window.ECLAIREURS_DOMAINES || [], REPERES = window.ECLAIREURS_REPERES || { chiffres: [] };
   var cfg = window.EI_PRESENCE || {};
-  var API = cfg.supabaseUrl ? cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/eclaireurs_partages" : "";
+  var BASE = cfg.supabaseUrl ? cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" : "";
+  var API = BASE ? BASE + "eclaireurs_partages" : "";
   var $ = function (id) { return document.getElementById(id); };
   var TR = {};
   TYPES.reseau = { nom: "Partage du réseau", bulle: "Une pratique déposée par un conseiller, relue par l'équipe avant publication." };
@@ -110,7 +111,18 @@
     return p;
   }).filter(function (r) { return r.t && r.url; });
 
-  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, reseau: false };
+  /* ----- Ordre d'apparition : le niveau choisi par l'administrateur d'abord, puis l'intérêt de la fiche -----
+     Niveaux : 1 à la une, 2 mise en avant, 3 ordre habituel, 4 en retrait (table eclaireurs_rangs).
+     À niveau égal : pépite, partage du réseau, témoignage, nouveauté, volet équipe et vidéo font monter la fiche. */
+  var RANGS = {}, RANGEES = 3;
+  var POIDS = { reseau: 20, temoignage: 15, terrain: 8, pratique: 0 };
+  function interet(f) { return (f.pepite ? 50 : 0) + (POIDS[f.type] || 0) + (f.nouveau ? 10 : 0) + (f.equipe ? 5 : 0) + (f.video ? 5 : 0); }
+  function niveau(f) { return RANGS[f.id] || 3; }
+  function classer() {
+    FICHES.forEach(function (f, i) { if (f.place == null) f.place = i; });
+    FICHES.sort(function (a, b) { return niveau(a) - niveau(b) || interet(b) - interet(a) || a.place - b.place; });
+  }
+  var etat = { tr: "", type: "", q: "", pepite: false, equipe: false, reseau: false, pages: 1 };
   function retenue(f, q, sansRepere) {
     return (!etat.tr || f.tr.indexOf(etat.tr) !== -1) && (!etat.type || f.type === etat.type) && (!q || f.cherche.indexOf(q) !== -1) &&
       (sansRepere || ((!etat.pepite || f.pepite) && (!etat.equipe || f.equipe) && (!etat.reseau || f.type === "reseau")));
@@ -131,7 +143,7 @@
       s.appendChild(el("strong", null, nom)); s.appendChild(document.createTextNode(bulle));
       b.appendChild(s);
     }
-    b.addEventListener("click", action);
+    b.addEventListener("click", function () { etat.pages = 1; action(); });
     zone.appendChild(b);
   }
   function dessinerPuces() {
@@ -203,14 +215,23 @@
     var q = simplifier(etat.q).trim();
     var visibles = FICHES.filter(function (f) { return retenue(f, q); });
     var ul = $("liste"); ul.textContent = "";
-    visibles.forEach(function (f) { ul.appendChild(carte(f, q)); });
     ul.hidden = !visibles.length; $("vide").hidden = visibles.length > 0;
+    /* Trois rangées à la fois : le nombre de colonnes est lu sur la grille elle-même. */
+    colonnes = Math.max(1, getComputedStyle(ul).gridTemplateColumns.split(" ").filter(Boolean).length || 1);
+    var pas = colonnes * RANGEES, montrees = visibles.slice(0, pas * etat.pages), reste = visibles.length - montrees.length;
+    montrees.forEach(function (f) {
+      var li = carte(f, q); ul.appendChild(li);
+      if (window.EclaireursApp && window.EclaireursApp.surCarte) window.EclaireursApp.surCarte(li, f);
+    });
+    var plus = $("plus"); plus.hidden = reste <= 0;
+    $("plus-texte").textContent = "Afficher plus de pratiques";
+    $("plus-reste").textContent = reste > 0 ? Math.min(pas, reste) + " de plus · " + reste + " restante" + (reste > 1 ? "s" : "") : "";
     var seulReseau = etat.reseau && !visibles.length && !q && !etat.tr && !etat.type && !etat.pepite && !etat.equipe;
     $("vide-titre").textContent = seulReseau ? "Aucun partage du réseau pour le moment" : "Aucune fiche ne correspond";
     $("vide-texte").textContent = seulReseau ? "Soyez le premier : déposez une pratique repérée dans une entreprise avec le bouton « Partager une pratique »." : "Essayez un autre mot ou retirez un filtre.";
 
     var msg = $("etat"); msg.textContent = "";
-    var n = visibles.length, texte = n + (n > 1 ? " fiches" : " fiche");
+    var n = visibles.length, texte = (reste > 0 ? montrees.length + " affichées sur " : "") + n + (n > 1 ? " fiches" : " fiche");
     if (etat.tr) texte += " sur la transition " + TR[etat.tr].nom.toLowerCase();
     if (etat.type) texte += ", type « " + TYPES[etat.type].nom + " »";
     if (etat.pepite) texte += ", pépites";
@@ -243,7 +264,21 @@
     $("bloc-ressources").hidden = !res.length;
     dessinerPuces(); dessinerReperes();
   }
-  function reinitialiser() { etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = etat.reseau = false; $("champ-recherche").value = ""; }
+  var colonnes = 1, attenteTaille;
+  $("plus").addEventListener("click", function () {
+    var avant = $("liste").children.length;
+    etat.pages += 1; dessiner();
+    var suivante = $("liste").children[avant], b = suivante && suivante.querySelector("button");
+    if (b) b.focus({ preventScroll: true });
+  });
+  window.addEventListener("resize", function () {
+    clearTimeout(attenteTaille);
+    attenteTaille = setTimeout(function () {
+      var c = getComputedStyle($("liste")).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+      if (c !== colonnes) dessiner();
+    }, 150);
+  });
+  function reinitialiser() { etat.pages = 1; etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = etat.reseau = false; $("champ-recherche").value = ""; }
 
   /* ----- Fenêtre d'une fiche ----- */
   var fenetre = $("fenetre"), ouverte = null;
@@ -350,7 +385,7 @@
   $("champ-recherche").addEventListener("input", function (e) {
     clearTimeout(attente);
     var v = propre(e.target.value, 80);
-    attente = setTimeout(function () { etat.q = v; dessiner(); }, 120);
+    attente = setTimeout(function () { etat.q = v; etat.pages = 1; dessiner(); }, 120);
   });
   $("hasard").addEventListener("click", function () { if (FICHES.length) ouvrir(FICHES[Math.floor(Math.random() * FICHES.length)].id, true); });
   var haut = $("haut");
@@ -443,15 +478,38 @@
       var partages = (Array.isArray(lignes) ? lignes : []).map(depuisLigne).filter(Boolean);
       partages.forEach(function (p) { if (!p.resume) p.resume = p.actions[0] || ""; });
       FICHES = partages.concat(DEPART);
+      FICHES.forEach(function (f) { f.place = null; });
+      classer();
       $("nb-fiches").textContent = FICHES.length;
       dessiner(); selonAdresse();
     }).catch(function () {});
   }
 
+  /* ----- Niveaux réglés par l'administrateur ----- */
+  function chargerRangs() {
+    if (!BASE) return;
+    fetch(BASE + "eclaireurs_rangs?select=fiche,niveau&limit=500", { headers: { apikey: cfg.supabaseKey }, cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (lignes) {
+        RANGS = {};
+        (Array.isArray(lignes) ? lignes : []).forEach(function (l) {
+          var n = Number(l.niveau);
+          if (/^[a-z0-9-]{2,60}$/.test(String(l.fiche)) && n >= 1 && n <= 4) RANGS[l.fiche] = n;
+        });
+        classer(); dessiner();
+      }).catch(function () {});
+  }
+
+  window.EclaireursApp = {
+    promptPour: function (id) { return PAR_ID[id] ? promptPour(PAR_ID[id]) : ""; }, recharger: chargerPartages, suspect: suspect,
+    surCarte: null, niveau: function (id) { return RANGS[id] || 3; },
+    definirNiveau: function (id, n) { if (n === 3) delete RANGS[id]; else RANGS[id] = n; classer(); dessiner(); },
+    redessiner: function () { dessiner(); }
+  };
+  classer();
   dessiner();
   selonAdresse();
   chargerPartages();
-  window.EclaireursApp = { promptPour: function (id) { return PAR_ID[id] ? promptPour(PAR_ID[id]) : ""; }, recharger: chargerPartages, suspect: suspect };
+  chargerRangs();
 
   /* ----- Présence ----- */
   if (window.EIPresence) {

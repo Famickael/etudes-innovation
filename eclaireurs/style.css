@@ -45,7 +45,16 @@ main { flex: 1 0 auto; width: 100%; }
 .intro-section { margin: .6rem 0 1rem; font-size: .9rem; color: var(--texte-doux); }
 .etat { min-height: 1.2rem; margin: .6rem 0 .9rem; font-size: .84rem; color: var(--texte-doux); }
 .etat button { padding: 0; border: 0; background: none; color: var(--marine); font-weight: 700; text-decoration: underline; cursor: pointer; }
-.grille { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-bottom: 2.5rem; }
+.grille { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-bottom: 1.25rem; }
+.plus-zone { display: flex; justify-content: center; min-height: 1.25rem; margin: 0 0 2.5rem; }
+.plus-reste { font-weight: 400; font-size: .8rem; opacity: .8; }
+/* Réglage du niveau d'apparition, visible en mode administrateur seulement. */
+.carte { display: flex; flex-direction: column; }
+.carte > button { flex: 1 1 auto; height: auto; }
+.carte-reglage { display: flex; align-items: center; gap: .5rem; margin-top: .4rem; padding: .35rem .6rem; border: 1px dashed var(--marine); border-radius: var(--rayon); background: var(--carte); font-size: .76rem; color: var(--marine); }
+.carte-reglage label { font-weight: 700; }
+.carte-reglage select { flex: 1 1 auto; min-width: 0; padding: .25rem .4rem; border: 1px solid var(--trait); border-radius: 6px; background: #fff; color: inherit; font-size: .78rem; }
+.carte-reglage .etat-reglage { font-size: .72rem; color: var(--texte-doux); }
 .fiche-etiquettes { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .etiquette { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .6rem; border-radius: var(--rayon-pilule); background: var(--surface-etiquette); color: var(--marine); font-size: .72rem; font-weight: 600; }
 .etiquette.type-temoignage { background: var(--jaune); }

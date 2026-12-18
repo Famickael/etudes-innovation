@@ -120,9 +120,28 @@
     ]);
   }
 
+  /* ----- Ordre d'apparition : un réglage sous chaque carte ----- */
+  var NIVEAUX = [[1, "À la une"], [2, "Mise en avant"], [3, "Ordre habituel"], [4, "En retrait"]];
+  function reglage(li, f) {
+    var App = window.EclaireursApp, id = "niveau-" + f.id;
+    var choix = h("select", { id: id }, NIVEAUX.map(function (n) { return h("option", { value: String(n[0]), text: n[1] }); }));
+    choix.value = String(App.niveau(f.id));
+    var etatR = h("span", { class: "etat-reglage", role: "status" });
+    choix.addEventListener("change", function () {
+      var n = Number(choix.value), q = client.from("eclaireurs_rangs");
+      etatR.textContent = "Enregistrement…";
+      (n === 3 ? q.delete().eq("fiche", f.id) : q.upsert({ fiche: f.id, niveau: n, modifie_par: A.email() }, { onConflict: "fiche" })).then(function (r) {
+        if (r.error) { etatR.textContent = "Non enregistré"; choix.value = String(App.niveau(f.id)); return; }
+        App.definirNiveau(f.id, n);
+      });
+    });
+    li.appendChild(h("div", { class: "carte-reglage" }, [h("label", { for: id, text: "Apparition" }), choix, etatR]));
+  }
+
   A.surSession(function (session, c) {
     if (!session || panneau) return;
     client = c;
+    if (window.EclaireursApp) { window.EclaireursApp.surCarte = reglage; window.EclaireursApp.redessiner(); }
     corps = h("div"); zoneFiltres = h("div", { class: "ea-filtres", role: "group", "aria-label": "Filtrer les partages" });
     panneau = h("section", { class: "ea-panneau", "aria-labelledby": "ea-moderation-titre" }, [
       h("div", { class: "ea-panneau-tete" }, [h("h2", { id: "ea-moderation-titre", text: "Partages du réseau" }), h("span", { class: "ea-reserve", text: "Visible des administrateurs seulement" }), zoneFiltres]),
