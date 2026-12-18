@@ -148,9 +148,9 @@
   }
   function dessinerPuces() {
     var zt = $("puces-transitions"); zt.textContent = "";
-    puce(zt, "Toutes", !etat.tr, FICHES.length, "", "", function () { etat.tr = ""; dessiner(); });
+    puce(zt, "Toutes", !etat.tr, FICHES.length, "", "", function () { changerTransition(""); });
     TRANSITIONS.forEach(function (t) {
-      puce(zt, t.nom, etat.tr === t.id, FICHES.filter(function (f) { return f.tr.indexOf(t.id) !== -1; }).length, t.id, t.bulle, function () { etat.tr = t.id; dessiner(); });
+      puce(zt, t.nom, etat.tr === t.id, FICHES.filter(function (f) { return f.tr.indexOf(t.id) !== -1; }).length, t.id, t.bulle, function () { changerTransition(t.id); });
     });
     var zy = $("puces-types"); zy.textContent = "";
     puce(zy, "Tous les types", !etat.type, FICHES.length, "", "", function () { etat.type = ""; dessiner(); });
@@ -271,10 +271,35 @@
     nf.hidden = !nbF; nf.textContent = nbF ? String(nbF) : "";
     $("ouvrir-filtres").setAttribute("aria-label", "Filtres" + (nbF ? ", " + nbF + " actif" + (nbF > 1 ? "s" : "") : ""));
   }
+  /* Filtres annexes : le volet se déplie sous la recherche. */
   $("ouvrir-filtres").addEventListener("click", function () {
-    var z = $("filtres-annexes"); z.hidden = !z.hidden;
-    this.setAttribute("aria-expanded", String(!z.hidden));
+    var z = $("filtres-annexes"), ouvre = !z.classList.contains("ouvert");
+    z.classList.remove("deplie"); z.classList.toggle("ouvert", ouvre); z.inert = !ouvre;
+    this.setAttribute("aria-expanded", String(ouvre));
+    if (ouvre && sansAnimation()) z.classList.add("deplie");
   });
+  $("filtres-annexes").addEventListener("transitionend", function (e) {
+    if (e.target === this && this.classList.contains("ouvert")) this.classList.add("deplie");
+  });
+  /* Changement de transition : la page prend la couleur de la transition et le contenu passe en fondu. */
+  function sansAnimation() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  var ZONES_FONDU = ["liste", "ressources", "reperes", "etat"], minuterieFondu;
+  function teinter() { if (etat.tr) document.body.dataset.tr = etat.tr; else delete document.body.dataset.tr; }
+  function changerTransition(id) {
+    if (etat.tr === id) return;
+    etat.tr = id; teinter();
+    if (sansAnimation()) { dessiner(); return; }
+    dessinerPuces();
+    ZONES_FONDU.forEach(function (z) { $(z).classList.add("fondu-sortie"); });
+    clearTimeout(minuterieFondu);
+    minuterieFondu = setTimeout(function () {
+      dessiner();
+      Array.prototype.forEach.call(document.querySelectorAll("#liste > li, #ressources > li"), function (li, i) {
+        li.classList.add("fondu-entree"); li.style.animationDelay = Math.min(i, 11) * 35 + "ms";
+      });
+      ZONES_FONDU.forEach(function (z) { $(z).classList.remove("fondu-sortie"); });
+    }, 190);
+  }
   var colonnes = 1, attenteTaille;
   $("plus-ressources").addEventListener("click", function () {
     var avant = $("ressources").children.length;
@@ -295,7 +320,7 @@
       if (c !== colonnes) dessiner();
     }, 150);
   });
-  function reinitialiser() { etat.pages = etat.pagesRes = 1; etat.tr = ""; etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = false; $("champ-recherche").value = ""; }
+  function reinitialiser() { etat.pages = etat.pagesRes = 1; etat.tr = ""; teinter(); etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = false; $("champ-recherche").value = ""; }
 
   /* ----- Fenêtres des fiches : comme dans Sismo, on en ouvre plusieurs, on les déplace,
      on les réduit en bas de l'écran ou on les y épingle pour plus tard. ----- */
@@ -324,6 +349,24 @@
       bloc(corps, f.src.length > 1 ? "Sources" : "Source", ls);
     }
   }
+  /* Doublure animée, comme dans Sismo : la carte devient fenêtre, la fenêtre file vers sa pastille. */
+  var DUREE_MORPH = 380, COURBE = "cubic-bezier(.4, 0, .2, 1)";
+  function visible(r) { return r && r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight; }
+  function morph(de, vers) {
+    if (sansAnimation() || !de || !vers || !visible(de.rect) || !visible(vers.rect) || !document.body.animate) return Promise.resolve();
+    var d = el("div", "doublure"), t = el("div", "doublure-tete");
+    d.setAttribute("aria-hidden", "true"); d.appendChild(t); document.body.appendChild(d);
+    function cadre(f) { return { left: f.rect.left + "px", top: f.rect.top + "px", width: f.rect.width + "px", height: f.rect.height + "px", borderRadius: f.rayon, backgroundColor: f.fond, boxShadow: f.ombre || "0 18px 40px rgba(17,17,86,.28)" }; }
+    var anim = d.animate([cadre(de), cadre(vers)], { duration: DUREE_MORPH, easing: COURBE, fill: "forwards" });
+    t.animate([{ height: de.tete + "px" }, { height: vers.tete + "px" }], { duration: DUREE_MORPH, easing: COURBE, fill: "forwards" });
+    function fin() { if (d.parentNode) d.parentNode.removeChild(d); }
+    return anim.finished.then(fin, fin);
+  }
+  function formeFenetre(n) { return { rect: n.getBoundingClientRect(), rayon: estTelephone() ? "16px 16px 0 0" : "16px", fond: "#ffffff", tete: n.querySelector(".fenetre-tete").offsetHeight }; }
+  function formePuce(b) { var r = b.getBoundingClientRect(); return { rect: r, rayon: "999px", fond: "#111156", tete: r.height, ombre: "0 4px 14px rgba(17,17,86,.25)" }; }
+  function formeCarte(c) { return { rect: c.getBoundingClientRect(), rayon: "8px 8px 28px 8px", fond: "#ffffff", tete: 0, ombre: "0 5px 10px rgba(0,0,0,.12)" }; }
+  function carteDe(id) { var li = $("fiche-" + id); return li && li.querySelector("button"); }
+  function puceDe(id) { return document.querySelector('#dock [data-fiche="' + id + '"] .puce-ouvrir'); }
   function basEntete() { var e = document.querySelector(".entete"); return e ? e.getBoundingClientRect().bottom : 0; }
   function placer(n) {
     var ouvertes = ui.fenetres.filter(function (x) { var p = panneau(x); return p && p !== n && !p.hidden; }).length;
@@ -396,11 +439,17 @@
     if (!n) return false;
     if (estTelephone()) ui.fenetres.forEach(function (x) { var p = panneau(x); if (x !== id && p && !p.hidden) reduire(x, false); });
     if (n.hidden) {
+      var pu = puceDe(id), ca = carteDe(id), de = pu ? formePuce(pu) : ca ? formeCarte(ca) : null;
       if (!n._pos || !ui.reduites[id]) placer(n);
       delete ui.reduites[id];
       n.hidden = false; appliquer(n);
-      n.classList.remove("entre"); void n.offsetWidth; n.classList.add("entre");
       majDock();
+      var jeton = (n._jeton = (n._jeton || 0) + 1);
+      n.classList.add("en-morph");
+      morph(de, formeFenetre(n)).then(function () {
+        if (n._jeton !== jeton) return;
+        n.classList.remove("en-morph", "entre"); void n.offsetWidth; n.classList.add("entre");
+      });
     }
     premierPlan(n);
     n.querySelector("h2").focus({ preventScroll: true });
@@ -411,17 +460,25 @@
   function reduire(id, focus) {
     var n = panneau(id);
     if (!n || n.hidden) return;
-    n.hidden = true; ui.reduites[id] = true; sansAncre(); majDock();
-    var pu = document.querySelector('#dock [data-fiche="' + id + '"] .puce-ouvrir');
-    if (focus && pu) pu.focus({ preventScroll: true });
+    var de = formeFenetre(n);
+    n.hidden = true; n._jeton = (n._jeton || 0) + 1; ui.reduites[id] = true; sansAncre(); majDock();
+    var pu = puceDe(id);
+    if (pu) {
+      pu.classList.add("attend");
+      morph(de, formePuce(pu)).then(function () { pu.classList.remove("attend"); });
+      if (focus) pu.focus({ preventScroll: true });
+    }
   }
   function fermerFenetre(id) {
     var n = panneau(id);
     if (!n) return;
     var avaitFocus = n.contains(document.activeElement) || !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#dock [data-fiche="' + id + '"]'));
+    var puA = puceDe(id), de = !n.hidden ? formeFenetre(n) : puA ? formePuce(puA) : null;
     n.parentNode.removeChild(n);
     ui.fenetres = ui.fenetres.filter(function (x) { return x !== id; });
     delete ui.reduites[id]; sansAncre(); majDock();
+    var ca = carteDe(id);
+    if (de && ca && !ui.silence) { ca.classList.add("attend"); morph(de, formeCarte(ca)).then(function () { ca.classList.remove("attend"); }); }
     if (avaitFocus) { var c = $("fiche-" + id), b = c && c.querySelector("button"); if (b) b.focus({ preventScroll: true }); }
   }
   /* Épingle d'une carte : garde la fiche en bas de l'écran sans l'ouvrir ; un second clic la retire. */
@@ -429,6 +486,8 @@
     if (ui.fenetres.indexOf(id) !== -1) { fermerFenetre(id); return; }
     if (!creerFenetre(id)) return;
     ui.reduites[id] = true; majDock();
+    var ca = carteDe(id), pu = puceDe(id);
+    if (ca && pu) { pu.classList.add("attend"); morph(formeCarte(ca), formePuce(pu)).then(function () { pu.classList.remove("attend"); }); }
   }
   function marquerEpingles() {
     Array.prototype.forEach.call(document.querySelectorAll("#liste .c-ranger"), function (b) {

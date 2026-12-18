@@ -246,3 +246,43 @@ main { padding-bottom: 4.5rem; }
   body.avec-dock main { padding-bottom: 8rem; }
 }
 @media print { .dock, .fiche-fenetre, .c-ranger { display: none; } }
+
+/* ---------- Couleur par transition : seul le fond de la page prend une teinte légère ---------- */
+body { --teinte-claire: var(--fond); --tr-demographique: #8e44ad; background-color: var(--teinte-claire); transition: background-color .45s var(--courbe, ease); }
+body[data-tr="ecologique"] { --teinte-claire: #eef5ec; }
+body[data-tr="numerique"] { --teinte-claire: #eaf5f8; }
+body[data-tr="demographique"] { --teinte-claire: #f4edf8; }
+.t-demographique { background: var(--tr-demographique); }
+
+/* Fondu au changement de transition */
+#liste, #ressources, #reperes, #etat { transition: opacity .19s ease; }
+.fondu-sortie { opacity: 0; }
+.fondu-entree { animation: fondu-entree .42s var(--courbe, ease) both; }
+@keyframes fondu-entree { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Recherche, bouton Filtres collé dessous, volet dépliant ; chiffres sous la recherche */
+.recherche-bloc { flex: 1 1 320px; max-width: 520px; display: flex; flex-direction: column; align-items: flex-start; }
+.filtres-haut { align-items: flex-start; }
+.filtres-haut .recherche { flex: 0 0 auto; width: 100%; max-width: none; }
+.filtres-haut #puces-transitions { margin-top: .25rem; }
+.ouvrir-filtres { margin: -1px 0 0 1.1rem; border-top-color: transparent; border-radius: 0 0 14px 14px; padding: .35rem .8rem .4rem; }
+.ouvrir-filtres .chevron { width: 14px; height: 14px; transition: transform .3s var(--courbe, ease); }
+.ouvrir-filtres[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+.ouvrir-filtres:hover, .ouvrir-filtres[aria-expanded="true"] { border-top-color: transparent; }
+.filtres { display: block; margin-bottom: 1.25rem; }
+.filtres-annexes, .filtres-annexes[hidden] { display: grid; gap: 0; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .34s var(--courbe, ease), opacity .3s ease; }
+.filtres-annexes.ouvert { grid-template-rows: 1fr; opacity: 1; }
+.filtres-contenu { min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.filtres-contenu .filtre { margin-top: .8rem; }
+.filtres-annexes.deplie .filtres-contenu { overflow: visible; }
+.reperes { margin-bottom: 2rem; }
+
+/* Doublure des fenêtres (animation reprise de Sismo) */
+.doublure { position: fixed; z-index: 90; overflow: hidden; pointer-events: none; will-change: left, top, width, height; }
+.doublure-tete { width: 100%; background: var(--marine); }
+.fiche-fenetre.en-morph { visibility: hidden; }
+.puce-ouvrir.attend, .carte > button.attend { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  body, #liste, #ressources, #reperes, #etat, .filtres-annexes, .ouvrir-filtres .chevron { transition: none; }
+  .fondu-entree { animation: none; }
+}
