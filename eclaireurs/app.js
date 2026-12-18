@@ -262,7 +262,14 @@
     $("bloc-ressources").hidden = !res.length;
     $("ressources-etat").textContent = "Vidéos, guides, études et accompagnements." + (res.length < RESSOURCES.length ? " " + res.length + " sur " + RESSOURCES.length + " correspondent à votre recherche." : "");
     dessinerPuces(); dessinerReperes();
+    var nbF = (etat.type ? 1 : 0) + (etat.pepite ? 1 : 0) + (etat.equipe ? 1 : 0), nf = $("nb-filtres");
+    nf.hidden = !nbF; nf.textContent = nbF ? String(nbF) : "";
+    $("ouvrir-filtres").setAttribute("aria-label", "Filtres" + (nbF ? ", " + nbF + " actif" + (nbF > 1 ? "s" : "") : ""));
   }
+  $("ouvrir-filtres").addEventListener("click", function () {
+    var z = $("filtres-annexes"); z.hidden = !z.hidden;
+    this.setAttribute("aria-expanded", String(!z.hidden));
+  });
   var colonnes = 1, attenteTaille;
   $("plus-ressources").addEventListener("click", function () {
     var avant = $("ressources").children.length;

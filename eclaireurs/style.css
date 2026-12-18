@@ -165,3 +165,28 @@ dialog.fenetre::backdrop { background: rgba(17, 17, 86, .28); }
 main { padding-bottom: 4.5rem; }
 @media (max-width: 640px) { .partager-flottant { right: 12px; bottom: 12px; } .partager-flottant .bulle { display: none; } .haut { right: 12px; bottom: 68px; } }
 @media print { .partager-flottant { display: none; } }
+
+/* ---------- Haut de page : chiffres, recherche et transition, filtres annexes repliés ---------- */
+.reperes { margin-bottom: 1.5rem; }
+.filtres { flex-direction: column; align-items: stretch; gap: .7rem; }
+.filtres-haut { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; }
+.filtres-haut .recherche { flex: 1 1 320px; }
+.ouvrir-filtres { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .9rem; border: 1px solid var(--trait); border-radius: var(--rayon-pilule); background: var(--carte); color: var(--marine); font-size: .84rem; font-weight: 700; cursor: pointer; }
+.ouvrir-filtres:hover, .ouvrir-filtres[aria-expanded="true"] { border-color: var(--marine); }
+.ouvrir-filtres svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.nb-filtres { min-width: 1.25rem; padding: 0 .35rem; border-radius: 999px; background: var(--jaune); color: var(--marine); font-size: .72rem; line-height: 1.25rem; text-align: center; }
+.nb-filtres[hidden] { display: none; }
+.filtres-annexes { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
+.filtres-annexes[hidden] { display: none; }
+.partager-flottant { display: flex; align-items: center; gap: .5rem; }
+.flottant-action { position: relative; }
+.flottant-action:hover > .bulle, .flottant-action:focus-within > .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: var(--delai-bulle); }
+.bouton-blanc { border: 2px solid var(--marine); background: #fff; color: var(--marine); padding: calc(.6rem - 2px) 1.1rem; }
+.bouton-blanc:hover { background: var(--marine); color: #fff; }
+.haut { bottom: 84px; }
+@media (max-width: 640px) {
+  .hasard-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .partager-flottant .bouton-blanc { padding: calc(.6rem - 2px) .7rem; }
+  .partager-flottant .bouton-blanc svg { margin: 0; }
+  .haut { bottom: 72px; }
+}
