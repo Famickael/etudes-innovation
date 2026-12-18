@@ -23,6 +23,25 @@
 .soutien{display:inline-flex;align-items:center;gap:.3rem;align-self:start;padding:.25rem .65rem;border:2px solid var(--trait);border-radius:999px;background:#fff;color:var(--marine);font-size:.78rem;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
 .soutien[aria-pressed="true"]{background:var(--marine);border-color:var(--marine);color:#fff}
 .soutien svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.soutien:disabled{opacity:.6;cursor:default}
+.idee .suivi{display:inline-block;margin-left:.4rem;padding:.05rem .5rem;border-radius:999px;background:var(--surface-etiquette);color:var(--marine);font-size:.66rem;font-weight:700;vertical-align:middle}
+.idee .suivi.etude{background:#d8eef2}
+.idee .suivi.retenue{background:var(--jaune)}
+.idee .suivi.projet{background:var(--marine);color:#fff}
+.idee .suivi.non_retenue{background:#fff;box-shadow:inset 0 0 0 1.5px var(--trait);color:var(--texte-doux)}
+.idee .suite{padding-top:.35rem;border-top:1px solid var(--trait)}
+.idee .suite a{color:var(--marine);font-weight:700}
+.idee.attente,.idee.exemple{grid-template-columns:1fr;background:#fff;box-shadow:inset 0 0 0 1.5px var(--trait)}
+.idee.attente{box-shadow:inset 0 0 0 2px var(--jaune)}
+.aide-exemples,.selection{margin:.2rem 0 .6rem;font-size:.8rem;color:var(--texte-doux)}
+.selection{margin-top:.6rem;font-weight:600;color:var(--marine)}
+.confirmation{margin:0 0 .9rem}
+.indisponible{padding:.7rem .9rem;border-radius:8px;background:var(--annonce-fond);color:var(--annonce-texte)}
+.rappel{margin:0 0 1rem;font-size:.85rem}
+.champ-piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.message-formulaire{margin:0 0 .8rem;color:var(--annonce-texte);font-weight:600;font-size:.85rem}
+.message-formulaire:empty{display:none}
+.champ [aria-invalid="true"]{border-color:var(--rose)}
 </style>
 </head>
 <body>
@@ -43,12 +62,12 @@
     <li class="ind-idees" tabindex="0">
       <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span>
       <span class="ind-val" id="ind-idees">0</span><span class="ind-lib">idées déposées</span>
-      <span class="bulle" role="tooltip"><strong>Idées déposées</strong>Total des idées reçues sur l'ensemble des appels, ouverts et clos.</span>
+      <span class="bulle" role="tooltip"><strong>Idées déposées</strong>Total des idées reçues sur l'ensemble des appels, y compris celles que l'équipe est en train de relire.</span>
     </li>
     <li class="ind-util" tabindex="0">
       <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a7 7 0 0 1 14 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a7 7 0 0 0-4-6.3"/></svg></span>
-      <span class="ind-val" id="ind-util">0</span><span class="ind-lib">utilisateurs</span>
-      <span class="bulle" role="tooltip"><strong>Utilisateurs</strong>Nombre de contributeurs distincts : les personnes qui ont déposé au moins une idée.</span>
+      <span class="ind-val" id="ind-util">0</span><span class="ind-lib">contributeurs</span>
+      <span class="bulle" role="tooltip"><strong>Contributeurs</strong>Nombre de navigateurs distincts depuis lesquels au moins une idée a été déposée. Aucun nom n'est enregistré.</span>
     </li>
     <li class="ind-maj" tabindex="0">
       <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
@@ -91,11 +110,12 @@
   </div>
   <div class="fenetre-corps" id="f-corps" role="tabpanel"></div>
   <div class="fenetre-pied">
-    <p class="note">Démonstration : les idées déposées sont enregistrées dans ce navigateur uniquement.</p>
+    <p class="note">Chaque idée est relue par l'équipe Études &amp; Innovation avant d'être publiée.</p>
     <button type="button" class="bouton principal" id="f-deposer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Déposer une idée</button>
   </div>
 </section>
 
+<script src="../assets/config.js?v=3"></script>
 <script>
 "use strict";
 /* ---------- Pictos d'illustration (grille de 24, trait de 2) ---------- */
@@ -110,7 +130,8 @@ const PICTOS = {
   parcours: "M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"
 };
 
-/* ---------- Contenus d'exemple ---------- */
+/* ---------- Appels (contenus d'exemple). « exemples » : idées fictives montrées pour illustrer, jamais comptées.
+   Les vraies idées viennent de la base. « selection » : qui choisit et quand ; « bilan » : à renseigner à la clôture. ---------- */
 const APPELS = [
   {id:"adhesion-tpe", titre:"Simplifier le parcours des très petites entreprises", picto:"entreprise", teinte:"#2f80c2", sur:"#fff", statut:"ouvert",
    ouverture:"2026-11-11", echeance:"2027-01-31", porteur:"Direction Relation entreprises",
@@ -119,11 +140,12 @@ const APPELS = [
    question:"Comment rendre le parcours de demande de financement aussi simple qu'un achat en ligne pour un dirigeant de TPE ?",
    attendus:["Une idée concrète, testable en moins de trois mois","Le bénéfice attendu pour l'entreprise et pour les équipes","Les éventuelles contraintes réglementaires identifiées"],
    criteres:["Impact sur le taux de demandes finalisées","Facilité de mise en œuvre","Cohérence avec les outils existants"],
-   idees:[
-    {titre:"Un dossier pré-rempli à partir du numéro SIRET", resume:"Récupérer automatiquement les données publiques de l'entreprise pour ne demander au dirigeant que les informations propres à la formation.", auteur:"Conseillère entreprises, région Est", date:"2026-11-14", soutiens:14},
-    {titre:"Un rappel téléphonique au premier abandon", resume:"Lorsqu'un dossier reste incomplet plus de cinq jours, un conseiller rappelle le dirigeant pour terminer la demande avec lui.", auteur:"Chargé de relation adhérents, Sud-Ouest", date:"2026-11-19", soutiens:9},
-    {titre:"Un lexique en langage courant", resume:"Remplacer les termes administratifs du formulaire par des formulations du quotidien, avec une infobulle pour le terme officiel.", auteur:"Chargée de communication", date:"2026-11-27", soutiens:6},
-    {titre:"Suivre son dossier comme un colis", resume:"Afficher les étapes de traitement et la date prévisionnelle de réponse, avec une notification à chaque changement.", auteur:"Développeur, Systèmes d'information", date:"2026-12-08", soutiens:11}
+   selection:{qui:"le comité innovation", quand:"2027-02"},
+   exemples:[
+    {titre:"Un dossier pré-rempli à partir du numéro SIRET", resume:"Récupérer automatiquement les données publiques de l'entreprise pour ne demander au dirigeant que les informations propres à la formation.", auteur:"Conseillère entreprises, région Est"},
+    {titre:"Un rappel téléphonique au premier abandon", resume:"Lorsqu'un dossier reste incomplet plus de cinq jours, un conseiller rappelle le dirigeant pour terminer la demande avec lui.", auteur:"Chargé de relation adhérents, Sud-Ouest"},
+    {titre:"Un lexique en langage courant", resume:"Remplacer les termes administratifs du formulaire par des formulations du quotidien, avec une infobulle pour le terme officiel.", auteur:"Chargée de communication"},
+    {titre:"Suivre son dossier comme un colis", resume:"Afficher les étapes de traitement et la date prévisionnelle de réponse, avec une notification à chaque changement.", auteur:"Développeur, Systèmes d'information"}
    ]},
   {id:"ia-conseillers", titre:"L'IA générative au service des conseillers", picto:"dialogue", teinte:"#c2185b", sur:"#fff", statut:"ouvert",
    ouverture:"2026-11-25", echeance:"2027-02-28", porteur:"Direction Études & Innovation",
@@ -132,10 +154,11 @@ const APPELS = [
    question:"Sur quelles tâches précises un assistant d'IA apporterait-il un gain mesurable aux conseillers, dans un cadre maîtrisé ?",
    attendus:["La tâche visée et le temps qu'elle représente aujourd'hui","Le rôle de l'assistant et celui du conseiller","Les données utilisées et les précautions nécessaires"],
    criteres:["Temps libéré pour l'accompagnement","Maîtrise des risques (données, erreurs)","Acceptabilité par les équipes"],
-   idees:[
-    {titre:"Préparer la fiche de rendez-vous", resume:"Avant chaque rendez-vous, l'assistant compile l'historique de l'entreprise et les dispositifs mobilisables, à valider par le conseiller.", auteur:"Conseiller entreprises, Île-de-France", date:"2026-11-28", soutiens:17},
-    {titre:"Répondre aux questions réglementaires courantes", resume:"Un assistant interne interrogeable sur les règles de prise en charge, citant systématiquement le texte de référence.", auteur:"Juriste", date:"2026-12-03", soutiens:12},
-    {titre:"Compte rendu d'entretien assisté", resume:"Proposer un brouillon de compte rendu à partir des notes du conseiller, sans enregistrement audio.", auteur:"Responsable d'équipe conseil", date:"2026-12-12", soutiens:8}
+   selection:{qui:"le comité innovation", quand:"2027-03"},
+   exemples:[
+    {titre:"Préparer la fiche de rendez-vous", resume:"Avant chaque rendez-vous, l'assistant compile l'historique de l'entreprise et les dispositifs mobilisables, à valider par le conseiller.", auteur:"Conseiller entreprises, Île-de-France"},
+    {titre:"Répondre aux questions réglementaires courantes", resume:"Un assistant interne interrogeable sur les règles de prise en charge, citant systématiquement le texte de référence.", auteur:"Juriste"},
+    {titre:"Compte rendu d'entretien assisté", resume:"Proposer un brouillon de compte rendu à partir des notes du conseiller, sans enregistrement audio.", auteur:"Responsable d'équipe conseil"}
    ]},
   {id:"evenements-durables", titre:"Réduire l'empreinte environnementale de nos événements", picto:"feuille", teinte:"#2e9d6a", sur:"#fff", statut:"ouvert",
    ouverture:"2026-12-01", echeance:"2027-03-15", porteur:"Direction de la Communication",
@@ -144,9 +167,10 @@ const APPELS = [
    question:"Quelles pratiques adopter pour réduire de moitié l'empreinte de nos événements d'ici fin 2027 ?",
    attendus:["Le poste d'impact visé (transport, restauration, supports)","Une estimation, même grossière, du gain","Les conditions de réussite"],
    criteres:["Gain environnemental","Expérience des participants","Coût"],
-   idees:[
-    {titre:"Des événements en étoile", resume:"Un plateau central diffusé dans plusieurs salles régionales, pour limiter les longs trajets tout en gardant des échanges en présentiel.", auteur:"Chargée d'événementiel", date:"2026-12-04", soutiens:7},
-    {titre:"Restauration locale et végétarienne par défaut", resume:"Proposer un menu végétarien par défaut, l'option carnée restant disponible sur inscription.", auteur:"Assistante de direction, Nord", date:"2026-12-10", soutiens:5}
+   selection:{qui:"le comité innovation", quand:"2027-04"},
+   exemples:[
+    {titre:"Des événements en étoile", resume:"Un plateau central diffusé dans plusieurs salles régionales, pour limiter les longs trajets tout en gardant des échanges en présentiel.", auteur:"Chargée d'événementiel"},
+    {titre:"Restauration locale et végétarienne par défaut", resume:"Proposer un menu végétarien par défaut, l'option carnée restant disponible sur inscription.", auteur:"Assistante de direction, Nord"}
    ]},
   {id:"integration", titre:"Mieux accueillir les nouveaux collaborateurs", picto:"accueil", teinte:"#7b5ea7", sur:"#fff", statut:"ouvert",
    ouverture:"2026-10-20", echeance:"2026-12-31", porteur:"Direction des Ressources humaines",
@@ -155,12 +179,13 @@ const APPELS = [
    question:"Comment faire en sorte que chaque nouvel arrivant soit autonome et intégré à son équipe en moins de trois mois ?",
    attendus:["Le moment du parcours d'arrivée concerné","L'action proposée et qui la porte","Un indicateur de réussite"],
    criteres:["Effet sur l'autonomie et l'engagement","Charge pour les managers","Simplicité de déploiement"],
-   idees:[
-    {titre:"Un binôme référent pendant trois mois", resume:"Chaque arrivant est associé à un collègue d'une autre équipe, disponible pour les questions du quotidien.", auteur:"Gestionnaire paie", date:"2026-10-23", soutiens:19},
-    {titre:"La carte des circuits internes", resume:"Une page unique qui indique à qui s'adresser pour chaque besoin : matériel, congés, frais, outils.", auteur:"Technicien support informatique", date:"2026-10-30", soutiens:15},
-    {titre:"Un déjeuner d'arrivée mensuel avec la direction", resume:"Réunir chaque mois les nouveaux arrivants avec un membre du comité de direction pour présenter les priorités.", auteur:"Chargée de recrutement", date:"2026-11-06", soutiens:10},
-    {titre:"Un questionnaire à 30 jours", resume:"Trois questions courtes pour détecter tôt les difficultés et ajuster l'accompagnement.", auteur:"Manager, Relation adhérents", date:"2026-11-18", soutiens:6},
-    {titre:"Un parcours de découverte en ligne", resume:"Des modules de dix minutes sur les missions, les branches et les dispositifs, à suivre à son rythme.", auteur:"Ingénieure pédagogique", date:"2026-12-02", soutiens:9}
+   selection:{qui:"le comité innovation", quand:"2027-01"},
+   exemples:[
+    {titre:"Un binôme référent pendant trois mois", resume:"Chaque arrivant est associé à un collègue d'une autre équipe, disponible pour les questions du quotidien.", auteur:"Gestionnaire paie"},
+    {titre:"La carte des circuits internes", resume:"Une page unique qui indique à qui s'adresser pour chaque besoin : matériel, congés, frais, outils.", auteur:"Technicien support informatique"},
+    {titre:"Un déjeuner d'arrivée mensuel avec la direction", resume:"Réunir chaque mois les nouveaux arrivants avec un membre du comité de direction pour présenter les priorités.", auteur:"Chargée de recrutement"},
+    {titre:"Un questionnaire à 30 jours", resume:"Trois questions courtes pour détecter tôt les difficultés et ajuster l'accompagnement.", auteur:"Manager, Relation adhérents"},
+    {titre:"Un parcours de découverte en ligne", resume:"Des modules de dix minutes sur les missions, les branches et les dispositifs, à suivre à son rythme.", auteur:"Ingénieure pédagogique"}
    ]},
   {id:"alternance", titre:"Développer l'alternance dans les petites entreprises", picto:"diplome", teinte:"#e07a1f", sur:"#111156", statut:"a-venir",
    ouverture:"2027-01-12", echeance:"2027-03-31", porteur:"Direction de l'Offre de services",
@@ -169,7 +194,8 @@ const APPELS = [
    question:"Comment rendre le tutorat d'un alternant réaliste pour une entreprise de moins de dix salariés ?",
    attendus:["Le frein visé","La solution et ses acteurs","Le public d'entreprises concerné"],
    criteres:["Nombre d'entreprises touchées","Qualité du parcours de l'alternant","Soutenabilité financière"],
-   idees:[]},
+   selection:{qui:"le comité innovation", quand:"2027-04"},
+   exemples:[]},
   {id:"donnees-branches", titre:"Valoriser les données des branches professionnelles", picto:"donnees", teinte:"#4eb3c5", sur:"#111156", statut:"clos",
    ouverture:"2026-06-02", echeance:"2026-09-30", porteur:"Direction Études & Innovation",
    accroche:"Comment mettre les données d'emploi et de formation à disposition des branches sous une forme utile à leurs décisions ?",
@@ -177,13 +203,14 @@ const APPELS = [
    question:"Quels formats de restitution aideraient les branches à décider plus vite ?",
    attendus:["Le public visé","Le format proposé","La fréquence de mise à jour"],
    criteres:["Usage effectif par les branches","Coût de production","Fiabilité des données"],
+   selection:{qui:"le comité innovation", quand:"2026-10"},
    bilan:"Appel clos le 30 septembre 2026. Deux idées ont été retenues pour une expérimentation au premier semestre 2027 : le tableau de bord trimestriel et la note de conjoncture en une page.",
-   idees:[
-    {titre:"Un tableau de bord trimestriel par branche", resume:"Dix indicateurs clés, mis à jour chaque trimestre, comparés à l'année précédente.", auteur:"Chargé d'études", date:"2026-06-10", soutiens:21, retenue:true},
-    {titre:"La note de conjoncture en une page", resume:"Une synthèse imprimable avant chaque commission paritaire.", auteur:"Secrétaire de commission paritaire", date:"2026-06-24", soutiens:16, retenue:true},
-    {titre:"Des données ouvertes en libre accès", resume:"Publier les jeux de données anonymisés pour les partenaires et chercheurs.", auteur:"Data analyste", date:"2026-07-08", soutiens:8},
-    {titre:"Un webinaire de présentation annuel", resume:"Présenter les grandes tendances une fois par an, avec un temps de questions.", auteur:"Chargée de relations institutionnelles", date:"2026-08-29", soutiens:4},
-    {titre:"Des cartes régionales interactives", resume:"Visualiser les besoins en compétences par territoire.", auteur:"Conseiller entreprises, Ouest", date:"2026-09-15", soutiens:12}
+   exemples:[
+    {titre:"Un tableau de bord trimestriel par branche", resume:"Dix indicateurs clés, mis à jour chaque trimestre, comparés à l'année précédente.", auteur:"Chargé d'études"},
+    {titre:"La note de conjoncture en une page", resume:"Une synthèse imprimable avant chaque commission paritaire.", auteur:"Secrétaire de commission paritaire"},
+    {titre:"Des données ouvertes en libre accès", resume:"Publier les jeux de données anonymisés pour les partenaires et chercheurs.", auteur:"Data analyste"},
+    {titre:"Un webinaire de présentation annuel", resume:"Présenter les grandes tendances une fois par an, avec un temps de questions.", auteur:"Chargée de relations institutionnelles"},
+    {titre:"Des cartes régionales interactives", resume:"Visualiser les besoins en compétences par territoire.", auteur:"Conseiller entreprises, Ouest"}
    ]},
   {id:"travail-hybride", titre:"Bien travailler ensemble en mode hybride", picto:"hybride", teinte:"#5a6b8c", sur:"#fff", statut:"ouvert",
    ouverture:"2026-11-03", echeance:"2027-01-15", porteur:"Comité qualité de vie au travail",
@@ -192,10 +219,11 @@ const APPELS = [
    question:"Quelles règles ou quels outils rendraient la collaboration hybride plus fluide et plus équitable ?",
    attendus:["La difficulté rencontrée","La pratique proposée","Les équipes où l'expérimenter"],
    criteres:["Effet sur la cohésion","Équité entre présents et distants","Simplicité"],
-   idees:[
-    {titre:"Une journée d'équipe fixe chaque semaine", resume:"Un jour commun sur site par équipe, réservé aux échanges et aux ateliers.", auteur:"Responsable d'équipe, Comptabilité", date:"2026-11-07", soutiens:13},
-    {titre:"Tout le monde en visio, même sur site", resume:"Quand un participant est à distance, chacun se connecte depuis son poste pour placer tout le monde à égalité.", auteur:"Chef de projet, Systèmes d'information", date:"2026-11-21", soutiens:5},
-    {titre:"Une charte des réunions", resume:"Ordre du jour obligatoire, durée de 45 minutes par défaut, compte rendu partagé sous 24 heures.", auteur:"Assistante de direction, Nord", date:"2026-12-01", soutiens:9}
+   selection:{qui:"le comité innovation", quand:"2027-02"},
+   exemples:[
+    {titre:"Une journée d'équipe fixe chaque semaine", resume:"Un jour commun sur site par équipe, réservé aux échanges et aux ateliers.", auteur:"Responsable d'équipe, Comptabilité"},
+    {titre:"Tout le monde en visio, même sur site", resume:"Quand un participant est à distance, chacun se connecte depuis son poste pour placer tout le monde à égalité.", auteur:"Chef de projet, Systèmes d'information"},
+    {titre:"Une charte des réunions", resume:"Ordre du jour obligatoire, durée de 45 minutes par défaut, compte rendu partagé sous 24 heures.", auteur:"Assistante de direction, Nord"}
    ]},
   {id:"parcours-salaries", titre:"Rendre visibles les parcours de formation des salariés", picto:"parcours", teinte:"#b8860b", sur:"#111156", statut:"clos",
    ouverture:"2026-03-02", echeance:"2026-05-29", porteur:"Direction de l'Offre de services",
@@ -204,21 +232,71 @@ const APPELS = [
    question:"Comment montrer à un salarié les parcours possibles à partir de sa formation actuelle ?",
    attendus:["Le public visé","Le support proposé","Les partenaires à associer"],
    criteres:["Lisibilité","Fiabilité des informations","Coût de maintenance"],
+   selection:{qui:"le comité innovation", quand:"2026-06"},
    bilan:"Appel clos le 29 mai 2026. L'idée des cartes de parcours par métier est en cours de conception.",
-   idees:[
-    {titre:"Des cartes de parcours par métier", resume:"Pour chaque métier, les formations d'entrée, les spécialisations et les évolutions possibles sur une seule image.", auteur:"Ingénieure pédagogique", date:"2026-03-12", soutiens:18, retenue:true},
-    {titre:"Des témoignages vidéo d'anciens stagiaires", resume:"Des formats courts où des salariés racontent leur évolution après une formation.", auteur:"Chargée de communication", date:"2026-04-02", soutiens:7}
+   exemples:[
+    {titre:"Des cartes de parcours par métier", resume:"Pour chaque métier, les formations d'entrée, les spécialisations et les évolutions possibles sur une seule image.", auteur:"Ingénieure pédagogique"},
+    {titre:"Des témoignages vidéo d'anciens stagiaires", resume:"Des formats courts où des salariés racontent leur évolution après une formation.", auteur:"Chargée de communication"}
    ]}
 ];
 
-/* ---------- Stockage local (démonstration) ---------- */
-const CLE = "eureka-v1";
-let local = {idees:{}, soutiens:{}};
-try { local = Object.assign(local, JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (e) {}
-const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(local)); } catch (e) {} };
+/* ---------- Base partagée (Supabase gratuit « ei-studio ») ----------
+   Les idées vont dans la table eureka_idees (statut « en_attente » à l'arrivée) ; seules les idées publiées
+   par l'équipe s'affichent. Les soutiens vont dans eureka_soutiens. Schéma : base/eureka_idees.sql.
+   Le navigateur ne garde qu'un identifiant aléatoire (aucune donnée personnelle), pour retrouver
+   ses propres idées en relecture et ses soutiens. */
+const CFG = window.EI_PRESENCE || {};
+const BASE = CFG.supabaseUrl && CFG.supabaseKey ? CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" : "";
+const ENTETES = {apikey: CFG.supabaseKey, "Content-Type": "application/json"};
+const CLE = "eureka-v2";
+function tirerIdentifiant() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const o = crypto.getRandomValues(new Uint8Array(16));
+  o[6] = (o[6] & 15) | 64; o[8] = (o[8] & 63) | 128;
+  const x = [...o].map(n => n.toString(16).padStart(2, "0")).join("");
+  return x.slice(0, 8) + "-" + x.slice(8, 12) + "-" + x.slice(12, 16) + "-" + x.slice(16, 20) + "-" + x.slice(20);
+}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+let navigateur = null;
+try { navigateur = localStorage.getItem(CLE); } catch (e) {}
+if (!UUID.test(navigateur || "")) { navigateur = tirerIdentifiant(); try { localStorage.setItem(CLE, navigateur); } catch (e) {} }
 
-const idees = a => (a.idees || []).map((x, i) => Object.assign({cle:a.id+"#"+i}, x)).concat((local.idees[a.id] || []).map((x, i) => Object.assign({cle:a.id+"@"+i, nouvelle:true}, x)));
-const nbSoutiens = x => (x.soutiens || 0) + (local.soutiens[x.cle] ? 1 : 0);
+const VIDE = {recues:0, contributeurs:0, derniere:null, par_appel:{}};
+let base = {etat: BASE ? "chargement" : "erreur", idees:[], miennes:[], compteurs:VIDE};
+const SUIVIS = {deposee:"Déposée", etude:"À l'étude", retenue:"Retenue", non_retenue:"Non retenue", projet:"Transformée en projet"};
+
+const texte = (v, max) => v == null ? "" : String(v).slice(0, max);
+const entier = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0; };
+const jour = v => { const d = new Date(v); return isNaN(d) ? "" : d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function lienSur(v) {
+  try { const u = new URL(String(v || "")); return u.protocol === "https:" ? u.href : ""; } catch (e) { return ""; }
+}
+/* Ce qui vient de la base est traité comme une donnée extérieure : types contrôlés, longueurs bornées. */
+function ideeLue(l) {
+  if (!l || !UUID.test(String(l.id || "")) || typeof l.appel !== "string") return null;
+  return {id:l.id, appel:l.appel, titre:texte(l.titre, 90), resume:texte(l.resume, 800), benefice:texte(l.benefice, 200),
+    hypothese:texte(l.hypothese, 300), fonction:texte(l.fonction, 80), prenom:texte(l.prenom, 40),
+    suivi:SUIVIS[l.suivi] ? l.suivi : "deposee", justification:texte(l.justification, 500), lien:lienSur(l.lien_projet),
+    date:jour(l.cree_le), soutiens:entier(l.soutiens), soutenue:l.soutenue === true, mienne:l.mienne === true,
+    statut:l.statut === "refusee" ? "refusee" : "en_attente"};
+}
+function appelBase(chemin, corps, prefer) {
+  if (!BASE) return Promise.reject(new Error("service non raccordé"));
+  return fetch(BASE + chemin, {method:"POST", headers:prefer ? Object.assign({Prefer:prefer}, ENTETES) : ENTETES, body:JSON.stringify(corps), cache:"no-store"});
+}
+function charger() {
+  return appelBase("rpc/eureka_lire", {p_navigateur:navigateur}).then(r => { if (!r.ok) throw new Error("lecture"); return r.json(); }).then(j => {
+    const c = j && j.compteurs || {}, par = {};
+    Object.keys(c.par_appel && typeof c.par_appel === "object" ? c.par_appel : {}).forEach(k => { par[k] = entier(c.par_appel[k]); });
+    base = {etat:"ok",
+      idees:(Array.isArray(j && j.idees) ? j.idees : []).map(ideeLue).filter(Boolean),
+      miennes:(Array.isArray(j && j.miennes) ? j.miennes : []).map(ideeLue).filter(Boolean),
+      compteurs:{recues:entier(c.recues), contributeurs:entier(c.contributeurs), derniere:jour(c.derniere), par_appel:par}};
+  }).catch(() => { base = {etat:"erreur", idees:[], miennes:[], compteurs:VIDE}; })
+    .then(() => { indicateurs(); cartes(); if (courant && onglet !== "form") rendre(); });
+}
+const publiees = a => base.idees.filter(x => x.appel === a.id);
+const miennes = a => base.miennes.filter(x => x.appel === a.id);
 
 /* ---------- Outils ---------- */
 const $ = s => document.querySelector(s);
@@ -226,7 +304,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const dateLongue = iso => { const d = new Date(iso + "T12:00:00"); return d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()] + " " + d.getFullYear(); };
 const dateCourte = iso => { const d = new Date(iso + "T12:00:00"); return d.getDate() + (d.getDate() === 1 ? "er" : "") + " " + MOIS[d.getMonth()]; };
-const aujourdhui = () => new Date().toISOString().slice(0, 10);
+const moisLong = am => MOIS[Number(am.slice(5, 7)) - 1] + " " + am.slice(0, 4);
+const pluriel = (n, mot, fin) => n + " " + mot + (n > 1 ? "s" : "") + (fin ? " " + fin + (n > 1 ? "s" : "") : "");
 const LIB_STATUT = {"ouvert":"Ouvert", "clos":"Clos", "a-venir":"À venir"};
 const PICTO_IDEE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>';
 
@@ -238,15 +317,17 @@ function illustration(a) {
     '<g transform="translate(196 33) scale(3.6)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + PICTOS[a.picto] + '"/></g></svg>';
 }
 
-/* ---------- Indicateurs ---------- */
+/* ---------- Indicateurs : appels comptés dans la page, idées et contributeurs comptés dans la base ---------- */
 function indicateurs() {
-  const toutes = APPELS.flatMap(idees);
+  const ok = base.etat === "ok", attente = base.etat === "chargement" ? "…" : "–";
   $("#ind-appels").textContent = APPELS.length;
   $("#ind-appels-ouverts").textContent = APPELS.filter(a => a.statut === "ouvert").length;
-  $("#ind-idees").textContent = toutes.length;
-  $("#ind-util").textContent = new Set(toutes.map(x => x.auteur)).size;
-  const dates = toutes.map(x => x.date).concat(APPELS.filter(a => a.statut !== "a-venir").map(a => a.ouverture)).sort();
-  $("#ind-maj").textContent = dateCourte(dates[dates.length - 1]);
+  $("#ind-idees").textContent = ok ? base.compteurs.recues : attente;
+  $("#ind-util").textContent = ok ? base.compteurs.contributeurs : attente;
+  const dates = APPELS.filter(a => a.statut !== "a-venir").map(a => a.ouverture);
+  if (base.compteurs.derniere) dates.push(base.compteurs.derniere);
+  dates.sort();
+  $("#ind-maj").textContent = dates.length ? dateCourte(dates[dates.length - 1]) : "—";
   $("#nb-tous").textContent = APPELS.length;
   $("#nb-ouvert").textContent = APPELS.filter(a => a.statut === "ouvert").length;
   $("#nb-clos").textContent = APPELS.filter(a => a.statut === "clos").length;
@@ -259,13 +340,13 @@ function cartes() {
   const liste = APPELS.filter(a => filtre === "tous" || a.statut === filtre)
     .sort((a, b) => ordre[a.statut] - ordre[b.statut] || a.echeance.localeCompare(b.echeance));
   $("#grille").innerHTML = liste.map(a => {
-    const n = idees(a).length;
+    const n = publiees(a).length;
     const ech = a.statut === "clos" ? "Clos le " + dateCourte(a.echeance) : a.statut === "a-venir" ? "Ouvre le " + dateCourte(a.ouverture) : "Jusqu'au " + dateCourte(a.echeance);
     return '<li class="carte ' + a.statut + '" style="--teinte:' + a.teinte + ';--sur-teinte:' + a.sur + '">' +
       '<button type="button" data-id="' + a.id + '" aria-describedby="ap-' + a.id + '">' +
         '<span class="carte-image">' + illustration(a) + '<span class="carte-statut ' + a.statut + '">' + LIB_STATUT[a.statut] + '</span></span>' +
         '<span class="carte-corps"><span class="carte-titre">' + esc(a.titre) + '</span>' +
-        '<span class="carte-bas"><span class="carte-nb" title="Idées déposées">' + PICTO_IDEE + n + ' idée' + (n > 1 ? 's' : '') + '</span><span class="carte-echeance">' + ech + '</span></span></span>' +
+        '<span class="carte-bas"><span class="carte-nb" title="Idées publiées">' + PICTO_IDEE + (base.etat === "ok" ? pluriel(n, "idée") : "idées") + '</span><span class="carte-echeance">' + ech + '</span></span></span>' +
       '</button>' +
       '<span class="carte-apercu" id="ap-' + a.id + '" role="tooltip"><strong>' + esc(a.porteur) + '</strong>' + esc(a.accroche) + '</span>' +
     '</li>';
@@ -274,12 +355,13 @@ function cartes() {
 }
 
 /* ---------- Fenêtre ---------- */
-let courant = null, onglet = "def", retourFocus = null;
+let courant = null, onglet = "def", retourFocus = null, annonce = "";
+const CONFIRMATION = "Votre idée est enregistrée. L'équipe Études & Innovation la relit avant de la publier.";
 function ouvrir(id, versOnglet) {
   courant = APPELS.find(a => a.id === id);
   if (!courant) return;
   retourFocus = document.activeElement;
-  onglet = versOnglet || "def";
+  onglet = versOnglet || "def"; annonce = "";
   $("#f-titre").textContent = courant.titre;
   $("#f-meta").textContent = courant.porteur + " · " + LIB_STATUT[courant.statut] + (courant.statut === "a-venir" ? " · ouverture le " + dateLongue(courant.ouverture) : " · clôture le " + dateLongue(courant.echeance));
   $("#voile").hidden = false; $("#fenetre").hidden = false;
@@ -288,15 +370,39 @@ function ouvrir(id, versOnglet) {
   history.replaceState(null, "", "#" + id);
 }
 function fermer() {
-  $("#voile").hidden = true; $("#fenetre").hidden = true; courant = null;
+  $("#voile").hidden = true; $("#fenetre").hidden = true; courant = null; annonce = "";
   history.replaceState(null, "", location.pathname + location.search);
   if (retourFocus) retourFocus.focus();
 }
+function auteur(x) { return (x.prenom ? x.prenom + ", " : "") + x.fonction; }
+function bilanChiffre(a) {
+  const recues = base.compteurs.par_appel[a.id] || 0;
+  if (base.etat !== "ok" || !recues) return "";
+  const l = publiees(a), retenues = l.filter(x => x.suivi === "retenue" || x.suivi === "projet").length, projets = l.filter(x => x.suivi === "projet").length;
+  return pluriel(recues, "idée", "reçue") + ", " + (retenues ? pluriel(retenues, "idée", "retenue") : "aucune idée retenue à ce jour") +
+    (projets ? ", dont " + projets + (projets > 1 ? " transformées en projets" : " transformée en projet") : "") + ".";
+}
+function carteIdee(x, a) {
+  const ouvert = a.statut === "ouvert";
+  return '<li class="idee"><h4>' + esc(x.titre) + (x.mienne ? '<span class="nouvelle">Votre idée</span>' : '') +
+    '<span class="suivi ' + x.suivi + '">' + SUIVIS[x.suivi] + '</span></h4>' +
+    '<button type="button" class="soutien" data-idee="' + x.id + '" aria-pressed="' + x.soutenue + '"' + (ouvert ? '' : ' disabled') +
+      ' aria-label="' + (x.soutenue ? 'Retirer votre soutien' : 'Soutenir cette idée') + ', ' + pluriel(x.soutiens, "soutien") + '"' +
+      (ouvert ? '' : ' title="Les soutiens sont fermés : cet appel n\'est plus ouvert."') +
+      '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>' + x.soutiens + '</button>' +
+    '<p>' + esc(x.resume) + '</p>' +
+    (x.benefice ? '<p><strong>Bénéfice attendu :</strong> ' + esc(x.benefice) + '</p>' : '') +
+    (x.hypothese ? '<p><strong>À vérifier pour que l\'idée marche :</strong> ' + esc(x.hypothese) + '</p>' : '') +
+    (x.suivi === "non_retenue" && x.justification ? '<p class="suite"><strong>Pourquoi elle n\'est pas retenue :</strong> ' + esc(x.justification) + '</p>' : '') +
+    (x.suivi !== "non_retenue" && x.justification ? '<p class="suite"><strong>Suite donnée :</strong> ' + esc(x.justification) + '</p>' : '') +
+    (x.suivi === "projet" && x.lien ? '<p class="suite"><a href="' + esc(x.lien) + '" target="_blank" rel="noopener noreferrer">Voir la fiche du projet dans le portefeuille de Studio</a></p>' : '') +
+    '<span class="auteur">' + esc(auteur(x)) + (x.date ? ' · ' + dateLongue(x.date) : '') + '</span></li>';
+}
 function rendre() {
-  const a = courant, liste = idees(a);
+  const a = courant, liste = publiees(a), amoi = miennes(a);
   $("#t-def").setAttribute("aria-selected", onglet === "def");
   $("#t-idees").setAttribute("aria-selected", onglet !== "def");
-  $("#t-idees-nb").textContent = "(" + liste.length + ")";
+  $("#t-idees-nb").textContent = base.etat === "ok" ? "(" + liste.length + ")" : "";
   const deposer = $("#f-deposer");
   deposer.hidden = onglet === "form";
   deposer.disabled = a.statut !== "ouvert";
@@ -306,31 +412,57 @@ function rendre() {
     h += '<ul class="fiche-faits"><li><span>Porteur</span><strong>' + esc(a.porteur) + '</strong></li>' +
       '<li><span>Ouverture</span><strong>' + dateLongue(a.ouverture) + '</strong></li>' +
       '<li><span>Clôture</span><strong>' + dateLongue(a.echeance) + '</strong></li></ul>';
-    if (a.bilan) h += '<h3>Bilan</h3><p class="encadre">' + esc(a.bilan) + '</p>';
+    if (a.statut === "clos") {
+      const chiffre = bilanChiffre(a);
+      h += '<h3>Bilan</h3><p class="encadre">' + (chiffre ? esc(chiffre) + ' ' : '') + esc(a.bilan || "Le bilan de cet appel est en cours de rédaction.") + '</p>';
+    }
     h += '<h3>La question posée</h3><p class="encadre">' + esc(a.question) + '</p>';
     h += '<h3>Contexte</h3><p>' + esc(a.contexte) + '</p>';
     h += '<h3>Ce que nous attendons</h3><ul>' + a.attendus.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
     h += '<h3>Critères d\'examen</h3><ul>' + a.criteres.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
+    if (a.selection) h += '<p class="selection">' + (a.statut === "clos" ? 'Sélection faite par ' : 'Sélection par ') + esc(a.selection.qui) + ' en ' + moisLong(a.selection.quand) + '.</p>';
   } else if (onglet === "idees") {
-    if (!liste.length) h = '<p>Aucune idée déposée pour le moment.' + (a.statut === "ouvert" ? ' Soyez le premier à proposer la vôtre.' : '') + '</p>';
-    else h = '<ul class="idees">' + liste.slice().sort((x, y) => nbSoutiens(y) - nbSoutiens(x)).map(x =>
-      '<li class="idee"><h4>' + esc(x.titre) + (x.nouvelle ? '<span class="nouvelle">Votre idée</span>' : '') + (x.retenue ? '<span class="nouvelle">Retenue</span>' : '') + '</h4>' +
-      '<button type="button" class="soutien" data-cle="' + esc(x.cle) + '" aria-pressed="' + !!local.soutiens[x.cle] + '"' + (a.statut !== "ouvert" ? ' disabled' : '') + ' aria-label="Soutenir cette idée, ' + nbSoutiens(x) + ' soutiens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>' + nbSoutiens(x) + '</button>' +
-      '<p>' + esc(x.resume) + '</p>' +
-      (x.benefice ? '<p><strong>Bénéfice attendu :</strong> ' + esc(x.benefice) + '</p>' : '') +
-      '<span class="auteur">' + esc(x.auteur) + ' · ' + dateLongue(x.date) + '</span></li>').join("") + '</ul>';
+    if (annonce) h += '<p class="confirmation" role="status">' + esc(annonce) + '</p>';
+    if (amoi.length) h += '<h3>Vos idées en cours de relecture</h3><ul class="idees">' + amoi.map(x =>
+      '<li class="idee attente"><h4>' + esc(x.titre) + '<span class="suivi">' + (x.statut === "refusee" ? "Non publiée" : "En relecture") + '</span></h4>' +
+      '<p>' + esc(x.resume) + '</p><span class="auteur">' + (x.statut === "refusee" ? "L'équipe n'a pas publié cette idée." : "Visible de vous seul, dans ce navigateur, jusqu'à sa publication.") + '</span></li>').join("") + '</ul>';
+    if (base.etat === "chargement") h += '<p>Chargement des idées…</p>';
+    else if (base.etat === "erreur") h += '<p class="indisponible" role="status">Les idées déposées ne peuvent pas être affichées pour le moment. Réessayez dans un instant.</p>';
+    else if (!liste.length) h += '<p>Aucune idée publiée pour le moment.' + (a.statut === "ouvert" ? ' Soyez la première personne à proposer la vôtre.' : '') + '</p>';
+    else h += (amoi.length ? '<h3>Idées publiées</h3>' : '') + '<ul class="idees">' + liste.slice().sort((x, y) => y.soutiens - x.soutiens || x.date.localeCompare(y.date)).map(x => carteIdee(x, a)).join("") + '</ul>';
+    if ((a.exemples || []).length) h += '<h3>Exemples d\'idées</h3><p class="aide-exemples">Idées fictives, données pour illustrer ce qui est attendu. Elles ne sont pas comptées et ne peuvent pas être soutenues.</p>' +
+      '<ul class="idees">' + a.exemples.map(x => '<li class="idee exemple"><h4>' + esc(x.titre) + '<span class="suivi">Exemple</span></h4><p>' + esc(x.resume) + '</p><span class="auteur">' + esc(x.auteur) + '</span></li>').join("") + '</ul>';
   } else {
     h = '<form id="formulaire" novalidate>' +
-      '<div class="champ"><label for="c-titre">Titre de votre idée</label><input id="c-titre" required maxlength="90" autocomplete="off"></div>' +
-      '<div class="champ"><label for="c-resume">Description</label><span class="aide" id="a-resume">En quelques phrases : ce que vous proposez et comment cela fonctionnerait.</span><textarea id="c-resume" required maxlength="800" aria-describedby="a-resume"></textarea></div>' +
+      '<p class="encadre rappel">Votre idée est relue par l\'équipe Études & Innovation avant d\'être publiée. N\'y inscrivez aucune donnée confidentielle, ni nom de personne, d\'entreprise ou d\'adhérent.</p>' +
+      '<div class="champ"><label for="c-titre">Titre de votre idée</label><input id="c-titre" required minlength="3" maxlength="90" autocomplete="off"></div>' +
+      '<div class="champ"><label for="c-resume">Description</label><span class="aide" id="a-resume">En quelques phrases : ce que vous proposez et comment cela fonctionnerait. <span id="c-compteur">0 / 800 caractères</span></span><textarea id="c-resume" required minlength="20" maxlength="800" aria-describedby="a-resume"></textarea></div>' +
       '<div class="champ"><label for="c-benef">Bénéfice attendu <span class="aide">(facultatif)</span></label><input id="c-benef" maxlength="200" autocomplete="off"></div>' +
-      '<div class="champ"><label for="c-auteur">Votre fonction ou votre service</label><span class="aide" id="a-auteur">Affiché avec votre idée. N\'indiquez pas votre nom.</span><input id="c-auteur" required maxlength="80" aria-describedby="a-auteur" autocomplete="organization-title"></div>' +
-      '<div style="display:flex;gap:.6rem;justify-content:flex-end"><button type="button" class="bouton secondaire" id="c-annuler">Annuler</button><button type="submit" class="bouton principal">Envoyer mon idée</button></div>' +
+      '<div class="champ"><label for="c-hypo">Ce qu\'il faudrait vérifier pour que l\'idée marche <span class="aide">(facultatif)</span></label><span class="aide" id="a-hypo">Le point le plus incertain : s\'il se révèle faux, l\'idée ne tient pas.</span><input id="c-hypo" maxlength="300" aria-describedby="a-hypo" autocomplete="off"></div>' +
+      '<div class="champ"><label for="c-auteur">Votre fonction ou votre métier</label><span class="aide" id="a-auteur">Affiché avec votre idée. Par exemple : conseillère entreprises, région Est.</span><input id="c-auteur" required minlength="2" maxlength="80" aria-describedby="a-auteur" autocomplete="organization-title"></div>' +
+      '<div class="champ"><label for="c-prenom">Votre prénom ou vos initiales <span class="aide">(facultatif)</span></label><input id="c-prenom" maxlength="40" autocomplete="off"></div>' +
+      '<div class="champ champ-piege" aria-hidden="true"><label for="c-site">Ne pas remplir</label><input id="c-site" tabindex="-1" autocomplete="off"></div>' +
+      '<p class="message-formulaire" id="c-message" role="alert"></p>' +
+      '<div style="display:flex;gap:.6rem;justify-content:flex-end"><button type="button" class="bouton secondaire" id="c-annuler">Annuler</button><button type="submit" class="bouton principal" id="c-envoyer">Envoyer mon idée</button></div>' +
       '</form>';
   }
   $("#f-corps").innerHTML = h;
   $("#f-corps").scrollTop = 0;
   if (onglet === "form") $("#c-titre").focus();
+}
+
+/* ---------- Soutiens : enregistrés dans la base, un par idée et par navigateur ---------- */
+function soutenir(id) {
+  const x = base.idees.find(i => i.id === id);
+  if (!x || x.envoi) return;
+  const avant = {soutenue:x.soutenue, soutiens:x.soutiens};
+  x.envoi = true; x.soutenue = !x.soutenue; x.soutiens = Math.max(0, x.soutiens + (x.soutenue ? 1 : -1));
+  annonce = ""; rendre();
+  appelBase("rpc/eureka_soutenir", {p_idee:id, p_navigateur:navigateur, p_actif:x.soutenue})
+    .then(r => { if (!r.ok) throw new Error("soutien"); return r.json(); })
+    .then(n => { x.soutiens = entier(n); })
+    .catch(() => { x.soutenue = avant.soutenue; x.soutiens = avant.soutiens; annonce = "Votre soutien n'a pas pu être enregistré. Réessayez dans un instant."; })
+    .then(() => { x.envoi = false; if (courant && onglet === "idees") rendre(); });
 }
 
 /* ---------- Événements ---------- */
@@ -342,14 +474,14 @@ document.querySelectorAll(".puces button").forEach(b => b.addEventListener("clic
 }));
 $("#f-fermer").addEventListener("click", fermer);
 $("#voile").addEventListener("click", fermer);
-$("#t-def").addEventListener("click", () => { onglet = "def"; rendre(); });
-$("#t-idees").addEventListener("click", () => { onglet = "idees"; rendre(); });
-$("#f-deposer").addEventListener("click", () => { onglet = "form"; rendre(); });
+$("#t-def").addEventListener("click", () => { onglet = "def"; annonce = ""; rendre(); });
+$("#t-idees").addEventListener("click", () => { onglet = "idees"; annonce = ""; rendre(); });
+$("#f-deposer").addEventListener("click", () => { onglet = "form"; annonce = ""; rendre(); });
 document.addEventListener("keydown", e => {
   if ($("#fenetre").hidden) return;
   if (e.key === "Escape") fermer();
   if (e.key === "Tab") { // garder le focus dans la fenêtre
-    const f = [...$("#fenetre").querySelectorAll("button:not([disabled]):not([hidden]),input,textarea")].filter(x => x.offsetParent);
+    const f = [...$("#fenetre").querySelectorAll("button:not([disabled]):not([hidden]),input,textarea,a[href]")].filter(x => x.offsetParent && x.tabIndex >= 0);
     if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -357,26 +489,52 @@ document.addEventListener("keydown", e => {
 });
 $("#f-corps").addEventListener("click", e => {
   const s = e.target.closest(".soutien");
-  if (s && !s.disabled) { local.soutiens[s.dataset.cle] = !local.soutiens[s.dataset.cle]; sauver(); rendre(); return; }
+  if (s && !s.disabled) { soutenir(s.dataset.idee); return; }
   if (e.target.id === "c-annuler") { onglet = "idees"; rendre(); }
 });
+$("#f-corps").addEventListener("input", e => {
+  if (e.target.id === "c-resume") $("#c-compteur").textContent = e.target.value.length + " / 800 caractères";
+});
+const CHAMPS = [ // colonne, champ, minimum, maximum, nom affiché
+  ["titre", "#c-titre", 3, 90, "Titre"], ["resume", "#c-resume", 20, 800, "Description"], ["benefice", "#c-benef", 0, 200, "Bénéfice attendu"],
+  ["hypothese", "#c-hypo", 0, 300, "Point à vérifier"], ["fonction", "#c-auteur", 2, 80, "Fonction ou métier"], ["prenom", "#c-prenom", 0, 40, "Prénom ou initiales"]
+];
 $("#f-corps").addEventListener("submit", e => {
   e.preventDefault();
-  const v = id => $(id).value.trim();
-  const manquants = ["#c-titre", "#c-resume", "#c-auteur"].filter(id => !v(id));
+  const a = courant, message = $("#c-message"), bouton = $("#c-envoyer"), d = {appel:a.id, navigateur:navigateur};
+  message.textContent = "";
   document.querySelectorAll("#formulaire input,#formulaire textarea").forEach(x => x.removeAttribute("aria-invalid"));
-  if (manquants.length) { manquants.forEach(id => $(id).setAttribute("aria-invalid", "true")); $(manquants[0]).focus(); return; }
-  (local.idees[courant.id] = local.idees[courant.id] || []).push({titre:v("#c-titre"), resume:v("#c-resume"), benefice:v("#c-benef"), auteur:v("#c-auteur"), date:aujourdhui()});
-  sauver();
-  onglet = "idees"; rendre(); indicateurs(); cartes();
-  $("#f-corps").insertAdjacentHTML("afterbegin", '<p class="confirmation" role="status">Merci, votre idée a bien été déposée.</p>');
+  for (const [cle, sel, min, max, nom] of CHAMPS) {
+    const v = $(sel).value.replace(/\r\n?/g, "\n").normalize("NFC").trim();
+    let pb = "";
+    if (v.length < min) pb = nom + (v.length ? " : " + min + " caractères au moins." : " : ce champ est nécessaire.");
+    else if (v.length > max) pb = nom + " : " + max + " caractères au plus.";
+    else if (/[<>]/.test(v)) pb = nom + " : retirez les chevrons (< ou >), seul du texte simple est accepté.";
+    if (pb) { $(sel).setAttribute("aria-invalid", "true"); $(sel).focus(); message.textContent = pb; return; }
+    d[cle] = v || null;
+  }
+  const reussi = () => { onglet = "idees"; annonce = CONFIRMATION; rendre(); charger(); };
+  if ($("#c-site").value) return reussi(); /* champ piège rempli par un robot : envoi ignoré */
+  if (a.statut !== "ouvert") { message.textContent = "Cet appel à idées n'est pas ouvert aux contributions."; return; }
+  bouton.disabled = true; bouton.textContent = "Envoi en cours…";
+  const fin = t => { bouton.disabled = false; bouton.textContent = "Envoyer mon idée"; message.textContent = t; };
+  appelBase("eureka_idees", d, "return=minimal").then(r => {
+    if (r.ok) return reussi();
+    return r.json().catch(() => ({})).then(j => fin(j && j.code === "P0001" && j.message ? String(j.message).slice(0, 200)
+      : "L'envoi n'a pas abouti : votre idée n'est pas enregistrée. Votre texte est conservé dans le formulaire, réessayez dans un instant."));
+  }).catch(() => fin("Connexion impossible : votre idée n'est pas enregistrée. Votre texte est conservé dans le formulaire, vérifiez votre réseau puis réessayez."));
 });
+
+/* Pour le mode administrateur (eureka/admin.js) : liste des appels et rechargement après modération. */
+window.EUREKA_APPELS = APPELS.map(a => ({id:a.id, titre:a.titre}));
+window.EurekaApp = {recharger: charger};
 
 indicateurs(); cartes();
 if (location.hash && APPELS.some(a => a.id === location.hash.slice(1))) ouvrir(location.hash.slice(1));
+if (BASE) charger();
 </script>
-<!-- Mode admin commun au portail : barre affichée seulement après connexion -->
-<script src="../assets/config.js?v=3" defer></script>
+<!-- Mode administrateur commun au portail : barre et panneau « Idées reçues » affichés seulement après connexion -->
 <script src="../assets/admin.js?v=3" defer></script>
+<script src="admin.js?v=1" defer></script>
 </body>
 </html>
