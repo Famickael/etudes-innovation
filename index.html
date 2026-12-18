@@ -10,7 +10,7 @@
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/charte.css?v=6">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <link rel="stylesheet" href="assets/polices.css?v=1">
 <script src="assets/amorce.js?v=5"></script>
 <script src="assets/config.js?v=4" defer></script>
@@ -18,7 +18,7 @@
 <script src="assets/contenu.js?v=4" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
 <script src="assets/portail.js?v=8" defer></script>
-<script src="assets/site.js?v=10" defer></script>
+<script src="assets/site.js?v=11" defer></script>
 </head>
 <body class="page-accueil" data-page="accueil" data-racine="">
 <a class="evitement" href="#methode">Aller aux modules</a>
@@ -26,7 +26,12 @@
   <span class="chargement-scene">
     <img class="ch-logo" src="assets/opco-ep.png" alt="" width="293" height="190">
     <span class="ch-tuile"></span>
+    <span class="ch-col"></span>
     <span class="ch-carre"></span>
+    <span class="ch-barre ch-barre-1"></span>
+    <span class="ch-barre ch-barre-2"></span>
+    <span class="ch-creux"></span>
+    <span class="ch-creux-col"></span>
     <svg class="ch-ampoule" viewBox="0 0 24 24"><g fill="none" stroke="#ffd400" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g></svg>
   </span>
   <p class="chargement-mot">portail innovation</p>
@@ -115,46 +120,56 @@
       <div class="actus-accueil" id="actus-accueil" aria-live="polite"></div>
       <a class="bouton secondaire bouton-suite" href="actualites/">Toutes les actualités <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </section>
+    <div class="colonne-droite">
     <section class="agenda" aria-labelledby="agenda-titre">
       <div class="titre-section">
       <span class="etiquette etiquette-jaune">Notre agenda</span>
       <h2 id="agenda-titre">Les prochains rendez-vous</h2>
     </div>
       <ul class="rdv carte" id="rdv-accueil"></ul>
-      <a class="bouton secondaire bouton-suite" href="agenda/">Tout l'agenda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="lien-suite" href="agenda/">Tout l'agenda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </section>
+    <section class="appels-accueil" aria-labelledby="appels-titre">
+      <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Nos appels à idées</span>
+      <h2 id="appels-titre">Les derniers appels à idées</h2>
+    </div>
+      <ul class="appels carte" id="appels-accueil"></ul>
+      <a class="bouton secondaire bouton-suite" href="eureka/" data-outil="eureka">Tous les appels à idées <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+    </div>
   </div>
 
   <section class="section formations" aria-labelledby="formations-titre">
     <div class="titre-section">
       <span class="etiquette etiquette-jaune">Nos découvertes</span>
       <h2 id="formations-titre">Découvrir l'innovation, pas à pas</h2>
-      <p class="chapeau">Trois parcours courts à suivre à votre rythme. Les repères pour innover y sont intégrés.</p>
+      <p class="chapeau">Trois découvertes courtes, avec une petite activité à chaque étape. Pour aller plus loin, chacune vous oriente vers PlatfOrm.</p>
     </div>
     <ul class="parcours-liste">
-      <li class="parcours" data-parcours="decouvrir">
-        <span class="etiquette">Découvrir</span>
-        <h3>Comprendre l'innovation en 20 minutes</h3>
-        <p>Les repères essentiels : innovation, processus, hypothèse, système de management.</p>
-        <p class="parcours-duree">4 séquences · 20 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="decouverte/#decouvrir">Je commence</a>
+      <li class="parcours" data-parcours="comprendre" data-total="4">
+        <span class="etiquette">Comprendre</span>
+        <h3>L'innovation, la créativité, le design</h3>
+        <p>Trois mots souvent confondus, à distinguer en moins de cinq minutes.</p>
+        <p class="parcours-duree">4 séquences · moins de 5 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <a class="bouton principal parcours-action" href="decouverte/#comprendre">Je commence</a>
       </li>
-      <li class="parcours parcours-a-venir" data-parcours="pratiquer">
+      <li class="parcours" data-parcours="projet" data-total="4">
         <span class="etiquette">Pratiquer</span>
-        <h3>Mener un appel à idées de A à Z</h3>
-        <p>Cadrer l'enjeu, recueillir les contributions, sélectionner et faire avancer les idées.</p>
-        <p class="parcours-duree">6 séquences · 45 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <span class="bouton parcours-bientot">Bientôt disponible</span>
+        <h3>Les bases d'un projet innovant</h3>
+        <p>Partir du problème, tester ses hypothèses, décider à chaque étape.</p>
+        <p class="parcours-duree">4 séquences · 8 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <a class="bouton principal parcours-action" href="decouverte/#projet">Je commence</a>
       </li>
-      <li class="parcours parcours-a-venir" data-parcours="approfondir">
-        <span class="etiquette">Approfondir</span>
-        <h3>Déployer un système de management de l'innovation</h3>
-        <p>Les exigences de la norme ISO 56001 et leur traduction concrète dans une organisation.</p>
-        <p class="parcours-duree">8 séquences · 1 h 30</p>
-        <span class="progression" role="progressbar" aria-label="Avancement du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <span class="bouton parcours-bientot">Bientôt disponible</span>
+      <li class="parcours" data-parcours="gamification" data-total="3">
+        <span class="etiquette">Innovation métiers</span>
+        <h3>La gamification</h3>
+        <p>Se servir des ressorts du jeu pour accompagner et faire apprendre.</p>
+        <p class="parcours-duree">3 séquences · 6 min</p>
+        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+        <a class="bouton principal parcours-action" href="decouverte/#gamification">Je commence</a>
       </li>
     </ul>
     <a class="bouton secondaire bouton-suite" href="decouverte/">Toutes les découvertes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -295,7 +310,7 @@
 
   <section class="section reperes" aria-labelledby="reperes-titre">
     <h2 id="reperes-titre">Repères pour innover</h2>
-    <p class="reperes-aide">Ces repères forment les modules du parcours « Comprendre l'innovation en 20 minutes » de la page Formation.</p>
+    <p class="reperes-aide">Ces repères sont affichés en bas de la page Découverte.</p>
     <ul class="reperes-liste">
       <li class="repere">
         <h3>Innovation</h3>
@@ -324,6 +339,17 @@
       <p class="pied-logo"><svg class="marque-symbole symbole-portail" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g></svg><span>portail innovation</span></p>
       <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses modules, ses projets, son actualité et ses découvertes.</p>
     </div>
+    <nav class="pied-col" aria-label="Rubriques">
+      <h2>Rubriques</h2>
+      <ul>
+        <li><a href="./">Accueil</a></li>
+        <li><a href="demarche/">Démarche</a></li>
+        <li><a href="decouverte/">Découverte</a></li>
+        <li><a href="actualites/">Actualités</a></li>
+        <li><a href="agenda/">Agenda</a></li>
+        <li><a href="modules/">Modules</a></li>
+      </ul>
+    </nav>
     <nav class="pied-col" aria-label="Modules">
       <h2>Modules</h2>
       <div class="pied-outils">
@@ -341,17 +367,6 @@
           <li><span class="pied-inactif">Evalinno (en cours)</span></li>
         </ul>
       </div>
-    </nav>
-    <nav class="pied-col" aria-label="Rubriques">
-      <h2>Rubriques</h2>
-      <ul>
-        <li><a href="./">Accueil</a></li>
-        <li><a href="demarche/">Démarche</a></li>
-        <li><a href="decouverte/">Découverte</a></li>
-        <li><a href="actualites/">Actualités</a></li>
-        <li><a href="agenda/">Agenda</a></li>
-        <li><a href="modules/">Modules</a></li>
-      </ul>
     </nav>
     <div class="pied-col">
       <h2>Contact</h2>

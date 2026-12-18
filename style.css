@@ -14,22 +14,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Chargement initial : le logo du portail, barres qui montent ---------- */
 .chargement {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  background: var(--fond); animation: chargement-fin .45s ease 2.9s forwards;
+  background: var(--fond); animation: chargement-fin .5s ease 4.9s forwards;
 }
 .deja-vu .chargement { display: none; }
-/* Lancement : le logo d'OPCO EP s'efface, son carré jaune vient au centre et devient l'ampoule du portail */
+/* Lancement (4,9 s) : le logo d'OPCO EP s'efface, son carré jaune vient au centre, s'arrondit, pousse un
+   culot, se creuse : il se remodèle en ampoule, le logo du portail. Les pièces se superposent au tracé final. */
 .chargement-scene { position: relative; width: 293px; height: 190px; flex: 0 0 auto; }
-.ch-logo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: apparait .3s ease .05s forwards, ch-efface .4s ease 1s forwards; }
-.ch-tuile { position: absolute; left: 80.5px; top: 29px; width: 132px; height: 132px; border-radius: 29px; background: var(--marine); box-shadow: var(--ombre); opacity: 0; transform: scale(.4); animation: ch-tuile .5s var(--courbe) 1.05s forwards; }
-.ch-carre { position: absolute; left: 84px; top: 17.5px; width: 23px; height: 23px; background: #ffdc13; opacity: 0; animation: apparait .01s linear .36s forwards, ch-carre .6s var(--courbe) 1s forwards, ch-efface .25s ease 1.6s forwards; }
-.ch-ampoule { position: absolute; left: 108.5px; top: 57px; width: 76px; height: 76px; opacity: 0; transform: scale(.7); animation: ch-ampoule .4s var(--courbe) 1.55s forwards; }
+.chargement-scene > span { position: absolute; }
+.ch-logo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: apparait .5s ease .1s forwards, ch-efface .55s ease 1.55s forwards; }
+.ch-tuile { left: 80.5px; top: 29px; width: 132px; height: 132px; border-radius: 29px; background: var(--marine); box-shadow: var(--ombre); opacity: 0; transform: scale(.4); animation: ch-tuile .6s var(--courbe) 1.65s forwards; }
+.ch-carre { left: 84px; top: 17.5px; width: 23px; height: 23px; background: #ffdc13; opacity: 0; animation: apparait .01s linear .6s forwards, ch-carre 1.5s var(--courbe) 1.55s forwards, ch-efface .3s ease 4s forwards; }
+.ch-col { left: 134.5px; top: 85.5px; width: 24px; height: 27.4px; border-radius: 0 0 3px 3px; background: #ffd400; transform-origin: 50% 0; transform: scaleY(0); animation: ch-pousse .55s var(--courbe) 2.85s forwards, ch-efface .3s ease 4s forwards; }
+.ch-barre { height: 6.65px; border-radius: 3.4px; background: #ffd400; transform: scaleX(0); animation: ch-etire .35s var(--courbe) 3.25s forwards, ch-efface .3s ease 4s forwards; }
+.ch-barre-1 { left: 135.3px; top: 115.1px; width: 22.5px; }
+.ch-barre-2 { left: 138.7px; top: 123.4px; width: 15.5px; animation-delay: 3.42s, 4s; }
+.ch-creux { left: 128.9px; top: 67.9px; width: 35.2px; height: 35.2px; border-radius: 50%; background: var(--marine); transform: scale(0); animation: ch-creuse .55s var(--courbe) 3.45s forwards, ch-efface .3s ease 4s forwards; }
+.ch-creux-col { left: 141.1px; top: 85.5px; width: 10.8px; height: 20.8px; background: var(--marine); transform-origin: 50% 0; transform: scaleY(0); animation: ch-pousse .45s var(--courbe) 3.55s forwards, ch-efface .3s ease 4s forwards; }
+.ch-ampoule { position: absolute; left: 108.5px; top: 57px; width: 76px; height: 76px; opacity: 0; animation: apparait .3s ease 3.95s forwards; }
 @keyframes ch-efface { to { opacity: 0; } }
 @keyframes ch-tuile { to { opacity: 1; transform: none; } }
-@keyframes ch-carre { to { transform: translate(51px, 66px) scale(1.9); border-radius: 50%; background: #ffd400; } }
-@keyframes ch-ampoule { to { opacity: 1; transform: none; } }
-.chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 1.9s forwards; }
+/* trajet vers le centre en grandissant, puis le carré s'arrondit */
+@keyframes ch-carre { 55% { transform: translate(51px, 56.5px) scale(2.104); border-radius: 0; background: #ffd400; } 100% { transform: translate(51px, 56.5px) scale(2.104); border-radius: 50%; background: #ffd400; } }
+@keyframes ch-pousse { to { transform: scaleY(1); } }
+@keyframes ch-etire { to { transform: scaleX(1); } }
+@keyframes ch-creuse { to { transform: scale(1); } }
+.chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 4.05s forwards; }
 .chargement-jauge { width: 220px; height: 6px; border-radius: 999px; background: var(--trait); overflow: hidden; }
-.chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 2.7s ease-out .05s forwards; }
+.chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 4.7s ease-out .05s forwards; }
 @keyframes barre-monte { to { transform: scaleY(1); } }
 @keyframes apparait { to { opacity: 1; } }
 @keyframes jauge { to { transform: scaleX(1); } }
@@ -98,7 +109,7 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 @keyframes fondu-entree { from { opacity: 0; } }
 .arrive .filet { opacity: 1; animation: filet-fin .7s ease-out forwards; }
 @keyframes filet-fin { from { transform: scaleX(.85); } 70% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
-.squelette main :is(h1, h2, h3, h4, p, figcaption, td, th, .etiquette, .bouton, .puce, .actu-titre, .actu-resume, .rdv-titre, .rdv-detail, .parcours-titre, .cal-evenement, .sommaire a, .filtre, .mention, .lien-demarche, .module-nom, .module-fonction, .module-desc, .actu-date, .rdv-date, .chiffres strong, .chiffres span, .frise strong, .frise span, .leviers li, .issues li, .jalons strong, .num, summary) {
+.squelette main :is(h1, h2, h3, h4, p, figcaption, td, th, .etiquette, .bouton, .puce, .appel-titre, .appel-detail, .lien-suite, .actu-titre, .actu-resume, .rdv-titre, .rdv-detail, .parcours-titre, .cal-evenement, .sommaire a, .filtre, .mention, .lien-demarche, .module-nom, .module-fonction, .module-desc, .actu-date, .rdv-date, .chiffres strong, .chiffres span, .frise strong, .frise span, .leviers li, .issues li, .jalons strong, .num, summary) {
   color: transparent !important; background-color: var(--squelette, #dfe2ee) !important; background-image: none !important; box-shadow: none !important; border-color: transparent !important; border-radius: 6px; text-decoration-color: transparent !important; animation: squelette-pouls 1s ease-in-out infinite alternate;
 }
 .squelette main :is(img, svg, .video-cadre, .actu-visuel) { opacity: .12; }
@@ -218,6 +229,23 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
 .etape h3 { font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
 .etape > p { font-size: .875rem; color: var(--texte-doux); }
 .etape .puces { margin-top: auto; padding-top: 12px; }
+/* Grand écran : étapes plus grandes, trois visibles, défilement par les flèches */
+.defile { display: none; }
+@media (min-width: 1101px) {
+  .methode .titre-section { position: relative; padding-right: 110px; }
+  .defile { position: absolute; right: 0; bottom: 0; display: flex; gap: 8px; }
+  .defile .bouton-rond { width: 44px; height: 44px; background: var(--carte); box-shadow: inset 0 0 0 1.5px var(--trait); }
+  .defile .bouton-rond:hover { background: var(--marine); }
+  .defile .bouton-rond:disabled { opacity: .35; cursor: default; background: var(--carte); color: var(--marine); }
+  .methode .etapes { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 4px 180px; margin: -6px -4px -180px; pointer-events: none; }
+  .methode .etapes::-webkit-scrollbar { display: none; }
+  .methode .etape { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; gap: 14px; padding: 28px 26px; pointer-events: auto; }
+  .methode .etape-numero { width: 48px; height: 48px; font-size: 1.3rem; }
+  .methode .etape h3 { font-size: 1.4rem; }
+  .methode .etape > p { font-size: 1rem; }
+  .methode .etape .puce { min-height: 52px; font-size: 1rem; }
+  .methode .bande { position: relative; }
+}
 .etape .puces-fixes + .puces { margin-top: 0; padding-top: 0; }
 .etape .puces-fixes:has(+ .puces:empty) { margin-bottom: 0; }
 .puce-picto { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 7px; background: var(--marine); color: var(--jaune); }
@@ -291,7 +319,23 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .en-edition .heros .ea-editable:hover, .en-edition .pied .ea-editable:hover { outline-color: var(--jaune); }
 
 /* ---------- Actualité et agenda ---------- */
-.rangee { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+.rangee { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: stretch; }
+.rangee .actualites, .colonne-droite, .appels-accueil { display: flex; flex-direction: column; align-items: flex-start; }
+.rangee .actualites > *, .colonne-droite > *, .colonne-droite section > * { align-self: stretch; }
+.rangee .bouton-suite { align-self: flex-start; margin-top: auto; }
+.rangee .actus-accueil, .appels { margin-bottom: 24px; }
+.appels-accueil { flex: 1; margin-top: 40px; }
+.lien-suite { align-self: flex-start !important; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; color: var(--marine); font-weight: 700; font-size: .906rem; text-decoration: none; }
+.lien-suite:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lien-suite svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.appels { padding: 6px 20px; }
+.appel-item + .appel-item { border-top: 1px solid var(--trait); }
+.appel-lien { display: flex; align-items: center; gap: 14px; padding: 14px 0; color: var(--texte); text-decoration: none; }
+.appel-pastille { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 4px; background: var(--jaune); }
+.appel-texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.appel-titre { font-family: var(--font-titre); font-weight: 700; font-size: .95rem; line-height: 1.3; color: var(--marine); }
+.appel-lien:hover .appel-titre { text-decoration: underline; text-underline-offset: 3px; }
+.appel-detail { font-size: .8rem; color: var(--texte-doux); }
 .actus-accueil { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; min-height: 200px; }
 .actu { display: flex; flex-direction: column; background: var(--carte); color: var(--texte); text-decoration: none; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); overflow: hidden; transition: transform var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe); }
 .actu:hover, .actu:focus-visible { transform: translateY(-3px); box-shadow: var(--ombre); }
@@ -523,6 +567,37 @@ a.evt:hover { text-decoration: underline; }
 .module.lu .module-etat { background: var(--succes-fond); color: var(--succes-texte); }
 .module details p { padding: 0 20px 20px 70px; color: var(--texte-doux); max-width: 70ch; }
 .modules-suite { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+/* Découvertes : séquences, petites activités, orientation vers PlatfOrm */
+.decouverte { scroll-margin-top: 110px; }
+.sequence { padding: 0 20px 22px 70px; display: flex; flex-direction: column; gap: 12px; max-width: 78ch; }
+.module details .sequence p { padding: 0; }
+.sequence-video { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-self: flex-start; padding: 10px 16px 10px 10px; border-radius: var(--rayon-moyen); background: var(--surface-etiquette); color: var(--marine); font-weight: 700; font-size: .9rem; text-decoration: none; transition: background var(--duree), color var(--duree); }
+.sequence-video small { grid-column: 2; font-weight: 400; font-size: .75rem; color: var(--texte-doux); transition: color var(--duree); }
+.sequence-video-picto { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--marine); position: relative; transition: background var(--duree); }
+.sequence-video-picto::after { content: ""; position: absolute; left: 16px; top: 12px; border-left: 12px solid var(--jaune); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.sequence-video:hover, .sequence-video:focus-visible { background: var(--marine); color: #fff; }
+.sequence-video:hover small, .sequence-video:focus-visible small { color: rgba(255, 255, 255, .8); }
+.sequence-video:hover .sequence-video-picto, .sequence-video:focus-visible .sequence-video-picto { background: var(--bleu); }
+.activite { margin-top: 4px; padding: 18px 20px; border-radius: var(--rayon-moyen); border: 1.5px solid var(--trait); display: flex; flex-direction: column; gap: 12px; }
+.module details .activite .activite-question { font-family: var(--font-titre); font-weight: 700; color: var(--marine); font-size: 1rem; }
+.activite-choix { display: flex; flex-direction: column; gap: 8px; }
+.choix { font: inherit; font-size: .9rem; text-align: left; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--trait); background: var(--carte); color: var(--texte); cursor: pointer; transition: background var(--duree), border-color var(--duree), color var(--duree); }
+.choix:hover { border-color: var(--marine); }
+.choix.juste { background: var(--succes-fond); border-color: var(--succes-texte); color: var(--succes-texte); font-weight: 700; }
+.choix.faux { background: var(--annonce-fond); border-color: var(--annonce-texte); color: var(--annonce-texte); }
+.choix-court { text-align: center; padding: 7px 14px; border-radius: var(--rayon-pilule); font-size: .82rem; }
+.associer-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; border-top: 1px solid var(--trait); }
+.module details .associer-ligne p { flex: 1 1 240px; color: var(--texte); font-size: .9rem; }
+.associer-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.module details .activite-retour { min-height: 1.4em; font-size: .875rem; font-weight: 700; color: var(--marine); }
+.decouverte-fin { max-width: 860px; margin-top: 16px; padding: 22px 24px; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); background: var(--marine); color: #fff; }
+.decouverte-fin h3 { font-size: 1.1rem; color: var(--jaune); margin-bottom: 8px; }
+.decouverte-fin p { max-width: 70ch; }
+.decouverte-fin p + p { margin-top: 6px; }
+.decouverte-rh { font-weight: 700; }
+.decouverte-fin .modules-suite { margin-top: 16px; }
+.decouverte-fin .bouton.secondaire { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.decouverte-fin .bouton.secondaire:hover { background: #fff; color: var(--marine); }
 
 /* ---------- Écrans moyens et téléphone ---------- */
 @media (max-width: 1240px) {
@@ -576,6 +651,7 @@ html:not(.js) .menu-bouton { display: none; }
   .i-compteur { width: 19px; height: 19px; }
   .c-valeur { font-size: 1rem; }
   .heros h1 { font-size: 1.9rem; }
+  .sequence { padding-left: 20px; }
   .etapes, .parcours-liste, .actus-grille, .actus-accueil, .outils, .reperes-liste, .pied-haut, .modules-grille { grid-template-columns: 1fr; }
   .actu-une { flex-direction: column; }
   .actu-une .actu-visuel { flex-basis: auto; min-height: 140px; }
@@ -588,7 +664,7 @@ html:not(.js) .menu-bouton { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chargement { animation-duration: .01s; animation-delay: .2s; }
-  .ch-logo, .ch-carre { animation: none; opacity: 0; }
+  .ch-logo, .chargement-scene > span:not(.ch-tuile) { animation: none; opacity: 0; }
   .ch-tuile, .ch-ampoule, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
   .squelette main, .arrive main { animation: none; }
   .page, .actus-grille .actu { animation: none; }
