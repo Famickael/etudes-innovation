@@ -1,4 +1,4 @@
-/* Portail Innovation : comportements communs à l'accueil et aux pages Actualités, Agenda, Formation.
+/* Portail Innovation : comportements communs à l'accueil et aux pages Démarche, Découverte, Actualités, Agenda, Modules.
    Recherche, indicateurs du bandeau, ouverture d'un outil, puces des étapes, listes et planning. */
 (function () {
   "use strict";
@@ -17,7 +17,7 @@
     { id: "sismo", nom: "Sismo", fonction: "Veille innovation", lien: "https://famickael.github.io/sismo/", logo: "assets/sismo.svg" },
     { id: "ei-studio", nom: "Studio", fonction: "Portefeuille de projets d'innovation", lien: "https://famickael.github.io/atelier-smi-innovation/", logo: "assets/ei-studio.svg" },
     { id: "eureka", nom: "Eurêka", fonction: "Appels à idées", lien: "eureka/", logo: "assets/eureka.svg" },
-    { id: "certinno", nom: "CertInno", fonction: "Certificats de l'innovation", lien: "certinno/", logo: "assets/certinno.svg" },
+    { id: "certinno", nom: "CertInno", fonction: "Badges de l'innovation", lien: "certinno/", logo: "assets/certinno.svg" },
     { id: "horizon", nom: "Horizon", fonction: "Avenir des métiers de l'OPCO EP", lien: "horizon/", logo: "assets/horizon.svg" },
     { id: "promptpedia", nom: "Promptpédia", fonction: "Recueil de prompts", lien: "promptpedia/", logo: "assets/promptpedia.svg" },
     { id: "eclaireurs", nom: "Éclaireurs", fonction: "Pratiques des TPE-PME en transition", lien: "eclaireurs/", logo: "assets/eclaireurs.svg" },
@@ -25,15 +25,16 @@
   ];
   var PAGES = [
     { titre: "Accueil", lien: "", texte: "portail méthode bienvenue" },
-    { titre: "Notre démarche", lien: "demarche/", texte: "politique stratégie objectifs gouvernance comité innovation engagements rôles feuille de route" },
+    { titre: "Démarche", lien: "demarche/", texte: "politique stratégie objectifs gouvernance comité innovation engagements rôles feuille de route" },
     { titre: "Actualités", lien: "actualites/", texte: "nouvelles actualité" },
     { titre: "Agenda", lien: "agenda/", texte: "rendez-vous planning dates ateliers webinaires" },
-    { titre: "Formation", lien: "formation/", texte: "se former parcours repères apprendre" }
+    { titre: "Découverte", lien: "decouverte/", texte: "découvrir parcours repères apprendre" },
+    { titre: "Modules", lien: "modules/", texte: "tous les modules du portail" }
   ];
   var FORMATIONS = [
-    { titre: "Comprendre l'innovation en 20 minutes", lien: "formation/#decouvrir", texte: "repères innovation processus hypothèse système de management découvrir" },
-    { titre: "Mener un appel à idées de A à Z", lien: "formation/", texte: "pratiquer idées eurêka bientôt" },
-    { titre: "Déployer un système de management de l'innovation", lien: "formation/", texte: "approfondir iso 56001 bientôt" }
+    { titre: "Comprendre l'innovation en 20 minutes", lien: "decouverte/#decouvrir", texte: "repères innovation processus hypothèse système de management découvrir" },
+    { titre: "Mener un appel à idées de A à Z", lien: "decouverte/", texte: "pratiquer idées eurêka bientôt" },
+    { titre: "Déployer un système de management de l'innovation", lien: "decouverte/", texte: "approfondir iso 56001 bientôt" }
   ];
   /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
   var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"], eclaireurs: ["bande"] };
@@ -156,6 +157,37 @@
   });
   window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); });
 
+  /* ---------- Menu du bandeau sur petit écran ---------- */
+  var boutonMenu = document.querySelector(".menu-bouton"), entete = document.querySelector(".entete");
+  if (boutonMenu && entete) {
+    var basculerMenu = function (ouvert) {
+      entete.classList.toggle("menu-ouvert", ouvert);
+      boutonMenu.setAttribute("aria-expanded", ouvert ? "true" : "false");
+    };
+    boutonMenu.addEventListener("click", function () { basculerMenu(!entete.classList.contains("menu-ouvert")); });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".menu, .menu-bouton")) basculerMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") basculerMenu(false); });
+  }
+
+  /* ---------- Accueil : le bloc du logo est carré sur le bloc marine, puis s'arrondit au défilement ---------- */
+  var marque = parId("marque"), feuille = document.querySelector(".feuille");
+  if (page === "accueil" && marque && feuille) {
+    var rayonPlein = parseFloat(getComputedStyle(marque).borderBottomLeftRadius) || 20, departFeuille = null, enAttente = false;
+    var arrondir = function () {
+      enAttente = false;
+      if (corps.classList.contains("en-edition")) { marque.style.removeProperty("--rayon-marque"); return; }
+      var bas = marque.getBoundingClientRect().bottom, haut = feuille.getBoundingClientRect().top;
+      if (departFeuille === null || window.scrollY === 0) departFeuille = Math.max(haut + window.scrollY, bas + 1);
+      /* 0 en haut de page, 1 quand la partie claire arrive sous le bandeau */
+      var part = Math.min(1, Math.max(0, 1 - (haut - bas) / (departFeuille - bas)));
+      marque.style.setProperty("--rayon-marque", (rayonPlein * part).toFixed(1) + "px");
+    };
+    var demander = function () { if (!enAttente) { enAttente = true; requestAnimationFrame(arrondir); } };
+    window.addEventListener("scroll", demander, { passive: true });
+    window.addEventListener("resize", function () { departFeuille = null; demander(); });
+    arrondir();
+  }
+
   /* ---------- Données ---------- */
   var promesses = {};
   function charger(nom) {
@@ -223,7 +255,7 @@
 
   /* ---------- Page Actualités : filtres et pagination ---------- */
   if (page === "actualites") {
-    var PAR_PAGE = 9, RUBRIQUES = ["Toutes", "Outils", "Projets", "Métiers", "Compétences", "Événements"];
+    var PAR_PAGE = 9, RUBRIQUES = ["Toutes", "Modules", "Projets", "Métiers", "Compétences", "Événements"];
     var rubrique = "Toutes", numero = 1;
     charger("actualites").then(function (d) {
       var filtres = parId("filtres-actus"), grille = parId("actus-grille"), vide = parId("actus-vide"), pages = parId("actus-pages");
@@ -341,7 +373,7 @@
     return lus;
   }
   if (page === "accueil") majParcours((reperesPublies() || [0, 0, 0, 0]).length);
-  if (page === "formation") {
+  if (page === "decouverte") {
     var listeModules = parId("modules-liste"), publies = reperesPublies();
     if (publies && listeModules) {
       vider(listeModules);
@@ -398,9 +430,9 @@
     var construire = function () {
       if (index) return Promise.resolve(index);
       var base = [];
-      lireOutils().forEach(function (o) { if (o.lien && !o.enCours) base.push(entree("Outil", o.nom, o.lien, o.fonction, { logo: o.logo, outil: o.id })); });
+      lireOutils().forEach(function (o) { if (o.lien && !o.enCours) base.push(entree("Module", o.nom, o.lien, o.fonction, { logo: o.logo, outil: o.id })); });
       PAGES.forEach(function (p) { base.push(entree("Page", p.titre, R + p.lien || "./", p.texte, { picto: "page" })); });
-      FORMATIONS.forEach(function (f) { base.push(entree("Formation", f.titre, R + f.lien, f.texte, { picto: "formation" })); });
+      FORMATIONS.forEach(function (f) { base.push(entree("Découverte", f.titre, R + f.lien, f.texte, { picto: "formation" })); });
       index = base;
       return Promise.all([
         charger("actualites").then(function (d) { d.actualites.forEach(function (a) { base.push(entree("Actualité", a.titre, a.lien ? chemin(a.lien) : R + "actualites/", a.resume + " " + a.categorie, { picto: "actu", outil: a.outil })); }); }).catch(function () {}),
@@ -423,7 +455,7 @@
         trouves.forEach(function (e) {
           var li = el("li"), a = el("a"); li.setAttribute("role", "option");
           a.setAttribute("href", e.lien || "./");
-          if (e.genre === "Outil" && e.outil) a.setAttribute("data-outil", e.outil);
+          if (e.genre === "Module" && e.outil) a.setAttribute("data-outil", e.outil);
           if (e.logo) { var img = el("img"); img.setAttribute("src", e.logo); img.setAttribute("alt", ""); a.appendChild(img); }
           else {
             var p = el("span", "rr-picto"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), tr = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -481,7 +513,7 @@
   if (/^[^\s@<>?&]+@[^\s@<>?&]+\.[a-z]{2,}$/i.test(contact)) {
     var courriel = "mailto:" + contact +
       "?subject=" + encodeURIComponent("Portail innovation : proposition d'amélioration") +
-      "&body=" + encodeURIComponent("Ce que je propose d'améliorer (démarche, outil ou portail) :\n\nPourquoi :\n\nMa suggestion :\n");
+      "&body=" + encodeURIComponent("Ce que je propose d'améliorer (démarche, module ou portail) :\n\nPourquoi :\n\nMa suggestion :\n");
     [].forEach.call(document.querySelectorAll("[data-contact]"), function (bloc) {
       [].forEach.call(bloc.querySelectorAll("a[data-courriel]"), function (a) { a.setAttribute("href", courriel); });
       bloc.hidden = false;
@@ -497,7 +529,7 @@
       valeur.textContent = r.total;
       if (pastille) pastille.classList.add("en-ligne");
       var lignes = Object.keys(r.parOutil).sort().map(function (o) { return (noms[o] || o) + " : " + r.parOutil[o]; });
-      if (detail) detail.textContent = "Personnes connectées en ce moment, sur le portail et sur l'ensemble des outils. " + lignes.join(" · ");
+      if (detail) detail.textContent = "Personnes connectées en ce moment, sur le portail et dans l'ensemble de ses modules. " + lignes.join(" · ");
     }, { cheminVendor: R + "assets/vendor/" }).catch(function () { valeur.textContent = "–"; });
   }
 })();

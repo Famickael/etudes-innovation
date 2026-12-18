@@ -1,6 +1,6 @@
 # Études & Innovation
 
-Portail des outils de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
+Portail des modules de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
 
 - `index.html`, `style.css`, `assets/` : la page portail (charte du design system « Portail Innovation OPCO EP »).
 - `certinno/` : l'outil CertInno (catalogue des certificats de l'innovation, par expertise), développé à part.
@@ -51,3 +51,10 @@ Règles :
 - Chaque outil porte le lien « Portail » (`.lien-portail`) à droite de son en-tête.
 - Les indicateurs du bandeau montrent un picto et une valeur ; le libellé écrit n'apparaît que sur le portail.
 - Une couleur nouvelle passe d'abord par un jeton du design system.
+
+## Vocabulaire à l'écran (décision du 18/12/2026)
+
+- On écrit « module » (du portail), jamais « outil ».
+- On n'écrit pas « formation » pour ce que propose le portail (PlatfOrm est le LMS interne) : on parle de « découverte ». La page est `decouverte/` ; `formation/` ne fait que renvoyer vers elle.
+- On écrit « badge », pas « certificat ».
+- Menu du bandeau et rubriques du pied de page : Démarche, Découverte, Actualités, Agenda, Modules (`modules/` présente tous les modules de la même façon). Ils sont recopiés dans chaque page du portail.

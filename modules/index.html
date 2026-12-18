@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tous les modules du portail innovation de l'OPCO EP, présentés de la même façon et rangés par étape de la démarche.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111156">
+<title>Modules · Portail Innovation</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/charte.css?v=2">
+<link rel="stylesheet" href="../style.css?v=12">
+<script src="../assets/amorce.js?v=2"></script>
+<script src="../assets/config.js?v=4" defer></script>
+<script src="../assets/presence.js?v=2" defer></script>
+<script src="../assets/site.js?v=6" defer></script>
+</head>
+<body class="page-interieure" data-page="modules" data-racine="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="chargement" aria-hidden="true">
+  <svg class="chargement-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111156"/><rect class="barre-1" x="11" y="37" width="12" height="12" rx="2.5" fill="#ffd400"/><rect class="barre-2" x="26" y="26" width="12" height="23" rx="2.5" fill="#ffd400"/><rect class="barre-3" x="41" y="15" width="12" height="34" rx="2.5" fill="#ffd400"/></svg>
+  <p class="chargement-mot">portail innovation</p>
+  <span class="chargement-jauge"><span></span></span>
+</div>
+<header class="entete">
+  <a class="marque" id="marque" href="../" aria-label="Portail innovation, retour à l'accueil">
+    <svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg>
+    <span class="marque-mot">portail innovation</span>
+    <span class="marque-outil" aria-hidden="true"></span>
+  </a>
+  <button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="../demarche/">Démarche</a></li>
+      <li><a href="../decouverte/">Découverte</a></li>
+      <li><a href="../actualites/">Actualités</a></li>
+      <li><a href="../agenda/">Agenda</a></li>
+      <li><a href="../modules/" aria-current="page">Modules</a></li>
+    </ul>
+  </nav>
+  <div class="recherche" role="search">
+    <svg class="recherche-loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input type="search" id="recherche" placeholder="Rechercher…" aria-label="Rechercher dans le portail" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="recherche-resultats">
+    <ul class="recherche-resultats" id="recherche-resultats" role="listbox" aria-label="Résultats de la recherche" hidden></ul>
+  </div>
+  <ul class="compteurs" aria-label="Indicateurs du portail">
+    <li tabindex="0" aria-describedby="bulle-nb-outils">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span class="c-valeur" id="nb-outils">8</span><span class="c-lib">modules</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-outils"><strong>Modules disponibles</strong> Le nombre de modules accessibles depuis ce portail.</span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-projets">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+      <span class="c-valeur" id="nb-projets">–</span><span class="c-lib">projets innovants</span>
+      <span class="bulle bulle-projets" role="tooltip" id="bulle-nb-projets"><strong>Projets innovants</strong>
+        <span class="bp-ligne"><span>En cours</span><b id="projets-en-cours">–</b></span>
+        <span class="bp-ligne"><span>Réalisés</span><b id="projets-realises">–</b></span>
+        <span class="bp-ligne"><span>À l'étude</span><b id="projets-a-l-etude">–</b></span>
+        <span class="bp-note" id="projets-note">Chiffres tirés du portefeuille de projets de Studio.</span>
+      </span>
+    </li>
+    <li tabindex="0" aria-describedby="bulle-nb-utilisateurs">
+      <svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>
+      <span class="c-pastille" id="pastille-utilisateurs" aria-hidden="true"></span>
+      <span class="c-valeur" id="nb-utilisateurs">–</span><span class="c-lib">utilisateurs</span>
+      <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et dans l'ensemble de ses modules.</span></span>
+    </li>
+  </ul>
+</header>
+<div class="filet" aria-hidden="true"></div>
+
+<main id="contenu" class="page page-modules">
+  <nav class="ariane" aria-label="Fil d'Ariane"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Modules</span></nav>
+  <div class="titre-section">
+    <span class="etiquette etiquette-jaune">Nos modules</span>
+    <h1 id="page-titre">Un seul portail, des modules pour chaque étape</h1>
+    <p class="chapeau">Chaque module répond à un moment précis de la démarche d'innovation. Ils partagent la même charte, le même accès et le même bandeau.</p>
+  </div>
+  <ul class="modules-grille">
+    <li class="module-carte"><a class="module-lien" href=".././certinno/" data-outil="certinno"><span class="module-tete"><img src="../assets/certinno.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">CertInno</span><span class="module-fonction">Badges de l'innovation</span></span></span><span class="module-desc">CertInno référence les badges que les collaborateurs peuvent obtenir pour les métiers de l'innovation, avec pour chacun le niveau, les moyens de l'obtenir (ateliers, modules en ligne sur PlatfOrm) et la preuve délivrée. Il éclaire les choix de développement des compétences, une des ressources que le système de management de l'innovation doit assurer.</span><span class="etiquette">Étape 0 · Découvrir</span></a></li>
+    <li class="module-carte"><a class="module-lien" href=".././glossaire/" data-outil="glossaire"><span class="module-tete"><img src="../assets/glossaire.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Glossaire</span><span class="module-fonction">Les mots de l'innovation</span></span></span><span class="module-desc">Le Glossaire explique simplement plus de 250 mots de l'innovation, de la formation et de l'OPCO : sigles, dispositifs, méthodes, acteurs, certification, intelligence artificielle.</span><span class="etiquette">Étape 0 · Découvrir</span></a></li>
+    <li class="module-carte"><a class="module-lien" href="https://famickael.github.io/sismo/" data-outil="sismo"><span class="module-tete"><img src="../assets/sismo.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Sismo</span><span class="module-fonction">Veille innovation</span></span></span><span class="module-desc">Sismo collecte et qualifie chaque jour les innovations, les connaissances et les évolutions du contexte. Chaque signal porte une fiabilité, un écho et une thématique. Il alimente l'analyse des enjeux internes et externes du système de management de l'innovation.</span><span class="etiquette">Étape 1 · Identifier</span></a></li>
+    <li class="module-carte"><a class="module-lien" href=".././horizon/" data-outil="horizon"><span class="module-tete"><img src="../assets/horizon.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Horizon</span><span class="module-fonction">Avenir des métiers de l'OPCO EP</span></span></span><span class="module-desc">Horizon croise des données publiques datées et sourcées pour chaque métier : un score de perspectives d'emploi sur 100 avec sa marge d'erreur, un indice de transformation du travail, les missions qui évoluent et les formations qui y mènent. Il éclaire les enjeux externes du système de management de l'innovation.</span><span class="etiquette">Étape 1 · Identifier</span></a></li>
+    <li class="module-carte"><a class="module-lien" href=".././eureka/" data-outil="eureka"><span class="module-tete"><img src="../assets/eureka.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Eurêka</span><span class="module-fonction">Appels à idées</span></span></span><span class="module-desc">Eurêka publie des appels à idées sur des enjeux définis, recueille les contributions des collaborateurs et rend visible leur nombre et leur avancement. Il nourrit l'amont du processus d'innovation : identification des opportunités et création de concepts.</span><span class="etiquette">Étape 2 · Créer</span></a></li>
+    <li class="module-carte module-carte-en-cours"><span class="module-lien"><span class="module-tete"><img src="../assets/evalinno.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Evalinno</span><span class="module-fonction">Test des hypothèses</span></span></span><span class="module-desc">Evalinno, en cours de conception, permettra de tester les hypothèses d'une idée (besoin, cible, valeur attendue) face à la base de données des bénéficiaires, avant d'engager un projet. Il sert l'étape de validation des concepts du processus d'innovation.</span><span class="etiquette">En cours de conception</span></span></li>
+    <li class="module-carte"><a class="module-lien" href="https://famickael.github.io/atelier-smi-innovation/" data-outil="ei-studio"><span class="module-tete"><img src="../assets/ei-studio.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Studio</span><span class="module-fonction">Portefeuille de projets d'innovation</span></span></span><span class="module-desc">Studio présente à tous le portefeuille de projets d'innovation et leur avancement. Les espaces Système et Management, réservés à l'équipe sur identifiant, déclinent les exigences de la norme ISO 56001 et suivent leur déploiement.</span><span class="etiquette">Étapes 4 et 5 · Développer, déployer</span></a></li>
+    <li class="module-carte"><a class="module-lien" href=".././promptpedia/" data-outil="promptpedia"><span class="module-tete"><img src="../assets/promptpedia.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Promptpédia</span><span class="module-fonction">Recueil de prompts</span></span></span><span class="module-desc">Promptpédia rassemble, par thématiques, des prompts utiles aux conseillers formation dans leur relation avec les entreprises et leurs collaborateurs. Chacun peut en proposer ; un membre de l'équipe Études &amp; Innovation les valide avant publication. Il diffuse les bons usages de l'intelligence artificielle, une compétence que le système de management de l'innovation doit développer.</span><span class="etiquette">À chaque étape</span></a></li>
+    <li class="module-carte"><a class="module-lien" href=".././eclaireurs/" data-outil="eclaireurs"><span class="module-tete"><img src="../assets/eclaireurs.svg" alt="" width="56" height="56"><span class="module-noms"><span class="module-nom">Éclaireurs</span><span class="module-fonction">Pratiques des TPE-PME en transition</span></span></span><span class="module-desc">Éclaireurs rassemble des pratiques, des témoignages et des ressources de petites entreprises qui avancent dans leurs transitions écologique, numérique et démographique. Chaque fiche cite sa source et indique ce que la formation peut y apporter. Il nourrit la connaissance des besoins des entreprises, point de départ du système de management de l'innovation.</span><span class="etiquette">À chaque étape</span></a></li>
+  </ul>
+</main>
+
+<footer class="pied">
+  <div class="pied-haut">
+    <div class="pied-marque">
+      <p class="pied-logo"><svg class="marque-symbole" viewBox="0 0 40 22" aria-hidden="true"><g fill="#ffd400"><rect x="8" y="14" width="6.5" height="7" rx="1.4"/><rect x="16.75" y="8" width="6.5" height="13" rx="1.4"/><rect x="25.5" y="1" width="6.5" height="20" rx="1.4"/></g></svg><span>portail innovation</span></p>
+      <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses modules, ses projets, son actualité et ses découvertes.</p>
+    </div>
+    <nav class="pied-col" aria-label="Modules">
+      <h2>Modules</h2>
+      <div class="pied-outils">
+        <ul>
+          <li><a href="https://famickael.github.io/sismo/" data-outil="sismo">Sismo</a></li>
+          <li><a href="https://famickael.github.io/atelier-smi-innovation/" data-outil="ei-studio">Studio</a></li>
+          <li><a href="../eureka/" data-outil="eureka">Eurêka</a></li>
+          <li><a href="../certinno/" data-outil="certinno">CertInno</a></li>
+        </ul>
+        <ul>
+          <li><a href="../horizon/" data-outil="horizon">Horizon</a></li>
+          <li><a href="../promptpedia/" data-outil="promptpedia">Promptpédia</a></li>
+          <li><a href="../eclaireurs/" data-outil="eclaireurs">Éclaireurs</a></li>
+          <li><a href="../glossaire/" data-outil="glossaire">Glossaire</a></li>
+          <li><span class="pied-inactif">Evalinno (en cours)</span></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="pied-col" aria-label="Rubriques">
+      <h2>Rubriques</h2>
+      <ul>
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../demarche/">Démarche</a></li>
+        <li><a href="../decouverte/">Découverte</a></li>
+        <li><a href="../actualites/">Actualités</a></li>
+        <li><a href="../agenda/">Agenda</a></li>
+        <li><a href="../modules/">Modules</a></li>
+      </ul>
+    </nav>
+    <div class="pied-col">
+      <h2>Contact</h2>
+      <ul>
+        <li>Équipe Études &amp; Innovation</li>
+        <li><a href="../eureka/" data-outil="eureka">Proposer une idée</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pied-bas"><span id="pied-texte">Équipe Études &amp; Innovation · aucun cookie ; le compteur d'utilisateurs est anonyme et ne conserve aucune donnée</span></p>
+</footer>
+</body>
+</html>

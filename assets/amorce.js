@@ -1,11 +1,21 @@
-/* Chargé avant l'affichage : signale que JavaScript est actif et que le portail a déjà été ouvert
-   dans cet onglet (l'animation de chargement ne joue qu'à la première arrivée). */
+/* Chargé avant l'affichage : signale que JavaScript est actif et décide si l'animation de chargement
+   joue. Elle joue à chaque arrivée sur l'accueil (lien extérieur, adresse saisie, rechargement) et à
+   la première page ouverte dans l'onglet ; elle ne rejoue pas en revenant à l'accueil depuis une autre
+   page du portail. */
 (function () {
   "use strict";
-  var h = document.documentElement;
+  var h = document.documentElement, vu = false, interne = false, accueil = false;
   h.classList.add("js");
+  try { vu = !!sessionStorage.getItem("ei-portail-vu"); sessionStorage.setItem("ei-portail-vu", "1"); } catch (e) { /* stockage indisponible */ }
   try {
-    if (sessionStorage.getItem("ei-portail-vu")) h.classList.add("deja-vu");
-    else sessionStorage.setItem("ei-portail-vu", "1");
-  } catch (e) { /* stockage indisponible : l'animation joue à chaque fois */ }
+    var script = document.currentScript, racine = new URL("../", script.src).href;
+    accueil = location.href.split(/[?#]/)[0].replace(/index\.html$/, "") === racine;
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    /* « interne » : on vient de quitter une page du portail il y a quelques secondes (les pages
+       n'envoient pas d'adresse d'origine, d'où ce repère gardé dans l'onglet). */
+    var depart = Number(sessionStorage.getItem("ei-portail-depart") || 0);
+    interne = Date.now() - depart < 5000 && !(nav && nav.type === "reload");
+    window.addEventListener("pagehide", function () { try { sessionStorage.setItem("ei-portail-depart", String(Date.now())); } catch (e) {} });
+  } catch (e) { /* navigateur ancien : on s'en tient à l'onglet */ }
+  if (accueil ? interne : vu) h.classList.add("deja-vu");
 })();
