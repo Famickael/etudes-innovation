@@ -253,6 +253,7 @@
     ["prompt", "Prompts ouverts", "Les prompts les plus ouverts", function (id) { var x = (window.PROMPTPEDIA_DEPART || []).filter(function (e) { return propre(e.titre) === id; })[0]; return x ? x.titre : id; }],
     ["pratique", "Pratiques ouvertes", "Les pratiques les plus ouvertes", function (id) { return nomDans(window.ECLAIREURS_FICHES, "titre")(id); }],
     ["badge", "Badges ouverts", "Les badges les plus ouverts", null], ["metier", "Métiers ouverts", "Les métiers les plus ouverts", null],
+    ["decouverte", "Découvertes ouvertes", "Les découvertes les plus ouvertes", function (id) { var x = (S.decouvertes || []).filter(function (e) { return e.id === id; })[0]; return x ? x.titre : id; }],
     ["sequence", "Séquences de découverte validées", "", null], ["copie", "Prompts copiés", "", null], ["recherche", "Recherches lancées", "", null], ["barometre", "Ouvertures du baromètre", "", null]
   ];
   var LIB_PERIODE = { 7: "7 jours", 30: "30 jours", 90: "90 jours", 365: "12 mois" };
@@ -357,7 +358,7 @@
           var m = parCle(x[0]); if (!Object.keys(m).length || !x[2]) return;
           z.appendChild(titre(x[2])); z.appendChild(barres(versBarres(m, x[3]).slice(0, 8), "ouvertures"));
         });
-        z.appendChild(message("Chaque ouverture d'un contenu compte pour 1 : un article, un rendez-vous, un appel à idées, un prompt, une pratique, un badge, un métier."));
+        z.appendChild(message("Chaque ouverture d'un contenu compte pour 1 : un article, un rendez-vous, un appel à idées, un prompt, une pratique, un badge, un métier, une découverte."));
       } },
     { id: "traiter", nom: "À traiter", admin: true, rang: 2,
       valeur: function () { var a = D && D.a_traiter; return a ? a.idees + a.prompts + a.partages + a.evenements : null; }, sous: function () { return "propositions en attente"; },
