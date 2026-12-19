@@ -299,12 +299,15 @@
   var lienModules = document.querySelector('.menu a[href$="modules/"]'), bandeau = document.querySelector(".entete");
   if (lienModules && bandeau) {
     var NOMS_ETAPES = [["0", "Découvrir"], ["1", "Identifier les opportunités"], ["2", "Créer des concepts"], ["3", "Valider les concepts"], ["4", "Développer les solutions"], ["5", "Déployer les solutions"], ["bande", "À chaque étape"]];
+    var ILLUSTRATIONS = { "0": "innovation", "1": "etape-identifier", "2": "etape-concevoir", "3": "etape-valider", "4": "etape-developper", "5": "etape-deployer", bande: "projet" };
     var mega = el("div", "mega"), listeEtapes = el("ol", "mega-etapes"), tousModules = lireOutils().concat(outilParId("evalinno") ? [] : [{ id: "evalinno", nom: "Evalinno", fonction: "Test des hypothèses", enCours: true }]);
     mega.id = "mega-modules";
     NOMS_ETAPES.forEach(function (e) {
       var li = el("li", "mega-etape"), tete = el("div", "mega-tete"), ul = el("ul", "mega-modules");
       tete.appendChild(el("span", "mega-numero", e[0] === "bande" ? "+" : e[0])); tete.appendChild(el("span", "mega-trait"));
-      li.appendChild(tete); li.appendChild(el("h3", null, e[1]));
+      /* l'illustration de l'étape, la même que sur la page Découverte, en petit */
+      var illus = el("img", "mega-image"); illus.setAttribute("src", R + "assets/illustrations/" + ILLUSTRATIONS[e[0]] + ".svg"); illus.setAttribute("alt", ""); illus.width = 640; illus.height = 400; illus.setAttribute("loading", "lazy");
+      li.appendChild(illus); li.appendChild(tete); li.appendChild(el("h3", null, e[1]));
       tousModules.forEach(function (o) {
         if (o.masque || (ETAPES[o.id] || ["bande"]).indexOf(e[0]) < 0) return;
         var item = el("li"), lien = el(o.enCours || !o.lien ? "span" : "a", "mega-module" + (o.enCours || !o.lien ? " mega-module-inactif" : ""));

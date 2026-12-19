@@ -134,6 +134,7 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 .mega-ouvert .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s var(--courbe); }
 .mega-etapes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .mega-etape { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mega-image { display: block; width: 100%; height: 76px; object-fit: contain; object-position: 0 50%; margin-left: -14px; }
 .mega-tete { display: flex; align-items: center; gap: 8px; }
 .mega-numero { display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--marine); color: var(--jaune); font-family: var(--font-titre); font-weight: 800; font-size: .82rem; }
 .mega-trait { flex: 1; height: 2px; background: var(--trait); }
@@ -249,6 +250,7 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
 /* ---------- Notre méthode : les cinq étapes et leurs outils ---------- */
 .etapes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .etape { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
+.etape-image { display: block; width: 100%; height: 112px; object-fit: contain; margin: -4px 0 2px; }
 .etape-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .etape-numero { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; background: var(--marine); color: var(--jaune); font-family: var(--font-titre); font-weight: 800; font-size: 1rem; }
 .etape-trait { flex: 1; height: 2px; border-radius: 2px; background: var(--trait); }
@@ -604,6 +606,16 @@ a.rdv-titre:hover { text-decoration: underline; }
 
 /* Page Modules : tous les modules présentés de la même façon */
 .modules-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
+/* Page Modules : une étape par ligne (illustration, titre, description), ses modules à l'horizontale à côté */
+.etapes-lignes { display: flex; flex-direction: column; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.etape-ligne { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: stretch; padding: 24px 0 4px; border-top: 1px solid var(--trait); scroll-margin-top: calc(var(--entete-h) + 16px); }
+.etape-ligne:first-child { border-top: 0; padding-top: 0; }
+.etape-ligne-tete { display: flex; flex-direction: column; gap: 6px; }
+.etape-ligne-image { display: block; width: 100%; max-width: 300px; height: auto; margin: -18px 0 -10px -28px; }
+.etape-ligne-texte { display: flex; flex-direction: column; gap: 10px; }
+.etape-ligne-texte h2 { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.4rem; line-height: 1.2; }
+.etape-ligne-texte p { font-size: .95rem; color: var(--texte-doux); }
+.etape-ligne-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: start; list-style: none; margin: 0; padding: 0; }
 .module-carte { display: flex; }
 .module-lien { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px; background: var(--carte); color: var(--texte); text-decoration: none; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); transition: transform var(--duree) var(--courbe), box-shadow var(--duree), background var(--duree), color var(--duree); }
 .module-tete { display: flex; align-items: center; gap: 14px; }
@@ -730,6 +742,8 @@ html:not(.js) .menu-bouton { display: none; }
   .heros { grid-template-columns: 1fr; padding-top: 48px; }
   .rangee, .agenda-page { grid-template-columns: 1fr; }
   .parcours-liste, .actus-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .etape-ligne { grid-template-columns: 1fr; gap: 16px; }
+  .etape-ligne-image { max-width: 240px; }
   .outils { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reperes-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bande { flex-direction: column; align-items: stretch; }
@@ -750,7 +764,7 @@ html:not(.js) .menu-bouton { display: none; }
   .c-valeur { font-size: 1rem; }
   .heros h1 { font-size: 1.9rem; }
   .sequence { padding-left: 20px; }
-  .etapes, .parcours-liste, .actus-grille, .actus-accueil, .outils, .reperes-liste, .pied-haut, .modules-grille { grid-template-columns: 1fr; }
+  .etapes, .parcours-liste, .actus-grille, .actus-accueil, .outils, .reperes-liste, .pied-haut, .modules-grille, .etape-ligne-modules { grid-template-columns: 1fr; }
   .actu-une { flex-direction: column; }
   .actus-accueil .actu { grid-column: auto; }
   .actu-une .actu-visuel { flex-basis: auto; min-height: 140px; }
