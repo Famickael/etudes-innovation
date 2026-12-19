@@ -36,10 +36,10 @@
 .aide-exemples,.selection{margin:.2rem 0 .6rem;font-size:.8rem;color:var(--texte-doux)}
 .selection{margin-top:.6rem;font-weight:600;color:var(--marine)}
 .confirmation{margin:0 0 .9rem}
-.creer-appel{margin:1.4rem 0 0;text-align:center}
-.lien-discret{padding:.3rem .2rem;border:0;background:none;color:var(--texte-doux);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.lien-discret:hover,.lien-discret:focus-visible{color:var(--marine)}
-.ea-admin .creer-appel{display:none}
+.cote{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
+.lien-discret{padding:.2rem .3rem;border:0;background:none;color:var(--texte-doux);opacity:.8;font:inherit;font-size:.78rem;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lien-discret:hover,.lien-discret:focus-visible{color:var(--marine);opacity:1}
+.ea-admin #creer-appel{display:none}
 .indisponible{padding:.7rem .9rem;border-radius:8px;background:var(--annonce-fond);color:var(--annonce-texte)}
 .rappel{margin:0 0 1rem;font-size:.85rem}
 .champ-piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -84,14 +84,16 @@
 <main id="contenu">
   <div class="barre-outils">
     <p class="intro">Mieux accompagner les entreprises de proximité et leurs salariés commence par vos idées. Chaque appel pose une question, pour retenir des idées à expérimenter ou pour nourrir un projet en cours : proposez la vôtre et soutenez celles de vos collègues.</p>
+    <div class="cote">
     <div class="puces" role="group" aria-label="Afficher">
       <button type="button" data-filtre="tous" aria-pressed="true">Tous <span class="nb" id="nb-tous"></span></button>
       <button type="button" data-filtre="ouvert" aria-pressed="false">Ouverts <span class="nb" id="nb-ouvert"></span></button>
       <button type="button" data-filtre="clos" aria-pressed="false">Clos <span class="nb" id="nb-clos"></span></button>
     </div>
+    <button type="button" class="lien-discret" id="creer-appel">Créer mon appel à idées</button>
+    </div>
   </div>
   <ul class="grille" id="grille"></ul>
-  <p class="creer-appel"><button type="button" class="lien-discret" id="creer-appel">Créer mon appel à idées</button></p>
   <p class="vide" id="vide" hidden>Aucun appel à idées ne correspond à ce filtre.</p>
 </main>
 
@@ -590,7 +592,7 @@ window.addEventListener("load", () => {
 </script>
 <!-- Mode administrateur commun au portail : barre et panneau « Idées reçues » affichés seulement après connexion -->
 <script src="../assets/presence.js?v=2" defer></script>
-<script src="../assets/admin.js?v=5" defer></script>
+<script src="../assets/admin.js?v=6" defer></script>
 <script src="admin.js?v=3" defer></script>
 </body>
 </html>

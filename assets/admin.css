@@ -44,6 +44,7 @@
   width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; color: #1b1b3a;
   border-radius: 8px 8px 28px 8px; box-shadow: 0 10px 30px rgba(17, 17, 86, .3); overflow: auto;
 }
+.ea-fenetre:focus { outline: none; }
 .ea-fenetre::backdrop { background: rgba(17, 17, 86, .45); }
 .ea-fenetre-tete { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem .4rem; }
 .ea-fenetre-tete h2 { margin: 0; flex: 1; font: 700 1.2rem/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif; color: var(--ea-marine); }
