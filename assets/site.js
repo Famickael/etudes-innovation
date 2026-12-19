@@ -794,6 +794,8 @@
       [].forEach.call(bloc.querySelectorAll("a[data-courriel]"), function (a) { a.setAttribute("href", courriel); });
       bloc.hidden = false;
     });
+    /* Lien du pied de page : tant que l'adresse manque, il mène à « Comment nous progressons ». */
+    [].forEach.call(document.querySelectorAll("a[data-amelioration]"), function (a) { a.setAttribute("href", courriel); });
   }
 
   /* ---------- Utilisateurs connectés ---------- */
