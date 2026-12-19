@@ -130,8 +130,6 @@
         var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); img.width = 28; img.height = 28;
         var texte = el("span", "puce-texte");
         texte.appendChild(el("span", "puce-nom", o.nom));
-        var note = o.enCours ? "En cours de conception" : NOTES[o.id + "@" + etape];
-        if (note) texte.appendChild(el("span", "puce-note", note));
         p.appendChild(img); p.appendChild(texte); li.appendChild(p);
         if (o.bulle) {
           var b = el("span", "bulle"); b.setAttribute("role", "tooltip"); b.id = idBulle;
