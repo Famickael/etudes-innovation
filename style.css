@@ -804,3 +804,9 @@ html:not(.js) .menu-bouton { display: none; }
 
 /* Actualités : photo cadrée sur le haut de l'image (champ cadrage des données) */
 .actu .actu-visuel.actu-visuel-haut img { object-position: 50% 0; }
+/* Même répartition image / texte sur toutes les cartes : l'image garde une proportion fixe et se recadre autour de son sujet (champ « cadrage » de data/actualites.json) */
+.actu-visuel { position: relative; overflow: hidden; }
+.actu .actu-visuel.actu-visuel-photo img { position: absolute; inset: 0; min-height: 0; object-position: 50% 50%; }
+.actus-grille { grid-auto-rows: 1fr; }
+.actus-grille .actu-visuel, .actu-moyenne .actu-visuel { flex: 0 0 auto; aspect-ratio: 16 / 9; min-height: 0; }
+@media (max-width: 720px) { .actu-une .actu-visuel { flex: 0 0 auto; aspect-ratio: 16 / 9; min-height: 0; } }
