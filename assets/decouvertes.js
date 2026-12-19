@@ -33,7 +33,15 @@
   function faites(id, total) { return (lire()[id] || []).filter(function (i) { return i < total; }); }
   function marquer(id, i) {
     var a = lire(), f = a[id] || [];
-    if (f.indexOf(i) < 0) { f.push(i); a[id] = f; ecrire(a); }
+    if (f.indexOf(i) < 0) {
+      f.push(i); a[id] = f; ecrire(a);
+      /* Mesure d'usage anonyme (tableau de bord) : une séquence validée, puis la découverte terminée. */
+      if (window.EIMesure) {
+        window.EIMesure.noter("sequence", id + "-" + (i + 1));
+        var mod = typeof modules === "object" && modules ? modules[id] : null;
+        if (mod && f.length === (mod.sequences || []).length) window.EIMesure.noter("decouverte-finie", id);
+      }
+    }
   }
 
   /* ---------- Activités : une seule bonne réponse, ou ranger chaque phrase dans sa famille ---------- */
