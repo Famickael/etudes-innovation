@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="../assets/charte.css?v=11">
 <link rel="stylesheet" href="../style.css?v=35">
 <link rel="stylesheet" href="../assets/polices.css?v=1">
-<link rel="stylesheet" href="../assets/decouvertes.css?v=3">
+<link rel="stylesheet" href="../assets/decouvertes.css?v=4">
 <script src="../assets/amorce.js?v=7"></script>
 <script src="../assets/config.js?v=4" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="../assets/site.js?v=25" defer></script>
 <script src="../assets/mesure.js?v=2" defer></script>
 <script src="../assets/fenetre.js?v=2" defer></script>
-<script src="../assets/decouvertes.js?v=5" defer></script>
+<script src="../assets/decouvertes.js?v=6" defer></script>
 </head>
 <body class="page-interieure" data-page="decouverte" data-racine="../">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -118,46 +118,16 @@
       <p class="chapeau">À l'OPCO EP, l'innovation qui nous occupe en premier est celle qui améliore le service rendu aux entreprises de proximité, à leurs salariés et aux alternants, et nos façons de travailler pour le rendre.</p>
     </div>
     <div class="typologie" id="typologie"></div>
-    <div class="modules-suite">
-      <button type="button" class="bouton principal" id="sujets-apercu" aria-haspopup="dialog">Je vois les sujets innovants</button>
-    </div>
   </section>
 
-  <section class="modules" id="reperes" aria-labelledby="modules-titre">
+  <section class="dec-section" id="sujets-page" aria-labelledby="sujets-page-titre">
     <div class="titre-section">
-      <span class="etiquette etiquette-jaune">Repères</span>
-      <h2 id="modules-titre">Les repères pour innover</h2>
-      <p class="chapeau">Quatre définitions à garder sous la main. Le Glossaire en propose beaucoup d'autres.</p>
+      <span class="etiquette">À découvrir</span>
+      <h2 id="sujets-page-titre">Les sujets innovants</h2>
+      <p class="chapeau">Cinq sujets qui comptent pour nos métiers. Chacun a sa découverte : trois séquences, environ six minutes.</p>
     </div>
-    <ol class="modules-liste" id="modules-liste">
-      <li class="module">
-        <details>
-          <summary><span class="module-numero">1</span><span class="module-titre">Innovation</span></summary>
-          <p>Une entité nouvelle ou modifiée, produit, service, processus ou modèle, qui crée ou redistribue de la valeur. Une idée ne devient innovation qu'une fois mise en œuvre et adoptée.</p>
-        </details>
-      </li>
-      <li class="module">
-        <details>
-          <summary><span class="module-numero">2</span><span class="module-titre">Système de management de l'innovation</span></summary>
-          <p>L'organisation qui permet d'innover de façon régulière plutôt que par hasard : une vision, une stratégie, des rôles, des ressources et des processus. La norme ISO 56001 en fixe les exigences.</p>
-        </details>
-      </li>
-      <li class="module">
-        <details>
-          <summary><span class="module-numero">3</span><span class="module-titre">Processus d'innovation</span></summary>
-          <p>Le chemin d'une opportunité jusqu'à sa diffusion : identifier, créer des concepts, les valider, développer les solutions, puis les déployer. Chaque étape réduit l'incertitude avant d'engager davantage.</p>
-        </details>
-      </li>
-      <li class="module">
-        <details>
-          <summary><span class="module-numero">4</span><span class="module-titre">Hypothèse</span></summary>
-          <p>Ce que l'on croit vrai sans l'avoir encore vérifié : un besoin, un public, une valeur attendue. La tester tôt, auprès des bénéficiaires, évite d'investir dans une fausse bonne idée.</p>
-        </details>
-      </li>
-        </ol>
-    <div class="modules-suite">
-      <a class="bouton secondaire" href="../glossaire/" data-outil="glossaire">J'ouvre le Glossaire</a>
-    </div>
+    <ul class="sujets-liste sujets-liste-page" id="sujets-liste-page"></ul>
+    <p class="sujets-rh" id="sujets-page-rh" hidden></p>
   </section>
 </main>
 
