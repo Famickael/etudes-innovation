@@ -1,5 +1,7 @@
 # Studio
 
+> **Où modifier Studio.** Depuis le 19/12/2026, Studio vit dans le dépôt du portail, `Famickael/etudes-innovation`, dossier `studio/source/`. Toute modification se fait ici, puis `sh outils/construire-studio.sh` à la racine du dépôt reconstruit la page publiée (`studio/index.html`, à ne jamais modifier à la main). L'ancien dépôt `Famickael/atelier-smi-innovation` n'est plus la référence : ne plus rien y modifier.
+
 Outil de travail de l'équipe Études & Innovation pour concevoir et piloter un système de management de l'innovation selon l'ISO 56001:2024. Trois espaces :
 
 1. **Système de management de l'innovation** : les chapitres 4 à 10 et leurs 43 exigences au centre ; à gauche, les éléments du système créés librement (« + Nouvel élément »), rattachés aux exigences ; une fiche par élément (statut Envisagé, En conception, En déploiement, Déployé ; rôles, informations documentées, ressources, surveillance, revue) ; couverture et quatre indicateurs en projection et en réel.
