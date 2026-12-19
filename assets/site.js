@@ -414,6 +414,7 @@
     if (a.image && /^[a-z0-9_\/.-]+\.(png|jpe?g|webp|svg)$/i.test(a.image) && a.image.indexOf("..") < 0) {
       var photo = el("img"); photo.setAttribute("src", R + a.image); photo.setAttribute("alt", a.imageAlt || ""); v.appendChild(photo);
       v.className += a.imageLogo ? " actu-visuel-logo" : " actu-visuel-photo";
+      if (a.cadrage === "haut") v.className += " actu-visuel-haut";
     } else if (o && o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); v.appendChild(img); }
     var corpsCarte = el("span", "actu-corps");
     var etiquettes = el("span", "actu-etiquettes");
