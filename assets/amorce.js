@@ -17,6 +17,12 @@
     window.addEventListener("pagehide", function () { try { sessionStorage.setItem("ei-portail-depart", String(Date.now())); } catch (e) {} });
   } catch (e) { /* navigateur ancien : on s'en tient à l'onglet */ }
   if (vu) h.classList.add("deja-vu");
+  /* Le logo vient d'être cliqué pour revenir à l'accueil : l'ampoule arrive allumée (site.js l'éteint quand le curseur s'en va). */
+  try {
+    var allumee = Number(sessionStorage.getItem("ei-portail-ampoule") || 0);
+    sessionStorage.removeItem("ei-portail-ampoule");
+    if (accueil && Date.now() - allumee < 5000) h.classList.add("ampoule-allumee");
+  } catch (e) {}
   /* Largeurs du bandeau relevées sur la page précédente : réservées d'emblée, pour que le bandeau ne
      bouge pas le temps que les polices s'affichent. */
   try {

@@ -20,7 +20,7 @@
       var style = getComputedStyle(bloc), cible = mot.offsetLeft + mot.offsetWidth + (parseFloat(style.columnGap) || 0) + parseFloat(style.paddingRight);
       bloc.style.width = bloc.getBoundingClientRect().width + "px";
       void bloc.offsetWidth;
-      h.classList.add("retour"); lien.classList.add("allume");
+      h.classList.add("retour"); lien.classList.add("allume"); try { sessionStorage.setItem("ei-portail-ampoule", String(Date.now())); } catch (e2) {}
       bloc.style.width = cible + "px";
       setTimeout(function () { location.href = lien.href; }, 780);
     });

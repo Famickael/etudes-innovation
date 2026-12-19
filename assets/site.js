@@ -174,12 +174,23 @@
     } else if (pagesPortail.indexOf(sansAncre) >= 0 || pagesPortail.indexOf(sansAncre.replace(/index\.html$/, "")) >= 0) {
       if (mouvementReduit) return;
       e.preventDefault(); corps.classList.add("transit");
-      if (a.classList.contains("marque")) a.classList.add("allume"); /* retour à l'accueil : l'ampoule s'allume */
+      if (a.classList.contains("marque")) { a.classList.add("allume"); try { sessionStorage.setItem("ei-portail-ampoule", String(Date.now())); } catch (e2) {} } /* retour à l'accueil : l'ampoule s'allume et le reste à l'arrivée */
       glisserPilule(sansAncre.replace(/index\.html$/, ""));
       setTimeout(function () { location.href = href; }, 340);
     }
   });
   window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); var mq = document.querySelector(".marque.allume"); if (mq) mq.classList.remove("allume"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); reposerPilule(); });
+  /* Ampoule arrivée allumée : elle s'éteint dès que le curseur n'est plus sur le logo (ou tout de suite sans souris). */
+  (function () {
+    var h = document.documentElement, mq = document.querySelector(".marque");
+    if (!h.classList.contains("ampoule-allumee")) return;
+    function eteindre() { h.classList.remove("ampoule-allumee"); document.removeEventListener("mousemove", verifier); }
+    function verifier() { if (!mq || !mq.matches(":hover")) eteindre(); }
+    if (!mq || (window.matchMedia && window.matchMedia("(hover: none)").matches)) { setTimeout(eteindre, 1200); return; }
+    mq.addEventListener("mouseleave", eteindre);
+    document.addEventListener("mousemove", verifier);
+    window.addEventListener("pagehide", eteindre);
+  })();
   var bandeau0 = document.querySelector(".entete");
 
   /* ---------- Menu : la pilule marine glisse d'une rubrique à l'autre ---------- */
