@@ -1,90 +1,458 @@
 {
-  "note": "Modules de découverte du portail. Chaque séquence : un texte court, une activité (choix : une seule bonne réponse ; associer : ranger chaque phrase dans la bonne famille) et parfois une vidéo externe (lien ouvert dans un nouvel onglet). Les cartes de l'accueil et de la page Découverte reprennent titre, résumé et nombre de séquences : les tenir à jour ensemble.",
+  "note": "Page Découverte du portail. « introduction » : les quatre notions affichées sur la page (titres et chapeaux des sections écrits dans decouverte/index.html), chacune renvoyant vers un module de « modules » (ouvert en fenêtre). « typologie » : le tableau nature / objet / intensité ; mettre \"retenu\": true (et un « pourquoi ») sur ce qui intéresse l'OPCO EP pour l'entourer en jaune. « sujets » : l'aperçu des sujets innovants ; « types » reprend les identifiants du tableau. Activités : choix (une seule bonne réponse) ou associer (ranger chaque phrase dans la bonne famille). Les cartes de l'accueil reprennent titres et nombres de séquences : les tenir à jour.",
   "platform": "",
+  "introduction": {
+    "parties": [
+      {
+        "module": "innovation",
+        "titre": "L'innovation",
+        "texte": [
+          "Une innovation, c'est quelque chose de nouveau ou de modifié (un service, un produit, une façon de travailler) qui crée de la valeur pour quelqu'un et qui est réellement mis en œuvre.",
+          "Une idée seule n'est pas une innovation. Elle le devient quand elle est utilisée et qu'elle apporte quelque chose à ceux qui s'en servent."
+        ]
+      },
+      {
+        "module": "creativite",
+        "titre": "La créativité",
+        "texte": [
+          "La créativité, c'est la capacité à produire des idées à la fois nouvelles et adaptées à la situation. Elle se travaille : ce n'est pas un don réservé à quelques-uns.",
+          "Elle fonctionne en deux temps. D'abord on ouvre : on produit beaucoup d'idées sans les juger. Ensuite on resserre : on trie, on combine, on choisit."
+        ]
+      },
+      {
+        "module": "design",
+        "titre": "Le design",
+        "texte": [
+          "Le design ne se résume pas à l'apparence. C'est une manière de concevoir en partant des personnes concernées : ce qu'elles vivent, ce dont elles ont besoin, ce qui les gêne.",
+          "La démarche tient en cinq gestes : comprendre les personnes, définir le problème, imaginer des solutions, en fabriquer une version simple, puis la tester avec elles."
+        ]
+      },
+      {
+        "module": "projet",
+        "titre": "Le projet innovant",
+        "texte": [
+          "Un projet innovant avance dans l'incertitude : on ne sait pas encore si le besoin existe vraiment, ni si la solution imaginée y répond. On progresse donc par étapes courtes, chacune servant à apprendre avant d'engager davantage.",
+          "Il se conduit à plusieurs. Participatif, il associe les personnes concernées. Collaboratif, il réunit des métiers différents. Agile, il livre petit et ajuste souvent."
+        ]
+      }
+    ],
+    "activite": {
+      "type": "associer",
+      "question": "Les quatre ensemble : à quoi correspond chaque phrase ?",
+      "familles": [
+        "Créativité",
+        "Design",
+        "Projet innovant",
+        "Innovation"
+      ],
+      "lignes": [
+        {
+          "texte": "Nous avons trouvé quarante pistes en une heure.",
+          "famille": "Créativité"
+        },
+        {
+          "texte": "Nous avons essayé une maquette du service avec cinq dirigeants de TPE.",
+          "famille": "Design"
+        },
+        {
+          "texte": "Toutes les trois semaines, l'équipe fait le point et décide : continuer, ajuster ou arrêter.",
+          "famille": "Projet innovant"
+        },
+        {
+          "texte": "Le nouveau service est utilisé par les délégations et fait gagner du temps.",
+          "famille": "Innovation"
+        }
+      ],
+      "conclusion": "La créativité fournit les idées. Le design leur donne une forme utile pour les personnes concernées. Le projet innovant les fait avancer, étape par étape. L'innovation, c'est le résultat : une nouveauté mise en œuvre qui crée de la valeur."
+    }
+  },
   "modules": [
     {
-      "id": "comprendre",
-      "etiquette": "Comprendre",
-      "titre": "L'innovation, la créativité, le design",
-      "chapeau": "Trois mots souvent confondus. Moins de cinq minutes pour les distinguer, avec une question à chaque étape.",
+      "id": "innovation",
+      "etiquette": "Approfondir",
+      "titre": "L'innovation",
+      "duree": "8 min",
+      "resume": "Idée, invention, innovation : ce qui les sépare, la valeur créée et la part d'incertitude.",
+      "chapeau": "Ce qui fait qu'une nouveauté devient une innovation : l'usage, la valeur créée, l'incertitude à réduire et l'organisation qui la rend possible.",
       "sequences": [
         {
-          "titre": "L'innovation",
+          "titre": "Idée, invention, innovation",
           "texte": [
-            "Une innovation, c'est quelque chose de nouveau ou de modifié (un service, un produit, une façon de travailler) qui crée de la valeur pour quelqu'un et qui est réellement mis en œuvre.",
-            "Une idée seule n'est pas une innovation. Elle le devient quand elle est utilisée et qu'elle apporte quelque chose à ceux qui s'en servent."
-          ],
-          "activite": {
-            "type": "choix",
-            "question": "Laquelle de ces situations est une innovation ?",
-            "choix": [
-              { "texte": "Une idée brillante notée en réunion, puis oubliée", "retour": "Pas encore : tant qu'elle n'est pas mise en œuvre, cela reste une idée." },
-              { "texte": "Un nouvel accueil des adhérents, essayé puis adopté par les équipes parce qu'il fait gagner du temps", "juste": true, "retour": "Oui : c'est nouveau, c'est utilisé et cela crée de la valeur." },
-              { "texte": "Un logiciel dernier cri acheté, que personne n'utilise", "retour": "Non : la nouveauté ne suffit pas. Sans usage, il n'y a pas de valeur créée." }
-            ]
-          }
-        },
-        {
-          "titre": "La créativité",
-          "texte": [
-            "La créativité, c'est la capacité à produire des idées à la fois nouvelles et adaptées à la situation. Elle se travaille : ce n'est pas un don réservé à quelques-uns.",
-            "Elle fonctionne en deux temps. D'abord on ouvre : on produit beaucoup d'idées sans les juger. Ensuite on resserre : on trie, on combine, on choisit."
-          ],
-          "activite": {
-            "type": "choix",
-            "question": "Dans une séance d'idées, que fait-on en premier ?",
-            "choix": [
-              { "texte": "On écarte tout de suite les idées irréalistes", "retour": "Trop tôt : juger pendant qu'on cherche freine les idées des autres, et les siennes." },
-              { "texte": "On produit un maximum d'idées sans juger, on triera après", "juste": true, "retour": "Oui : on ouvre d'abord, on resserre ensuite. Les deux temps ne se mélangent pas." },
-              { "texte": "On cherche directement la meilleure idée", "retour": "La meilleure idée vient rarement en premier : il faut d'abord en avoir beaucoup." }
-            ]
-          }
-        },
-        {
-          "titre": "Le design",
-          "texte": [
-            "Le design ne se résume pas à l'apparence. C'est une manière de concevoir en partant des personnes concernées : ce qu'elles vivent, ce dont elles ont besoin, ce qui les gêne.",
-            "La démarche tient en cinq gestes : comprendre les personnes, définir le problème, imaginer des solutions, en fabriquer une version simple, puis la tester avec elles."
-          ],
-          "activite": {
-            "type": "choix",
-            "question": "Par quoi commence une démarche de design ?",
-            "choix": [
-              { "texte": "Par le choix des couleurs et du logo", "retour": "L'apparence vient à la fin. Le design commence bien avant." },
-              { "texte": "Par la solution que l'on a déjà en tête", "retour": "C'est le piège : partir de la solution, c'est risquer de répondre à un problème que personne n'a." },
-              { "texte": "Par l'observation et l'écoute des personnes concernées", "juste": true, "retour": "Oui : on commence par comprendre, la solution vient ensuite." }
-            ]
-          },
-          "video": {
-            "titre": "Le design thinking expliqué en dessin (La Minute Scribing)",
-            "url": "https://www.youtube.com/watch?v=VWiR1v0CE0E"
-          }
-        },
-        {
-          "titre": "Les trois ensemble",
-          "texte": [
-            "La créativité fournit les idées. Le design leur donne une forme utile pour les personnes concernées. L'innovation, c'est le résultat : une nouveauté mise en œuvre qui crée de la valeur."
+            "Une idée est une piste : elle ne coûte rien et ne change encore rien. Une invention est une idée réalisée une première fois : un prototype, un procédé, un nouveau service sur le papier.",
+            "L'innovation commence quand cette nouveauté est adoptée. Tant que personne ne s'en sert, il n'y a pas d'innovation, quelle que soit la qualité de l'invention."
           ],
           "activite": {
             "type": "associer",
-            "question": "À quoi correspond chaque phrase ?",
-            "familles": ["Créativité", "Design", "Innovation"],
+            "question": "Idée, invention ou innovation ?",
+            "familles": [
+              "Idée",
+              "Invention",
+              "Innovation"
+            ],
             "lignes": [
-              { "texte": "Nous avons trouvé quarante pistes en une heure.", "famille": "Créativité" },
-              { "texte": "Nous avons essayé une maquette du service avec cinq dirigeants de TPE.", "famille": "Design" },
-              { "texte": "Le nouveau service est utilisé par les délégations et fait gagner du temps.", "famille": "Innovation" }
+              {
+                "texte": "« Et si l'on proposait un rendez-vous en visio aux dirigeants trop éloignés ? »",
+                "famille": "Idée"
+              },
+              {
+                "texte": "Une première version du rendez-vous en visio, mise au point et essayée en interne.",
+                "famille": "Invention"
+              },
+              {
+                "texte": "Le rendez-vous en visio est proposé partout et choisi chaque mois par des centaines de dirigeants.",
+                "famille": "Innovation"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Créer de la valeur, mais pour qui ?",
+          "texte": [
+            "La valeur n'est pas seulement financière. Elle peut être du temps gagné, une démarche plus simple, un service plus accessible, une meilleure qualité de travail, un lien renforcé avec un adhérent.",
+            "La bonne question est donc toujours la même : qui y gagne, et quoi exactement ? Si personne ne peut le dire, la nouveauté n'a pas encore trouvé sa raison d'être."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle phrase décrit le mieux une valeur créée ?",
+            "choix": [
+              {
+                "texte": "« Notre service utilise la toute dernière technologie. »",
+                "retour": "La technologie est un moyen. La phrase ne dit pas qui y gagne, ni quoi."
+              },
+              {
+                "texte": "« Un dirigeant obtient sa réponse en deux jours au lieu de dix. »",
+                "retour": "Oui : on sait qui y gagne (le dirigeant) et quoi (huit jours).",
+                "juste": true
+              },
+              {
+                "texte": "« Personne d'autre ne propose ce service. »",
+                "retour": "Être le seul ne prouve pas que le service est utile à quelqu'un."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Trois questions pour réduire l'incertitude",
+          "texte": [
+            "Innover, c'est avancer sans certitude. Trois questions permettent de savoir où l'on en est. Est-ce désirable : des personnes en ont-elles vraiment besoin ? Est-ce faisable : savons-nous le réaliser ? Est-ce viable : pouvons-nous le faire durer, avec nos moyens ?",
+            "Une innovation tient quand les trois réponses sont oui. Le plus souvent, c'est la première qui manque : on construit avec soin quelque chose dont personne n'a besoin."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "À quelle question répond chaque vérification ?",
+            "familles": [
+              "Désirable",
+              "Faisable",
+              "Viable"
+            ],
+            "lignes": [
+              {
+                "texte": "Dix dirigeants interrogés confirment qu'ils rencontrent bien ce problème.",
+                "famille": "Désirable"
+              },
+              {
+                "texte": "L'équipe technique vérifie que nos systèmes permettent de réaliser le service.",
+                "famille": "Faisable"
+              },
+              {
+                "texte": "On estime le temps que le service demandera chaque mois aux conseillers.",
+                "famille": "Viable"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Innover, cela s'organise",
+          "texte": [
+            "Une innovation peut naître par hasard. Innover régulièrement, en revanche, demande une organisation : une direction claire, du temps, des rôles, une façon de décider et de tirer les leçons de ce qui n'a pas marché.",
+            "C'est ce que l'on appelle un système de management de l'innovation. La démarche de l'OPCO EP est décrite dans la page Notre démarche."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Qu'est-ce qui permet à une organisation d'innover dans la durée ?",
+            "choix": [
+              {
+                "texte": "Attendre qu'une idée de génie se présente",
+                "retour": "Cela arrive, mais on ne peut pas compter dessus."
+              },
+              {
+                "texte": "Confier l'innovation à une seule personne",
+                "retour": "Une personne peut animer, mais l'innovation a besoin de tous les métiers."
+              },
+              {
+                "texte": "Une organisation qui donne du temps, des rôles et des règles de décision",
+                "retour": "Oui : c'est ce cadre qui rend l'innovation régulière plutôt qu'accidentelle.",
+                "juste": true
+              }
             ]
           }
         }
       ],
-      "suite": "Pour aller plus loin sur ces trois notions, des contenus complets vous attendent sur PlatfOrm.",
-      "pratique": { "texte": "Je propose une idée dans Eurêka", "lien": "eureka/", "module": "eureka" }
+      "suite": "Pour aller plus loin sur l'innovation, des contenus complets vous attendent sur PlatfOrm.",
+      "pratique": {
+        "texte": "Je découvre notre démarche",
+        "lien": "demarche/"
+      }
+    },
+    {
+      "id": "creativite",
+      "etiquette": "Approfondir",
+      "titre": "La créativité",
+      "duree": "8 min",
+      "resume": "Ouvrir puis resserrer, les règles d'une séance d'idées et trois techniques à essayer.",
+      "chapeau": "Comment produire beaucoup d'idées à plusieurs, puis choisir sans écarter trop vite les plus prometteuses.",
+      "sequences": [
+        {
+          "titre": "Ouvrir, puis resserrer",
+          "texte": [
+            "La créativité alterne deux temps. Quand on ouvre, on cherche la quantité : toutes les idées sont bonnes à prendre, même les plus étonnantes. Quand on resserre, on regroupe, on compare et on choisit.",
+            "L'erreur la plus fréquente est de mélanger les deux. Juger une idée au moment où elle sort décourage les suivantes."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Dans quel temps se trouve-t-on ?",
+            "familles": [
+              "Ouvrir",
+              "Resserrer"
+            ],
+            "lignes": [
+              {
+                "texte": "« On note tout, on verra plus tard ce que l'on garde. »",
+                "famille": "Ouvrir"
+              },
+              {
+                "texte": "« Regroupons les idées qui se ressemblent. »",
+                "famille": "Resserrer"
+              },
+              {
+                "texte": "« Et si l'on imaginait la version la plus folle ? »",
+                "famille": "Ouvrir"
+              },
+              {
+                "texte": "« Chacun dispose de trois points pour voter. »",
+                "famille": "Resserrer"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les règles d'une séance d'idées",
+          "texte": [
+            "Quatre règles suffisent. Viser la quantité. Ne pas juger, ni les idées des autres ni les siennes. Rebondir sur ce qui vient d'être dit. Accueillir les idées inhabituelles, qui ouvrent souvent la voie à une idée réalisable.",
+            "Une question bien posée aide beaucoup. « Comment pourrions-nous aider un dirigeant à trouver son premier alternant ? » inspire davantage que « Des idées sur l'alternance ? »."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Pendant la séance, un collègue propose une idée qui vous semble irréaliste. Que faites-vous ?",
+            "choix": [
+              {
+                "texte": "Vous expliquez tout de suite pourquoi elle ne marchera pas",
+                "retour": "C'est juger trop tôt : le groupe risque de ne plus oser proposer."
+              },
+              {
+                "texte": "Vous la notez et vous rebondissez : « Oui, et l'on pourrait aussi… »",
+                "retour": "Oui : on construit sur l'idée. Le tri viendra dans un second temps.",
+                "juste": true
+              },
+              {
+                "texte": "Vous l'ignorez et vous passez à la suivante",
+                "retour": "Une idée irréaliste peut en inspirer une autre : autant la noter."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Trois techniques à essayer",
+          "texte": [
+            "Quand les idées ne viennent plus, on change d'angle. Avec « Et si… ? », on modifie une contrainte : et si l'on n'avait qu'une journée, et si c'était gratuit ? Avec l'analogie, on regarde comment un autre secteur a réglé un problème voisin. Avec l'inversion, on cherche d'abord comment rater à coup sûr, puis on retourne chaque réponse.",
+            "Aucune de ces techniques ne demande de matériel : une question, un minuteur et de quoi noter suffisent."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Quelle technique est utilisée ?",
+            "familles": [
+              "Et si… ?",
+              "Analogie",
+              "Inversion"
+            ],
+            "lignes": [
+              {
+                "texte": "« Comment un restaurant fait-il patienter ses clients sans les agacer ? »",
+                "famille": "Analogie"
+              },
+              {
+                "texte": "« Que faudrait-il faire pour que personne ne vienne à notre atelier ? »",
+                "famille": "Inversion"
+              },
+              {
+                "texte": "« Et si le dirigeant n'avait que cinq minutes à nous accorder ? »",
+                "famille": "Et si… ?"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Choisir sans tuer les idées",
+          "texte": [
+            "Pour resserrer, on se donne d'abord deux ou trois critères simples, par exemple l'utilité pour les personnes concernées et la facilité à essayer. Un vote à points fait ensuite ressortir les préférences du groupe.",
+            "Deux précautions : garder au moins une idée audacieuse parmi celles que l'on retient, et conserver la trace des autres. Une idée écartée aujourd'hui peut servir demain."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Après le vote, que fait-on des idées non retenues ?",
+            "choix": [
+              {
+                "texte": "On les jette, elles ont perdu",
+                "retour": "Ce serait dommage : le contexte change, et une idée écartée peut redevenir utile."
+              },
+              {
+                "texte": "On les garde en mémoire, elles pourront resservir",
+                "retour": "Oui : une réserve d'idées fait gagner du temps la fois suivante.",
+                "juste": true
+              },
+              {
+                "texte": "On recommence la séance jusqu'à ce que tout le monde soit d'accord",
+                "retour": "L'unanimité n'est pas le but. On choisit, on essaie, et l'on ajuste."
+              }
+            ]
+          }
+        }
+      ],
+      "suite": "Pour aller plus loin sur la créativité et l'animation de séances d'idées, des contenus complets vous attendent sur PlatfOrm.",
+      "pratique": {
+        "texte": "Je propose une idée dans Eurêka",
+        "lien": "eureka/",
+        "module": "eureka"
+      }
+    },
+    {
+      "id": "design",
+      "etiquette": "Approfondir",
+      "titre": "Le design",
+      "duree": "8 min",
+      "resume": "Partir des personnes, fabriquer une version simple et la tester avec elles.",
+      "chapeau": "Concevoir un service en partant de celles et ceux qui vont s'en servir : observer, définir, imaginer, maquetter, tester.",
+      "sequences": [
+        {
+          "titre": "Partir des personnes",
+          "texte": [
+            "Une démarche de design commence sur le terrain. On observe les personnes dans leur situation réelle et on les écoute raconter ce qu'elles vivent, plutôt que de leur demander ce qu'elles veulent.",
+            "Ce que l'on cherche, ce sont les gênes, les détours et les astuces qu'elles ont inventées. Ils révèlent les vrais besoins, souvent différents de ceux que l'on imaginait."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle question apprend le plus lors d'un entretien avec un dirigeant ?",
+            "choix": [
+              {
+                "texte": "« Aimeriez-vous une application pour gérer vos demandes ? »",
+                "retour": "La réponse sera polie, et ne dira rien de ce qu'il vit vraiment."
+              },
+              {
+                "texte": "« Racontez-moi la dernière fois que vous avez fait une demande de prise en charge. »",
+                "retour": "Oui : un récit précis fait apparaître les difficultés réelles.",
+                "juste": true
+              },
+              {
+                "texte": "« Êtes-vous satisfait de nos services ? »",
+                "retour": "Une note de satisfaction ne dit pas ce qu'il faudrait changer."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les cinq gestes",
+          "texte": [
+            "La démarche tient en cinq gestes. Comprendre les personnes. Définir le problème à résoudre. Imaginer plusieurs solutions. Fabriquer une version simple de l'une d'elles. La tester avec les personnes concernées.",
+            "Ce n'est pas une ligne droite : un test renvoie souvent à l'étape précédente, et c'est bon signe. Chaque retour évite de construire dans la mauvaise direction."
+          ],
+          "video": {
+            "titre": "Le design thinking expliqué en dessin (La Minute Scribing)",
+            "url": "https://www.youtube.com/watch?v=VWiR1v0CE0E"
+          },
+          "activite": {
+            "type": "choix",
+            "question": "Le test montre que les personnes ne comprennent pas la solution. Que fait-on ?",
+            "choix": [
+              {
+                "texte": "On la lance quand même, elles s'habitueront",
+                "retour": "C'est le meilleur moyen de livrer un service que personne n'utilisera."
+              },
+              {
+                "texte": "On revient en arrière : on reprend la solution, ou même la définition du problème",
+                "retour": "Oui : revenir en arrière fait partie de la démarche.",
+                "juste": true
+              },
+              {
+                "texte": "On abandonne le projet",
+                "retour": "Trop tôt : un test décevant est une information, pas un verdict."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Montrer plutôt qu'expliquer",
+          "texte": [
+            "Un prototype est une version simple et rapide de la solution : un dessin, une maquette en papier, un courrier type, un jeu de rôle. Il sert à faire réagir, pas à impressionner.",
+            "Plus il est fabriqué tôt et à peu de frais, plus il est facile de le modifier, et moins on hésite à le remettre en cause."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quel est le bon premier prototype pour un nouveau parcours d'accueil ?",
+            "choix": [
+              {
+                "texte": "Le logiciel complet, développé pendant six mois",
+                "retour": "Trop long et trop coûteux pour une première vérification."
+              },
+              {
+                "texte": "Quelques écrans dessinés sur papier, que l'on fait parcourir à cinq personnes",
+                "retour": "Oui : une journée suffit, et l'on apprend déjà l'essentiel.",
+                "juste": true
+              },
+              {
+                "texte": "Une présentation détaillée du projet en réunion",
+                "retour": "Une présentation s'écoute, elle ne s'essaie pas."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Tester avec les personnes",
+          "texte": [
+            "Pendant un test, on confie le prototype à la personne et on la regarde faire. On n'explique pas, on ne défend pas la solution : chaque hésitation est une information.",
+            "Cinq personnes suffisent généralement pour faire apparaître les principaux problèmes. Mieux vaut plusieurs petits tests successifs qu'une seule grande enquête."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Pendant le test, la personne se trompe de bouton. Comment réagir ?",
+            "choix": [
+              {
+                "texte": "Lui montrer tout de suite le bon bouton",
+                "retour": "On perd l'information : dans la réalité, personne ne sera là pour l'aider."
+              },
+              {
+                "texte": "Observer, noter, puis lui demander ensuite ce qu'elle s'attendait à trouver",
+                "retour": "Oui : c'est son attente qui indique ce qu'il faut changer.",
+                "juste": true
+              },
+              {
+                "texte": "Lui expliquer que c'est pourtant simple",
+                "retour": "Si elle se trompe, c'est la solution qu'il faut revoir, pas la personne."
+              }
+            ]
+          }
+        }
+      ],
+      "suite": "Pour aller plus loin sur le design et ses méthodes, des contenus complets vous attendent sur PlatfOrm.",
+      "pratique": {
+        "texte": "Je découvre notre démarche",
+        "lien": "demarche/"
+      }
     },
     {
       "id": "projet",
-      "etiquette": "Pratiquer",
-      "titre": "Les bases d'un projet innovant",
-      "chapeau": "Ce qui change quand on ne sait pas encore si l'idée est la bonne : quatre réflexes, en moins de dix minutes.",
+      "etiquette": "Approfondir",
+      "titre": "Le projet innovant",
+      "chapeau": "Ce qui change quand on ne sait pas encore si l'idée est la bonne : cinq réflexes pour conduire un projet innovant, à plusieurs.",
       "sequences": [
         {
           "titre": "Un projet pas comme les autres",
@@ -96,9 +464,19 @@
             "type": "choix",
             "question": "Qu'est-ce qui distingue le plus un projet innovant ?",
             "choix": [
-              { "texte": "Il coûte plus cher", "retour": "Pas forcément : bien mené, il commence petit pour limiter la dépense." },
-              { "texte": "Il comporte une forte incertitude sur le besoin et sur la solution", "juste": true, "retour": "Oui : c'est cette incertitude qui impose d'avancer pas à pas." },
-              { "texte": "Il utilise toujours une nouvelle technologie", "retour": "Non : on peut innover dans un service ou une organisation sans aucune technologie nouvelle." }
+              {
+                "texte": "Il coûte plus cher",
+                "retour": "Pas forcément : bien mené, il commence petit pour limiter la dépense."
+              },
+              {
+                "texte": "Il comporte une forte incertitude sur le besoin et sur la solution",
+                "juste": true,
+                "retour": "Oui : c'est cette incertitude qui impose d'avancer pas à pas."
+              },
+              {
+                "texte": "Il utilise toujours une nouvelle technologie",
+                "retour": "Non : on peut innover dans un service ou une organisation sans aucune technologie nouvelle."
+              }
             ]
           }
         },
@@ -112,9 +490,19 @@
             "type": "choix",
             "question": "Quel est le meilleur point de départ ?",
             "choix": [
-              { "texte": "« Il nous faut une application mobile. »", "retour": "C'est une solution. Quel problème règle-t-elle, et pour qui ?" },
-              { "texte": "« Les dirigeants de TPE ne savent pas à qui s'adresser pour un premier contrat d'alternance. »", "juste": true, "retour": "Oui : un problème précis, pour des personnes identifiées. On peut aller le vérifier." },
-              { "texte": "« Faisons comme l'organisme voisin. »", "retour": "Ce qui marche ailleurs répond peut-être à un autre problème que le nôtre." }
+              {
+                "texte": "« Il nous faut une application mobile. »",
+                "retour": "C'est une solution. Quel problème règle-t-elle, et pour qui ?"
+              },
+              {
+                "texte": "« Les dirigeants de TPE ne savent pas à qui s'adresser pour un premier contrat d'alternance. »",
+                "juste": true,
+                "retour": "Oui : un problème précis, pour des personnes identifiées. On peut aller le vérifier."
+              },
+              {
+                "texte": "« Faisons comme l'organisme voisin. »",
+                "retour": "Ce qui marche ailleurs répond peut-être à un autre problème que le nôtre."
+              }
             ]
           }
         },
@@ -127,11 +515,23 @@
           "activite": {
             "type": "associer",
             "question": "Hypothèse ou fait vérifié ?",
-            "familles": ["Hypothèse", "Fait vérifié"],
+            "familles": [
+              "Hypothèse",
+              "Fait vérifié"
+            ],
             "lignes": [
-              { "texte": "Les adhérents préfèrent être rappelés plutôt que d'écrire.", "famille": "Hypothèse" },
-              { "texte": "Douze dirigeants sur quinze interrogés ont dit ne pas connaître ce service.", "famille": "Fait vérifié" },
-              { "texte": "Ce service fera gagner du temps aux conseillers.", "famille": "Hypothèse" }
+              {
+                "texte": "Les adhérents préfèrent être rappelés plutôt que d'écrire.",
+                "famille": "Hypothèse"
+              },
+              {
+                "texte": "Douze dirigeants sur quinze interrogés ont dit ne pas connaître ce service.",
+                "famille": "Fait vérifié"
+              },
+              {
+                "texte": "Ce service fera gagner du temps aux conseillers.",
+                "famille": "Hypothèse"
+              }
             ]
           },
           "video": {
@@ -149,19 +549,64 @@
             "type": "choix",
             "question": "Le test donne des résultats décevants. Que faire ?",
             "choix": [
-              { "texte": "Continuer comme prévu : le projet est lancé", "retour": "C'est ainsi qu'on investit longtemps dans une fausse bonne idée." },
-              { "texte": "Tirer les enseignements, puis décider d'ajuster ou d'arrêter", "juste": true, "retour": "Oui : un test décevant est une information utile, à condition d'en tenir compte." },
-              { "texte": "Refaire le test jusqu'à obtenir un bon résultat", "retour": "Le test sert à apprendre, pas à confirmer ce que l'on espérait." }
+              {
+                "texte": "Continuer comme prévu : le projet est lancé",
+                "retour": "C'est ainsi qu'on investit longtemps dans une fausse bonne idée."
+              },
+              {
+                "texte": "Tirer les enseignements, puis décider d'ajuster ou d'arrêter",
+                "juste": true,
+                "retour": "Oui : un test décevant est une information utile, à condition d'en tenir compte."
+              },
+              {
+                "texte": "Refaire le test jusqu'à obtenir un bon résultat",
+                "retour": "Le test sert à apprendre, pas à confirmer ce que l'on espérait."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Avancer ensemble : participatif, collaboratif, agile",
+          "texte": [
+            "Trois mots décrivent la façon de conduire un projet innovant. Participatif : on associe largement les personnes concernées, collaborateurs comme bénéficiaires, aux idées et aux choix. Collaboratif : une équipe aux métiers différents construit ensemble et partage la responsabilité du résultat.",
+            "Agile : on avance par cycles courts. À chaque cycle, on livre quelque chose de petit mais d'utilisable, on recueille les retours et on ajuste la suite. Le plan n'est pas abandonné, il est révisé souvent."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Participatif, collaboratif ou agile ?",
+            "familles": [
+              "Participatif",
+              "Collaboratif",
+              "Agile"
+            ],
+            "lignes": [
+              {
+                "texte": "Un appel à idées est ouvert à tous les collaborateurs.",
+                "famille": "Participatif"
+              },
+              {
+                "texte": "Un conseiller, une juriste et un développeur conçoivent le service ensemble.",
+                "famille": "Collaboratif"
+              },
+              {
+                "texte": "Toutes les deux semaines, l'équipe montre une version et corrige selon les retours.",
+                "famille": "Agile"
+              }
             ]
           }
         }
       ],
       "suite": "Pour apprendre à conduire un projet de bout en bout, retrouvez les contenus consacrés à la gestion de projet sur PlatfOrm.",
-      "pratique": { "texte": "Je découvre notre démarche", "lien": "demarche/" }
+      "pratique": {
+        "texte": "Je découvre notre démarche",
+        "lien": "demarche/"
+      },
+      "duree": "10 min",
+      "resume": "Partir du problème, tester ses hypothèses, décider à chaque étape et avancer ensemble."
     },
     {
       "id": "gamification",
-      "etiquette": "Innovation métiers",
+      "etiquette": "Sujet innovant",
       "titre": "La gamification",
       "chapeau": "Un exemple d'innovation dans les métiers de l'accompagnement et de l'apprentissage : se servir des ressorts du jeu, sans forcément créer un jeu.",
       "sequences": [
@@ -174,11 +619,23 @@
           "activite": {
             "type": "associer",
             "question": "Gamification ou jeu sérieux ?",
-            "familles": ["Gamification", "Jeu sérieux"],
+            "familles": [
+              "Gamification",
+              "Jeu sérieux"
+            ],
             "lignes": [
-              { "texte": "Une barre de progression et des badges dans un parcours en ligne.", "famille": "Gamification" },
-              { "texte": "Une simulation d'entretien dans un jeu vidéo conçu pour s'entraîner.", "famille": "Jeu sérieux" },
-              { "texte": "Un défi par équipes pour compléter les fiches d'un dossier.", "famille": "Gamification" }
+              {
+                "texte": "Une barre de progression et des badges dans un parcours en ligne.",
+                "famille": "Gamification"
+              },
+              {
+                "texte": "Une simulation d'entretien dans un jeu vidéo conçu pour s'entraîner.",
+                "famille": "Jeu sérieux"
+              },
+              {
+                "texte": "Un défi par équipes pour compléter les fiches d'un dossier.",
+                "famille": "Gamification"
+              }
             ]
           }
         },
@@ -192,9 +649,19 @@
             "type": "choix",
             "question": "Quel usage risque le plus de démotiver ?",
             "choix": [
-              { "texte": "Montrer à chacun sa propre progression", "retour": "C'est au contraire l'un des ressorts les plus sûrs : on se compare à soi-même." },
-              { "texte": "Afficher un classement public de tous les participants, du premier au dernier", "juste": true, "retour": "Oui : il motive les premiers et décourage tous les autres." },
-              { "texte": "Proposer un défi facultatif en fin de parcours", "retour": "Facultatif, il laisse le choix : le risque est faible." }
+              {
+                "texte": "Montrer à chacun sa propre progression",
+                "retour": "C'est au contraire l'un des ressorts les plus sûrs : on se compare à soi-même."
+              },
+              {
+                "texte": "Afficher un classement public de tous les participants, du premier au dernier",
+                "juste": true,
+                "retour": "Oui : il motive les premiers et décourage tous les autres."
+              },
+              {
+                "texte": "Proposer un défi facultatif en fin de parcours",
+                "retour": "Facultatif, il laisse le choix : le risque est faible."
+              }
             ]
           },
           "video": {
@@ -212,15 +679,214 @@
             "type": "choix",
             "question": "Par quoi commencer ?",
             "choix": [
-              { "texte": "Par le dessin des badges", "retour": "Les badges sont un moyen. Sans but précis, ils ne servent à rien." },
-              { "texte": "Par le comportement que l'on veut encourager", "juste": true, "retour": "Oui : le but d'abord, le ressort du jeu ensuite." },
-              { "texte": "Par l'achat d'une plateforme spécialisée", "retour": "Un essai peut se faire avec du papier et un tableau. La plateforme viendra, peut-être, plus tard." }
+              {
+                "texte": "Par le dessin des badges",
+                "retour": "Les badges sont un moyen. Sans but précis, ils ne servent à rien."
+              },
+              {
+                "texte": "Par le comportement que l'on veut encourager",
+                "juste": true,
+                "retour": "Oui : le but d'abord, le ressort du jeu ensuite."
+              },
+              {
+                "texte": "Par l'achat d'une plateforme spécialisée",
+                "retour": "Un essai peut se faire avec du papier et un tableau. La plateforme viendra, peut-être, plus tard."
+              }
             ]
           }
         }
       ],
       "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
-      "suite": "Des contenus sur la gamification et sur d'autres innovations métiers sont aussi proposés sur PlatfOrm."
+      "suite": "Des contenus sur la gamification et sur d'autres innovations métiers sont aussi proposés sur PlatfOrm.",
+      "duree": "6 min",
+      "resume": "Se servir des ressorts du jeu pour accompagner et faire apprendre."
     }
-  ]
+  ],
+  "typologie": {
+    "legende": "Entouré en jaune : ce qui nous intéresse en premier à l'OPCO EP. Survolez un mot pour lire sa définition, cliquez pour voir les sujets innovants qui s'y rattachent.",
+    "axes": [
+      {
+        "id": "nature",
+        "titre": "Nature",
+        "question": "D'où vient la nouveauté ?",
+        "types": [
+          {
+            "id": "technologique",
+            "nom": "Technologique",
+            "definition": "La nouveauté vient d'une technologie nouvelle, ou d'une technologie existante employée autrement.",
+            "exemple": "Un assistant qui s'appuie sur l'intelligence artificielle pour préparer une réponse."
+          },
+          {
+            "id": "usage",
+            "nom": "D'usage",
+            "retenu": true,
+            "definition": "La nouveauté vient de la manière de se servir de ce qui existe : on change l'expérience de la personne, pas forcément la technique.",
+            "exemple": "Un dossier que l'on peut suivre en ligne, pas à pas, au lieu d'appeler pour savoir où il en est.",
+            "pourquoi": "La plupart de nos progrès viennent d'un service plus simple à utiliser pour un dirigeant de TPE."
+          },
+          {
+            "id": "sociale",
+            "nom": "Sociale",
+            "retenu": true,
+            "definition": "La nouveauté répond à un besoin social peu ou mal satisfait, le plus souvent en associant les personnes concernées.",
+            "exemple": "Un accompagnement pensé avec des salariés éloignés de l'apprentissage pour leur en faciliter l'accès.",
+            "pourquoi": "L'accès de tous aux compétences et à l'emploi est au cœur de notre mission."
+          },
+          {
+            "id": "pedagogique",
+            "nom": "Pédagogique",
+            "retenu": true,
+            "definition": "La nouveauté porte sur la manière de faire apprendre : les situations, les supports, le rôle de celui qui accompagne.",
+            "exemple": "Apprendre en situation de travail, avec un collègue, plutôt qu'en salle.",
+            "pourquoi": "Le développement des compétences est notre métier : les nouvelles façons d'apprendre nous concernent directement."
+          }
+        ]
+      },
+      {
+        "id": "objet",
+        "titre": "Objet",
+        "question": "Sur quoi porte-t-elle ?",
+        "types": [
+          {
+            "id": "produit",
+            "nom": "Produit",
+            "definition": "Un bien nouveau ou nettement amélioré, que l'on fabrique et que l'on met à disposition.",
+            "exemple": "Un casque de réalité virtuelle conçu pour s'entraîner à un geste professionnel."
+          },
+          {
+            "id": "service",
+            "nom": "Service",
+            "retenu": true,
+            "definition": "Une prestation nouvelle ou nettement améliorée, rendue à une personne ou à une entreprise.",
+            "exemple": "Un diagnostic des besoins en compétences réalisé en une heure avec le dirigeant.",
+            "pourquoi": "Nous sommes une organisation de services : c'est là que nos innovations se voient le plus."
+          },
+          {
+            "id": "procede",
+            "nom": "Procédé",
+            "retenu": true,
+            "definition": "Une nouvelle manière de réaliser ce que l'on fait déjà : plus vite, plus simplement, avec moins d'erreurs.",
+            "exemple": "Un traitement des demandes de prise en charge dont les étapes répétitives sont automatisées.",
+            "pourquoi": "Améliorer nos façons de faire libère du temps pour le conseil."
+          },
+          {
+            "id": "organisation",
+            "nom": "Organisation",
+            "retenu": true,
+            "definition": "Une nouvelle façon de répartir le travail, de décider ou de coopérer, à l'intérieur d'une structure ou avec ses partenaires.",
+            "exemple": "Une équipe qui réunit plusieurs métiers autour d'un même projet, le temps de le mener à bien.",
+            "pourquoi": "Travailler autrement, entre directions et avec les délégations, conditionne tout le reste."
+          },
+          {
+            "id": "modele",
+            "nom": "Modèle économique",
+            "definition": "Une nouvelle façon de créer de la valeur et de la financer : qui paie, pour quoi, et comment.",
+            "exemple": "Passer de la vente d'un produit à un abonnement qui inclut son entretien."
+          }
+        ]
+      },
+      {
+        "id": "intensite",
+        "titre": "Intensité",
+        "question": "Jusqu'où change-t-elle les habitudes ?",
+        "types": [
+          {
+            "id": "incrementale",
+            "nom": "Incrémentale",
+            "retenu": true,
+            "definition": "Une amélioration progressive de ce qui existe. Elle ne bouleverse pas les habitudes, mais, répétée, elle transforme un service.",
+            "exemple": "Un formulaire raccourci de moitié après avoir écouté ceux qui le remplissent.",
+            "pourquoi": "C'est l'innovation de tous les jours, à la portée de chaque équipe."
+          },
+          {
+            "id": "radicale",
+            "nom": "Radicale",
+            "retenu": true,
+            "definition": "Une nouveauté nettement différente de l'existant, qui demande d'apprendre de nouvelles pratiques.",
+            "exemple": "Un service entièrement nouveau, qui n'existait sous aucune forme auparavant.",
+            "pourquoi": "Plus rare et plus risquée, elle prépare nos services de demain : nous l'explorons par petits essais."
+          },
+          {
+            "id": "rupture",
+            "nom": "De rupture",
+            "definition": "Une nouveauté qui change les règles d'un secteur entier et rend peu à peu dépassées les solutions en place.",
+            "exemple": "La diffusion de l'intelligence artificielle générative dans les métiers de bureau."
+          }
+        ]
+      }
+    ]
+  },
+  "sujets": {
+    "titre": "Aperçu des sujets innovants",
+    "chapeau": "Quelques sujets qui transforment les métiers de l'accompagnement et de l'apprentissage. Chacun est décrit par sa nature, son objet et son intensité.",
+    "rh": "Si l'un de ces sujets vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+    "liste": [
+      {
+        "id": "gamification",
+        "titre": "La gamification",
+        "pitch": "Se servir des ressorts du jeu, sans forcément créer un jeu.",
+        "texte": "Défis, niveaux, retours immédiats : ces mécanismes soutiennent l'envie d'avancer dans un accompagnement ou un apprentissage, à condition de servir un objectif clair.",
+        "types": [
+          "pedagogique",
+          "usage",
+          "service",
+          "incrementale"
+        ],
+        "decouverte": "gamification"
+      },
+      {
+        "id": "ia-generative",
+        "titre": "L'IA générative au quotidien",
+        "pitch": "Un assistant qui rédige, résume et reformule à la demande.",
+        "texte": "Bien employée, elle fait gagner du temps sur les tâches d'écriture et de synthèse. Elle demande de savoir formuler sa demande, de vérifier les réponses et de protéger les données.",
+        "types": [
+          "technologique",
+          "procede",
+          "service",
+          "rupture"
+        ],
+        "lien": {
+          "texte": "J'ouvre Promptpédia",
+          "lien": "promptpedia/",
+          "module": "promptpedia"
+        }
+      },
+      {
+        "id": "situation-travail",
+        "titre": "L'apprentissage en situation de travail",
+        "pitch": "Apprendre en faisant, sur son poste, avec un accompagnement.",
+        "texte": "Le travail lui-même devient le support de l'apprentissage : on prépare une situation réelle, on la réalise, puis on prend un temps de recul avec un collègue ou un tuteur pour en tirer les leçons.",
+        "types": [
+          "pedagogique",
+          "sociale",
+          "procede",
+          "incrementale"
+        ]
+      },
+      {
+        "id": "realite-virtuelle",
+        "titre": "La réalité virtuelle et la simulation",
+        "pitch": "S'entraîner sans risque à un geste ou à une situation.",
+        "texte": "Un casque ou un simulateur permet de répéter un geste technique, de découvrir un métier ou de se préparer à une situation délicate, autant de fois que nécessaire et sans danger.",
+        "types": [
+          "technologique",
+          "pedagogique",
+          "produit",
+          "radicale"
+        ]
+      },
+      {
+        "id": "entre-pairs",
+        "titre": "L'apprentissage entre pairs",
+        "pitch": "Apprendre les uns des autres, entre personnes du même métier.",
+        "texte": "Des professionnels qui partagent les mêmes situations s'entraident, se montrent leurs pratiques et résolvent ensemble leurs difficultés. Le rôle de l'organisation est de rendre ces échanges possibles et réguliers.",
+        "types": [
+          "sociale",
+          "pedagogique",
+          "organisation",
+          "incrementale"
+        ]
+      }
+    ]
+  }
 }
