@@ -37,7 +37,7 @@ Interdits : fenêtre déplaçable ou réductible hors Sismo, plusieurs fenêtres
 - Jaune plein (`.bouton.principal`) : l'action principale, une seule par écran ou par fenêtre.
 - Contour (`.bouton.secondaire`) : action secondaire.
 - « Tous les… » : lien texte avec flèche (`.lien-suite`), jamais un bouton. On écrit « Tous les événements », « Toutes les actualités », « Tous les modules ».
-- Bouton flottant en bas à droite : réservé à l'action ouverte à tous (« Nos appels à idées » sur le portail, action de contribution dans un module). Deux au plus.
+- Bouton flottant en bas à droite : réservé à l'action ouverte à tous (« Nos appels à idées » sur la page d'accueil du portail seulement, ni dans les autres pages ni en mode administrateur ; action de contribution dans un module). Deux au plus.
 
 ## 4. Cartes et carreaux
 
@@ -58,7 +58,8 @@ Interdits : fenêtre déplaçable ou réductible hors Sismo, plusieurs fenêtres
 - Tout part de l'objet cliqué et y revient.
 - Entre deux pages du portail : filet jaune sous le bandeau, contenu grisé puis affiché du haut vers le bas.
 - Du portail vers un module et retour : le bloc marine glisse, l'ampoule reste.
-- Ampoule du portail : elle s'allume au survol du logo, reste allumée au clic et à l'arrivée sur l'accueil tant que le curseur est dessus, puis s'éteint quand il s'en va.
+- Menu Modules ouvert : le bloc marine reste devant le panneau, sur toutes les pages.
+- Ampoule du portail : elle s'allume au survol du logo, d'un seul mouvement et sans clignoter, reste allumée au clic et à l'arrivée sur l'accueil tant que le curseur est dessus, puis s'éteint quand il s'en va.
 - Chargement au logo : une fois par onglet, jamais au retour d'un module. L'ampoule s'y allume une seule fois, sans clignoter, dans le jaune plein du logo (pas de halo translucide).
 - Accueil : derrière le bloc marine, une ligne jaune part vers le fond, comme couchée sur le sol, et trace une ampoule en profondeur pendant qu'on reste sur la page (animation dans le temps, pas au défilement ; demande du propriétaire, 19 décembre 2026). Réservée à l'accueil.
 - `prefers-reduced-motion` coupe toutes les animations.
