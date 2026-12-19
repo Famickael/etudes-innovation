@@ -426,8 +426,9 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .flottant svg { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .flottant .motif-eureka { width: 36px; height: 20px; margin-left: -.15rem; stroke-linejoin: round; }
 /* Motif du logo d'Eurêka (point d'exclamation à rayons), repris dans le titre des appels à idées */
-.motif-eureka { fill: none; stroke: currentColor; stroke-linecap: round; }
-h2 .motif-eureka { display: inline-block; width: 1.75em; height: .96em; margin-left: .12em; vertical-align: -.08em; }
+/* Dans le texte, le motif est penché de 12° : il se distingue ainsi du logo du module, qui reste droit. */
+.motif-eureka { fill: none; stroke: currentColor; stroke-linecap: round; transform: rotate(12deg); transform-origin: 50% 55%; }
+h2 .motif-eureka { display: inline-block; width: 1.75em; height: .96em; margin-left: .16em; vertical-align: -.06em; }
 .ouverture .flottant, .transit .flottant, .en-edition .flottant, .ea-admin .flottant { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .flottant { right: 12px; bottom: 12px; min-height: 44px; font-size: .82rem; } }
 
