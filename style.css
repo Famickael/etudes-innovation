@@ -268,10 +268,15 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
   .defile .bouton-rond:disabled { opacity: .35; cursor: default; background: var(--carte); color: var(--marine); }
   .methode .etapes { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 4px 180px; margin: -6px -4px -180px; pointer-events: none; }
   .methode .etapes::-webkit-scrollbar { display: none; }
-  .methode .etape { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; gap: 10px; padding: 20px 18px; pointer-events: auto; }
-  .methode .etape-numero { width: 40px; height: 40px; font-size: 1.1rem; }
-  .methode .etape h3 { font-size: 1.15rem; }
-  .methode .etape > p { font-size: .9rem; }
+  .methode .etape { flex: 0 0 calc((100% - 64px) / 5); scroll-snap-align: start; gap: 8px; padding: 14px 14px 16px; pointer-events: auto; }
+  .methode .etape-image { height: 80px; margin: 0; }
+  .methode .etape-tete { margin-bottom: 2px; }
+  .methode .etape-numero { width: 30px; height: 30px; font-size: .9rem; }
+  .methode .etape h3 { font-size: 1rem; }
+  .methode .etape > p { font-size: .82rem; }
+  .methode .etape .puces { gap: 6px; padding-top: 8px; }
+  .methode .etape .puce { min-height: 38px; padding: 5px 10px 5px 6px; }
+  .methode .etape .puce-nom { font-size: .875rem; }
   .methode .bande { position: relative; }
 }
 .etape .puces-fixes + .puces { margin-top: 0; padding-top: 0; }
