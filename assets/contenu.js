@@ -13,6 +13,8 @@
     return typeof l === "string" && l.indexOf("..") < 0 &&
       (/^https:\/\/[^\s"'<>]+$/.test(l) || /^\.\/[A-Za-z0-9_\-\/.]*$/.test(l));
   }
+  /* Studio est servi par le portail (studio/) : un contenu publié avant son import garde l'ancienne adresse. */
+  function lienActuel(l) { return l === "https://famickael.github.io/atelier-smi-innovation/" ? "./studio/" : l; }
   function logoValide(l) { return typeof l === "string" && /^assets\/[A-Za-z0-9_\-]+\.svg$/.test(l); }
   function videoLocale(l) { return lienValide(l) && /^\.\/.+\.(mp4|webm)$/i.test(l); }
   function identifiant(v) {
@@ -102,7 +104,7 @@
         o = o || {};
         return {
           id: identifiant(o.id || o.nom), nom: chaine(o.nom, 40), fonction: chaine(o.fonction, 80),
-          lien: lienValide(o.lien) ? o.lien : "", logo: logoValide(o.logo) ? o.logo : "assets/symbole.svg",
+          lien: lienValide(o.lien) ? lienActuel(o.lien) : "", logo: logoValide(o.logo) ? o.logo : "assets/symbole.svg",
           bulleTitre: chaine(o.bulleTitre, 80), bulleTexte: chaine(o.bulleTexte, 600),
           etat: ETATS.indexOf(o.etat) >= 0 ? o.etat : "affiche", verrou: !!o.verrou
         };
