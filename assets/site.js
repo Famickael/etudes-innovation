@@ -344,17 +344,19 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { clearTimeout(delaiMega); bandeau.classList.remove("mega-ouvert"); } });
   }
 
-  /* ---------- Bouton flottant « Nos appels à idées », en bas à droite de l'accueil seulement (pas en mode administrateur) ---------- */
+  /* ---------- Bouton flottant « Eurêka ! » (nos appels à idées), en bas à droite de l'accueil seulement (pas en mode administrateur) ---------- */
   (function () {
     if (corps.getAttribute("data-page") !== "accueil") return;
     var eureka = outilParId("eureka"); if (!eureka || !eureka.lien || eureka.enCours) return;
     var b = el("a", "flottant"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     b.setAttribute("href", eureka.lien); b.setAttribute("data-outil", "eureka");
-    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
-    ["M12 4v9", "M12 18.5v.1", "M4.5 9H2M5.6 4.4L3.9 3M19.5 9H22M18.4 4.4L20.1 3"].forEach(function (d, i) {
-      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d); if (i < 2) c.setAttribute("class", "fl-point"); svg.appendChild(c);
+    /* « Eurêka » suivi du point d'exclamation à rayons : le motif du logo du module */
+    svg.setAttribute("viewBox", "0 0 40 22"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "motif-eureka");
+    [["M20 2.6v10.2", "4.2"], ["M20 19.2v.1", "4.4"], ["M3 9h4.5M5 2.5l3.5 2.8M5 15.5l3.5-2.8M37 9h-4.5M35 2.5l-3.5 2.8M35 15.5l-3.5-2.8", "3"]].forEach(function (d) {
+      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d[0]); c.setAttribute("stroke-width", d[1]); svg.appendChild(c);
     });
-    b.appendChild(svg); b.appendChild(el("span", null, "Nos appels à idées"));
+    b.setAttribute("aria-label", "Eurêka, nos appels à idées");
+    b.appendChild(el("span", null, "Eurêka")); b.appendChild(svg);
     corps.appendChild(b);
   })();
 

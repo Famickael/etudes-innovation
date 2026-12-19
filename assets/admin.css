@@ -128,3 +128,6 @@
   .ea-panneau { padding: 1rem 1rem .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ea-btn, .en-edition .ea-editable { transition: none; } }
+
+/* Annonce en tête d'un panneau (par exemple après la création d'un appel) */
+.ea-annonce { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 8px 8px 20px 8px; background: var(--ea-jaune); color: var(--ea-marine); font-weight: 600; }

@@ -36,7 +36,10 @@
 .aide-exemples,.selection{margin:.2rem 0 .6rem;font-size:.8rem;color:var(--texte-doux)}
 .selection{margin-top:.6rem;font-weight:600;color:var(--marine)}
 .confirmation{margin:0 0 .9rem}
-.note-exemples{margin:1.2rem 0 0;font-size:.8rem;color:var(--texte-doux);text-align:center}
+.creer-appel{margin:1.4rem 0 0;text-align:center}
+.lien-discret{padding:.3rem .2rem;border:0;background:none;color:var(--texte-doux);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lien-discret:hover,.lien-discret:focus-visible{color:var(--marine)}
+.ea-admin .creer-appel{display:none}
 .indisponible{padding:.7rem .9rem;border-radius:8px;background:var(--annonce-fond);color:var(--annonce-texte)}
 .rappel{margin:0 0 1rem;font-size:.85rem}
 .champ-piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -72,15 +75,15 @@
     </li>
     <li class="ind-util" tabindex="0">
       <span class="ind-picto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a7 7 0 0 1 14 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a7 7 0 0 0-4-6.3"/></svg></span>
-      <span class="ind-val" id="ind-util">0</span><span class="ind-lib">contributeurs</span>
-      <span class="bulle" role="tooltip"><strong>Contributeurs</strong>Nombre de navigateurs distincts depuis lesquels au moins une idée a été déposée. Aucun nom n'est enregistré.</span>
+      <span class="ind-val" id="ind-util">–</span><span class="ind-lib">connectés</span>
+      <span class="bulle" role="tooltip"><strong>Personnes connectées</strong>Nombre de personnes présentes en ce moment sur le portail innovation et ses modules. Aucune donnée n'est conservée.</span>
     </li>
   </ul>
 </header>
 
 <main id="contenu">
   <div class="barre-outils">
-    <p class="intro">Mieux accompagner les entreprises de proximité et leurs salariés commence par vos idées. Chaque appel pose une question : proposez votre idée, soutenez celles de vos collègues et suivez ce qu'elles deviennent.</p>
+    <p class="intro">Mieux accompagner les entreprises de proximité et leurs salariés commence par vos idées. Chaque appel pose une question, pour retenir des idées à expérimenter ou pour nourrir un projet en cours : proposez la vôtre et soutenez celles de vos collègues.</p>
     <div class="puces" role="group" aria-label="Afficher">
       <button type="button" data-filtre="tous" aria-pressed="true">Tous <span class="nb" id="nb-tous"></span></button>
       <button type="button" data-filtre="ouvert" aria-pressed="false">Ouverts <span class="nb" id="nb-ouvert"></span></button>
@@ -88,7 +91,7 @@
     </div>
   </div>
   <ul class="grille" id="grille"></ul>
-  <p class="note-exemples" id="note-exemples" hidden>Ces appels sont des exemples. Ils laisseront la place aux appels de l'équipe Études &amp; Innovation dès le premier publié.</p>
+  <p class="creer-appel"><button type="button" class="lien-discret" id="creer-appel">Créer mon appel à idées</button></p>
   <p class="vide" id="vide" hidden>Aucun appel à idées ne correspond à ce filtre.</p>
 </main>
 
@@ -107,7 +110,7 @@
   </div>
   <div class="fenetre-corps" id="f-corps" role="tabpanel"></div>
   <div class="fenetre-pied">
-    <p class="note">Chaque idée est relue par l'équipe Études &amp; Innovation avant d'être publiée.</p>
+    <p class="note">Chaque idée est relue par l'équipe avant d'être publiée.</p>
     <button type="button" class="bouton principal" id="f-deposer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Déposer une idée</button>
   </div>
 </section>
@@ -249,6 +252,7 @@ function preparer(a) {
   const jour = aujourdhui();
   a.statut = jour < a.ouverture ? "a-venir" : jour <= a.echeance ? "ouvert" : "clos";
   a.sur = SUR_TEINTE[a.teinte] || "#fff";
+  a.nature = a.nature || "selection"; a.equipe = a.equipe || "libre";
   return a;
 }
 let APPELS = APPELS_DEPART.map(preparer), appelsExemple = true;
@@ -288,7 +292,7 @@ function lienSur(v) {
 function ideeLue(l) {
   if (!l || !UUID.test(String(l.id || "")) || typeof l.appel !== "string") return null;
   return {id:l.id, appel:l.appel, titre:texte(l.titre, 90), resume:texte(l.resume, 800), benefice:texte(l.benefice, 200),
-    hypothese:texte(l.hypothese, 300), fonction:texte(l.fonction, 80), prenom:texte(l.prenom, 40),
+    hypothese:texte(l.hypothese, 300), fonction:texte(l.fonction, 80), prenom:texte(l.prenom, 40), equipe:texte(l.equipe, 200),
     suivi:SUIVIS[l.suivi] ? l.suivi : "deposee", justification:texte(l.justification, 500), lien:lienSur(l.lien_projet),
     date:jour(l.cree_le), soutiens:entier(l.soutiens), soutenue:l.soutenue === true, mienne:l.mienne === true,
     statut:l.statut === "refusee" ? "refusee" : "en_attente"};
@@ -315,12 +319,13 @@ function appelLu(l) {
   return preparer({id:l.id, titre:texte(l.titre, 90), porteur:texte(l.porteur, 80), accroche:texte(l.accroche, 300), question:texte(l.question, 300),
     contexte:texte(l.contexte, 1200), attendus:lignes(l.attendus), criteres:lignes(l.criteres), bilan:texte(l.bilan, 800),
     selection:l.selection_qui && /^20\d{2}-(0[1-9]|1[0-2])$/.test(String(l.selection_quand || "")) ? {qui:texte(l.selection_qui, 80), quand:l.selection_quand} : null,
+    nature:l.nature === "contribution" ? "contribution" : "selection", equipe:l.equipe === "seul" || l.equipe === "obligatoire" ? l.equipe : "libre",
     ouverture:l.ouverture, echeance:l.echeance, picto:PICTOS[l.picto] ? l.picto : "dialogue", teinte:/^#[0-9a-f]{6}$/.test(String(l.teinte || "")) ? l.teinte : "#2f80c2", exemples:[]});
 }
 function chargerAppels() {
   if (!BASE) return Promise.resolve();
   const limite = new AbortController(), minuteur = setTimeout(() => limite.abort(), 5000);
-  return fetch(BASE + "eureka_appels?select=id,titre,porteur,accroche,question,contexte,attendus,criteres,selection_qui,selection_quand,ouverture,echeance,bilan,picto,teinte&order=echeance.asc&limit=200",
+  return fetch(BASE + "eureka_appels?select=id,titre,porteur,accroche,question,contexte,attendus,criteres,selection_qui,selection_quand,ouverture,echeance,bilan,picto,teinte,nature,equipe&order=echeance.asc&limit=200",
     {headers:{apikey:CFG.supabaseKey}, cache:"no-store", signal:limite.signal})
     .then(r => { if (!r.ok) throw new Error("appels"); return r.json(); })
     .then(j => {
@@ -362,7 +367,6 @@ function indicateurs() {
   $("#ind-appels").textContent = APPELS.length;
   $("#ind-appels-ouverts").textContent = APPELS.filter(a => a.statut === "ouvert").length;
   $("#ind-idees").textContent = ok ? base.compteurs.recues : attente;
-  $("#ind-util").textContent = ok ? base.compteurs.contributeurs : attente;
   $("#nb-tous").textContent = APPELS.length;
   $("#nb-ouvert").textContent = APPELS.filter(a => a.statut === "ouvert").length;
   $("#nb-clos").textContent = APPELS.filter(a => a.statut === "clos").length;
@@ -387,12 +391,11 @@ function cartes() {
     '</li>';
   }).join("");
   $("#vide").hidden = liste.length > 0;
-  $("#note-exemples").hidden = !appelsExemple;
 }
 
 /* ---------- Fenêtre ---------- */
 let courant = null, onglet = "def", retourFocus = null, annonce = "";
-const CONFIRMATION = "Votre idée est enregistrée. L'équipe Études & Innovation la relit avant de la publier.";
+const CONFIRMATION = "Votre idée est enregistrée. L'équipe de l'appel la relit avant de la publier.";
 function ouvrir(id, versOnglet) {
   courant = APPELS.find(a => a.id === id);
   if (!courant) return;
@@ -413,7 +416,7 @@ function fermer() {
   if (retourFocus) retourFocus.focus();
   Fenetre.fermer($("#fenetre"), () => { $("#fenetre").hidden = true; courant = null; annonce = ""; });
 }
-function auteur(x) { return (x.prenom ? x.prenom + ", " : "") + x.fonction; }
+function auteur(x) { return (x.prenom ? x.prenom + ", " : "") + x.fonction + (x.equipe ? " · en équipe : " + x.equipe : ""); }
 function bilanChiffre(a) {
   const recues = base.compteurs.par_appel[a.id] || 0;
   if (base.etat !== "ok" || !recues) return "";
@@ -450,7 +453,8 @@ function rendre() {
   if (onglet === "def") {
     h += '<ul class="fiche-faits"><li><span>Porteur</span><strong>' + esc(a.porteur) + '</strong></li>' +
       '<li><span>Ouverture</span><strong>' + dateLongue(a.ouverture) + '</strong></li>' +
-      '<li><span>Clôture</span><strong>' + dateLongue(a.echeance) + '</strong></li></ul>';
+      '<li><span>Clôture</span><strong>' + dateLongue(a.echeance) + '</strong></li>' +
+      '<li><span>Participation</span><strong>' + {seul:"Seul", libre:"Seul ou en équipe", obligatoire:"En équipe"}[a.equipe] + '</strong></li></ul>';
     if (a.statut === "clos") {
       const chiffre = bilanChiffre(a);
       h += '<h3>Bilan</h3><p class="encadre">' + (chiffre ? esc(chiffre) + ' ' : '') + esc(a.bilan || "Le bilan de cet appel est en cours de rédaction.") + '</p>';
@@ -459,7 +463,8 @@ function rendre() {
     h += '<h3>Contexte</h3><p>' + esc(a.contexte) + '</p>';
     if (a.attendus.length) h += '<h3>Ce que nous attendons</h3><ul>' + a.attendus.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
     if (a.criteres.length) h += '<h3>Critères d\'examen</h3><ul>' + a.criteres.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
-    if (a.selection) h += '<p class="selection">' + (a.statut === "clos" ? 'Sélection faite par ' : 'Sélection par ') + esc(a.selection.qui) + ' en ' + moisLong(a.selection.quand) + '.</p>';
+    if (a.nature === "contribution") h += '<p class="selection">Cet appel nourrit un projet en cours : il n\'y a pas de sélection. Chaque idée publiée est étudiée par l\'équipe du projet.</p>';
+    else if (a.selection) h += '<p class="selection">' + (a.statut === "clos" ? 'Sélection faite par ' : 'Sélection par ') + esc(a.selection.qui) + ' en ' + moisLong(a.selection.quand) + '.</p>';
   } else if (onglet === "idees") {
     if (annonce) h += '<p class="confirmation" role="status">' + esc(annonce) + '</p>';
     if (amoi.length) h += '<h3>Vos idées en cours de relecture</h3><ul class="idees">' + amoi.map(x =>
@@ -473,13 +478,14 @@ function rendre() {
       '<ul class="idees">' + a.exemples.map(x => '<li class="idee exemple"><h4>' + esc(x.titre) + '<span class="suivi">Exemple</span></h4><p>' + esc(x.resume) + '</p><span class="auteur">' + esc(x.auteur) + '</span></li>').join("") + '</ul>';
   } else {
     h = '<form id="formulaire" novalidate>' +
-      '<p class="encadre rappel">Votre idée est relue par l\'équipe Études & Innovation avant d\'être publiée. N\'y inscrivez aucune donnée confidentielle, ni nom de personne, d\'entreprise ou d\'adhérent.</p>' +
+      '<p class="encadre rappel">Votre idée est relue par l\'équipe de l\'appel avant d\'être publiée. N\'y inscrivez aucune donnée confidentielle, ni nom de personne, d\'entreprise ou d\'adhérent.</p>' +
       '<div class="champ"><label for="c-titre">Titre de votre idée</label><input id="c-titre" required minlength="3" maxlength="90" autocomplete="off"></div>' +
       '<div class="champ"><label for="c-resume">Description</label><span class="aide" id="a-resume">En quelques phrases : ce que vous proposez et comment cela fonctionnerait. <span id="c-compteur">0 / 800 caractères</span></span><textarea id="c-resume" required minlength="20" maxlength="800" aria-describedby="a-resume"></textarea></div>' +
       '<div class="champ"><label for="c-benef">Bénéfice attendu <span class="aide">(facultatif)</span></label><input id="c-benef" maxlength="200" autocomplete="off"></div>' +
       '<div class="champ"><label for="c-hypo">Ce qu\'il faudrait vérifier pour que l\'idée marche <span class="aide">(facultatif)</span></label><span class="aide" id="a-hypo">Le point le plus incertain : s\'il se révèle faux, l\'idée ne tient pas.</span><input id="c-hypo" maxlength="300" aria-describedby="a-hypo" autocomplete="off"></div>' +
       '<div class="champ"><label for="c-auteur">Votre fonction ou votre métier</label><span class="aide" id="a-auteur">Affiché avec votre idée. Par exemple : conseillère entreprises, région Est.</span><input id="c-auteur" required minlength="2" maxlength="80" aria-describedby="a-auteur" autocomplete="organization-title"></div>' +
       '<div class="champ"><label for="c-prenom">Votre prénom ou vos initiales <span class="aide">(facultatif)</span></label><input id="c-prenom" maxlength="40" autocomplete="off"></div>' +
+      (a.equipe === "seul" ? '' : '<div class="champ"><label for="c-equipe">Votre équipe' + (a.equipe === "libre" ? ' <span class="aide">(facultatif)</span>' : '') + '</label><span class="aide" id="a-equipe">' + (a.equipe === "obligatoire" ? 'Cet appel se joue en équipe : ' : 'Si vous déposez à plusieurs : ') + 'nom de l\'équipe, ou prénoms et fonctions de vos coéquipiers.</span><input id="c-equipe"' + (a.equipe === "obligatoire" ? ' required minlength="2"' : '') + ' maxlength="200" aria-describedby="a-equipe" autocomplete="off"></div>') +
       '<div class="champ champ-piege" aria-hidden="true"><label for="c-site">Ne pas remplir</label><input id="c-site" tabindex="-1" autocomplete="off"></div>' +
       '<p class="message-formulaire" id="c-message" role="alert"></p>' +
       '<div style="display:flex;gap:.6rem;justify-content:flex-end"><button type="button" class="bouton secondaire" id="c-annuler">Annuler</button><button type="submit" class="bouton principal" id="c-envoyer">Envoyer mon idée</button></div>' +
@@ -543,7 +549,8 @@ $("#f-corps").addEventListener("submit", e => {
   const a = courant, message = $("#c-message"), bouton = $("#c-envoyer"), d = {appel:a.id, navigateur:navigateur};
   message.textContent = "";
   document.querySelectorAll("#formulaire input,#formulaire textarea").forEach(x => x.removeAttribute("aria-invalid"));
-  for (const [cle, sel, min, max, nom] of CHAMPS) {
+  const champs = a.equipe === "seul" ? CHAMPS : CHAMPS.concat([["equipe", "#c-equipe", a.equipe === "obligatoire" ? 2 : 0, 200, "Équipe"]]);
+  for (const [cle, sel, min, max, nom] of champs) {
     const v = $(sel).value.replace(/\r\n?/g, "\n").normalize("NFC").trim();
     let pb = "";
     if (v.length < min) pb = nom + (v.length ? " : " + min + " caractères au moins." : " : ce champ est nécessaire.");
@@ -575,9 +582,15 @@ chargerAppels().then(() => {
   if (location.hash && APPELS.some(a => a.id === location.hash.slice(1))) ouvrir(location.hash.slice(1));
   if (BASE) charger();
 });
+$("#creer-appel").addEventListener("click", () => { if (window.EurekaGestion) window.EurekaGestion.creer(); });
+/* Personnes connectées au portail et à ses modules (présence partagée, aucune donnée conservée). */
+window.addEventListener("load", () => {
+  if (window.EIPresence) window.EIPresence.rejoindre("eureka", r => { $("#ind-util").textContent = r.total; }, {cheminVendor:"../assets/vendor/"});
+});
 </script>
 <!-- Mode administrateur commun au portail : barre et panneau « Idées reçues » affichés seulement après connexion -->
-<script src="../assets/admin.js?v=4" defer></script>
-<script src="admin.js?v=2" defer></script>
+<script src="../assets/presence.js?v=2" defer></script>
+<script src="../assets/admin.js?v=5" defer></script>
+<script src="admin.js?v=3" defer></script>
 </body>
 </html>
