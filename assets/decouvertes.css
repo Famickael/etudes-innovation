@@ -115,7 +115,7 @@ body.fenetre-ouverte { overflow: hidden; }
 .sujets-groupe h3 { font-size: 1.15rem; }
 .sujets-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .sujet { display: flex; flex-direction: column; gap: 10px; padding: 20px; background: var(--fond); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); }
-.sujet h4 { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: 1.1rem; line-height: 1.25; color: var(--marine); }
+.sujet h3, .sujet h4 { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: 1.1rem; line-height: 1.25; color: var(--marine); }
 .sujet p { margin: 0; font-size: .9rem; color: var(--texte-doux); }
 .sujet .sujet-pitch { font-weight: 700; color: var(--texte); }
 .sujet-types { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto !important; padding-top: 6px; }
@@ -159,3 +159,7 @@ body.fenetre-ouverte { overflow: hidden; }
   .typo-carreau:focus-visible .typo-dos { opacity: 0; }
   .typo-carreau:focus-visible .typo-face { opacity: 1; }
 }
+
+/* Sujets innovants affichés sur la page */
+.sujets-liste-page .sujet { background: var(--carte); box-shadow: var(--ombre-carte); }
+.sujets-liste-page + .sujets-rh { margin-top: 20px; }

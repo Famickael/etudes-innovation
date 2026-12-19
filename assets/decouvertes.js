@@ -11,7 +11,7 @@
   var zoneIntro = document.getElementById("intro-parties");
   var zoneActivite = document.getElementById("intro-activite");
   var zoneTypo = document.getElementById("typologie");
-  var zoneSujets = document.getElementById("sujets-apercu");
+  var zoneSujets = document.getElementById("sujets-liste-page");
   if (!zoneIntro) return;
 
   function el(balise, classe, texte) {
@@ -244,17 +244,18 @@
     var p = el("span", "sujet-type" + (t.retenu ? " retenu" : ""), t.nom);
     p.title = t.axe + " : " + t.definition; return p;
   }
-  function carteSujet(s, typeId) {
+  function carteSujet(s, typeId, surPage) {
     var c = el("li", "sujet");
-    c.appendChild(el("h4", null, s.titre));
+    c.appendChild(el(surPage ? "h3" : "h4", null, s.titre));
     c.appendChild(el("p", "sujet-pitch", s.pitch));
     c.appendChild(el("p", null, s.texte));
     var ps = el("p", "sujet-types");
     (s.types || []).forEach(function (id) { if (types[id]) ps.appendChild(pastille(types[id])); });
     c.appendChild(ps);
     if (s.decouverte && modules[s.decouverte]) {
-      var b = el("button", "bouton principal", "J'ouvre la découverte"); b.type = "button";
-      b.addEventListener("click", function () { ouvrirModule(s.decouverte, typeId || true); });
+      var b = el("button", surPage ? "bouton secondaire" : "bouton principal", "J'ouvre la découverte"); b.type = "button";
+      if (surPage) b.setAttribute("aria-haspopup", "dialog");
+      b.addEventListener("click", function () { ouvrirModule(s.decouverte, surPage ? false : (typeId || true)); });
       c.appendChild(b);
     } else if (s.lien && /^[a-z-]+\/$/.test(s.lien.lien || "")) {
       var a = el("a", "bouton secondaire", s.lien.texte); a.href = R + s.lien.lien;
@@ -376,7 +377,11 @@
     });
     dessinerIntro(d.introduction || {});
     if (zoneTypo && d.typologie) dessinerTypologie(d.typologie);
-    if (zoneSujets) zoneSujets.addEventListener("click", function () { ouvrirSujets(""); });
+    if (zoneSujets && donnees.sujets) {
+      (donnees.sujets.liste || []).forEach(function (s) { zoneSujets.appendChild(carteSujet(s, "", true)); });
+      var rh = document.getElementById("sujets-page-rh");
+      if (rh && donnees.sujets.rh) { rh.textContent = donnees.sujets.rh; rh.hidden = false; }
+    }
     majCartes();
     selonAncre();
     window.addEventListener("hashchange", selonAncre);
