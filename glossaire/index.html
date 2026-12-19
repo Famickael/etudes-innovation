@@ -10,12 +10,15 @@
 <meta name="theme-color" content="#111156">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/charte.css?v=12">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="../assets/config.js?v=3" defer></script>
 <script src="../assets/mesure.js?v=2" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="termes.js?v=1" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="../assets/fenetre.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
+<script src="jeu.js?v=1" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
 <script src="../assets/arrivee.js?v=3"></script>
 </head>
@@ -57,11 +60,19 @@
       <h1 id="accroche-titre">Les mots de l'innovation, de la formation et de l'OPCO, expliqués simplement</h1>
       <p>Cherchez un mot ou un sigle, choisissez un domaine ou parcourez l'alphabet. Chaque définition renvoie vers les notions voisines.</p>
     </div>
+    <div class="accroche-actions">
     <div class="accroche-action">
       <button type="button" class="bouton bouton-plein" id="hasard" aria-describedby="bulle-hasard">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/></svg>Un mot au hasard
       </button>
       <span class="bulle" role="tooltip" id="bulle-hasard"><strong>Découvrir un mot</strong> Affiche une définition tirée au sort, pour enrichir votre vocabulaire en quelques secondes.</span>
+    </div>
+    <div class="accroche-action">
+      <button type="button" class="bouton" id="tester" aria-describedby="bulle-tester" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M4 17h6M14 7h6M14 17h6"/><path d="M10 7c3 0 1 10 4 10M10 17c3 0 1-10 4-10"/></svg>Testez-vous
+      </button>
+      <span class="bulle" role="tooltip" id="bulle-tester"><strong>Le jeu des définitions</strong> Cinq mots tirés au sort dans tout le glossaire, cinq définitions : à vous de les relier.</span>
+    </div>
     </div>
   </section>
 
@@ -87,6 +98,32 @@
 </footer>
 
 <button type="button" class="haut" id="haut" hidden aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<div class="voile" id="voile" hidden></div>
+<section class="fenetre" id="jeu" role="dialog" aria-modal="true" aria-labelledby="jeu-titre" aria-describedby="jeu-consigne" hidden>
+  <div class="fenetre-tete">
+    <div>
+      <h2 id="jeu-titre">Testez-vous</h2>
+      <p class="meta" id="jeu-consigne">Choisissez un mot, puis la définition qui lui correspond.</p>
+    </div>
+    <button type="button" class="bouton-icone" id="jeu-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="fenetre-corps">
+    <div class="jeu-plateau">
+      <div>
+        <p class="jeu-colonne-titre" id="jeu-t-mots">Les mots</p>
+        <ul class="jeu-mots" id="jeu-mots" aria-labelledby="jeu-t-mots"></ul>
+      </div>
+      <div>
+        <p class="jeu-colonne-titre" id="jeu-t-defs">Les définitions</p>
+        <ul class="jeu-defs" id="jeu-defs" aria-labelledby="jeu-t-defs"></ul>
+      </div>
+    </div>
+    <p class="jeu-message" id="jeu-message" role="status" aria-live="polite"></p>
+  </div>
+  <div class="fenetre-pied">
+    <p class="note" id="jeu-score"></p>
+    <button type="button" class="bouton bouton-plein" id="jeu-rejouer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>Nouveau tirage</button>
+  </div>
+</section>
 </body>
 </html>

@@ -1337,7 +1337,7 @@
   "sujets": {
     "titre": "Aperçu des sujets innovants",
     "chapeau": "Cinq sujets qui transforment les métiers de l'accompagnement et de l'apprentissage. Chacun est décrit par sa nature, son objet et son intensité, et s'ouvre sur une découverte de quelques minutes.",
-    "rh": "Si l'un de ces sujets vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+    "rh": "Si l'un de ces sujets vous intéresse, vous pouvez vous renseigner pour une formation auprès de votre RH.",
     "liste": [
       {
         "id": "gamification",
