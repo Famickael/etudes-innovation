@@ -10,7 +10,7 @@
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/charte.css?v=9">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <link rel="stylesheet" href="assets/polices.css?v=1">
 <script src="assets/amorce.js?v=6"></script>
 <script src="assets/config.js?v=4" defer></script>
@@ -148,16 +148,23 @@
     <div class="titre-section">
       <span class="etiquette etiquette-jaune">Nos découvertes</span>
       <h2 id="formations-titre">Découvrir l'innovation, pas à pas</h2>
-      <p class="chapeau">Une introduction en moins de cinq minutes, puis des découvertes à approfondir, avec une petite activité à chaque étape. Pour aller plus loin, chacune vous oriente vers PlatfOrm.</p>
     </div>
     <ul class="parcours-liste">
-      <li class="parcours" data-parcours="comprendre" data-total="1">
-        <span class="etiquette">Introduction</span>
-        <h3>Comprendre en moins de 5 minutes</h3>
-        <p>L'innovation, la créativité, le design et le projet innovant : quatre notions à distinguer.</p>
-        <p class="parcours-duree">4 notions · moins de 5 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="decouverte/#introduction">Je commence</a>
+      <li class="parcours parcours-une" data-parcours="comprendre" data-total="1">
+        <div class="parcours-texte">
+          <span class="etiquette etiquette-jaune">Pour commencer</span>
+          <h3>Comprendre l'innovation en moins de 5 minutes</h3>
+          <p>Quatre notions que l'on confond souvent, expliquées simplement, avec une petite activité pour vérifier que tout est clair.</p>
+          <p class="parcours-duree">4 notions · moins de 5 min</p>
+          <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
+          <a class="bouton principal parcours-action" href="decouverte/#introduction">Je commence</a>
+        </div>
+        <ol class="parcours-notions" aria-label="Les quatre notions">
+          <li><span class="notion-rang" aria-hidden="true">1</span>L'innovation</li>
+          <li><span class="notion-rang" aria-hidden="true">2</span>La créativité</li>
+          <li><span class="notion-rang" aria-hidden="true">3</span>Le design</li>
+          <li><span class="notion-rang" aria-hidden="true">4</span>Le projet innovant</li>
+        </ol>
       </li>
       <li class="parcours" data-parcours="projet" data-total="5">
         <span class="etiquette">Approfondir</span>
@@ -165,7 +172,7 @@
         <p>Partir du problème, tester ses hypothèses, décider à chaque étape et avancer ensemble.</p>
         <p class="parcours-duree">5 séquences · 10 min</p>
         <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="decouverte/#projet">Je commence</a>
+        <a class="bouton secondaire parcours-action" href="decouverte/#projet">Je commence</a>
       </li>
       <li class="parcours" data-parcours="gamification" data-total="3">
         <span class="etiquette">Sujet innovant</span>
@@ -173,7 +180,7 @@
         <p>Se servir des ressorts du jeu pour accompagner et faire apprendre.</p>
         <p class="parcours-duree">3 séquences · 6 min</p>
         <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="decouverte/#gamification">Je commence</a>
+        <a class="bouton secondaire parcours-action" href="decouverte/#gamification">Je commence</a>
       </li>
     </ul>
     <a class="lien-suite" href="decouverte/">Toutes les découvertes <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

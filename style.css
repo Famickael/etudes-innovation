@@ -417,6 +417,16 @@ a.rdv-titre:hover { text-decoration: underline; }
 
 /* ---------- Formations ---------- */
 .parcours-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Accueil : l'introduction est mise en avant (bloc marine, deux colonnes), les deux autres découvertes à côté */
+.page-accueil .parcours-liste { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+.parcours.parcours-une { flex-direction: row; align-items: stretch; gap: 28px; padding: 28px; background: var(--marine); color: #fff; }
+.parcours.parcours-une .parcours-texte { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.parcours.parcours-une h3 { font-size: 1.5rem; line-height: 1.2; color: #fff; }
+.parcours.parcours-une p { color: rgba(255, 255, 255, .82); font-size: .95rem; }
+.parcours.parcours-une .progression { background: rgba(255, 255, 255, .18); }
+.parcours-notions { flex: 0 0 210px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.parcours-notions li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: rgba(255, 255, 255, .1); font-family: var(--font-titre); font-weight: 700; font-size: .95rem; }
+.notion-rang { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--jaune); color: var(--marine); font-weight: 800; font-size: .85rem; }
 .parcours { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
 .parcours h3, .parcours h2 { font-weight: 700; font-size: 1.125rem; line-height: 1.25; margin-top: 4px; }
 .parcours p { font-size: .875rem; color: var(--texte-doux); }
@@ -753,3 +763,13 @@ html:not(.js) .menu-bouton { display: none; }
 .fenetre-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 .fenetre-merci { margin-bottom: 18px; }
 @media (max-width: 520px) { .champs-2 { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .page-accueil .parcours-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parcours.parcours-une { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .page-accueil .parcours-liste { grid-template-columns: 1fr; }
+  .parcours.parcours-une { flex-direction: column; padding: 22px; }
+  .parcours.parcours-une h3 { font-size: 1.25rem; }
+  .parcours-notions { flex: none; display: grid; grid-template-columns: 1fr 1fr; }
+}
