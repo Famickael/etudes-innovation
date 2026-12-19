@@ -2,12 +2,12 @@
 
 Portail des modules de l'équipe Études & Innovation, publié par GitHub Pages depuis la racine de `main`.
 
-- `index.html`, `style.css`, `assets/` : la page portail (charte du design system « Portail Innovation OPCO EP »).
+- `index.html`, `style.css`, `assets/` : la page portail (charte du design system « Portail Innovation Opco EP »).
 - `certinno/` : l'outil CertInno (catalogue des certificats de l'innovation, par expertise), développé à part.
 - `eureka/` : l'outil Eurêka (appels à idées). Les appels sont décrits dans `eureka/index.html` (`const APPELS`, avec des idées d'exemple étiquetées « Exemple », jamais comptées). Les idées déposées vont dans la table Supabase `eureka_idees` (statut `en_attente`, puis `publiee` ou `refusee` depuis le mode administrateur) et seules les idées publiées s'affichent, avec leur suivi (Déposée, À l'étude, Retenue, Non retenue, Transformée en projet). Les soutiens vont dans `eureka_soutiens` (une ligne par idée et par navigateur, identifiant aléatoire gardé en `localStorage` sous `eureka-v2`, aucune donnée personnelle). La page lit tout en un appel (`eureka_lire`) et les compteurs du bandeau viennent de la base. Schéma : `base/eureka_idees.sql`.
 - `promptpedia/` : l'outil Promptpédia (recueil collaboratif de prompts pour les conseillers formation, par thématiques). Recueil de départ dans `promptpedia/prompts.js`, thématiques dans `promptpedia/thematiques.js` ; les propositions du formulaire vont dans la table Supabase `promptpedia_prompts` (statut `en_attente`, puis `valide` ou `refuse` depuis l'espace d'administration) et seules les lignes `valide` s'affichent.
 - `glossaire/` : l'outil Glossaire (les mots de l'innovation, de la formation et de l'OPCO expliqués simplement). Page statique : domaines et termes dans `glossaire/termes.js` (un terme = nom, sigle, domaine, définition, termes liés) ; recherche sans accents, filtre par domaine, alphabet, lien direct vers une définition (`#mot-identifiant`). Définitions courtes, sans montant ni barème. Logo du carreau : `assets/glossaire.svg`.
-- `horizon/` : l'outil Horizon (avenir des métiers de l'OPCO EP), version simplifiée d'Horizon Métiers : page statique, données publiques extraites du dépôt `horizon-metiers` (millésimes de novembre 2026), sans veille ni historique des mises à jour.
+- `horizon/` : l'outil Horizon (avenir des métiers d'Opco EP), version simplifiée d'Horizon Métiers : page statique, données publiques extraites du dépôt `horizon-metiers` (millésimes de novembre 2026), sans veille ni historique des mises à jour.
 - `studio/` : le module Studio (portefeuille des projets d'innovation). **Studio se modifie ici et nulle part ailleurs** : son code source est dans `studio/source/` (React, TypeScript, Vite), repris le 19/12/2026 de l'ancien dépôt `Famickael/atelier-smi-innovation`, qui n'est plus la référence et ne doit plus être modifié. La page publiée est `studio/index.html`, fichier unique construit : après toute modification de `studio/source/`, lancer `sh outils/construire-studio.sh` (tests, construction, recopie dans `studio/`). Ne jamais modifier `studio/index.html` à la main, même pour un numéro de version de script : le changement serait perdu à la construction suivante.
 
 Liens : Sismo (`https://famickael.github.io/sismo/`), Studio (`./studio/`), Eurêka (`./eureka/`), CertInno (`./certinno/`), Horizon (`./horizon/`), Promptpédia (`./promptpedia/`), Glossaire (`./glossaire/`).
@@ -40,7 +40,7 @@ Le schéma des tables du portail est dans `base/portail_contenu.sql` (base gratu
 
 ## Charte commune
 
-Le portail et les outils du dépôt partagent une seule charte, tirée du design system « Portail Innovation OPCO EP » :
+Le portail et les outils du dépôt partagent une seule charte, tirée du design system « Portail Innovation Opco EP » :
 
 - `assets/charte.css` : le socle. Polices (Montserrat et Roboto, servies depuis `assets/fonts/`), jetons, base, en-tête et marque, indicateurs, bulle, boutons, lien de retour au portail. Chaque page la charge avant sa propre feuille.
 - `assets/charte-fiches.css` : grille de cartes, fenêtre de détail et formulaire des pages de fiches (Eurêka, CertInno, Horizon). À charger après le socle.
@@ -62,7 +62,7 @@ Règles :
 
 ## Logo et animations du portail (18/12/2026)
 
-- Logo du portail : une ampoule au trait (`favicon.svg`, `assets/symbole.svg`, `assets/symbole-trait.svg` en marine). Au lancement, le logo d'OPCO EP (`assets/opco-ep.png`, fourni par le propriétaire) s'efface, son carré jaune vient au centre et devient l'ampoule (`.chargement` dans chaque page, animation dans `style.css`). L'animation joue une fois par onglet, pas à l'actualisation (`assets/amorce.js`).
+- Logo du portail : une ampoule au trait (`favicon.svg`, `assets/symbole.svg`, `assets/symbole-trait.svg` en marine). Au lancement, le logo d'Opco EP (`assets/opco-ep.png`, fourni par le propriétaire) s'efface, son carré jaune vient au centre et devient l'ampoule (`.chargement` dans chaque page, animation dans `style.css`). L'animation joue une fois par onglet, pas à l'actualisation (`assets/amorce.js`).
 - Bandeau stable d'une page à l'autre : polices incluses dans `assets/polices.css` (pages du portail seulement, `font-src data:` dans leur politique de sécurité) et largeurs du bandeau relevées puis réservées à la page suivante (sessionStorage `ei-portail-bandeau`, variables `--l-*` posées par `assets/amorce.js`). Le grisé attend que la page, les polices et les données soient prêtes, puis révèle le contenu du haut vers le bas.
 - Menu : la pilule marine glisse d'une rubrique à l'autre au clic (`.menu-pilule`, `assets/site.js`). Les compteurs du bandeau reprennent leurs dernières valeurs connues (sessionStorage `ei-portail-compteurs`) pour que le bandeau ne bouge pas d'une page à l'autre.
 - Actualités : champ facultatif `image` (chemin dans le dépôt) dans `data/actualites.json`, avec `imageLogo: true` pour un logo sur fond blanc ; cinq actualités à l'accueil.

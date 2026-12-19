@@ -1,6 +1,6 @@
-# Règles d'expérience du Portail Innovation OPCO EP
+# Règles d'expérience du Portail Innovation Opco EP
 
-Ces règles sont **obligatoires** pour toute page, tout module et toute évolution du portail. La référence complète est le design system « Portail Innovation OPCO EP » ; ce fichier en reprend les règles d'expérience pour qu'elles soient sous la main dans le dépôt.
+Ces règles sont **obligatoires** pour toute page, tout module et toute évolution du portail. La référence complète est le design system « Portail Innovation Opco EP » ; ce fichier en reprend les règles d'expérience pour qu'elles soient sous la main dans le dépôt.
 
 Principe : **on n'ajoute pas d'expérience visuelle nouvelle**. Un besoin se couvre d'abord avec ce qui existe ci-dessous. Si ce n'est pas possible, la nouvelle expérience est demandée au fil « Harmoniser le design du portail et des outils », qui la valide avec le propriétaire, l'inscrit ici et dans le design system, puis la met à disposition de tous les modules. Un module ne crée jamais sa propre variante dans son coin.
 
@@ -9,6 +9,7 @@ Principe : **on n'ajoute pas d'expérience visuelle nouvelle**. Un besoin se cou
 - Feuilles : `assets/charte.css` (jetons, polices, en-tête, boutons, bulles, gestes des fenêtres) et `assets/charte-fiches.css` (cartes, fenêtre, formulaire). Un module ne recopie ni jeton ni règle de la charte.
 - Couleurs, polices, rayons et ombres : uniquement les jetons de la charte (`--marine`, `--jaune`, `--rose` pour le focus, `--font-titre`, `--font-texte`, `--rayon-*`, `--ombre-*`).
 - Vocabulaire : « module » (pas « outil »), « découverte » (pas « formation »), « badge » (pas « certificat »). Vouvoiement.
+- Ton des textes : la signature Opco EP et le vocabulaire ISO 56001, décrits dans `REDACTION.md`, sont obligatoires au même titre que ces règles (page « Écrire » du design system).
 
 ## 2. Ouvrir un contenu : une seule fenêtre
 

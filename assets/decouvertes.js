@@ -275,7 +275,7 @@
       fiche.appendChild(el("p", "type-definition", t.definition));
       if (t.exemple) { var ex = el("p", "type-exemple"); ex.appendChild(el("strong", null, "Par exemple : ")); ex.appendChild(document.createTextNode(t.exemple)); fiche.appendChild(ex); }
       var avis = el("p", "type-avis");
-      avis.appendChild(el("strong", null, t.retenu ? "Ce qui nous intéresse à l'OPCO EP. " : "Moins au cœur de notre activité. "));
+      avis.appendChild(el("strong", null, t.retenu ? "Ce qui nous intéresse chez Opco EP. " : "Moins au cœur de notre activité. "));
       avis.appendChild(document.createTextNode(t.retenu ? (t.pourquoi || "") : "Nous la suivons par la veille, sans en faire une priorité."));
       fiche.appendChild(avis);
       vue.appendChild(fiche);
