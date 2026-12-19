@@ -269,7 +269,7 @@
     ["pratique", "Pratiques ouvertes", "Les pratiques les plus ouvertes", function (id) { return nomDans(window.ECLAIREURS_FICHES, "titre")(id); }],
     ["badge", "Badges ouverts", "Les badges les plus ouverts", null], ["metier", "Métiers ouverts", "Les métiers les plus ouverts", null],
     ["decouverte", "Découvertes ouvertes", "Les découvertes les plus ouvertes", function (id) { var x = (S.decouvertes || []).filter(function (e) { return e.id === id; })[0]; return x ? x.titre : id; }],
-    ["sequence", "Séquences de découverte validées", "", null], ["copie", "Prompts copiés", "", null], ["recherche", "Recherches lancées", "", null], ["barometre", "Ouvertures du baromètre", "", null]
+    ["decouverte-finie", "Découvertes terminées", "", null], ["copie", "Prompts copiés", "", null], ["recherche", "Recherches lancées", "", null], ["barometre", "Ouvertures du baromètre", "", null]
   ];
   var LIB_PERIODE = { 7: "7 jours", 30: "30 jours", 90: "90 jours", 365: "12 mois" };
   function libPeriode() { return LIB_PERIODE[jours]; }
@@ -351,7 +351,7 @@
     { id: "ressources", nom: "Ressources",
       valeur: nbRessources, sous: function () { return "contenus à disposition"; },
       detail: function (z) {
-        var seq = S.decouvertes.reduce(function (s, m) { return s + (m.sequences || []).length; }, 0), faites = parCle("sequence"), finies = parCle("decouverte-finie");
+        var seq = S.decouvertes.reduce(function (s, m) { return s + (m.sequences || []).length; }, 0), ouvertes = parCle("decouverte"), finies = parCle("decouverte-finie");
         z.appendChild(chiffres([[(S.prompts || 0) + (act("prompts_valides") || 0), "prompts dans Promptpédia", "../promptpedia/", "Ouvrir"], [S.termes, "termes au Glossaire", "../glossaire/", "Ouvrir"],
           [(S.pratiques || 0) + (act("partages_valides") || 0), "pratiques dans Éclaireurs", "../eclaireurs/", "Ouvrir"], [S.badges, "badges dans CertInno", "../certinno/", "Ouvrir"],
           [S.decouvertes.length, "découvertes (" + seq + " séquences)", "../decouverte/", "Ouvrir"]]));
@@ -359,11 +359,10 @@
         z.appendChild(barres([["Prompts proposés", act("prompts_proposes"), nb(act("prompts_valides")) + " validés"], ["Pratiques partagées", act("partages_proposes"), nb(act("partages_valides")) + " validées"],
           ["Événements proposés", act("evenements_proposes"), nb(act("evenements_retenus")) + " retenus"], ["Idées déposées", act("idees_deposees"), nb(act("idees_publiees")) + " publiées"]], "contributions"));
         if (!mesureVisible()) return;
-        z.appendChild(titre("Découvertes suivies, sur " + libPeriode()));
+        z.appendChild(titre("Découvertes ouvertes et terminées, sur " + libPeriode()));
         z.appendChild(barres(S.decouvertes.map(function (m) {
-          var n = 0, k; for (k in faites) if (k.indexOf(m.id + "-") === 0) n += faites[k];
-          return [m.titre, n, nb(finies[m.id] || 0) + " " + pluriel(finies[m.id] || 0, "découverte terminée", "découvertes terminées")];
-        }), "séquences validées"));
+          return [m.titre, ouvertes[m.id] || 0, nb(finies[m.id] || 0) + " " + pluriel(finies[m.id] || 0, "terminée", "terminées")];
+        }).sort(function (a, b) { return b[1] - a[1]; }), "ouvertures"));
       } },
     { id: "consultations", nom: "Consultations", prive: true, rang: 2,
       valeur: function () { return TYPES.reduce(function (t, x) { return t + sommeCles(x[0]); }, 0); }, sous: function () { return "contenus ouverts sur " + libPeriode(); },
