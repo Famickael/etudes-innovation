@@ -184,8 +184,8 @@ body.fenetre-ouverte { overflow: hidden; }
   .scenes-piste li:nth-child(4), .scenes-piste li:nth-child(4) img, .scenes-mots li:nth-child(4) { animation-delay: 9s; }
   .scenes-piste li:nth-child(5), .scenes-piste li:nth-child(5) img, .scenes-mots li:nth-child(5) { animation-delay: 12s; }
 }
-@keyframes scene { 0% { opacity: 0; transform: translateX(28px); } 3%, 18% { opacity: 1; transform: none; } 21%, 100% { opacity: 0; transform: translateX(-28px); } }
-@keyframes scene-image { 0% { transform: scale(.94) rotate(-1.5deg); } 10% { transform: scale(1.02) rotate(.6deg); } 20%, 100% { transform: scale(1) rotate(0); } }
+@keyframes scene { 0% { opacity: 0; transform: scale(.82); filter: blur(10px); } 5%, 20% { opacity: 1; transform: none; filter: blur(0); } 25%, 100% { opacity: 0; transform: scale(1.18); filter: blur(10px); } }
+@keyframes scene-image { 0% { transform: rotate(-4deg); } 6% { transform: rotate(1deg); } 12%, 100% { transform: rotate(0); } }
 @keyframes scene-mot { 0%, 20% { background: var(--jaune); } 21%, 100% { background: transparent; } }
 
 /* ---------- Illustrations des notions (dessinées dans Figma, couleurs de la charte) ---------- */
