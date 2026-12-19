@@ -142,10 +142,10 @@ svg.ampoule,.symbole-portail{overflow:visible}
 .carte.cible{box-shadow:none}
 .carte.cible>button,.carte.cible>.carte-ouvrir{box-shadow:var(--ombre-carte),0 0 0 3px var(--jaune)}
 /* La fenêtre sort de l'élément cliqué et y retourne. */
-.fenetre.entre{animation:fenetre-entre .28s var(--courbe,ease) both}
+.fenetre.entre{animation:fenetre-entre .32s var(--courbe,ease) both}
 .fenetre.sort{animation:fenetre-sort .19s ease-in both}
 .voile.entre{animation:voile-entre .22s ease both}
-@keyframes fenetre-entre{from{opacity:0;translate:var(--dx,0) var(--dy,0);scale:var(--ech,.4)}to{opacity:1;translate:0 0;scale:1}}
-@keyframes fenetre-sort{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:var(--dx,0) var(--dy,0);scale:var(--ech,.4)}}
+@keyframes fenetre-entre{from{opacity:.3;translate:var(--dx,0) var(--dy,0);scale:var(--ech,.4)}35%{opacity:1}to{opacity:1;translate:0 0;scale:1}}
+@keyframes fenetre-sort{from{opacity:1;translate:0 0;scale:1}65%{opacity:1}to{opacity:.2;translate:var(--dx,0) var(--dy,0);scale:var(--ech,.4)}}
 @keyframes voile-entre{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fenetre.entre,.fenetre.sort,.voile.entre{animation:none}}

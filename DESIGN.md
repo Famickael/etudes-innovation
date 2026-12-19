@@ -16,7 +16,7 @@ Un seul modèle, dans tous les modules et sur toutes les pages (décision du pro
 
 - **Fenêtre centrée sur fond voilé**, une seule à la fois. Largeur 760 px, hauteur limitée à l'écran, coins `--rayon-fenetre`, ombre `--ombre-fenetre`, voile `rgba(17,17,86,.28)`.
 - **Tête marine** : surtitre jaune facultatif, titre blanc en Montserrat 1,3 rem, ligne d'informations facultative, **croix ronde de 40 px à droite**. Corps défilant. Pied facultatif avec l'action principale à droite (bouton jaune).
-- **Elle sort de l'élément cliqué et y retourne** à la fermeture (`assets/fenetre.js` : `Fenetre.ouvrir`, `Fenetre.fermer`). Sans animation si le visiteur a demandé moins de mouvement.
+- **Elle sort de l'endroit exact du clic et y retourne** à la fermeture (`assets/fenetre.js` : `Fenetre.ouvrir`, `Fenetre.fermer`) ; au clavier, elle part du centre de l'élément. Jamais d'arrivée par le bas ou par un coin. Sans animation si le visiteur a demandé moins de mouvement.
 - **Le carreau qui a ouvert la fenêtre reste cerné de jaune** tant qu'elle est ouverte (classe `cible`, liseré de 3 px). Le liseré ne se met que sur un carreau, jamais sur un bouton.
 - Fermeture : croix, touche Échap, clic sur le voile. Le focus revient sur l'élément d'origine. Le focus reste dans la fenêtre tant qu'elle est ouverte.
 - Téléphone (640 px et moins) : la même fenêtre monte du bas de l'écran en feuille.

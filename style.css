@@ -152,6 +152,8 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 .mega-etape:nth-last-child(-n+2) .bulle { left: auto; right: 0; }
 .mega-modules li:hover .bulle, .mega-module:focus-visible + .bulle { opacity: 1; visibility: visible; transform: none; transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: var(--delai-bulle); }
 .ouverture .mega, .transit .mega { display: none; }
+/* Menu Modules ouvert : le bloc marine reste devant le panneau, sur toutes les pages */
+.entete.mega-ouvert .marque { position: relative; z-index: 26; }
 
 /* Recherche, centrée entre la marque et les indicateurs */
 .recherche { position: relative; flex: 0 1 300px; min-width: 0; margin: 0 auto; display: flex; align-items: center; height: 42px; padding: 0 16px; gap: 10px; border-radius: var(--rayon-pilule); background: var(--fond); border: 1.5px solid transparent; }
