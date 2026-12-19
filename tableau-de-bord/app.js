@@ -14,8 +14,8 @@
   var PAGES = [["accueil", "Accueil"], ["demarche", "Notre démarche"], ["decouverte", "Découvertes"], ["actualites", "Actualités"],
     ["agenda", "Agenda"], ["modules", "Modules"], ["tableau-de-bord", "Tableau de bord"]];
   var MODULES = [["eureka", "Eurêka"], ["certinno", "CertInno"], ["horizon", "Horizon"], ["promptpedia", "Promptpédia"],
-    ["glossaire", "Glossaire"], ["eclaireurs", "Éclaireurs"]];
-  var EXTERNES = [["sismo", "Sismo"], ["ei-studio", "Studio"]];
+    ["glossaire", "Glossaire"], ["eclaireurs", "Éclaireurs"], ["studio", "Studio"]];
+  var EXTERNES = [["sismo", "Sismo"]];
   var SUIVIS = { deposee: "Déposée", etude: "À l'étude", retenue: "Retenue", projet: "Devenue un projet", non_retenue: "Non retenue" };
   var TYPES_RDV = { atelier: "Ateliers", webinaire: "Webinaires", echeance: "Échéances" };
 
@@ -268,7 +268,7 @@
         var clics = parCle("module");
         z.appendChild(barres(MODULES.map(function (m) { var t = total(m[0]); return [m[1], t.vues, nb(t.visites) + " " + pluriel(t.visites, "visite", "visites")]; })
           .concat(EXTERNES.map(function (m) { return [m[1], clics[m[0]] || 0, "ouvertures depuis le portail"]; })).sort(function (a, b) { return b[1] - a[1]; }), "ouvertures"));
-        z.appendChild(message("Sismo et Studio sont hébergés à part : seules leurs ouvertures depuis le portail sont comptées, pas ce qui s'y passe ensuite."));
+        z.appendChild(message("Sismo est hébergé à part : seules ses ouvertures depuis le portail sont comptées, pas ce qui s'y passe ensuite."));
       } },
     { id: "actualites", nom: "Actualités",
       valeur: function () { return S.actus.length; }, sous: function () { return pluriel(S.actus.length, "article publié", "articles publiés"); },
