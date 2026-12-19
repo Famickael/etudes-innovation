@@ -1353,6 +1353,19 @@
         "decouverte": "gamification"
       },
       {
+        "id": "realite-virtuelle",
+        "titre": "La réalité virtuelle et la simulation",
+        "pitch": "S'entraîner sans risque à un geste ou à une situation.",
+        "texte": "Un casque ou un simulateur permet de répéter un geste technique, de découvrir un métier ou de se préparer à une situation délicate, autant de fois que nécessaire et sans danger.",
+        "types": [
+          "technologique",
+          "pedagogique",
+          "produit",
+          "radicale"
+        ],
+        "decouverte": "realite-virtuelle"
+      },
+      {
         "id": "situation-travail",
         "titre": "L'apprentissage en situation de travail",
         "pitch": "Apprendre en faisant, sur son poste, avec un accompagnement.",
@@ -1377,19 +1390,6 @@
           "rupture"
         ],
         "decouverte": "ia-generative"
-      },
-      {
-        "id": "realite-virtuelle",
-        "titre": "La réalité virtuelle et la simulation",
-        "pitch": "S'entraîner sans risque à un geste ou à une situation.",
-        "texte": "Un casque ou un simulateur permet de répéter un geste technique, de découvrir un métier ou de se préparer à une situation délicate, autant de fois que nécessaire et sans danger.",
-        "types": [
-          "technologique",
-          "pedagogique",
-          "produit",
-          "radicale"
-        ],
-        "decouverte": "realite-virtuelle"
       },
       {
         "id": "entre-pairs",
