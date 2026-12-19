@@ -161,34 +161,32 @@ body.fenetre-ouverte { overflow: hidden; }
 }
 
 
-/* ---------- En-tête de page : titre à gauche, processus d'innovation animé à droite ---------- */
+/* ---------- En-tête de page : titre à gauche, illustration animée des cinq temps à droite ---------- */
 .dec-tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
 .dec-tete .titre-section { margin-bottom: 0; }
-.processus { margin: 0; padding: 24px 26px 26px; background: var(--marine); color: #fff; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
-.processus figcaption { margin: 0 0 22px; font-family: var(--font-titre); font-weight: 700; font-size: 1rem; line-height: 1.3; }
-.processus-etapes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.processus-etapes::before, .processus-etapes::after { content: ""; position: absolute; top: 21px; left: 10%; right: 10%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .22); }
-.processus-etapes::after { background: var(--jaune); transform-origin: left center; }
-.processus-etapes li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: .78rem; line-height: 1.3; color: rgba(255, 255, 255, .82); }
-.processus-etapes strong { margin-top: 8px; font-family: var(--font-titre); font-weight: 700; font-size: .9rem; color: #fff; }
-.processus-point { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--jaune); color: var(--marine); box-shadow: 0 0 0 4px var(--marine); }
-.processus-point svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scenes { margin: 0; padding: 18px 22px 20px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
+.scenes-piste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--surface-pilule); }
+.scenes-piste li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 4px 12px; }
+.scenes-piste img { display: block; width: 100%; height: auto; }
+.scenes-piste p { margin: 0; font-size: .8rem; color: var(--texte-doux); }
+.scenes-piste strong { display: block; font-family: var(--font-titre); font-weight: 800; font-size: .95rem; color: var(--marine); }
+.scenes-mots { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .processus-etapes::after { animation: processus-trait 10s linear infinite; }
-  .processus-point { animation: processus-point 10s linear infinite; }
-  .processus-etapes li:nth-child(2) .processus-point { animation-delay: 2s; }
-  .processus-etapes li:nth-child(3) .processus-point { animation-delay: 4s; }
-  .processus-etapes li:nth-child(4) .processus-point { animation-delay: 6s; }
-  .processus-etapes li:nth-child(5) .processus-point { animation-delay: 8s; }
+  .scenes-piste { grid-template-columns: 1fr; overflow: hidden; }
+  .scenes-piste li { grid-area: 1 / 1; padding: 10px 16px 18px; opacity: 0; animation: scene 15s linear infinite; }
+  .scenes-piste img { width: min(100%, 420px); animation: scene-image 15s ease-in-out infinite; }
+  .scenes-piste p { font-size: .95rem; }
+  .scenes-piste strong { display: inline; font-size: 1.25rem; }
+  .scenes-mots { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .scenes-mots li { padding: 5px 12px; border-radius: var(--rayon-pilule); font-family: var(--font-titre); font-weight: 700; font-size: .8rem; color: var(--marine); animation: scene-mot 15s linear infinite; }
+  .scenes-piste li:nth-child(2), .scenes-piste li:nth-child(2) img, .scenes-mots li:nth-child(2) { animation-delay: 3s; }
+  .scenes-piste li:nth-child(3), .scenes-piste li:nth-child(3) img, .scenes-mots li:nth-child(3) { animation-delay: 6s; }
+  .scenes-piste li:nth-child(4), .scenes-piste li:nth-child(4) img, .scenes-mots li:nth-child(4) { animation-delay: 9s; }
+  .scenes-piste li:nth-child(5), .scenes-piste li:nth-child(5) img, .scenes-mots li:nth-child(5) { animation-delay: 12s; }
 }
-@keyframes processus-trait { 0% { transform: scaleX(0); } 80%, 96% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes processus-point {
-  0% { transform: scale(1); background: #fff; }
-  3% { transform: scale(1.22); background: var(--jaune); }
-  12% { transform: scale(1); background: var(--jaune); }
-  88% { background: var(--jaune); }
-  100% { transform: scale(1); background: #fff; }
-}
+@keyframes scene { 0% { opacity: 0; transform: translateX(28px); } 3%, 18% { opacity: 1; transform: none; } 21%, 100% { opacity: 0; transform: translateX(-28px); } }
+@keyframes scene-image { 0% { transform: scale(.94) rotate(-1.5deg); } 10% { transform: scale(1.02) rotate(.6deg); } 20%, 100% { transform: scale(1) rotate(0); } }
+@keyframes scene-mot { 0%, 20% { background: var(--jaune); } 21%, 100% { background: transparent; } }
 
 /* ---------- Illustrations des notions (dessinées dans Figma, couleurs de la charte) ---------- */
 .notion { padding-top: 14px; }
@@ -225,11 +223,6 @@ body.fenetre-ouverte { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .sujets-liste-page { grid-template-columns: 1fr; }
-  .processus { padding: 18px 14px 20px; }
-  .processus-etapes li span:last-child { display: none; }
-  .processus-etapes strong { font-size: .72rem; }
-  .processus-point { width: 38px; height: 38px; }
-  .processus-etapes::before, .processus-etapes::after { top: 17px; }
   .sujets-puces { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
   .sujets-puces button { flex: 0 0 auto; }
 }
