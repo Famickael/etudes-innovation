@@ -30,7 +30,8 @@
     { titre: "Actualités", lien: "actualites/", texte: "nouvelles actualité" },
     { titre: "Agenda", lien: "agenda/", texte: "rendez-vous planning dates ateliers webinaires" },
     { titre: "Découverte", lien: "decouverte/", texte: "découvrir parcours repères apprendre" },
-    { titre: "Modules", lien: "modules/", texte: "tous les modules du portail" }
+    { titre: "Modules", lien: "modules/", texte: "tous les modules du portail" },
+    { titre: "Tableau de bord", lien: "tableau-de-bord/", texte: "chiffres indicateurs statistiques usage fréquentation visites idées projets" }
   ];
   var FORMATIONS = [
     { titre: "L'innovation, la créativité, le design", lien: "decouverte/#comprendre", texte: "comprendre découvrir repères idée design thinking créativité moins de 5 minutes" },
@@ -362,6 +363,7 @@
     var c = el("a", "actu" + (une ? " actu-une" : "")); c.setAttribute("href", lien);
     if (/^https?:/.test(a.lien || "") && !o) { c.setAttribute("target", "_blank"); c.setAttribute("rel", "noopener"); }
     if (o) c.setAttribute("data-outil", o.id);
+    if (a.id) c.setAttribute("data-mesure", "actu:" + a.id);
     var v = el("span", "actu-visuel");
     if (a.image && /^[a-z0-9_\/.-]+\.(png|jpe?g|webp|svg)$/i.test(a.image) && a.image.indexOf("..") < 0) {
       var photo = el("img"); photo.setAttribute("src", R + a.image); photo.setAttribute("alt", a.imageAlt || ""); v.appendChild(photo);
@@ -384,7 +386,7 @@
     date.appendChild(el("span", "rdv-jour", ("0" + d.getDate()).slice(-2)));
     date.appendChild(el("span", "rdv-mois", MOIS_COURT[d.getMonth()]));
     var t = el("span", "rdv-texte"), titre;
-    if (ev.lien) { titre = el("a", "rdv-titre", ev.titre); titre.setAttribute("href", chemin(ev.lien)); }
+    if (ev.lien) { titre = el("a", "rdv-titre", ev.titre); titre.setAttribute("href", chemin(ev.lien)); titre.setAttribute("data-mesure", "rdv:" + ev.date + "-" + simplifier(ev.titre).replace(/[^a-z0-9]+/g, "-").slice(0, 60)); }
     else titre = el("span", "rdv-titre", ev.titre);
     t.appendChild(titre); t.appendChild(el("span", "rdv-detail", ev.detail || TYPES[ev.type] || ""));
     li.appendChild(date); li.appendChild(t);
@@ -626,7 +628,10 @@
         };
         var valider = function (i) {
           var a = lireAvancement(), f = a[m.id] || [];
-          if (f.indexOf(i) < 0) { f.push(i); a[m.id] = f; ecrireAvancement(a); }
+          if (f.indexOf(i) < 0) {
+            f.push(i); a[m.id] = f; ecrireAvancement(a);
+            if (window.EIMesure) { window.EIMesure.noter("sequence", m.id + "-" + (i + 1)); if (f.length === total) window.EIMesure.noter("decouverte-finie", m.id); }
+          }
           rafraichir();
         };
         (m.sequences || []).forEach(function (sq, i) {

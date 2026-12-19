@@ -180,6 +180,11 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 .c-pastille { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(86, 145, 72, .2); }
 .c-pastille.en-ligne { display: inline-block; }
 .compteurs .bulle { left: auto; right: 0; width: 290px; }
+/* Accès au tableau de bord : un pictogramme cliquable, à droite des indicateurs */
+.compteurs .c-tableau { cursor: pointer; }
+.c-tableau a { display: grid; place-items: center; width: 34px; height: 34px; margin: -6px; border-radius: 50%; color: var(--marine); transition: background var(--duree), color var(--duree); }
+.c-tableau a:hover, .c-tableau a:focus-visible, .c-tableau a[aria-current="page"] { background: var(--marine); color: var(--jaune); }
+.compteurs li.c-tableau:hover .bulle, .compteurs li.c-tableau:focus-within .bulle { opacity: 1; visibility: visible; transform: none; transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: .25s; }
 .compteurs li:hover .bulle, .compteurs li:focus .bulle { opacity: 1; visibility: visible; transform: none; transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: .25s; }
 .bulle-projets .bp-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .28rem 0; border-bottom: 1px solid rgba(255, 255, 255, .16); font-size: .86rem; }
 .bulle-projets .bp-ligne b { font-family: var(--font-titre); font-weight: 800; font-size: 1rem; font-variant-numeric: tabular-nums; }

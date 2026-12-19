@@ -81,3 +81,12 @@ Règles :
 
 - Bouton « Je propose un événement » sur la page Agenda : `agenda/propositions.js` envoie la proposition dans la table `agenda_propositions` (`base/agenda_propositions.sql`). Un visiteur dépose sans pouvoir relire ; rien n'est affiché sur le site.
 - En mode administrateur, `agenda/admin.js` ajoute le panneau « Événements proposés » (retenir, refuser, supprimer). Retenir ne publie rien : l'agenda affiché reste `data/agenda.json`.
+
+## Tableau de bord de l'innovation (19 décembre 2026)
+
+- Page `tableau-de-bord/` (pictogramme à droite des indicateurs du bandeau, sur les pages du portail seulement). Grandes catégories cliquables : Fréquentation, Pages vues, Modules, Actualités, Agenda, Idées, Projets, Ressources, et « À traiter » pour les administrateurs.
+- Mesure d'usage anonyme : `assets/mesure.js`, chargé par les pages du portail et par les modules du dépôt. Chaque page ajoute 1 à un compteur du jour (table `mesure_jour`, fonction `mesure_noter`). Aucun cookie, aucun identifiant ; une visite est un onglet ouvert (repère en `sessionStorage`). Rien n'est compté pour un administrateur connecté ni si le navigateur demande à ne pas être suivi.
+- Compter l'ouverture d'un élément : attribut `data-mesure="type:identifiant"` sur le lien, ou `EIMesure.noter("type", "identifiant")`.
+- Accès : les chiffres d'activité (idées, appels, projets, articles, rendez-vous, ressources) sont visibles de tous. La fréquentation n'est rendue par la base (`tableau_lire`) qu'aux administrateurs, sauf si le réglage `mesure_reglage.frequentation_publique` l'ouvre à tous (bouton dans la barre administrateur de la page).
+- Base : `base/mesure.sql` (migration `mesure_tableau_de_bord`, projet gratuit ei-studio). Sismo et Studio étant hébergés à part, seules leurs ouvertures depuis le portail sont comptées.
+- Limites connues : pas d'inscription en ligne aux rendez-vous (donc pas de nombre d'inscrits) ; un compteur anonyme peut être gonflé par quelqu'un qui recharge la page.
