@@ -414,7 +414,23 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .flottant { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.2rem 0 1rem; border-radius: var(--rayon-pilule); background: var(--jaune); color: var(--marine); font-family: var(--font-titre); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: var(--ombre); transition: transform var(--duree) var(--courbe), background var(--duree), opacity var(--duree); }
 .flottant:hover, .flottant:focus-visible { background: var(--jaune-survol); transform: translateY(-2px); }
 .flottant svg { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.flottant .fl-point { stroke-width: 3.2; }
+.flottant .motif-eureka { width: 36px; height: 20px; margin-left: -.15rem; stroke-linejoin: round; }
+/* Motif du logo d'Eurêka (point d'exclamation à rayons), repris dans le titre des appels à idées */
+/* Dans le texte, le motif est penché de 12° : il se distingue ainsi du logo du module, qui reste droit. */
+.motif-eureka { fill: none; stroke: currentColor; stroke-linecap: round; transform: rotate(12deg); transform-origin: 50% 55%; }
+/* Au survol du bouton, le motif s'agite un instant (« je suis là »), puis reprend sa place */
+@keyframes motif-salut { 0%, 100% { transform: rotate(12deg) scale(1); } 20% { transform: rotate(-10deg) scale(1.18); } 45% { transform: rotate(22deg) scale(1.18); } 70% { transform: rotate(2deg) scale(1.08); } }
+.flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka, .bouton-eureka:hover .motif-eureka, .bouton-eureka:focus-visible .motif-eureka { animation: motif-salut .9s var(--courbe, ease) 1; }
+/* En même temps, les rayons s'effacent puis reviennent l'un après l'autre, du bas vers le haut : un, deux, trois */
+@keyframes motif-rayon { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+.motif-eureka .rayon { transform-box: view-box; transform-origin: 20px 9px; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .rayon { animation: motif-rayon .32s var(--courbe, ease) both; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .r1 { animation-delay: .18s; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .r2 { animation-delay: .36s; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .r3 { animation-delay: .54s; }
+@media (prefers-reduced-motion: reduce) { .flottant .motif-eureka, .bouton-eureka .motif-eureka, .motif-eureka .rayon { animation: none !important; } }
+.bouton-eureka .motif-eureka { width: 32px; height: 18px; flex: 0 0 auto; margin-left: .1rem; }
+h2 .motif-eureka { display: inline-block; width: 1.75em; height: .96em; margin-left: .16em; vertical-align: -.06em; }
 .ouverture .flottant, .transit .flottant, .en-edition .flottant, .ea-admin .flottant { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .flottant { right: 12px; bottom: 12px; min-height: 44px; font-size: .82rem; } }
 

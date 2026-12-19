@@ -29,7 +29,7 @@
 
   function style() {
     if (!stylePret) stylePret = new Promise(function (ok) {
-      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=2" });
+      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=4" });
       l.onload = ok; l.onerror = ok;
       document.head.appendChild(l);
     });
@@ -171,7 +171,7 @@
     surSession: function (f) { ecouteurs.push(f); if (pret) f(session, client); },
     ouvrirConnexion: ouvrirConnexion, deconnecter: deconnecter,
     action: action, viderActions: viderActions, message: message,
-    fenetre: fenetre, champ: champ, h: h, qui: qui, racine: RACINE,
+    fenetre: fenetre, champ: champ, h: h, qui: qui, racine: RACINE, chargerStyle: style,
     email: function () { return session && session.user ? session.user.email : null; }
   };
   demarrer();
