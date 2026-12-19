@@ -304,7 +304,8 @@
   function dessinerIntro(I) {
     (I.parties || []).forEach(function (p, i) {
       var m = modules[p.module], li = el("li", "notion");
-      li.appendChild(el("span", "notion-numero", String(i + 1)));
+      var img = el("img", "notion-image"); img.src = R + "assets/illustrations/" + p.module + ".svg"; img.alt = ""; img.width = 640; img.height = 400; img.loading = "lazy";
+      li.appendChild(img);
       li.appendChild(el("h3", null, p.titre));
       (p.texte || []).forEach(function (t) { li.appendChild(el("p", null, t)); });
       if (m) {
@@ -314,7 +315,7 @@
         var b = barre(m.titre), action = el("button", "bouton secondaire notion-action", "J'approfondis"); action.type = "button";
         action.setAttribute("aria-haspopup", "dialog");
         action.addEventListener("click", function () { ouvrirModule(m.id); });
-        bas.appendChild(info); bas.appendChild(b); bas.appendChild(action); li.appendChild(bas);
+        bas.appendChild(info); bas.appendChild(action); li.appendChild(bas);
         cartes.push({ id: m.id, total: total, barre: b, action: action, etat: etat, libelle: "J'approfondis" });
       }
       zoneIntro.appendChild(li);
@@ -356,6 +357,57 @@
     } else zoneTypo.classList.add("vue");
   }
 
+  /* ---------- Sujets innovants sur la page : recherche, tris par type, trois rangs puis « Voir plus » ---------- */
+  function sansAccent(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function dessinerSujetsPage(S) {
+    var liste = S.liste || [], champ = document.getElementById("sujets-champ"), puces = document.getElementById("sujets-puces");
+    var plus = document.getElementById("sujets-plus"), boutonPlus = document.getElementById("sujets-plus-bouton"), compte = document.getElementById("sujets-compte");
+    var tri = "", deplie = false, vide = el("li", "sujets-vide", "Aucun sujet ne correspond. Essayez un autre mot ou un autre tri.");
+    var fiches = liste.map(function (s) {
+      var noms = (s.types || []).map(function (id) { return types[id] ? types[id].nom : ""; }).join(" ");
+      return { sujet: s, carte: carteSujet(s, "", true), texte: sansAccent([s.titre, s.pitch, s.texte, noms].join(" ")) };
+    });
+    fiches.forEach(function (f) { zoneSujets.appendChild(f.carte); });
+    function colonnes() { return Math.max(1, getComputedStyle(zoneSujets).gridTemplateColumns.split(" ").length); }
+    function maj() {
+      var mot = sansAccent(champ ? champ.value.trim() : ""), limite = 3 * colonnes(), n = 0;
+      fiches.forEach(function (f) {
+        var ok = (!tri || (f.sujet.types || []).indexOf(tri) >= 0) && (!mot || f.texte.indexOf(mot) >= 0);
+        if (ok) n++;
+        f.carte.hidden = !ok || (!deplie && n > limite);
+      });
+      if (n === 0) zoneSujets.appendChild(vide); else if (vide.parentNode) vide.parentNode.removeChild(vide);
+      if (plus) plus.hidden = deplie || n <= limite;
+      if (boutonPlus) boutonPlus.textContent = "Voir plus (" + Math.max(0, n - limite) + ")";
+      if (compte) compte.textContent = n + (n > 1 ? " sujets innovants" : " sujet innovant");
+    }
+    function puce(id, nom) {
+      var b = el("button", null, nom); b.type = "button"; b.setAttribute("aria-pressed", id === tri ? "true" : "false");
+      b.addEventListener("click", function () {
+        tri = id; deplie = false;
+        [].forEach.call(puces.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+        maj();
+      });
+      puces.appendChild(b);
+    }
+    if (puces) {
+      puce("", "Tous");
+      Object.keys(types).forEach(function (id) {
+        if (liste.some(function (s) { return (s.types || []).indexOf(id) >= 0; })) puce(id, types[id].nom);
+      });
+    }
+    if (champ) champ.addEventListener("input", function () { deplie = false; maj(); });
+    if (boutonPlus) boutonPlus.addEventListener("click", function () {
+      var premier = fiches.filter(function (f) { return f.carte.hidden; })[0];
+      deplie = true; maj();
+      if (premier && !premier.carte.hidden) { var b = premier.carte.querySelector("button, a"); if (b) b.focus(); }
+    });
+    var attente; window.addEventListener("resize", function () { clearTimeout(attente); attente = setTimeout(maj, 150); });
+    var rh = document.getElementById("sujets-page-rh");
+    if (rh && S.rh) { rh.textContent = S.rh; rh.hidden = false; }
+    maj();
+  }
+
   function selonAncre() {
     var a = decodeURIComponent((location.hash || "").slice(1));
     if (!a || a === ouverte) return;
@@ -377,11 +429,7 @@
     });
     dessinerIntro(d.introduction || {});
     if (zoneTypo && d.typologie) dessinerTypologie(d.typologie);
-    if (zoneSujets && donnees.sujets) {
-      (donnees.sujets.liste || []).forEach(function (s) { zoneSujets.appendChild(carteSujet(s, "", true)); });
-      var rh = document.getElementById("sujets-page-rh");
-      if (rh && donnees.sujets.rh) { rh.textContent = donnees.sujets.rh; rh.hidden = false; }
-    }
+    if (zoneSujets && donnees.sujets) dessinerSujetsPage(donnees.sujets);
     majCartes();
     selonAncre();
     window.addEventListener("hashchange", selonAncre);

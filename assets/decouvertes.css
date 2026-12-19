@@ -17,7 +17,7 @@
 .notion-etat:not(:empty)::before { content: "· "; color: var(--texte-doux); font-weight: 400; }
 .notion-action { align-self: flex-start; }
 
-.intro-activite { margin-top: 24px; max-width: 980px; }
+.intro-activite { margin-top: 24px; }
 .intro-activite .activite { background: var(--carte); border-color: transparent; box-shadow: var(--ombre-carte); padding: 22px 24px; }
 
 /* Activités hors des accordéons : question et retour */
@@ -160,6 +160,76 @@ body.fenetre-ouverte { overflow: hidden; }
   .typo-carreau:focus-visible .typo-face { opacity: 1; }
 }
 
-/* Sujets innovants affichés sur la page */
+
+/* ---------- En-tête de page : titre à gauche, processus d'innovation animé à droite ---------- */
+.dec-tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.dec-tete .titre-section { margin-bottom: 0; }
+.processus { margin: 0; padding: 24px 26px 26px; background: var(--marine); color: #fff; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
+.processus figcaption { margin: 0 0 22px; font-family: var(--font-titre); font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.processus-etapes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.processus-etapes::before, .processus-etapes::after { content: ""; position: absolute; top: 21px; left: 10%; right: 10%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .22); }
+.processus-etapes::after { background: var(--jaune); transform-origin: left center; }
+.processus-etapes li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: .78rem; line-height: 1.3; color: rgba(255, 255, 255, .82); }
+.processus-etapes strong { margin-top: 8px; font-family: var(--font-titre); font-weight: 700; font-size: .9rem; color: #fff; }
+.processus-point { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--jaune); color: var(--marine); box-shadow: 0 0 0 4px var(--marine); }
+.processus-point svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .processus-etapes::after { animation: processus-trait 10s linear infinite; }
+  .processus-point { animation: processus-point 10s linear infinite; }
+  .processus-etapes li:nth-child(2) .processus-point { animation-delay: 2s; }
+  .processus-etapes li:nth-child(3) .processus-point { animation-delay: 4s; }
+  .processus-etapes li:nth-child(4) .processus-point { animation-delay: 6s; }
+  .processus-etapes li:nth-child(5) .processus-point { animation-delay: 8s; }
+}
+@keyframes processus-trait { 0% { transform: scaleX(0); } 80%, 96% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes processus-point {
+  0% { transform: scale(1); background: #fff; }
+  3% { transform: scale(1.22); background: var(--jaune); }
+  12% { transform: scale(1); background: var(--jaune); }
+  88% { background: var(--jaune); }
+  100% { transform: scale(1); background: #fff; }
+}
+
+/* ---------- Illustrations des notions (dessinées dans Figma, couleurs de la charte) ---------- */
+.notion { padding-top: 14px; }
+.notion-image { display: block; width: 100%; height: auto; margin-bottom: 2px; }
+
+/* ---------- Titre et encadré côte à côte ---------- */
+.dec-deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 24px; }
+.dec-deux .titre-section { margin-bottom: 0; }
+.dec-encadre { margin: 0; padding: 18px 22px; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--surface-etiquette); color: var(--marine); font-weight: 700; line-height: 1.5; }
+@media (min-width: 901px) {
+  .typo-carreaux { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Sujets innovants sur la page : recherche, tris, cartes ---------- */
+.sujets-filtres { display: grid; gap: 14px; margin-bottom: 20px; }
+.sujets-recherche { position: relative; max-width: 560px; }
+.sujets-recherche svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--texte-doux); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
+.sujets-recherche input { width: 100%; min-height: 44px; padding: 10px 16px 10px 42px; border: 1px solid var(--trait); border-radius: var(--rayon-pilule); background: var(--carte); color: var(--texte); font: inherit; }
+.sujets-recherche input::placeholder { color: var(--texte-doux); }
+.sujets-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.sujets-puces button { min-height: 36px; padding: 6px 14px; border: 0; border-radius: var(--rayon-pilule); background: var(--surface-etiquette); color: var(--marine); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; transition: background var(--duree), color var(--duree); }
+.sujets-puces button:hover { background: var(--lavande); }
+.sujets-puces button[aria-pressed="true"] { background: var(--marine); color: #fff; }
+.sujets-liste-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sujets-liste-page .sujet { background: var(--carte); box-shadow: var(--ombre-carte); }
-.sujets-liste-page + .sujets-rh { margin-top: 20px; }
+.sujets-liste-page .sujet .bouton { margin-top: auto; }
+.sujets-liste-page .sujet-types { margin-bottom: 6px; }
+.sujets-liste-page .sujets-vide { grid-column: 1 / -1; margin: 0; padding: 20px; color: var(--texte-doux); }
+.sujets-plus { display: flex; justify-content: center; margin-top: 20px; }
+.sujets-liste-page ~ .sujets-rh { margin-top: 24px; max-width: none; }
+@media (max-width: 1100px) {
+  .dec-tete, .dec-deux { grid-template-columns: 1fr; gap: 24px; }
+  .sujets-liste-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sujets-liste-page { grid-template-columns: 1fr; }
+  .processus { padding: 18px 14px 20px; }
+  .processus-etapes li span:last-child { display: none; }
+  .processus-etapes strong { font-size: .72rem; }
+  .processus-point { width: 38px; height: 38px; }
+  .processus-etapes::before, .processus-etapes::after { top: 17px; }
+  .sujets-puces { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  .sujets-puces button { flex: 0 0 auto; }
+}
