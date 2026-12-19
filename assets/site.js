@@ -352,8 +352,8 @@
     b.setAttribute("href", eureka.lien); b.setAttribute("data-outil", "eureka");
     /* « Eurêka » suivi du point d'exclamation à rayons : le motif du logo du module */
     svg.setAttribute("viewBox", "0 0 40 22"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "motif-eureka");
-    [["M20 2.6v10.2", "4.2"], ["M20 19.2v.1", "4.4"], ["M3 9h4.5M5 2.5l3.5 2.8M5 15.5l3.5-2.8M37 9h-4.5M35 2.5l-3.5 2.8M35 15.5l-3.5-2.8", "3"]].forEach(function (d) {
-      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d[0]); c.setAttribute("stroke-width", d[1]); svg.appendChild(c);
+    [["M20 2.6v10.2", "4.2"], ["M20 19.2v.1", "4.4"], ["M5 15.5l3.5-2.8M35 15.5l-3.5-2.8", "3", "rayon r1"], ["M3 9h4.5M37 9h-4.5", "3", "rayon r2"], ["M5 2.5l3.5 2.8M35 2.5l-3.5 2.8", "3", "rayon r3"]].forEach(function (d) {
+      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d[0]); c.setAttribute("stroke-width", d[1]); if (d[2]) c.setAttribute("class", d[2]); svg.appendChild(c);
     });
     b.setAttribute("aria-label", "Eurêka, nos appels à idées");
     b.appendChild(el("span", null, "Eurêka")); b.appendChild(svg);
