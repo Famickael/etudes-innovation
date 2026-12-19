@@ -675,3 +675,8 @@ svg.ampoule { overflow: visible; }
 .arrivee .main { opacity: 0; }
 .arrivee-fin .topbar > :not(.marque):not(.retour-portail) { opacity: 1; transition: opacity .4s ease .2s; }
 .arrivee-fin .main { opacity: 1; transition: opacity .45s ease .1s; }
+
+/* La proposition de visite guidée arrive après le reste, en fondu, jamais avant le contenu. */
+.visite-offre { animation: offre-apparait .45s ease 1.1s both; }
+@keyframes offre-apparait { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .visite-offre { animation: none; } }
