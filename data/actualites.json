@@ -12,23 +12,26 @@
       "lien": "https://www.memento.fr/article_07-10-2026-en-martinique-opco-ep-sensibilise-les-entreprises-de-proximite-aux-usages-de-l-intelligence-artificielle"
     },
     {
-      "id": "promptpedia-en-ligne",
-      "date": "2026-12",
-      "categorie": "Modules",
-      "etiquette": "Nouveau module",
-      "titre": "Promptpédia est en ligne : le recueil collaboratif de prompts des conseillers formation",
-      "resume": "Classés par thématiques, les prompts sont proposés par chacun puis validés avant publication.",
-      "outil": "promptpedia",
-      "lien": "promptpedia/"
+      "id": "apprentiscene-2026",
+      "date": "2026-05",
+      "categorie": "Événements",
+      "etiquette": "Théâtre et apprentissage",
+      "titre": "Apprentiscène 2026 : 79 apprentis montent sur scène pour travailler leurs compétences relationnelles",
+      "resume": "Douze groupes d'apprentis de 12 branches et 12 régions ont joué, le 12 mai au Théâtre de la Renaissance à Paris, une saynète de trois minutes tirée de leur quotidien, après 20 heures d'ateliers avec des metteurs en scène.",
+      "image": "assets/opco-ep.png",
+      "imageLogo": true,
+      "lien": "https://www.opcoep.fr/actualites/les-apprentis-relevent-a-nouveau-le-defi-apprentiscene-avec-opco-ep"
     },
     {
-      "id": "horizon-sept-metiers",
-      "date": "2026-12",
-      "categorie": "Métiers",
-      "titre": "Sept métiers de l'OPCO EP passés au crible",
-      "resume": "Perspectives d'emploi, transformation du travail et formations : les premières fiches sont dans Horizon.",
-      "outil": "horizon",
-      "lien": "horizon/"
+      "id": "hub-alternance-2026",
+      "date": "2026-04",
+      "categorie": "Projets",
+      "etiquette": "Alternance",
+      "titre": "Le Hub de l'alternance s'enrichit : parcours personnalisés et offres partagées avec les plateformes nationales",
+      "resume": "Plus de 2 millions de connexions depuis 2020. La nouvelle version relie jeunes, entreprises et CFA, ajoute un agenda et une base de connaissances, et échange ses offres avec La Bonne Alternance ou 1 jeune 1 solution.",
+      "image": "assets/opco-ep.png",
+      "imageLogo": true,
+      "lien": "https://hub-alternance.opcoep.fr/"
     },
     {
       "id": "certinno-badges-a-l-honneur",
@@ -65,6 +68,25 @@
       "resume": "Chaque signal porte une fiabilité, un écho et une thématique, pour nourrir l'analyse des enjeux.",
       "outil": "sismo",
       "lien": "https://famickael.github.io/sismo/"
+    },
+    {
+      "id": "promptpedia-en-ligne",
+      "date": "2026-12",
+      "categorie": "Modules",
+      "etiquette": "Nouveau module",
+      "titre": "Promptpédia est en ligne : le recueil collaboratif de prompts des conseillers formation",
+      "resume": "Classés par thématiques, les prompts sont proposés par chacun puis validés avant publication.",
+      "outil": "promptpedia",
+      "lien": "promptpedia/"
+    },
+    {
+      "id": "horizon-sept-metiers",
+      "date": "2026-12",
+      "categorie": "Métiers",
+      "titre": "Sept métiers de l'OPCO EP passés au crible",
+      "resume": "Perspectives d'emploi, transformation du travail et formations : les premières fiches sont dans Horizon.",
+      "outil": "horizon",
+      "lien": "horizon/"
     }
   ]
 }

@@ -2,7 +2,7 @@
    Les jetons, les polices, l'en-tête, la marque et les boutons viennent de la charte commune
    (assets/charte.css), chargée avant cette feuille. */
 
-:root { --marge: max(24px, calc((100% - 1240px) / 2)); --ecart-section: 48px; }
+:root { --marge: max(24px, calc((100% - 1240px) / 2)); --ecart-section: 28px; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--entete-h) + 24px); }
 body { display: flex; flex-direction: column; min-height: 100vh; font-size: 1rem; }
 h1, h2, h3 { font-family: var(--font-titre); color: var(--marine); margin: 0; }
@@ -236,7 +236,7 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
 .video figcaption { margin-top: 12px; font-size: .78rem; color: rgba(255, 255, 255, .72); }
 
 /* La feuille de contenu passe par-dessus le bloc vidéo au défilement */
-.feuille { position: relative; z-index: 2; margin-top: -32px; padding-bottom: 80px; background: var(--fond); border-radius: 32px 32px 0 0; box-shadow: 0 -10px 30px rgba(17, 17, 86, .16); }
+.feuille { position: relative; z-index: 2; margin-top: -32px; padding-bottom: 40px; background: var(--fond); border-radius: 32px 32px 0 0; box-shadow: 0 -10px 30px rgba(17, 17, 86, .16); }
 @media (min-width: 961px) and (min-height: 700px) {
   body:not(.en-edition) .heros { position: sticky; top: var(--entete-h); z-index: 1; }
 }
@@ -455,7 +455,12 @@ a.rdv-titre:hover { text-decoration: underline; }
 
 /* ---------- Pied de page ---------- */
 .pied { flex: 0 0 auto; padding: 56px var(--marge) 24px; background: var(--marine); color: rgba(255, 255, 255, .82); font-size: .875rem; }
-.pied-haut { display: grid; grid-template-columns: minmax(0, 1.5fr) auto auto auto; gap: 64px; padding-bottom: 40px; }
+.pied-haut { display: grid; grid-template-columns: minmax(0, 400px) auto auto auto; justify-content: space-between; gap: 48px; padding-bottom: 40px; }
+/* Même allumage que l'ampoule du bandeau, au survol du logo du pied de page */
+.pied-logo { width: fit-content; }
+.pied-logo .symbole-portail { color: var(--jaune); }
+.pied-logo:hover .amp-verre { animation: amp-allume .75s ease forwards; }
+.pied-logo:hover .amp-rayons { stroke-dashoffset: 0; opacity: 1; transition-delay: .32s; }
 .pied-logo { display: flex; align-items: center; gap: .5rem; font-family: var(--font-titre); font-weight: 800; font-size: 1.375rem; color: #fff; }
 .pied-desc { margin-top: 14px; max-width: 42ch; }
 .pied h2 { margin-bottom: 14px; font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--jaune); font-family: var(--font-texte); }
@@ -697,7 +702,7 @@ a.evt:hover { text-decoration: underline; }
 html:not(.js) .menu-bouton { display: none; }
 @media (max-width: 1180px) { .mega { display: none; } }
 @media (max-width: 960px) {
-  :root { --ecart-section: 40px; }
+  :root { --ecart-section: 28px; }
   .heros { grid-template-columns: 1fr; padding-top: 48px; }
   .rangee, .agenda-page { grid-template-columns: 1fr; }
   .parcours-liste, .actus-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
