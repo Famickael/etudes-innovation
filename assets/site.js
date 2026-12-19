@@ -39,6 +39,18 @@
   ];
   /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
   var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"], eclaireurs: ["bande"] };
+  /* Définition courte de chaque module : affichée au survol dans le menu « Modules », pour aider à choisir. */
+  var RESUMES = {
+    sismo: "La veille quotidienne : innovations, connaissances et signaux du contexte, qualifiés et classés par thématique.",
+    "ei-studio": "Le portefeuille des projets d'innovation et leur avancement, ouvert à tous.",
+    eureka: "Les appels à idées : déposez une idée, soutenez celles des autres et suivez leur avancement.",
+    certinno: "Les badges de l'innovation que chaque collaborateur peut obtenir, et la façon de les obtenir.",
+    horizon: "L'avenir de chaque métier : perspectives d'emploi, transformation du travail et formations qui y mènent.",
+    promptpedia: "Des prompts validés par l'équipe, classés par thématiques, pour bien utiliser l'IA.",
+    eclaireurs: "Des pratiques et des témoignages de petites entreprises qui avancent dans leurs transitions.",
+    glossaire: "Plus de 250 mots de l'innovation, de la formation et de l'OPCO, expliqués simplement.",
+    evalinno: "En cours de conception : tester les hypothèses d'une idée avant d'engager un projet."
+  };
   var NOTES = { "ei-studio@4": "Portefeuille de projets ouvert à tous" };
 
   function el(balise, classe, texte) {
@@ -157,11 +169,12 @@
     } else if (pagesPortail.indexOf(sansAncre) >= 0 || pagesPortail.indexOf(sansAncre.replace(/index\.html$/, "")) >= 0) {
       if (mouvementReduit) return;
       e.preventDefault(); corps.classList.add("transit");
+      if (a.classList.contains("marque")) a.classList.add("allume"); /* retour à l'accueil : l'ampoule s'allume */
       glisserPilule(sansAncre.replace(/index\.html$/, ""));
       setTimeout(function () { location.href = href; }, 340);
     }
   });
-  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); reposerPilule(); });
+  window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); var mq = document.querySelector(".marque.allume"); if (mq) mq.classList.remove("allume"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); reposerPilule(); });
   var bandeau0 = document.querySelector(".entete");
 
   /* ---------- Menu : la pilule marine glisse d'une rubrique à l'autre ---------- */
@@ -210,7 +223,7 @@
       if (!m || !bandeau0 || corps.classList.contains("en-edition") || corps.classList.contains("ouverture")) return;
       var cpt = document.querySelector(".compteurs");
       var l = { ecran: window.innerWidth, marque: m.getBoundingClientRect().width, compteurs: cpt ? cpt.scrollWidth : 0, liens: [].map.call(liens, function (a) { return a.getBoundingClientRect().width; }) };
-      if (l.marque > 0) sessionStorage.setItem("ei-portail-bandeau", JSON.stringify(l));
+      if (l.marque > 0) sessionStorage.setItem("ei-portail-bandeau2", JSON.stringify(l));
     } catch (e) {}
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(noterBandeau, 60); });
@@ -253,7 +266,7 @@
   var lienModules = document.querySelector('.menu a[href$="modules/"]'), bandeau = document.querySelector(".entete");
   if (lienModules && bandeau) {
     var NOMS_ETAPES = [["0", "Découvrir"], ["1", "Identifier les opportunités"], ["2", "Créer des concepts"], ["3", "Valider les concepts"], ["4", "Développer les solutions"], ["5", "Déployer les solutions"], ["bande", "À chaque étape"]];
-    var mega = el("div", "mega"), listeEtapes = el("ol", "mega-etapes"), tousModules = lireOutils().concat(outilParId("evalinno") ? [] : [{ id: "evalinno", nom: "Evalinno", enCours: true }]);
+    var mega = el("div", "mega"), listeEtapes = el("ol", "mega-etapes"), tousModules = lireOutils().concat(outilParId("evalinno") ? [] : [{ id: "evalinno", nom: "Evalinno", fonction: "Test des hypothèses", enCours: true }]);
     mega.id = "mega-modules";
     NOMS_ETAPES.forEach(function (e) {
       var li = el("li", "mega-etape"), tete = el("div", "mega-tete"), ul = el("ul", "mega-modules");
@@ -265,13 +278,24 @@
         if (lien.tagName === "A") { lien.setAttribute("href", o.lien); lien.setAttribute("data-outil", o.id); }
         if (o.logo) { var im = el("img"); im.setAttribute("src", o.logo); im.setAttribute("alt", ""); lien.appendChild(im); }
         lien.appendChild(el("span", null, o.nom + (o.enCours ? " (en cours)" : "")));
-        item.appendChild(lien); ul.appendChild(item);
+        item.appendChild(lien);
+        if (RESUMES[o.id]) {
+          var def = el("span", "bulle"), idDef = "bulle-mega-" + o.id + "-" + e[0];
+          def.setAttribute("role", "tooltip"); def.id = idDef;
+          if (o.fonction) def.appendChild(el("strong", null, o.fonction));
+          def.appendChild(document.createTextNode(RESUMES[o.id]));
+          lien.setAttribute("aria-describedby", idDef); if (lien.tagName !== "A") lien.setAttribute("tabindex", "0");
+          item.appendChild(def);
+        }
+        ul.appendChild(item);
       });
       li.appendChild(ul); listeEtapes.appendChild(li);
     });
     mega.appendChild(listeEtapes);
-    var piedMega = el("p", "mega-pied"), tous = el("a", null, "Voir tous les modules");
-    tous.setAttribute("href", lienModules.getAttribute("href")); piedMega.appendChild(tous); mega.appendChild(piedMega);
+    var piedMega = el("p", "mega-pied"), tous = el("a", "lien-suite", "Tous les modules ");
+    tous.setAttribute("href", lienModules.getAttribute("href"));
+    var fl = document.createElementNS("http://www.w3.org/2000/svg", "svg"), flc = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    fl.setAttribute("viewBox", "0 0 24 24"); fl.setAttribute("aria-hidden", "true"); flc.setAttribute("d", "M5 12h14M13 6l6 6-6 6"); fl.appendChild(flc); tous.appendChild(fl); piedMega.appendChild(tous); mega.appendChild(piedMega);
     bandeau.appendChild(mega);
     lienModules.setAttribute("aria-haspopup", "true"); lienModules.setAttribute("aria-controls", "mega-modules");
     var delaiMega = null, ouvrirMega = function (oui) {

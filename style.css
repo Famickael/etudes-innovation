@@ -11,36 +11,38 @@ a { color: var(--marine); }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 .carte { background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
 
-/* ---------- Chargement initial : le logo du portail, barres qui montent ---------- */
+/* ---------- Chargement initial (une fois par onglet, 6,7 s) ----------
+   Le logo d'OPCO EP s'efface, son carré jaune vient au centre, puis il est modelé : rond, losange, galet…
+   avant de choisir la forme de l'ampoule. L'ampoule se creuse, s'allume lentement, et ses rayons se tracent.
+   Tout le dessin est vectoriel ; les formes sont produites par outils/chargement.py. */
 .chargement {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  background: var(--fond); animation: chargement-fin .5s ease 4.9s forwards;
+  background: var(--fond); animation: chargement-fin .5s ease 6.2s forwards;
 }
 .deja-vu .chargement { display: none; }
-/* Lancement (4,9 s) : le logo d'OPCO EP s'efface, son carré jaune vient au centre, s'arrondit, pousse un
-   culot, se creuse : il se remodèle en ampoule, le logo du portail. Les pièces se superposent au tracé final. */
 .chargement-scene { position: relative; width: 293px; height: 190px; flex: 0 0 auto; }
 .chargement-scene > span { position: absolute; }
-.ch-logo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: apparait .5s ease .1s forwards, ch-efface .55s ease 1.55s forwards; }
-.ch-tuile { left: 80.5px; top: 29px; width: 132px; height: 132px; border-radius: 29px; background: var(--marine); box-shadow: var(--ombre); opacity: 0; transform: scale(.4); animation: ch-tuile .6s var(--courbe) 1.65s forwards; }
-.ch-carre { left: 84px; top: 17.5px; width: 23px; height: 23px; background: #ffdc13; opacity: 0; animation: apparait .01s linear .6s forwards, ch-carre 1.5s var(--courbe) 1.55s forwards, ch-efface .3s ease 4s forwards; }
-.ch-col { left: 134.5px; top: 85.5px; width: 24px; height: 27.4px; border-radius: 0 0 3px 3px; background: #ffd400; transform-origin: 50% 0; transform: scaleY(0); animation: ch-pousse .55s var(--courbe) 2.85s forwards, ch-efface .3s ease 4s forwards; }
-.ch-barre { height: 6.65px; border-radius: 3.4px; background: #ffd400; transform: scaleX(0); animation: ch-etire .35s var(--courbe) 3.25s forwards, ch-efface .3s ease 4s forwards; }
-.ch-barre-1 { left: 135.3px; top: 115.1px; width: 22.5px; }
-.ch-barre-2 { left: 138.7px; top: 123.4px; width: 15.5px; animation-delay: 3.42s, 4s; }
-.ch-creux { left: 128.9px; top: 67.9px; width: 35.2px; height: 35.2px; border-radius: 50%; background: var(--marine); transform: scale(0); animation: ch-creuse .55s var(--courbe) 3.45s forwards, ch-efface .3s ease 4s forwards; }
-.ch-creux-col { left: 141.1px; top: 85.5px; width: 10.8px; height: 20.8px; background: var(--marine); transform-origin: 50% 0; transform: scaleY(0); animation: ch-pousse .45s var(--courbe) 3.55s forwards, ch-efface .3s ease 4s forwards; }
-.ch-ampoule { position: absolute; left: 108.5px; top: 57px; width: 76px; height: 76px; opacity: 0; animation: apparait .3s ease 3.95s forwards; }
+.ch-logo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: apparait .5s ease .1s forwards, ch-efface .5s ease 1.2s forwards; }
+.ch-tuile { left: 80.5px; top: 29px; width: 132px; height: 132px; border-radius: 29px; background: var(--marine); box-shadow: var(--ombre); opacity: 0; transform: scale(.4); animation: ch-tuile .6s var(--courbe) 1.3s forwards; }
+.ch-dessin { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ch-forme { opacity: 0; animation: apparait .5s ease .1s forwards, ch-efface .3s ease 4.25s forwards; }
+.ch-trait { opacity: 0; animation: apparait .12s linear 3.99s forwards; }
+.ch-creux { transform-box: fill-box; transform-origin: 50% 46.5%; transform: scale(0); animation: ch-creuse .5s var(--courbe) 4.04s forwards; }
+.ch-eclat { fill-opacity: 0; animation: ch-allume 1.2s ease-in-out 4.6s forwards; }
+.ch-halo { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.5); animation: ch-halo 1.1s ease-out 4.85s forwards; }
+.ch-rayon { stroke-dasharray: 2.7; stroke-dashoffset: 2.7; opacity: 0; animation: ch-rayon .45s var(--courbe) 5.2s forwards; }
+.ch-rayon-2, .ch-rayon-3 { animation-delay: 5.28s; }
+.ch-rayon-4, .ch-rayon-5 { animation-delay: 5.36s; }
 @keyframes ch-efface { to { opacity: 0; } }
 @keyframes ch-tuile { to { opacity: 1; transform: none; } }
-/* trajet vers le centre en grandissant, puis le carré s'arrondit */
-@keyframes ch-carre { 55% { transform: translate(51px, 56.5px) scale(2.104); border-radius: 0; background: #ffd400; } 100% { transform: translate(51px, 56.5px) scale(2.104); border-radius: 50%; background: #ffd400; } }
-@keyframes ch-pousse { to { transform: scaleY(1); } }
-@keyframes ch-etire { to { transform: scaleX(1); } }
 @keyframes ch-creuse { to { transform: scale(1); } }
-.chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 4.05s forwards; }
+/* l'ampoule hésite deux fois avant de rester allumée */
+@keyframes ch-allume { 0% { fill-opacity: 0; } 14% { fill-opacity: .5; } 26% { fill-opacity: .08; } 44% { fill-opacity: .7; } 58% { fill-opacity: .35; } 100% { fill-opacity: .95; } }
+@keyframes ch-halo { to { opacity: 1; transform: none; } }
+@keyframes ch-rayon { to { stroke-dashoffset: 0; opacity: 1; } }
+.chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 4.1s forwards; }
 .chargement-jauge { width: 220px; height: 6px; border-radius: 999px; background: var(--trait); overflow: hidden; }
-.chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 4.7s ease-out .05s forwards; }
+.chargement-jauge span { display: block; height: 100%; border-radius: inherit; background: var(--jaune); transform-origin: 0 50%; transform: scaleX(0); animation: jauge 6s ease-out .05s forwards; }
 @keyframes barre-monte { to { transform: scaleY(1); } }
 @keyframes apparait { to { opacity: 1; } }
 @keyframes jauge { to { transform: scaleX(1); } }
@@ -96,7 +98,7 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 .arrive main, .arrive .pied { animation: fondu-entree .4s ease both; }
 /* Bloc marine : l'arrondi change en douceur entre l'accueil (carré en haut de page) et les autres pages */
 .js .page-accueil.transit .marque { border-radius: 0 0 24px 24px; transition: border-radius .32s ease; }
-.arrive .page-accueil .marque { animation: marque-carree .5s ease both; }
+.arrive .page-accueil .marque { animation: marque-carree 1.1s cubic-bezier(.4, 0, .6, 1) .15s both; }
 @keyframes marque-carree { from { border-radius: 0 0 24px 24px; } }
 /* Largeurs du bandeau réservées par amorce.js */
 @media (min-width: 1181px) {
@@ -108,6 +110,14 @@ a.marque:hover .marque-mot { color: var(--jaune); }
   .compteurs { width: var(--l-compteurs, auto); justify-content: flex-end; }
 }
 @keyframes fondu-entree { from { opacity: 0; } }
+/* Les blocs de la page arrivent en descendant, l'un après l'autre */
+.arrive main > *, .arrive .feuille > * { animation: descente .7s var(--courbe) both; }
+.arrive main > :nth-child(2), .arrive .feuille > :nth-child(2) { animation-delay: .09s; }
+.arrive main > :nth-child(3), .arrive .feuille > :nth-child(3) { animation-delay: .18s; }
+.arrive main > :nth-child(4), .arrive .feuille > :nth-child(4) { animation-delay: .27s; }
+.arrive main > :nth-child(n+5), .arrive .feuille > :nth-child(n+5) { animation-delay: .36s; }
+.arrive .page-accueil .feuille { animation-delay: .12s; }
+@keyframes descente { from { opacity: 0; transform: translateY(-22px); } }
 .arrive .filet { opacity: 1; animation: filet-fin .7s ease-out forwards; }
 @keyframes filet-fin { from { transform: scaleX(.85); } 70% { transform: scaleX(1); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
 .squelette main :is(h1, h2, h3, h4, p, figcaption, td, th, .etiquette, .bouton, .puce, .appel-titre, .appel-detail, .lien-suite, .actu-titre, .actu-resume, .rdv-titre, .rdv-detail, .parcours-titre, .cal-evenement, .sommaire a, .filtre, .mention, .lien-demarche, .module-nom, .module-fonction, .module-desc, .actu-date, .rdv-date, .chiffres strong, .chiffres span, .frise strong, .frise span, .leviers li, .issues li, .jalons strong, .num, summary) {
@@ -133,8 +143,12 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 .mega-module img { width: 24px; height: 24px; border-radius: 6px; flex: 0 0 auto; }
 a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); color: #fff; }
 .mega-module-inactif { color: var(--texte-doux); background: transparent; outline: 1.5px dashed var(--trait); outline-offset: -1.5px; }
-.mega-pied { margin-top: 20px; font-size: .85rem; }
-.mega-pied a { color: var(--marine); font-weight: 700; }
+.mega-pied { margin-top: 12px; }
+/* Définition du module au survol */
+.mega-modules li { position: relative; }
+.mega-modules .bulle { top: calc(100% + 6px); left: 0; right: auto; width: 260px; }
+.mega-etape:nth-last-child(-n+2) .bulle { left: auto; right: 0; }
+.mega-modules li:hover .bulle, .mega-module:focus-visible + .bulle { opacity: 1; visibility: visible; transform: none; transition: opacity var(--duree), transform var(--duree), visibility 0s; transition-delay: var(--delai-bulle); }
 .ouverture .mega, .transit .mega { display: none; }
 
 /* Recherche, centrée entre la marque et les indicateurs */
@@ -161,7 +175,8 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 .compteurs li:focus-visible { outline: 2px solid var(--marine); outline-offset: 3px; }
 .i-compteur { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .c-valeur { min-width: 2ch; text-align: center; font-family: var(--font-titre); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.c-lib { font-size: .82rem; color: var(--texte-doux); white-space: nowrap; }
+/* Pictogramme et chiffre seuls : l'intitulé reste pour les lecteurs d'écran, le détail vient au survol */
+.c-lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .c-pastille { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vert); box-shadow: 0 0 0 3px rgba(86, 145, 72, .2); }
 .c-pastille.en-ligne { display: inline-block; }
 .compteurs .bulle { left: auto; right: 0; width: 290px; }
@@ -665,8 +680,10 @@ html:not(.js) .menu-bouton { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chargement { animation-duration: .01s; animation-delay: .2s; }
-  .ch-logo, .chargement-scene > span:not(.ch-tuile) { animation: none; opacity: 0; }
-  .ch-tuile, .ch-ampoule, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
+  .ch-logo { animation: none; opacity: 0; }
+  .ch-forme, .ch-creux, .ch-eclat, .ch-halo, .ch-rayon { display: none; }
+  .ch-tuile, .ch-trait, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
+  .arrive main > *, .arrive .feuille > *, .arrive .page-accueil .marque { animation: none; }
   .squelette main, .arrive main { animation: none; }
   .page, .actus-grille .actu { animation: none; }
   body:not(.en-edition) .heros { position: static; }

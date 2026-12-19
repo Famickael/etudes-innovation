@@ -20,7 +20,7 @@
   /* Largeurs du bandeau relevées sur la page précédente : réservées d'emblée, pour que le bandeau ne
      bouge pas le temps que les polices s'affichent. */
   try {
-    var l = JSON.parse(sessionStorage.getItem("ei-portail-bandeau") || "null");
+    var l = JSON.parse(sessionStorage.getItem("ei-portail-bandeau2") || "null");
     if (l && l.ecran === window.innerWidth && l.marque > 0 && l.marque < 600) {
       h.style.setProperty("--l-marque", l.marque.toFixed(2) + "px");
       if (l.compteurs > 0 && l.compteurs < 700) h.style.setProperty("--l-compteurs", Number(l.compteurs).toFixed(2) + "px");
