@@ -23,12 +23,15 @@
   }
   function v(nom) { return (form.elements[nom].value || "").replace(/\s+/g, " ").trim(); }
   function dire(texte) { retour.textContent = texte; retour.hidden = !texte; }
+  function quitter() { if (window.Fenetre) Fenetre.fermer(fenetre, function () { fenetre.close(); }); else fenetre.close(); }
   bouton.addEventListener("click", function () {
     form.hidden = false; merci.hidden = true; dire("");
     fenetre.showModal();
+    if (window.Fenetre) Fenetre.ouvrir(fenetre, bouton);
   });
-  [].forEach.call(fenetre.querySelectorAll("[data-fermer]"), function (b) { b.addEventListener("click", function () { fenetre.close(); }); });
-  fenetre.addEventListener("click", function (e) { if (e.target === fenetre) fenetre.close(); });
+  [].forEach.call(fenetre.querySelectorAll("[data-fermer]"), function (b) { b.addEventListener("click", quitter); });
+  fenetre.addEventListener("click", function (e) { if (e.target === fenetre) quitter(); });
+  fenetre.addEventListener("close", function () { if (window.Fenetre) Fenetre.liberer(); });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var c = { titre: v("titre"), jour: v("jour"), format: v("format"), lieu: v("lieu") || null, description: v("description"), fonction: v("fonction") || null, prenom: v("prenom") || null };

@@ -200,52 +200,16 @@ main { padding-bottom: 4.5rem; }
 .pied-action:hover > .bulle, .pied-action:focus-within > .bulle { opacity: 1; visibility: visible; transform: none; transition-delay: var(--delai-bulle); }
 @media (max-width: 640px) { .pied-action { flex: 1 1 auto; } .pied-action .bouton { flex: 1 1 auto; } }
 
-/* ---------- Fenêtres des fiches et dock, comme dans Sismo ---------- */
-.fiche-fenetre { transform: none; max-height: none; box-shadow: 0 18px 40px rgba(17, 17, 86, .28); }
+/* ---------- Fenêtre d'une fiche : modèle commun (charte-fiches.css), rien de propre au module sauf le contenu ---------- */
 .fiche-fenetre[hidden] { display: none; }
 .fiche-fenetre .fenetre-corps { flex: 1 1 auto; min-height: 0; }
-.fiche-fenetre .fenetre-tete { cursor: grab; touch-action: none; user-select: none; padding-top: 22px; }
-.fiche-fenetre .fenetre-tete::before { content: ""; position: absolute; left: 50%; top: 7px; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: rgba(255, 255, 255, .28); }
-.fiche-fenetre.deplacee .fenetre-tete { cursor: grabbing; }
-.fiche-fenetre:not(.active) .fenetre-tete { background: var(--bleu); }
-.fiche-fenetre .fenetre-tete h2 { font-size: 1.12rem; outline: none; }
-.fiche-fenetre .bouton-icone.reduire { margin-left: auto; }
-.fiche-fenetre .bouton-icone.fermer { margin-left: 0; }
-.fiche-fenetre .reduire:hover { background: var(--jaune); color: var(--marine); }
-.fiche-fenetre .fenetre-pied { gap: .6rem; padding: 12px 16px; }
-.fiche-fenetre .fenetre-pied .bouton { padding-left: .9rem; padding-right: .9rem; font-size: .84rem; }
-.fiche-fenetre.entre { animation: fiche-entre var(--duree, .2s) var(--courbe, ease) both; }
-@keyframes fiche-entre { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .fiche-fenetre.entre { animation: none; } }
-@media (max-width: 640px) { .fiche-fenetre { z-index: 70; max-height: 92dvh; } .fiche-fenetre .fenetre-tete { cursor: default; } }
+.fiche-fenetre .fenetre-tete h2 { outline: none; }
 
-.carte > .c-ranger { position: absolute; z-index: 4; top: 8px; right: 8px; flex: none; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; overflow: visible; cursor: pointer; background: rgba(255, 255, 255, .92); color: var(--marine); box-shadow: 0 1px 4px rgba(17, 17, 86, .18); transition: transform var(--duree) var(--courbe), background-color var(--duree); }
-.carte > .c-ranger::before { content: none; }
-.carte > .c-ranger svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.carte > .c-ranger:hover, .carte > .c-ranger:focus-visible { background: var(--jaune); box-shadow: 0 1px 4px rgba(17, 17, 86, .18); }
-.carte > .c-ranger[aria-pressed="true"] { background: var(--marine); color: #fff; }
-.carte > .c-ranger[aria-pressed="true"] svg { fill: currentColor; }
-.carte:hover > .c-ranger { transform: translateY(-3px); }
-.carte .fiche-etiquettes { padding-right: 34px; }
 .carte.pepite .fiche-etiquettes { padding-right: 44px; }
 
-.dock { position: fixed; z-index: 58; left: 16px; right: 470px; bottom: 20px; display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; pointer-events: none; padding: 4px; }
-.dock[hidden] { display: none; }
-.dock::-webkit-scrollbar { display: none; }
-.puce-dock { pointer-events: auto; flex: 0 1 auto; min-width: 0; display: flex; align-items: center; background: var(--marine); color: #fff; border-radius: 999px; box-shadow: 0 6px 18px rgba(17, 17, 86, .3); }
-.puce-ouvrir { display: flex; align-items: center; gap: .5rem; min-width: 0; max-width: 260px; padding: .5rem .4rem .5rem .8rem; border: 0; background: none; color: inherit; cursor: pointer; font-size: .8rem; font-weight: 600; }
-.puce-ouvrir .pastille { flex: 0 0 12px; width: 12px; height: 12px; box-shadow: 0 0 0 2px #fff; }
-.puce-titre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.puce-fermer { flex: 0 0 auto; width: 30px; height: 30px; margin-right: 4px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; display: grid; place-items: center; }
-.puce-fermer svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.puce-fermer:hover { background: var(--rose); }
 @media (max-width: 640px) {
-  .dock { left: 8px; right: 8px; bottom: 64px; }
-  .puce-ouvrir { max-width: 200px; }
-  body.avec-dock .haut { bottom: 124px; }
-  body.avec-dock main { padding-bottom: 8rem; }
 }
-@media print { .dock, .fiche-fenetre, .c-ranger { display: none; } }
+@media print { .fiche-fenetre { display: none; } }
 
 /* ---------- Couleur par transition : seul le fond de la page prend une teinte légère ---------- */
 body { --teinte-claire: var(--fond); --tr-demographique: #8e44ad; background-color: var(--teinte-claire); transition: background-color .45s var(--courbe, ease); }
@@ -278,10 +242,6 @@ body[data-tr="demographique"] { --teinte-claire: #f4edf8; }
 .reperes { margin-bottom: 2rem; }
 
 /* Doublure des fenêtres (animation reprise de Sismo) */
-.doublure { position: fixed; z-index: 90; overflow: hidden; pointer-events: none; will-change: left, top, width, height; }
-.doublure-tete { width: 100%; background: var(--marine); }
-.fiche-fenetre.en-morph { visibility: hidden; }
-.puce-ouvrir.attend, .carte > button.attend { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   body, #liste, #ressources, #reperes, #etat, .filtres-annexes, .ouvrir-filtres .chevron { transition: none; }
   .fondu-entree { animation: none; }
