@@ -9,13 +9,14 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/charte.css?v=8">
+<link rel="stylesheet" href="../assets/charte.css?v=9">
 <link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script src="../assets/config.js?v=3" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="pratiques.js?v=2" defer></script>
-<script src="app.js?v=9" defer></script>
+<script src="../assets/fenetre.js?v=1" defer></script>
+<script src="app.js?v=10" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
 <script src="admin.js?v=2" defer></script>
 <script src="../assets/arrivee.js?v=2"></script>
@@ -103,14 +104,13 @@
 </footer>
 
 <template id="modele-fiche">
-<section class="fenetre fiche-fenetre" role="dialog" aria-modal="false" hidden>
+<section class="fenetre fiche-fenetre" role="dialog" aria-modal="true" hidden>
   <div class="fenetre-tete">
     <div>
       <p class="fenetre-type"></p>
       <h2 tabindex="-1"></h2>
       <p class="meta"></p>
     </div>
-    <button type="button" class="bouton-icone reduire" title="Réduire en bas de l'écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h12"/></svg><span class="lecteur">Réduire la fiche en bas de l'écran</span></button>
     <button type="button" class="bouton-icone fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="lecteur">Fermer la fiche</span></button>
   </div>
   <div class="fenetre-corps"></div>
@@ -126,7 +126,7 @@
   </div>
 </section>
 </template>
-<div class="dock" id="dock" role="group" aria-label="Fiches gardées en bas de l'écran" hidden></div>
+<div class="voile" id="voile" hidden></div>
 
 <dialog class="fenetre" id="fenetre-partager" aria-labelledby="partager-titre">
   <div class="fenetre-tete">

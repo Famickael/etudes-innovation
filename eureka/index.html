@@ -7,7 +7,7 @@
 <meta name="description" content="Eurêka recense les appels à idées de l'équipe Études & Innovation : consultez les sujets ouverts, lisez les idées déposées et proposez la vôtre.">
 <meta name="theme-color" content="#111156">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/charte.css?v=8">
+<link rel="stylesheet" href="../assets/charte.css?v=9">
 <link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
 <style>
 /* Propre à Eurêka : le reste vient de la charte commune (assets/charte.css) */
@@ -115,6 +115,7 @@
   </div>
 </section>
 
+<script src="../assets/fenetre.js?v=1"></script>
 <script src="../assets/config.js?v=3"></script>
 <script>
 "use strict";
@@ -365,14 +366,16 @@ function ouvrir(id, versOnglet) {
   $("#f-titre").textContent = courant.titre;
   $("#f-meta").textContent = courant.porteur + " · " + LIB_STATUT[courant.statut] + (courant.statut === "a-venir" ? " · ouverture le " + dateLongue(courant.ouverture) : " · clôture le " + dateLongue(courant.echeance));
   $("#voile").hidden = false; $("#fenetre").hidden = false;
+  Fenetre.ouvrir($("#fenetre"), retourFocus, $("#voile"));
   rendre();
   $("#f-fermer").focus();
   history.replaceState(null, "", "#" + id);
 }
 function fermer() {
-  $("#voile").hidden = true; $("#fenetre").hidden = true; courant = null; annonce = "";
+  $("#voile").hidden = true;
   history.replaceState(null, "", location.pathname + location.search);
   if (retourFocus) retourFocus.focus();
+  Fenetre.fermer($("#fenetre"), () => { $("#fenetre").hidden = true; courant = null; annonce = ""; });
 }
 function auteur(x) { return (x.prenom ? x.prenom + ", " : "") + x.fonction; }
 function bilanChiffre(a) {

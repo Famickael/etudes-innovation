@@ -205,11 +205,6 @@
     b.appendChild(corps);
     b.addEventListener("click", function () { ouvrir(f.id, true); });
     li.appendChild(b);
-    var ep = el("button", "c-ranger"); ep.type = "button"; ep.dataset.fiche = f.id;
-    ep.setAttribute("aria-label", "À lire plus tard : " + f.titre); ep.setAttribute("aria-pressed", "false");
-    ep.appendChild(svg(PUNAISE));
-    ep.addEventListener("click", function () { ranger(f.id); });
-    li.appendChild(ep);
     return li;
   }
 
@@ -266,7 +261,7 @@
     });
     $("bloc-ressources").hidden = !res.length;
     $("ressources-etat").textContent = "Vidéos, guides, études et accompagnements." + (res.length < RESSOURCES.length ? " " + res.length + " sur " + RESSOURCES.length + " correspondent à votre recherche." : "");
-    dessinerPuces(); dessinerReperes(); marquerEpingles();
+    dessinerPuces(); dessinerReperes();
     var nbF = (etat.type ? 1 : 0) + (etat.pepite ? 1 : 0) + (etat.equipe ? 1 : 0), nf = $("nb-filtres");
     nf.hidden = !nbF; nf.textContent = nbF ? String(nbF) : "";
     $("ouvrir-filtres").setAttribute("aria-label", "Filtres" + (nbF ? ", " + nbF + " actif" + (nbF > 1 ? "s" : "") : ""));
@@ -322,12 +317,11 @@
   });
   function reinitialiser() { etat.pages = etat.pagesRes = 1; etat.tr = ""; teinter(); etat.type = ""; etat.q = ""; etat.pepite = etat.equipe = false; $("champ-recherche").value = ""; }
 
-  /* ----- Fenêtres des fiches : comme dans Sismo, on en ouvre plusieurs, on les déplace,
-     on les réduit en bas de l'écran ou on les y épingle pour plus tard. ----- */
-  var ui = { fenetres: [], reduites: {}, z: 60, restauration: false }, MAX_FENETRES = 6, CLE_DOCK = "eclaireurs-dock";
-  var PUNAISE = ["M9 3h6l-1 6 4 4H6l4-4zM12 13v8"];
-  function estTelephone() { return window.matchMedia("(max-width: 640px)").matches; }
-  function panneau(id) { return document.getElementById("fenetre-" + id); }
+  /* ----- Fenêtre d'une fiche : le modèle commun du portail (centrée sur fond voilé, une seule à la fois).
+     Elle sort de la carte, qui reste cernée de jaune, et y retourne : gestes de ../assets/fenetre.js. ----- */
+  var ficheOuverte = null, retourFocus = null;
+  function carteDe(id) { var li = $("fiche-" + id); return li && li.querySelector("button"); }
+  function sansAncre() { if (/^#fiche-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
   function bloc(corps, titre, contenu) { corps.appendChild(el("h3", null, titre)); corps.appendChild(contenu); }
   function remplir(corps, f) {
     if (f.type === "reseau") corps.appendChild(el("p", "note-reseau", "Pratique partagée par " + (f.auteur || "un conseiller") + " et relue par l'équipe Études & Innovation. Elle repose sur son témoignage."));
@@ -349,183 +343,54 @@
       bloc(corps, f.src.length > 1 ? "Sources" : "Source", ls);
     }
   }
-  /* Doublure animée, comme dans Sismo : la carte devient fenêtre, la fenêtre file vers sa pastille. */
-  var DUREE_MORPH = 380, COURBE = "cubic-bezier(.4, 0, .2, 1)";
-  function visible(r) { return r && r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight; }
-  function morph(de, vers) {
-    if (sansAnimation() || !de || !vers || !visible(de.rect) || !visible(vers.rect) || !document.body.animate) return Promise.resolve();
-    var d = el("div", "doublure"), t = el("div", "doublure-tete");
-    d.setAttribute("aria-hidden", "true"); d.appendChild(t); document.body.appendChild(d);
-    function cadre(f) { return { left: f.rect.left + "px", top: f.rect.top + "px", width: f.rect.width + "px", height: f.rect.height + "px", borderRadius: f.rayon, backgroundColor: f.fond, boxShadow: f.ombre || "0 18px 40px rgba(17,17,86,.28)" }; }
-    var anim = d.animate([cadre(de), cadre(vers)], { duration: DUREE_MORPH, easing: COURBE, fill: "forwards" });
-    t.animate([{ height: de.tete + "px" }, { height: vers.tete + "px" }], { duration: DUREE_MORPH, easing: COURBE, fill: "forwards" });
-    function fin() { if (d.parentNode) d.parentNode.removeChild(d); }
-    return anim.finished.then(fin, fin);
+  function fermerFenetre() {
+    var n = $("fenetre-fiche");
+    if (!n || !ficheOuverte) return;
+    ficheOuverte = null; $("voile").hidden = true; sansAncre();
+    if (retourFocus && document.body.contains(retourFocus)) retourFocus.focus({ preventScroll: true });
+    Fenetre.fermer(n, function () { if (n.parentNode) n.parentNode.removeChild(n); });
   }
-  function formeFenetre(n) { return { rect: n.getBoundingClientRect(), rayon: estTelephone() ? "16px 16px 0 0" : "16px", fond: "#ffffff", tete: n.querySelector(".fenetre-tete").offsetHeight }; }
-  function formePuce(b) { var r = b.getBoundingClientRect(); return { rect: r, rayon: "999px", fond: "#111156", tete: r.height, ombre: "0 4px 14px rgba(17,17,86,.25)" }; }
-  function formeCarte(c) { return { rect: c.getBoundingClientRect(), rayon: "8px 8px 28px 8px", fond: "#ffffff", tete: 0, ombre: "0 5px 10px rgba(0,0,0,.12)" }; }
-  function carteDe(id) { var li = $("fiche-" + id); return li && li.querySelector("button"); }
-  function puceDe(id) { return document.querySelector('#dock [data-fiche="' + id + '"] .puce-ouvrir'); }
-  function basEntete() { var e = document.querySelector(".entete"); return e ? e.getBoundingClientRect().bottom : 0; }
-  function placer(n) {
-    var ouvertes = ui.fenetres.filter(function (x) { var p = panneau(x); return p && p !== n && !p.hidden; }).length;
-    var w = Math.round(Math.min(600, Math.max(400, window.innerWidth * 0.42))), haut = basEntete() + 14, dec = (ouvertes % 6) * 30;
-    n._pos = { x: Math.max(60, window.innerWidth - w - 28 - dec), y: haut + dec, w: w, h: Math.max(340, window.innerHeight - haut - 96 - dec) };
-  }
-  function appliquer(n) {
-    if (estTelephone() || !n._pos) { ["left", "top", "width", "height"].forEach(function (k) { n.style[k] = ""; }); return; }
-    var p = n._pos;
-    p.x = Math.min(Math.max(p.x, 90 - p.w), window.innerWidth - 90);
-    p.y = Math.min(Math.max(p.y, basEntete() + 4), window.innerHeight - 48);
-    n.style.left = p.x + "px"; n.style.top = p.y + "px"; n.style.width = p.w + "px"; n.style.height = Math.min(p.h, window.innerHeight - p.y - 12) + "px";
-  }
-  function premierPlan(n) {
-    n.style.zIndex = String(++ui.z);
-    ui.fenetres.forEach(function (x) { var p = panneau(x); if (p) p.classList.toggle("active", p === n); });
-  }
-  function deplacable(n) {
-    var barre = n.querySelector(".fenetre-tete");
-    barre.addEventListener("pointerdown", function (e) {
-      if (estTelephone() || e.button !== 0 || e.target.closest("button, a")) return;
-      e.preventDefault(); premierPlan(n);
-      var dx = e.clientX - n._pos.x, dy = e.clientY - n._pos.y;
-      n.classList.add("deplacee"); barre.setPointerCapture(e.pointerId);
-      function bouger(m) { n._pos.x = m.clientX - dx; n._pos.y = m.clientY - dy; appliquer(n); }
-      function lacher() { n.classList.remove("deplacee"); barre.removeEventListener("pointermove", bouger); barre.removeEventListener("pointerup", lacher); barre.removeEventListener("pointercancel", lacher); }
-      barre.addEventListener("pointermove", bouger); barre.addEventListener("pointerup", lacher); barre.addEventListener("pointercancel", lacher);
-    });
-    n.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { e.stopPropagation(); fermerFenetre(n._fiche); return; }
-      if (!e.altKey || estTelephone() || e.key.indexOf("Arrow") !== 0) return;
-      e.preventDefault();
-      if (e.key === "ArrowLeft") n._pos.x -= 24; if (e.key === "ArrowRight") n._pos.x += 24;
-      if (e.key === "ArrowUp") n._pos.y -= 24; if (e.key === "ArrowDown") n._pos.y += 24;
-      appliquer(n);
-    });
-    n.addEventListener("pointerdown", function () { premierPlan(n); });
-  }
-  function creerFenetre(id) {
-    var n = panneau(id);
-    if (n) return n;
+  function ouvrir(id, historique) {
     var f = PAR_ID[id];
-    if (!f) return null;
-    n = $("modele-fiche").content.firstElementChild.cloneNode(true);
-    n.id = "fenetre-" + id; n._fiche = id;
-    var h = n.querySelector("h2"); h.id = n.id + "-titre"; h.textContent = f.titre;
+    if (!f) return false;
+    var ancienne = $("fenetre-fiche");
+    if (ancienne) ancienne.parentNode.removeChild(ancienne);
+    var n = $("modele-fiche").content.firstElementChild.cloneNode(true);
+    n.id = "fenetre-fiche";
+    var h = n.querySelector("h2"); h.id = "fenetre-fiche-titre"; h.textContent = f.titre;
     n.setAttribute("aria-labelledby", h.id);
     n.querySelector(".fenetre-type").textContent = TYPES[f.type].nom + " · " + f.tr.map(function (t) { return "transition " + TR[t].nom.toLowerCase(); }).join(", ");
     n.querySelector(".meta").textContent = [f.org, f.metier, f.lieu, f.taille].filter(Boolean).join(" · ");
     remplir(n.querySelector(".fenetre-corps"), f);
     Array.prototype.forEach.call(n.querySelectorAll(".pied-action"), function (z, i) {
-      var bu = z.querySelector(".bulle"); bu.id = n.id + "-bulle-" + i; z.querySelector("button").setAttribute("aria-describedby", bu.id);
+      var bu = z.querySelector(".bulle"); bu.id = "fenetre-fiche-bulle-" + i; z.querySelector("button").setAttribute("aria-describedby", bu.id);
     });
-    n.querySelector(".fermer").addEventListener("click", function () { fermerFenetre(id); });
-    n.querySelector(".reduire").addEventListener("click", function () { reduire(id, true); });
+    n.querySelector(".fermer").addEventListener("click", fermerFenetre);
     n.querySelector(".copier-lien").addEventListener("click", function () {
       var s = f.src.filter(function (x) { return x.url; })[0];
       if (s) copier(String(s.url.href || s.url), "Lien de la source copié");
       else copier(location.origin + location.pathname + "#fiche-" + id, "Pas de lien de source : lien de la fiche copié");
     });
     n.querySelector(".copier-prompt").addEventListener("click", function () { copier(promptPour(f), "Prompt copié : collez-le dans Copilot"); });
-    deplacable(n);
+    n.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.stopPropagation(); fermerFenetre(); return; }
+      if (e.key !== "Tab") return;
+      var z = Array.prototype.filter.call(n.querySelectorAll("button:not([disabled]), a[href]"), function (x) { return x.offsetParent; });
+      if (!z.length) return;
+      if (e.shiftKey && (document.activeElement === z[0] || document.activeElement === h)) { e.preventDefault(); z[z.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === z[z.length - 1]) { e.preventDefault(); z[0].focus(); }
+    });
+    var carte = carteDe(id);
+    retourFocus = carte || document.activeElement;
     document.body.appendChild(n);
-    ui.fenetres.push(id);
-    while (ui.fenetres.length > MAX_FENETRES) fermerFenetre(ui.fenetres.filter(function (x) { return x !== id; })[0]);
-    return n;
-  }
-  function ouvrir(id, historique) {
-    var n = creerFenetre(id);
-    if (!n) return false;
-    if (estTelephone()) ui.fenetres.forEach(function (x) { var p = panneau(x); if (x !== id && p && !p.hidden) reduire(x, false); });
-    if (n.hidden) {
-      var pu = puceDe(id), ca = carteDe(id), de = pu ? formePuce(pu) : ca ? formeCarte(ca) : null;
-      if (!n._pos || !ui.reduites[id]) placer(n);
-      delete ui.reduites[id];
-      n.hidden = false; appliquer(n);
-      majDock();
-      var jeton = (n._jeton = (n._jeton || 0) + 1);
-      n.classList.add("en-morph");
-      morph(de, formeFenetre(n)).then(function () {
-        if (n._jeton !== jeton) return;
-        n.classList.remove("en-morph", "entre"); void n.offsetWidth; n.classList.add("entre");
-      });
-    }
-    premierPlan(n);
-    n.querySelector("h2").focus({ preventScroll: true });
+    n.hidden = false; $("voile").hidden = false; ficheOuverte = id;
+    Fenetre.ouvrir(n, carte, $("voile"));
+    h.focus({ preventScroll: true });
     if (historique) history.replaceState(null, "", "#fiche-" + id);
     return true;
   }
-  function sansAncre() { if (/^#fiche-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
-  function reduire(id, focus) {
-    var n = panneau(id);
-    if (!n || n.hidden) return;
-    var de = formeFenetre(n);
-    n.hidden = true; n._jeton = (n._jeton || 0) + 1; ui.reduites[id] = true; sansAncre(); majDock();
-    var pu = puceDe(id);
-    if (pu) {
-      pu.classList.add("attend");
-      morph(de, formePuce(pu)).then(function () { pu.classList.remove("attend"); });
-      if (focus) pu.focus({ preventScroll: true });
-    }
-  }
-  function fermerFenetre(id) {
-    var n = panneau(id);
-    if (!n) return;
-    var avaitFocus = n.contains(document.activeElement) || !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#dock [data-fiche="' + id + '"]'));
-    var puA = puceDe(id), de = !n.hidden ? formeFenetre(n) : puA ? formePuce(puA) : null;
-    n.parentNode.removeChild(n);
-    ui.fenetres = ui.fenetres.filter(function (x) { return x !== id; });
-    delete ui.reduites[id]; sansAncre(); majDock();
-    var ca = carteDe(id);
-    if (de && ca && !ui.silence) { ca.classList.add("attend"); morph(de, formeCarte(ca)).then(function () { ca.classList.remove("attend"); }); }
-    if (avaitFocus) { var c = $("fiche-" + id), b = c && c.querySelector("button"); if (b) b.focus({ preventScroll: true }); }
-  }
-  /* Épingle d'une carte : garde la fiche en bas de l'écran sans l'ouvrir ; un second clic la retire. */
-  function ranger(id) {
-    if (ui.fenetres.indexOf(id) !== -1) { fermerFenetre(id); return; }
-    if (!creerFenetre(id)) return;
-    ui.reduites[id] = true; majDock();
-    var ca = carteDe(id), pu = puceDe(id);
-    if (ca && pu) { pu.classList.add("attend"); morph(formeCarte(ca), formePuce(pu)).then(function () { pu.classList.remove("attend"); }); }
-  }
-  function marquerEpingles() {
-    Array.prototype.forEach.call(document.querySelectorAll("#liste .c-ranger"), function (b) {
-      var la = ui.fenetres.indexOf(b.dataset.fiche) !== -1;
-      b.setAttribute("aria-pressed", String(la)); b.title = la ? "Retirer du bas de l'écran" : "À lire plus tard : garder en bas de l'écran";
-    });
-  }
-  function majDock() {
-    var dock = $("dock"), reduites = ui.fenetres.filter(function (x) { return ui.reduites[x]; });
-    dock.textContent = "";
-    reduites.forEach(function (id) {
-      var f = PAR_ID[id], d = el("div", "puce-dock"), o = el("button", "puce-ouvrir"), x = el("button", "puce-fermer");
-      d.dataset.fiche = id; o.type = x.type = "button";
-      o.title = f.titre; o.setAttribute("aria-label", "Rouvrir : " + f.titre);
-      o.appendChild(el("span", "pastille t-" + f.tr[0])); o.appendChild(el("span", "puce-titre", f.titre));
-      o.addEventListener("click", function () { ouvrir(id, true); });
-      x.title = "Retirer"; x.setAttribute("aria-label", "Retirer du bas de l'écran : " + f.titre);
-      x.appendChild(svg(["M6 6l12 12M18 6L6 18"]));
-      x.addEventListener("click", function () { fermerFenetre(id); });
-      d.appendChild(o); d.appendChild(x); dock.appendChild(d);
-    });
-    dock.hidden = !reduites.length;
-    document.body.classList.toggle("avec-dock", !!reduites.length);
-    marquerEpingles();
-    if (!ui.restauration) { try { localStorage.setItem(CLE_DOCK, JSON.stringify(reduites)); } catch (e) { /* navigation privée */ } }
-  }
-  var aRestaurer = null;
-  function restaurerDock() {
-    if (!aRestaurer) { try { aRestaurer = JSON.parse(localStorage.getItem(CLE_DOCK) || "[]"); } catch (e) { aRestaurer = []; } }
-    if (!Array.isArray(aRestaurer)) aRestaurer = [];
-    ui.restauration = true;
-    aRestaurer.slice(0, MAX_FENETRES).forEach(function (id) {
-      if (typeof id === "string" && /^[a-z0-9-]{2,60}$/.test(id) && PAR_ID[id] && !panneau(id) && creerFenetre(id)) ui.reduites[id] = true;
-    });
-    ui.restauration = false; majDock();
-    aRestaurer = aRestaurer.filter(function (id) { return typeof id === "string" && !PAR_ID[id]; });
-  }
-  window.addEventListener("resize", function () { ui.fenetres.forEach(function (x) { var p = panneau(x); if (p && !p.hidden) appliquer(p); }); });
+  $("voile").addEventListener("click", fermerFenetre);
+  try { localStorage.removeItem("eclaireurs-dock"); } catch (e) { /* navigation privée */ }
   function selonAdresse() {
     var m = /^#fiche-([a-z0-9-]{2,60})$/.exec(location.hash || "");
     if (m) ouvrir(m[1], false);
@@ -682,8 +547,8 @@
       FICHES.forEach(function (f) { f.place = null; });
       classer();
       $("nb-fiches").textContent = FICHES.length;
-      ui.fenetres.slice().forEach(function (x) { if (!PAR_ID[x]) fermerFenetre(x); });
-      dessiner(); restaurerDock(); selonAdresse();
+      if (ficheOuverte && !PAR_ID[ficheOuverte]) fermerFenetre();
+      dessiner(); selonAdresse();
     }).catch(function () {});
   }
 
@@ -709,7 +574,6 @@
   };
   classer();
   dessiner();
-  restaurerDock();
   selonAdresse();
   chargerPartages();
   chargerRangs();

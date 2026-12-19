@@ -136,7 +136,7 @@
     ouvrir.appendChild(et);
     ouvrir.appendChild(creer("span", "carte-titre", p.titre));
     if (p.contexte) ouvrir.appendChild(creer("span", "carte-contexte", p.contexte));
-    ouvrir.addEventListener("click", function () { ouvrirPrompt(p); });
+    ouvrir.addEventListener("click", function () { ouvrirPrompt(p, ouvrir); });
     var c = creer("button", "carte-copier"); c.type = "button";
     c.appendChild(picto(PICTO_COPIER)); c.appendChild(creer("span", null, "Copier"));
     c.setAttribute("aria-label", "Copier le prompt : " + p.titre);
@@ -173,7 +173,7 @@
   }
 
   /* ----- Lecture d'un prompt ----- */
-  function ouvrirPrompt(p) {
+  function ouvrirPrompt(p, origine) {
     courant = p;
     $("fp-theme").textContent = theme(p.thematique).libelle + " · " + cible(p.public_cible).libelle;
     $("fp-titre").textContent = p.titre;
@@ -189,13 +189,16 @@
       ? "Contribution" + (p.auteur ? " de " + p.auteur : "") + ", validée par l'équipe Études & Innovation."
       : "Recueil de départ, rédigé par l'équipe Études & Innovation." + (p.copilot ? " Pensé pour Copilot : joignez vos documents avec « / » ou collez-les à la place des crochets." : "");
     $("fenetre-prompt").showModal();
+    Fenetre.ouvrir($("fenetre-prompt"), origine);
   }
   $("fp-copier").addEventListener("click", function () { if (courant) copier(courant); });
 
   /* ----- Fenêtres : fermeture ----- */
   document.querySelectorAll("dialog").forEach(function (d) {
-    d.querySelectorAll("[data-fermer]").forEach(function (b) { b.addEventListener("click", function () { d.close(); }); });
-    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    function quitter() { Fenetre.fermer(d, function () { d.close(); }); }
+    d.querySelectorAll("[data-fermer]").forEach(function (b) { b.addEventListener("click", quitter); });
+    d.addEventListener("click", function (e) { if (e.target === d) quitter(); });
+    d.addEventListener("close", function () { Fenetre.liberer(); });
   });
 
   /* ----- Proposition ----- */
@@ -212,6 +215,7 @@
     montrerFormulaire();
     if (filtre.theme) $("f-thematique").value = filtre.theme;
     $("fenetre-proposer").showModal();
+    Fenetre.ouvrir($("fenetre-proposer"), $("ouvrir-proposer"));
     $("f-titre").focus();
   });
   $("autre-proposition").addEventListener("click", function () { montrerFormulaire(); $("f-titre").focus(); });
