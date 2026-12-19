@@ -10,12 +10,15 @@
 <title>Agenda · Portail Innovation</title>
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/charte.css?v=7">
-<link rel="stylesheet" href="../style.css?v=18">
+<link rel="stylesheet" href="../style.css?v=19">
 <link rel="stylesheet" href="../assets/polices.css?v=1">
 <script src="../assets/amorce.js?v=5"></script>
 <script src="../assets/config.js?v=4" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
+<script src="../assets/admin.js?v=3" defer></script>
 <script src="../assets/site.js?v=12" defer></script>
+<script src="propositions.js?v=1" defer></script>
+<script src="admin.js?v=1" defer></script>
 </head>
 <body class="page-interieure" data-page="agenda" data-racine="../">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -108,6 +111,11 @@
         <h2 id="prochains-titre">Prochains rendez-vous</h2>
         <ul class="rdv carte" id="rdv-prochains"></ul>
       </section>
+      <section class="proposer carte" aria-labelledby="proposer-titre">
+        <h2 id="proposer-titre">Un événement à signaler ?</h2>
+        <p>Atelier, webinaire, rencontre en région : proposez-le à l'équipe, qui l'ajoutera à l'agenda s'il concerne l'innovation.</p>
+        <button type="button" class="bouton principal" id="proposer-evenement">Je propose un événement</button>
+      </section>
       <section class="legende carte" aria-labelledby="legende-titre">
         <h2 id="legende-titre">Légende</h2>
         <ul>
@@ -119,6 +127,36 @@
     </aside>
   </div>
 </main>
+
+<dialog class="fenetre" id="fenetre-evenement" aria-labelledby="pe-titre">
+  <div class="fenetre-tete">
+    <h2 id="pe-titre">Je propose un événement</h2>
+    <button type="button" class="bouton-rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <form novalidate>
+    <label class="champ"><span>Titre de l'événement</span><input type="text" name="titre" maxlength="90" required></label>
+    <div class="champs-2">
+      <label class="champ"><span>Date</span><input type="date" name="jour" min="2026-01-01" max="2035-12-31" required></label>
+      <label class="champ"><span>Format</span><select name="format"><option value="atelier">Atelier</option><option value="webinaire">Webinaire</option><option value="rencontre">Rencontre</option><option value="autre">Autre</option></select></label>
+    </div>
+    <label class="champ"><span>Lieu ou région <small>(facultatif)</small></span><input type="text" name="lieu" maxlength="120"></label>
+    <label class="champ"><span>En quelques mots</span><textarea name="description" maxlength="600" rows="4" required></textarea></label>
+    <div class="champs-2">
+      <label class="champ"><span>Votre prénom <small>(facultatif)</small></span><input type="text" name="prenom" maxlength="40" autocomplete="given-name"></label>
+      <label class="champ"><span>Votre fonction <small>(facultatif)</small></span><input type="text" name="fonction" maxlength="80"></label>
+    </div>
+    <p class="champ-note">Votre proposition est transmise à l'équipe Études &amp; Innovation. Elle n'est pas affichée sur le site.</p>
+    <p class="champ-erreur" id="pe-retour" role="alert" hidden></p>
+    <div class="fenetre-actions">
+      <button type="button" class="bouton secondaire" data-fermer>Annuler</button>
+      <button type="submit" class="bouton principal" id="pe-envoyer">J'envoie ma proposition</button>
+    </div>
+  </form>
+  <div id="pe-merci" hidden>
+    <p class="fenetre-merci">Merci, votre proposition est bien partie. L'équipe Études &amp; Innovation la regarde et met l'agenda à jour si elle la retient.</p>
+    <div class="fenetre-actions"><button type="button" class="bouton principal" data-fermer>Fermer</button></div>
+  </div>
+</dialog>
 
 <footer class="pied">
   <div class="pied-haut">

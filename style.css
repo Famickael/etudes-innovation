@@ -682,3 +682,25 @@ html:not(.js) .menu-bouton { display: none; }
 .filtres-regions { margin-top: -8px; align-items: center; }
 .filtres-regions[hidden] { display: none; }
 .filtres-titre { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texte-doux); margin-right: 4px; }
+
+/* Agenda : proposer un événement */
+.proposer { padding: 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.agenda-cote .proposer h2 { margin-bottom: 0; }
+.proposer p { font-size: .875rem; color: var(--texte-doux); }
+.fenetre { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 28px; border: 0; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); background: var(--carte); color: var(--texte); box-shadow: var(--ombre); overflow: auto; }
+.fenetre::backdrop { background: rgba(17, 17, 86, .45); }
+.fenetre-tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.fenetre-tete h2 { font-size: 1.3rem; }
+.fenetre form { display: flex; flex-direction: column; gap: 14px; }
+.fenetre form[hidden] { display: none; }
+.champs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.champ { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--marine); }
+.champ small { font-weight: 400; color: var(--texte-doux); }
+.champ input, .champ select, .champ textarea { font: inherit; font-weight: 400; color: var(--texte); min-height: 44px; padding: .55rem .8rem; border: 1.5px solid var(--trait); border-radius: 12px; background: #fff; width: 100%; }
+.champ textarea { resize: vertical; }
+.champ input:hover, .champ select:hover, .champ textarea:hover { border-color: var(--marine); }
+.champ-note { font-size: .8rem; color: var(--texte-doux); }
+.champ-erreur { padding: 10px 14px; border-radius: 12px; background: var(--annonce-fond); color: var(--annonce-texte); font-size: .875rem; font-weight: 700; }
+.fenetre-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.fenetre-merci { margin-bottom: 18px; }
+@media (max-width: 520px) { .champs-2 { grid-template-columns: 1fr; } .fenetre { padding: 20px; } }
