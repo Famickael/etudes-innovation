@@ -60,7 +60,7 @@ Interdits : fenêtre déplaçable ou réductible hors Sismo, plusieurs fenêtres
 - Du portail vers un module et retour : le bloc marine glisse, l'ampoule reste.
 - Ampoule du portail : elle s'allume au survol du logo, reste allumée au clic et à l'arrivée sur l'accueil tant que le curseur est dessus, puis s'éteint quand il s'en va.
 - Chargement au logo : une fois par onglet, jamais au retour d'un module. L'ampoule s'y allume une seule fois, sans clignoter, dans le jaune plein du logo (pas de halo translucide).
-- Accueil : derrière le bloc marine, une ligne jaune part vers le fond, comme couchée sur le sol, et trace une ampoule en profondeur pendant qu'on reste sur la page (animation dans le temps, pas au défilement ; demande du propriétaire, 19 décembre 2026). Réservée à l'accueil.
+- Accueil : derrière le texte du bloc marine, un trait jaune en perspective part du premier plan, s'éloigne, fait le tour d'une ampoule couchée au loin et revient, en trois secondes environ, une fois à l'arrivée (animation dans le temps, pas au défilement ; demande du propriétaire, 19 décembre 2026). Dessin produit par `outils/trace_ampoule.py`. Réservé à l'accueil.
 - `prefers-reduced-motion` coupe toutes les animations.
 
 ## 7. Accessibilité
