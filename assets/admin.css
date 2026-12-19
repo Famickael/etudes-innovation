@@ -58,7 +58,7 @@
 
 .ea-champ { display: block; margin: 0 0 .85rem; }
 .ea-champ-lib { display: block; margin-bottom: .3rem; font-weight: 700; font-size: .84rem; color: var(--ea-marine); }
-.ea-champ input[type="text"], .ea-champ input[type="password"], .ea-champ textarea, .ea-champ select {
+.ea-champ input[type="text"], .ea-champ input[type="password"], .ea-champ input[type="date"], .ea-champ input[type="month"], .ea-champ textarea, .ea-champ select {
   width: 100%; padding: .5rem .7rem; border: 1px solid var(--ea-trait); border-radius: 8px; background: #fff; color: #1b1b3a;
   font: 1rem/1.4 "Roboto", system-ui, sans-serif;
 }
@@ -128,3 +128,6 @@
   .ea-panneau { padding: 1rem 1rem .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ea-btn, .en-edition .ea-editable { transition: none; } }
+
+/* Annonce en tête d'un panneau (par exemple après la création d'un appel) */
+.ea-annonce { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 8px 8px 20px 8px; background: var(--ea-jaune); color: var(--ea-marine); font-weight: 600; }

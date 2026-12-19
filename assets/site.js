@@ -344,17 +344,19 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { clearTimeout(delaiMega); bandeau.classList.remove("mega-ouvert"); } });
   }
 
-  /* ---------- Bouton flottant « Nos appels à idées », en bas à droite de l'accueil seulement (pas en mode administrateur) ---------- */
+  /* ---------- Bouton flottant « Eurêka ! » (nos appels à idées), en bas à droite de l'accueil seulement (pas en mode administrateur) ---------- */
   (function () {
     if (corps.getAttribute("data-page") !== "accueil") return;
     var eureka = outilParId("eureka"); if (!eureka || !eureka.lien || eureka.enCours) return;
     var b = el("a", "flottant"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     b.setAttribute("href", eureka.lien); b.setAttribute("data-outil", "eureka");
-    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
-    ["M12 4v9", "M12 18.5v.1", "M4.5 9H2M5.6 4.4L3.9 3M19.5 9H22M18.4 4.4L20.1 3"].forEach(function (d, i) {
-      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d); if (i < 2) c.setAttribute("class", "fl-point"); svg.appendChild(c);
+    /* « Eurêka » suivi du point d'exclamation à rayons : le motif du logo du module */
+    svg.setAttribute("viewBox", "0 0 40 22"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "motif-eureka");
+    [["M20 2.6v10.2", "4.2"], ["M20 19.2v.1", "4.4"], ["M3 9h4.5M5 2.5l3.5 2.8M5 15.5l3.5-2.8M37 9h-4.5M35 2.5l-3.5 2.8M35 15.5l-3.5-2.8", "3"]].forEach(function (d) {
+      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d[0]); c.setAttribute("stroke-width", d[1]); svg.appendChild(c);
     });
-    b.appendChild(svg); b.appendChild(el("span", null, "Nos appels à idées"));
+    b.setAttribute("aria-label", "Eurêka, nos appels à idées");
+    b.appendChild(el("span", null, "Eurêka")); b.appendChild(svg);
     corps.appendChild(b);
   })();
 
@@ -473,12 +475,24 @@
       d.actualites.slice(0, 6).forEach(function (a, i) { zone.appendChild(carteActu(a, i === 0, i === 0 ? "" : i < 3 ? "moyenne" : "petite")); });
     }).catch(function () {});
     charger("agenda").then(function (d) { remplirRdv(parId("rdv-accueil"), d.evenements, 4); noteExemple(d); }).catch(function () {});
-    charger("appels").then(function (d) {
+    /* Appels ouverts : ceux que l'équipe a publiés dans la base (table eureka_appels) ; à défaut, les exemples de data/appels.json.
+       Celui qui se termine le plus tôt vient en premier. */
+    var jourJ = (function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
+    var appelsBase = cfg.supabaseUrl && cfg.supabaseKey
+      ? fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/rest/v1/eureka_appels?select=id,titre,ouverture,echeance&order=echeance.asc&limit=200", { headers: { apikey: cfg.supabaseKey, Accept: "application/json" }, cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("appels"); return r.json(); })
+          .then(function (l) { if (!Array.isArray(l) || !l.length) throw new Error("aucun appel"); return { appels: l }; })
+      : Promise.reject(new Error("base non raccordée"));
+    appelsBase.catch(function () { return charger("appels"); }).then(function (d) {
       var liste = parId("appels-accueil"); if (!liste) return;
+      var ouverts = (d.appels || []).filter(function (ap) {
+        return ap && typeof ap.titre === "string" && /^20\d{2}-\d{2}-\d{2}$/.test(ap.echeance || "") && ap.echeance >= jourJ && (!ap.ouverture || ap.ouverture <= jourJ);
+      }).sort(function (x, y) { return x.echeance < y.echeance ? -1 : x.echeance > y.echeance ? 1 : 0; });
+      if (!ouverts.length) return;
       vider(liste);
       /* dit une fois, en gris au-dessus des dates : chaque appel est ouvert jusqu'à la date affichée */
       liste.appendChild(el("li", "appels-legende", "Jusqu'au"));
-      (d.appels || []).slice(0, 3).forEach(function (ap) {
+      ouverts.slice(0, 3).forEach(function (ap) {
         if (!/^[a-z0-9-]+$/.test(ap.id || "")) return;
         var li = el("li", "appel-item rdv-item"), lien = el("a", "appel-lien"), date = el("span", "rdv-date"), texte = el("span", "appel-texte"), fin = dateLocale(ap.echeance);
         lien.setAttribute("href", R + "eureka/#" + ap.id); lien.setAttribute("data-outil", "eureka");

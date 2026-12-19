@@ -70,23 +70,38 @@
     });
   }
 
+  function lireAppels() {
+    if (!URL_BASE || !cfg.supabaseKey) return Promise.resolve(null);
+    return fetch(URL_BASE + "/rest/v1/eureka_appels?select=id,titre,ouverture,echeance&order=echeance.asc&limit=200", { headers: { apikey: cfg.supabaseKey } })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
   /* ---------- Lecture des contenus du dépôt ---------- */
   function lireContenus() {
     return Promise.all([
       json("../data/actualites.json"), json("../data/agenda.json"), json("../data/decouvertes.json"),
       texte("../eureka/index.html"), texte("../certinno/index.html"),
       script("../glossaire/termes.js"), script("../promptpedia/prompts.js"), script("../eclaireurs/pratiques.js"),
-      lireProjets()
+      lireProjets(), lireAppels()
     ]).then(function (r) {
       S.actus = (r[0] && r[0].actualites) || [];
       S.agenda = (r[1] && r[1].evenements) || []; S.agendaExemple = !!(r[1] && r[1].exemple);
       S.decouvertes = (r[2] && r[2].modules) || [];
+      /* Appels : ceux de la base (table eureka_appels) s'il y en a, sinon les exemples écrits dans la page d'Eurêka.
+         L'état se déduit des dates : à venir, ouvert jusqu'à la clôture incluse, puis clos. */
       S.appels = [];
-      var bloc = /const APPELS = \[([\s\S]*?)\n\];/.exec(r[3] || "");
-      if (bloc) bloc[1].split(/\n\s*\{id:/).slice(1).forEach(function (m) {
-        var id = /^"([^"]+)"/.exec(m), t = /titre:"((?:[^"\\]|\\.)*)"/.exec(m), st = /statut:"([a-z-]+)"/.exec(m), ech = /echeance:"([0-9-]+)"/.exec(m);
-        if (id) S.appels.push({ id: id[1], titre: t ? t[1].replace(/\\"/g, '"') : id[1], statut: st ? st[1] : "", echeance: ech ? ech[1] : "" });
+      var jourJ = (function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })();
+      var etatAppel = function (ouv, ech) { return ouv && jourJ < ouv ? "a-venir" : ech && jourJ > ech ? "clos" : "ouvert"; };
+      if (Array.isArray(r[9]) && r[9].length) r[9].forEach(function (a) {
+        if (a && typeof a.id === "string") S.appels.push({ id: a.id, titre: String(a.titre || a.id), statut: etatAppel(a.ouverture, a.echeance), echeance: String(a.echeance || "") });
       });
+      else {
+        var bloc = /const APPELS_DEPART = \[([\s\S]*?)\n\];/.exec(r[3] || "");
+        if (bloc) bloc[1].split(/\n\s*\{id:/).slice(1).forEach(function (m) {
+          var id = /^"([^"]+)"/.exec(m), t = /titre:"((?:[^"\\]|\\.)*)"/.exec(m), ouv = /ouverture:"([0-9-]+)"/.exec(m), ech = /echeance:"([0-9-]+)"/.exec(m);
+          if (id) S.appels.push({ id: id[1], titre: t ? t[1].replace(/\\"/g, '"') : id[1], statut: etatAppel(ouv && ouv[1], ech && ech[1]), echeance: ech ? ech[1] : "" });
+        });
+      }
       var fiches = /const FICHES = \[([\s\S]*?)\n\];/.exec(r[4] || "");
       S.badges = fiches ? (fiches[1].match(/"id":/g) || []).length : null;
       S.termes = Array.isArray(window.GLOSSAIRE_TERMES) ? window.GLOSSAIRE_TERMES.length : null;
