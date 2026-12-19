@@ -7,7 +7,7 @@ import StudioView from './components/StudioView'
 import ProcessView from './components/ProcessView'
 import ProjectsView from './components/ProjectsView'
 import Tip, { openInfo, TipLayer } from './components/Tip'
-import Logo from './components/Logo'
+import Logo, { RetourPortail } from './components/Logo'
 import { mailToId } from './config'
 import { disablePush, enablePush, pushEnabled } from './push'
 import { DEF } from './data/glossary'
@@ -166,6 +166,7 @@ export default function App() {
     <div className="app">
       <div className={`shell${login ? ' blurred' : ''}`} aria-hidden={login || undefined} {...(login ? ({ inert: '' } as object) : {})}>
         <header className="topbar">
+          <RetourPortail />
           <Logo />
           <div className="titre-page"><p className="titre-veille">Démarche Innovation</p></div>
           <nav className="spaces" aria-label="Espaces">
