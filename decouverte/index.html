@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="../assets/charte.css?v=11">
 <link rel="stylesheet" href="../style.css?v=36">
 <link rel="stylesheet" href="../assets/polices.css?v=1">
-<link rel="stylesheet" href="../assets/decouvertes.css?v=4">
+<link rel="stylesheet" href="../assets/decouvertes.css?v=7">
 <script src="../assets/amorce.js?v=8"></script>
 <script src="../assets/config.js?v=4" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="../assets/site.js?v=25" defer></script>
 <script src="../assets/mesure.js?v=2" defer></script>
 <script src="../assets/fenetre.js?v=2" defer></script>
-<script src="../assets/decouvertes.js?v=6" defer></script>
+<script src="../assets/decouvertes.js?v=8" defer></script>
 </head>
 <body class="page-interieure" data-page="decouverte" data-racine="../">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -92,15 +92,27 @@
 <div class="filet" aria-hidden="true"></div>
 
 <main id="contenu" class="page page-decouverte">
-  <div class="titre-section">
-    <span class="etiquette etiquette-jaune">Nos découvertes</span>
-    <h1 id="page-titre">Découvrir l'innovation, pas à pas</h1>
-    <p class="chapeau">Commencez par l'introduction, puis ouvrez la découverte qui vous intéresse : elle s'ouvre dans une fenêtre, avec une petite activité à chaque séquence. Votre avancement est gardé sur cet appareil, sans compte ni cookie.</p>
+  <div class="dec-tete">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune">Nos découvertes</span>
+      <h1 id="page-titre">Découvrir l'innovation, pas à pas</h1>
+      <p class="chapeau">Commencez par l'introduction, puis ouvrez la découverte qui vous intéresse : elle s'ouvre dans une fenêtre, avec une petite activité à chaque séquence. Votre avancement est gardé sur cet appareil, sans compte ni cookie.</p>
+    </div>
+    <figure class="scenes" aria-labelledby="scenes-titre">
+      <figcaption class="lecteur" id="scenes-titre">Les cinq temps d'une innovation : identifier, concevoir, valider, développer, déployer</figcaption>
+      <ol class="scenes-piste">
+        <li><img src="../assets/illustrations/etape-identifier.svg" alt="" width="640" height="400"><p><strong>Identifier</strong> <span>une opportunité</span></p></li>
+        <li><img src="../assets/illustrations/etape-concevoir.svg" alt="" width="640" height="400"><p><strong>Concevoir</strong> <span>un concept</span></p></li>
+        <li><img src="../assets/illustrations/etape-valider.svg" alt="" width="640" height="400"><p><strong>Valider</strong> <span>auprès des bénéficiaires</span></p></li>
+        <li><img src="../assets/illustrations/etape-developper.svg" alt="" width="640" height="400"><p><strong>Développer</strong> <span>la solution</span></p></li>
+        <li><img src="../assets/illustrations/etape-deployer.svg" alt="" width="640" height="400"><p><strong>Déployer</strong> <span>et diffuser</span></p></li>
+      </ol>
+      <ol class="scenes-mots" aria-hidden="true"><li>Identifier</li><li>Concevoir</li><li>Valider</li><li>Développer</li><li>Déployer</li></ol>
+    </figure>
   </div>
 
   <section class="dec-section" id="introduction" aria-labelledby="intro-titre">
     <div class="titre-section">
-      <span class="etiquette">Introduction</span>
       <h2 id="intro-titre">Comprendre en moins de 5 minutes</h2>
       <p class="chapeau">Quatre notions souvent confondues : l'innovation, la créativité, le design et le projet innovant. Lisez l'essentiel ici, puis ouvrez une découverte pour approfondir.</p>
     </div>
@@ -109,22 +121,32 @@
   </section>
 
   <section class="dec-section" id="sujets-innovants" aria-labelledby="sujets-titre">
-    <div class="titre-section">
-      <span class="etiquette">Sujets innovants</span>
-      <h2 id="sujets-titre">De quelle innovation parle-t-on ?</h2>
-      <p class="chapeau">Toutes les innovations ne se ressemblent pas. Pour s'y retrouver, on en décrit trois choses : sa nature (d'où vient la nouveauté), son objet (sur quoi elle porte) et son intensité (jusqu'où elle change les habitudes).</p>
-      <p class="chapeau">Chez Opco EP, l'innovation qui nous mobilise d'abord est celle qui améliore le service rendu aux entreprises de proximité, à leurs salariés et à leurs alternants, ainsi que nos façons de travailler pour le rendre.</p>
+    <div class="dec-deux">
+      <div class="titre-section">
+        <h2 id="sujets-titre">De quelle innovation parle-t-on ?</h2>
+        <p class="chapeau">Toutes les innovations ne se ressemblent pas. Pour s'y retrouver, on en décrit trois choses : sa nature (d'où vient la nouveauté), son objet (sur quoi elle porte) et son intensité (jusqu'où elle change les habitudes).</p>
+      </div>
+      <p class="dec-encadre">Chez Opco EP, l'innovation qui nous mobilise d'abord est celle qui améliore le service rendu aux entreprises de proximité, à leurs salariés et à leurs alternants, ainsi que nos façons de travailler pour le rendre.</p>
     </div>
     <div class="typologie" id="typologie"></div>
   </section>
 
   <section class="dec-section" id="sujets-page" aria-labelledby="sujets-page-titre">
     <div class="titre-section">
-      <span class="etiquette">À découvrir</span>
       <h2 id="sujets-page-titre">Les sujets innovants</h2>
-      <p class="chapeau">Cinq sujets qui comptent pour nos métiers. Chacun a sa découverte : trois séquences, environ six minutes.</p>
+      <p class="chapeau">Des sujets qui comptent pour nos métiers. Chacun a sa découverte : trois séquences, environ six minutes.</p>
     </div>
+    <div class="sujets-filtres">
+      <div class="sujets-recherche">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <label class="lecteur" for="sujets-champ">Rechercher un sujet innovant</label>
+        <input type="search" id="sujets-champ" placeholder="Rechercher : jeu, casque, IA, tutorat…" autocomplete="off">
+      </div>
+      <div class="sujets-puces" id="sujets-puces" role="group" aria-label="Trier par type d'innovation"></div>
+    </div>
+    <p class="lecteur" id="sujets-compte" role="status"></p>
     <ul class="sujets-liste sujets-liste-page" id="sujets-liste-page"></ul>
+    <div class="sujets-plus" id="sujets-plus" hidden><button type="button" class="bouton secondaire" id="sujets-plus-bouton" aria-controls="sujets-liste-page">Voir plus</button></div>
     <p class="sujets-rh" id="sujets-page-rh" hidden></p>
   </section>
 </main>
