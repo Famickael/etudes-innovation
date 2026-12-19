@@ -439,6 +439,8 @@
     charger("appels").then(function (d) {
       var liste = parId("appels-accueil"); if (!liste) return;
       vider(liste);
+      /* dit une fois, en gris au-dessus des dates : chaque appel est ouvert jusqu'à la date affichée */
+      liste.appendChild(el("li", "appels-legende", "Jusqu'au"));
       (d.appels || []).slice(0, 3).forEach(function (ap) {
         if (!/^[a-z0-9-]+$/.test(ap.id || "")) return;
         var li = el("li", "appel-item rdv-item"), lien = el("a", "appel-lien"), date = el("span", "rdv-date"), texte = el("span", "appel-texte"), fin = dateLocale(ap.echeance);
@@ -446,7 +448,6 @@
         /* l'échéance de l'appel, dans le même cartouche que les dates de l'agenda */
         date.appendChild(el("span", "rdv-jour", ("0" + fin.getDate()).slice(-2))); date.appendChild(el("span", "rdv-mois", MOIS_COURT[fin.getMonth()]));
         texte.appendChild(el("span", "appel-titre", ap.titre));
-        texte.appendChild(el("span", "appel-detail", "Vos idées sont attendues jusqu'à cette date"));
         lien.appendChild(date); lien.appendChild(texte); li.appendChild(lien); liste.appendChild(li);
       });
     }).catch(function () {});
