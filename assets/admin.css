@@ -44,6 +44,7 @@
   width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; color: #1b1b3a;
   border-radius: 8px 8px 28px 8px; box-shadow: 0 10px 30px rgba(17, 17, 86, .3); overflow: auto;
 }
+.ea-fenetre:focus { outline: none; }
 .ea-fenetre::backdrop { background: rgba(17, 17, 86, .45); }
 .ea-fenetre-tete { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem .4rem; }
 .ea-fenetre-tete h2 { margin: 0; flex: 1; font: 700 1.2rem/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif; color: var(--ea-marine); }
@@ -58,7 +59,7 @@
 
 .ea-champ { display: block; margin: 0 0 .85rem; }
 .ea-champ-lib { display: block; margin-bottom: .3rem; font-weight: 700; font-size: .84rem; color: var(--ea-marine); }
-.ea-champ input[type="text"], .ea-champ input[type="password"], .ea-champ textarea, .ea-champ select {
+.ea-champ input[type="text"], .ea-champ input[type="password"], .ea-champ input[type="date"], .ea-champ input[type="month"], .ea-champ textarea, .ea-champ select {
   width: 100%; padding: .5rem .7rem; border: 1px solid var(--ea-trait); border-radius: 8px; background: #fff; color: #1b1b3a;
   font: 1rem/1.4 "Roboto", system-ui, sans-serif;
 }
@@ -128,3 +129,6 @@
   .ea-panneau { padding: 1rem 1rem .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ea-btn, .en-edition .ea-editable { transition: none; } }
+
+/* Annonce en tête d'un panneau (par exemple après la création d'un appel) */
+.ea-annonce { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 8px 8px 20px 8px; background: var(--ea-jaune); color: var(--ea-marine); font-weight: 600; }

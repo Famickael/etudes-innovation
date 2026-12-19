@@ -29,7 +29,7 @@
 
   function style() {
     if (!stylePret) stylePret = new Promise(function (ok) {
-      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=2" });
+      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=5" });
       l.onload = ok; l.onerror = ok;
       document.head.appendChild(l);
     });
@@ -95,7 +95,8 @@
   /* ---------- Fenêtres ---------- */
   function fenetre(titre) {
     var corps = h("div", { class: "ea-fenetre-corps" }), pied = h("div", { class: "ea-fenetre-pied" });
-    var d = h("dialog", { class: "ea-fenetre" }, [
+    /* La fenêtre prend elle-même le focus à l'ouverture : la croix n'est plus cerclée d'office, elle ne l'est qu'au clavier. */
+    var d = h("dialog", { class: "ea-fenetre", tabindex: "-1" }, [
       h("div", { class: "ea-fenetre-tete" }, [
         h("h2", { text: titre }),
         h("button", { type: "button", class: "ea-fermer", "aria-label": "Fermer", text: "×", onclick: function () { d.close(); } })
@@ -104,7 +105,7 @@
     d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
     d.addEventListener("close", function () { d.remove(); });
     document.body.appendChild(d);
-    return { dialog: d, corps: corps, pied: pied, ouvrir: function () { style().then(function () { d.showModal(); }); } };
+    return { dialog: d, corps: corps, pied: pied, ouvrir: function () { style().then(function () { d.showModal(); d.focus(); }); } };
   }
   function champ(libelle, saisie, note) {
     return h("label", { class: "ea-champ" }, [h("span", { class: "ea-champ-lib", text: libelle }), saisie, note ? h("span", { class: "ea-champ-note", text: note }) : null]);
@@ -171,7 +172,7 @@
     surSession: function (f) { ecouteurs.push(f); if (pret) f(session, client); },
     ouvrirConnexion: ouvrirConnexion, deconnecter: deconnecter,
     action: action, viderActions: viderActions, message: message,
-    fenetre: fenetre, champ: champ, h: h, qui: qui, racine: RACINE,
+    fenetre: fenetre, champ: champ, h: h, qui: qui, racine: RACINE, chargerStyle: style,
     email: function () { return session && session.user ? session.user.email : null; }
   };
   demarrer();

@@ -134,6 +134,7 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 .mega-ouvert .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s var(--courbe); }
 .mega-etapes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .mega-etape { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mega-image { display: block; width: 100%; height: 76px; object-fit: contain; object-position: 0 50%; margin-left: -14px; }
 .mega-tete { display: flex; align-items: center; gap: 8px; }
 .mega-numero { display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--marine); color: var(--jaune); font-family: var(--font-titre); font-weight: 800; font-size: .82rem; }
 .mega-trait { flex: 1; height: 2px; background: var(--trait); }
@@ -249,6 +250,7 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
 /* ---------- Notre méthode : les cinq étapes et leurs outils ---------- */
 .etapes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .etape { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
+.etape-image { display: block; width: 100%; height: 112px; object-fit: contain; margin: -4px 0 2px; }
 .etape-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .etape-numero { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; background: var(--marine); color: var(--jaune); font-family: var(--font-titre); font-weight: 800; font-size: 1rem; }
 .etape-trait { flex: 1; height: 2px; border-radius: 2px; background: var(--trait); }
@@ -266,10 +268,15 @@ a.video-cadre:hover .video-lecture { transform: scale(1.08); }
   .defile .bouton-rond:disabled { opacity: .35; cursor: default; background: var(--carte); color: var(--marine); }
   .methode .etapes { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 4px 180px; margin: -6px -4px -180px; pointer-events: none; }
   .methode .etapes::-webkit-scrollbar { display: none; }
-  .methode .etape { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; gap: 10px; padding: 20px 18px; pointer-events: auto; }
-  .methode .etape-numero { width: 40px; height: 40px; font-size: 1.1rem; }
-  .methode .etape h3 { font-size: 1.15rem; }
-  .methode .etape > p { font-size: .9rem; }
+  .methode .etape { flex: 0 0 calc((100% - 64px) / 5); scroll-snap-align: start; gap: 8px; padding: 14px 14px 16px; pointer-events: auto; }
+  .methode .etape-image { height: 80px; margin: 0; }
+  .methode .etape-tete { margin-bottom: 2px; }
+  .methode .etape-numero { width: 30px; height: 30px; font-size: .9rem; }
+  .methode .etape h3 { font-size: 1rem; }
+  .methode .etape > p { font-size: .82rem; }
+  .methode .etape .puces { gap: 6px; padding-top: 8px; }
+  .methode .etape .puce { min-height: 38px; padding: 5px 10px 5px 6px; }
+  .methode .etape .puce-nom { font-size: .875rem; }
   .methode .bande { position: relative; }
 }
 .etape .puces-fixes + .puces { margin-top: 0; padding-top: 0; }
@@ -412,7 +419,23 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .flottant { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.2rem 0 1rem; border-radius: var(--rayon-pilule); background: var(--jaune); color: var(--marine); font-family: var(--font-titre); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: var(--ombre); transition: transform var(--duree) var(--courbe), background var(--duree), opacity var(--duree); }
 .flottant:hover, .flottant:focus-visible { background: var(--jaune-survol); transform: translateY(-2px); }
 .flottant svg { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.flottant .fl-point { stroke-width: 3.2; }
+.flottant .motif-eureka { width: 36px; height: 20px; margin-left: -.15rem; stroke-linejoin: round; }
+/* Motif du logo d'Eurêka (point d'exclamation à rayons), repris dans le titre des appels à idées */
+/* Dans le texte, le motif est penché de 12° : il se distingue ainsi du logo du module, qui reste droit. */
+.motif-eureka { fill: none; stroke: currentColor; stroke-linecap: round; transform: rotate(12deg); transform-origin: 50% 55%; }
+/* Au survol du bouton, le motif s'agite un instant (« je suis là »), puis reprend sa place */
+@keyframes motif-salut { 0%, 100% { transform: rotate(12deg) scale(1); } 20% { transform: rotate(-10deg) scale(1.18); } 45% { transform: rotate(22deg) scale(1.18); } 70% { transform: rotate(2deg) scale(1.08); } }
+.flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka, .bouton-eureka:hover .motif-eureka, .bouton-eureka:focus-visible .motif-eureka { animation: motif-salut .9s var(--courbe, ease) 1; }
+/* En même temps, les rayons s'effacent puis reviennent l'un après l'autre, du bas vers le haut : un, deux, trois */
+@keyframes motif-rayon { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+.motif-eureka .rayon { transform-box: view-box; transform-origin: 20px 9px; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .rayon { animation: motif-rayon .32s var(--courbe, ease) both; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .r1 { animation-delay: .18s; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .r2 { animation-delay: .36s; }
+:is(.flottant, .bouton-eureka):is(:hover, :focus-visible) .motif-eureka .r3 { animation-delay: .54s; }
+@media (prefers-reduced-motion: reduce) { .flottant .motif-eureka, .bouton-eureka .motif-eureka, .motif-eureka .rayon { animation: none !important; } }
+.bouton-eureka .motif-eureka { width: 32px; height: 18px; flex: 0 0 auto; margin-left: .1rem; }
+h2 .motif-eureka { display: inline-block; width: 1.75em; height: .96em; margin-left: .16em; vertical-align: -.06em; }
 .ouverture .flottant, .transit .flottant, .en-edition .flottant, .ea-admin .flottant { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .flottant { right: 12px; bottom: 12px; min-height: 44px; font-size: .82rem; } }
 
@@ -588,6 +611,16 @@ a.rdv-titre:hover { text-decoration: underline; }
 
 /* Page Modules : tous les modules présentés de la même façon */
 .modules-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
+/* Page Modules : une étape par ligne (illustration, titre, description), ses modules à l'horizontale à côté */
+.etapes-lignes { display: flex; flex-direction: column; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.etape-ligne { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: stretch; padding: 24px 0 4px; border-top: 1px solid var(--trait); scroll-margin-top: calc(var(--entete-h) + 16px); }
+.etape-ligne:first-child { border-top: 0; padding-top: 0; }
+.etape-ligne-tete { display: flex; flex-direction: column; gap: 6px; }
+.etape-ligne-image { display: block; width: 100%; max-width: 300px; height: auto; margin: -18px 0 -10px -28px; }
+.etape-ligne-texte { display: flex; flex-direction: column; gap: 10px; }
+.etape-ligne-texte h2 { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.4rem; line-height: 1.2; }
+.etape-ligne-texte p { font-size: .95rem; color: var(--texte-doux); }
+.etape-ligne-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: start; list-style: none; margin: 0; padding: 0; }
 .module-carte { display: flex; }
 .module-lien { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px; background: var(--carte); color: var(--texte); text-decoration: none; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); transition: transform var(--duree) var(--courbe), box-shadow var(--duree), background var(--duree), color var(--duree); }
 .module-tete { display: flex; align-items: center; gap: 14px; }
@@ -714,6 +747,8 @@ html:not(.js) .menu-bouton { display: none; }
   .heros { grid-template-columns: 1fr; padding-top: 48px; }
   .rangee, .agenda-page { grid-template-columns: 1fr; }
   .parcours-liste, .actus-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .etape-ligne { grid-template-columns: 1fr; gap: 16px; }
+  .etape-ligne-image { max-width: 240px; }
   .outils { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reperes-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bande { flex-direction: column; align-items: stretch; }
@@ -734,7 +769,7 @@ html:not(.js) .menu-bouton { display: none; }
   .c-valeur { font-size: 1rem; }
   .heros h1 { font-size: 1.9rem; }
   .sequence { padding-left: 20px; }
-  .etapes, .parcours-liste, .actus-grille, .actus-accueil, .outils, .reperes-liste, .pied-haut, .modules-grille { grid-template-columns: 1fr; }
+  .etapes, .parcours-liste, .actus-grille, .actus-accueil, .outils, .reperes-liste, .pied-haut, .modules-grille, .etape-ligne-modules { grid-template-columns: 1fr; }
   .actu-une { flex-direction: column; }
   .actus-accueil .actu { grid-column: auto; }
   .actu-une .actu-visuel { flex-basis: auto; min-height: 140px; }

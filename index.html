@@ -10,7 +10,7 @@
 <title>Portail Innovation</title>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/charte.css?v=12">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=42">
 <link rel="stylesheet" href="assets/polices.css?v=1">
 <script src="assets/amorce.js?v=8"></script>
 <script src="assets/config.js?v=4" defer></script>
@@ -18,7 +18,7 @@
 <script src="assets/contenu.js?v=5" defer></script>
 <script src="assets/admin.js?v=3" defer></script>
 <script src="assets/portail.js?v=8" defer></script>
-<script src="assets/site.js?v=26" defer></script>
+<script src="assets/site.js?v=31" defer></script>
 <script src="assets/mesure.js?v=2" defer></script>
 </head>
 <body class="page-accueil" data-page="accueil" data-racine="">
@@ -105,7 +105,7 @@
         <span class="sponsor-texte"><span class="sponsor-role">Sponsor de la démarche</span><span class="sponsor-nom" id="sponsor-nom"></span></span>
       </div>
       <div class="heros-actions">
-        <a class="bouton principal" href="eureka/" data-outil="eureka">Je propose une idée</a>
+        <a class="bouton principal bouton-eureka" href="eureka/" data-outil="eureka">Je propose une idée<svg class="motif-eureka" viewBox="0 0 40 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2.6v10.2" stroke-width="4.2"/><path d="M20 19.2v.1" stroke-width="4.4"/><path class="rayon r1" d="M5 15.5l3.5-2.8M35 15.5l-3.5-2.8"/><path class="rayon r2" d="M3 9h4.5M37 9h-4.5"/><path class="rayon r3" d="M5 2.5l3.5 2.8M35 2.5l-3.5 2.8"/></g></svg></a>
         <a class="lien-demarche" href="demarche/"><span data-texte="accueil-lien-demarche">Lire notre démarche</span><span aria-hidden="true"> ›</span></a>
       </div>
     </div>
@@ -139,7 +139,7 @@
     <section class="appels-accueil" aria-labelledby="appels-titre">
       <div class="titre-section">
       <span class="etiquette etiquette-jaune">Nos appels à idées</span>
-      <h2 id="appels-titre">À vous de dire Eurêka !</h2>
+      <h2 id="appels-titre" aria-label="À vous de dire Eurêka !">À vous de dire Eurêka<svg class="motif-eureka" viewBox="0 0 40 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2.6v10.2" stroke-width="4.2"/><path d="M20 19.2v.1" stroke-width="4.4"/><path class="rayon r1" d="M5 15.5l3.5-2.8M35 15.5l-3.5-2.8"/><path class="rayon r2" d="M3 9h4.5M37 9h-4.5"/><path class="rayon r3" d="M5 2.5l3.5 2.8M35 2.5l-3.5 2.8"/></g></svg></h2>
     </div>
       <ul class="appels carte" id="appels-accueil"></ul>
       <a class="lien-suite" href="eureka/" data-outil="eureka">Tous les appels à idées <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -210,39 +210,45 @@
     </div>
     <ol class="etapes">
       <li class="etape" data-etape="0">
+        <img class="etape-image" src="assets/illustrations/innovation.svg" alt="" width="640" height="400" loading="lazy">
         <div class="etape-tete"><span class="etape-numero">0</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Découvrir</h3>
         <p>Acquérir les repères de l'innovation et obtenir des badges.</p>
         <ul class="puces puces-fixes">
-          <li class="puce-item"><a class="puce" href="decouverte/"><span class="puce-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/></svg></span><span class="puce-texte"><span class="puce-nom">Parcours</span></span></a></li>
+          <li class="puce-item"><a class="puce" href="decouverte/"><span class="puce-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/></svg></span><span class="puce-texte"><span class="puce-nom">Découvertes</span></span></a></li>
         </ul>
         <ul class="puces" data-puces="0" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="1">
+        <img class="etape-image" src="assets/illustrations/etape-identifier.svg" alt="" width="640" height="400" loading="lazy">
         <div class="etape-tete"><span class="etape-numero">1</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Identifier les opportunités</h3>
         <p>Capter les signaux, comprendre les enjeux et anticiper l'avenir des métiers.</p>
         <ul class="puces" data-puces="1" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="2">
+        <img class="etape-image" src="assets/illustrations/etape-concevoir.svg" alt="" width="640" height="400" loading="lazy">
         <div class="etape-tete"><span class="etape-numero">2</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Créer des concepts</h3>
         <p>Recueillir les idées des collaborateurs et leur donner forme.</p>
         <ul class="puces" data-puces="2" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="3">
+        <img class="etape-image" src="assets/illustrations/etape-valider.svg" alt="" width="640" height="400" loading="lazy">
         <div class="etape-tete"><span class="etape-numero">3</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Valider les concepts</h3>
         <p>Tester les hypothèses auprès des bénéficiaires avant d'engager un projet.</p>
         <ul class="puces" data-puces="3" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="4">
+        <img class="etape-image" src="assets/illustrations/etape-developper.svg" alt="" width="640" height="400" loading="lazy">
         <div class="etape-tete"><span class="etape-numero">4</span><span class="etape-trait"></span><svg class="etape-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
         <h3>Développer les solutions</h3>
         <p>Conduire les projets retenus et suivre leur avancement.</p>
         <ul class="puces" data-puces="4" aria-label="Modules de l'étape"></ul>
       </li>
       <li class="etape" data-etape="5">
+        <img class="etape-image" src="assets/illustrations/etape-deployer.svg" alt="" width="640" height="400" loading="lazy">
         <div class="etape-tete"><span class="etape-numero">5</span><span class="etape-trait"></span></div>
         <h3>Déployer les solutions</h3>
         <p>Diffuser la solution, mesurer son adoption et la valeur créée.</p>
