@@ -79,10 +79,10 @@
     return bloc;
   }
 
-  /* ---------- Fenêtre : même format que les fenêtres des modules (voile, tête marine, croix, corps, pied), en plus large ---------- */
-  var voile = el("div", "dec-voile"), fenetre = el("section", "dec-fenetre"), fTete = el("div", "dec-fenetre-tete"), fTitres = el("div");
+  /* ---------- Fenêtre : la fenêtre commune du design system (DESIGN.md), variante large ; gestes d'ouverture et de fermeture : assets/fenetre.js ---------- */
+  var voile = el("div", "voile dec-voile"), fenetre = el("section", "fenetre dec-fenetre"), fTete = el("div", "dec-fenetre-tete"), fTitres = el("div");
   var fEtiquette = el("p", "dec-fenetre-type"), fTitre = el("h2"), fCorps = el("div", "dec-fenetre-corps"), fPied = el("div", "dec-fenetre-pied");
-  var fFermer = el("button", "dec-fermer"), origine = null, cible = null, ouverte = "";
+  var fFermer = el("button", "dec-fermer"), origine = null, ouverte = "";
   voile.hidden = true; fenetre.hidden = true;
   fenetre.setAttribute("role", "dialog"); fenetre.setAttribute("aria-modal", "true"); fenetre.setAttribute("aria-labelledby", "dec-fenetre-titre");
   fTitre.id = "dec-fenetre-titre"; fTitre.tabIndex = -1;
@@ -94,24 +94,28 @@
   var autour = [].filter.call(corps.children, function (n) { return n.tagName === "MAIN" || n.tagName === "FOOTER" || n.tagName === "HEADER"; });
 
   function ouvrir(etiquette, titre, contenu, ancre) {
-    if (fenetre.hidden) { origine = document.activeElement; cible = origine && origine.closest ? origine.closest(".notion, .typo-carreau") : null; if (cible) cible.classList.add("cible"); }
+    var neuve = fenetre.hidden;
+    if (neuve) origine = document.activeElement;
     fEtiquette.textContent = etiquette; fTitre.textContent = titre;
     vider(fCorps); vider(fPied); fPied.hidden = true; fCorps.appendChild(contenu); fCorps.scrollTop = 0;
     fenetre.hidden = false; voile.hidden = false; corps.classList.add("fenetre-ouverte");
     autour.forEach(function (n) { n.inert = true; });
     ouverte = ancre || "";
     try { history.replaceState(null, "", ancre ? "#" + ancre : location.pathname + location.search); } catch (e) {}
+    if (neuve && window.Fenetre) window.Fenetre.ouvrir(fenetre, origine, voile);
     fTitre.focus();
   }
   function fermer() {
     if (fenetre.hidden) return;
-    fenetre.hidden = true; voile.hidden = true; corps.classList.remove("fenetre-ouverte");
-    autour.forEach(function (n) { n.inert = false; });
+    var fin = function () {
+      fenetre.hidden = true; voile.hidden = true; corps.classList.remove("fenetre-ouverte");
+      autour.forEach(function (n) { n.inert = false; });
+      if (origine && document.contains(origine) && origine.focus) origine.focus();
+      origine = null; majCartes();
+    };
     ouverte = "";
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-    if (cible) cible.classList.remove("cible"); cible = null;
-    if (origine && document.contains(origine) && origine.focus) origine.focus();
-    origine = null; majCartes();
+    if (window.Fenetre) window.Fenetre.fermer(fenetre, fin); else fin();
   }
   fFermer.addEventListener("click", fermer);
   voile.addEventListener("click", fermer);
@@ -258,7 +262,7 @@
     if (t) {
       var fiche = el("section", "type-fiche" + (t.retenu ? " retenu" : ""));
       fiche.appendChild(el("p", "type-axe", t.axe + " · " + t.question));
-      fiche.appendChild(el("h3", null, "Innovation " + t.nom.charAt(0).toLowerCase() + t.nom.slice(1)));
+      fiche.appendChild(el("h3", null, t.libelle || "Innovation " + t.nom.charAt(0).toLowerCase() + t.nom.slice(1)));
       fiche.appendChild(el("p", "type-definition", t.definition));
       if (t.exemple) { var ex = el("p", "type-exemple"); ex.appendChild(el("strong", null, "Par exemple : ")); ex.appendChild(document.createTextNode(t.exemple)); fiche.appendChild(ex); }
       var avis = el("p", "type-avis");
@@ -319,7 +323,7 @@
       var ul = el("ul", "typo-carreaux");
       (axe.types || []).forEach(function (t) {
         var li = el("li"), b = el("button", "typo-carreau" + (t.retenu ? " retenu" : "")); b.type = "button";
-        b.setAttribute("aria-haspopup", "dialog");
+        b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("data-cible", "");
         var face = el("span", "typo-face"), mot = el("span", "typo-mot", t.nom);
         if (t.retenu) { cercle(mot); mot.appendChild(el("span", "lecteur", " (nous intéresse)")); }
         face.appendChild(mot); b.appendChild(face);

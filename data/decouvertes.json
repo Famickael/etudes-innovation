@@ -751,7 +751,8 @@
             "id": "produit",
             "nom": "Produit",
             "definition": "Un bien nouveau ou nettement amélioré, que l'on fabrique et que l'on met à disposition.",
-            "exemple": "Un casque de réalité virtuelle conçu pour s'entraîner à un geste professionnel."
+            "exemple": "Un casque de réalité virtuelle conçu pour s'entraîner à un geste professionnel.",
+            "libelle": "Innovation de produit"
           },
           {
             "id": "service",
@@ -759,7 +760,8 @@
             "retenu": true,
             "definition": "Une prestation nouvelle ou nettement améliorée, rendue à une personne ou à une entreprise.",
             "exemple": "Un diagnostic des besoins en compétences réalisé en une heure avec le dirigeant.",
-            "pourquoi": "Nous sommes une organisation de services : c'est là que nos innovations se voient le plus."
+            "pourquoi": "Nous sommes une organisation de services : c'est là que nos innovations se voient le plus.",
+            "libelle": "Innovation de service"
           },
           {
             "id": "procede",
@@ -767,7 +769,8 @@
             "retenu": true,
             "definition": "Une nouvelle manière de réaliser ce que l'on fait déjà : plus vite, plus simplement, avec moins d'erreurs.",
             "exemple": "Un traitement des demandes de prise en charge dont les étapes répétitives sont automatisées.",
-            "pourquoi": "Améliorer nos façons de faire libère du temps pour le conseil."
+            "pourquoi": "Améliorer nos façons de faire libère du temps pour le conseil.",
+            "libelle": "Innovation de procédé"
           },
           {
             "id": "organisation",
@@ -775,13 +778,15 @@
             "retenu": true,
             "definition": "Une nouvelle façon de répartir le travail, de décider ou de coopérer, à l'intérieur d'une structure ou avec ses partenaires.",
             "exemple": "Une équipe qui réunit plusieurs métiers autour d'un même projet, le temps de le mener à bien.",
-            "pourquoi": "Travailler autrement, entre directions et avec les délégations, conditionne tout le reste."
+            "pourquoi": "Travailler autrement, entre directions et avec les délégations, conditionne tout le reste.",
+            "libelle": "Innovation d'organisation"
           },
           {
             "id": "modele",
             "nom": "Modèle économique",
             "definition": "Une nouvelle façon de créer de la valeur et de la financer : qui paie, pour quoi, et comment.",
-            "exemple": "Passer de la vente d'un produit à un abonnement qui inclut son entretien."
+            "exemple": "Passer de la vente d'un produit à un abonnement qui inclut son entretien.",
+            "libelle": "Innovation de modèle économique"
           }
         ]
       },

@@ -58,13 +58,10 @@
   .js .typologie.vue li:nth-child(4) .typo-cercle path { transition-delay: .36s; }
 }
 
-/* Carreau ou carte dont la fenêtre est ouverte : même liseré jaune que dans les modules */
-.notion.cible, .typo-carreau.cible { box-shadow: var(--ombre-carte), 0 0 0 3px var(--jaune); }
-
-/* ---------- Fenêtre : le format des fenêtres des modules (charte-fiches.css), en plus large ---------- */
+/* ---------- Fenêtre commune du design system, variante large (1120 px). Gestes : assets/fenetre.js et charte.css ---------- */
 body.fenetre-ouverte { overflow: hidden; }
 .dec-voile { position: fixed; inset: 0; z-index: 58; background: rgba(17, 17, 86, .28); }
-.dec-fenetre { position: fixed; z-index: 60; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(1120px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 48px)); display: flex; flex-direction: column; background: var(--carte); border-radius: var(--rayon-fenetre); box-shadow: var(--ombre-fenetre); overflow: hidden; }
+.dec-fenetre { position: fixed; z-index: 60; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(1120px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 48px)); max-height: none; margin: 0; display: flex; flex-direction: column; background: var(--carte); border-radius: var(--rayon-fenetre); box-shadow: var(--ombre-fenetre); overflow: hidden; }
 .dec-fenetre-tete { position: relative; flex: 0 0 auto; display: flex; align-items: flex-start; gap: 1rem; padding: 18px 18px 16px 26px; background: var(--marine); color: #fff; }
 .dec-fenetre-tete h2 { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: 1.3rem; line-height: 1.25; color: #fff; }
 .dec-fenetre-tete h2:focus { outline: none; }
