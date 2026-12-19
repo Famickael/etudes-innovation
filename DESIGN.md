@@ -9,6 +9,7 @@ Principe : **on n'ajoute pas d'expérience visuelle nouvelle**. Un besoin se cou
 - Feuilles : `assets/charte.css` (jetons, polices, en-tête, boutons, bulles, gestes des fenêtres) et `assets/charte-fiches.css` (cartes, fenêtre, formulaire). Un module ne recopie ni jeton ni règle de la charte.
 - Couleurs, polices, rayons et ombres : uniquement les jetons de la charte (`--marine`, `--jaune`, `--rose` pour le focus, `--font-titre`, `--font-texte`, `--rayon-*`, `--ombre-*`).
 - Vocabulaire : « module » (pas « outil »), « découverte » (pas « formation »), « badge » (pas « certificat »). Vouvoiement.
+- Ton des textes : la signature Opco EP et le vocabulaire ISO 56001, décrits dans `REDACTION.md`, sont obligatoires au même titre que ces règles (page « Écrire » du design system).
 
 ## 2. Ouvrir un contenu : une seule fenêtre
 
