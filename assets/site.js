@@ -458,24 +458,27 @@
       });
     }).catch(function () {});
 
-    /* Méthode : sur grand écran, les étapes défilent de gauche à droite avec deux flèches */
-    var piste = document.querySelector(".methode .etapes"), enTete = document.querySelector(".methode .titre-section");
-    if (piste && enTete) {
+    /* Sur grand écran, une rangée défile de gauche à droite avec deux flèches placées dans l'en-tête de sa section */
+    var defiler = function (piste, enTete, carteSel, avantNom, apresNom) {
+      if (!piste || !enTete) return;
       var boite = el("div", "defile"), fleche = function (sens, nom, trace) {
         var b = el("button", "bouton-rond"); b.type = "button"; b.setAttribute("aria-label", nom);
         var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), ch = document.createElementNS("http://www.w3.org/2000/svg", "path");
         svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); ch.setAttribute("d", trace); svg.appendChild(ch); b.appendChild(svg);
         b.addEventListener("click", function () {
-          var carte = piste.querySelector(".etape"), pas = carte ? carte.getBoundingClientRect().width + 16 : 300;
+          var carte = piste.querySelector(carteSel), ecart = parseFloat(getComputedStyle(piste).columnGap) || 16;
+          var pas = carte ? carte.getBoundingClientRect().width + ecart : 300;
           piste.scrollBy({ left: sens * pas, behavior: mouvementReduit ? "auto" : "smooth" });
         });
         boite.appendChild(b); return b;
       };
-      var avant = fleche(-1, "Étapes précédentes", "M15 5l-7 7 7 7"), apres = fleche(1, "Étapes suivantes", "M9 5l7 7-7 7");
+      var avant = fleche(-1, avantNom, "M15 5l-7 7 7 7"), apres = fleche(1, apresNom, "M9 5l7 7-7 7");
       var etatFleches = function () { avant.disabled = piste.scrollLeft < 4; apres.disabled = piste.scrollLeft > piste.scrollWidth - piste.clientWidth - 4; };
       piste.addEventListener("scroll", etatFleches, { passive: true }); window.addEventListener("resize", etatFleches);
       enTete.appendChild(boite); etatFleches();
-    }
+    };
+    defiler(document.querySelector(".methode .etapes"), document.querySelector(".methode .titre-section"), ".etape", "Étapes précédentes", "Étapes suivantes");
+    defiler(document.querySelector(".formations .sujets-piste"), document.querySelector(".formations .titre-section"), ".parcours", "Sujets innovants précédents", "Sujets innovants suivants");
   }
 
   /* ---------- Page Actualités : filtres et pagination ---------- */
