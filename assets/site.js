@@ -130,8 +130,6 @@
         var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); img.width = 28; img.height = 28;
         var texte = el("span", "puce-texte");
         texte.appendChild(el("span", "puce-nom", o.nom));
-        var note = o.enCours ? "En cours de conception" : NOTES[o.id + "@" + etape];
-        if (note) texte.appendChild(el("span", "puce-note", note));
         p.appendChild(img); p.appendChild(texte); li.appendChild(p);
         if (o.bulle) {
           var b = el("span", "bulle"); b.setAttribute("role", "tooltip"); b.id = idBulle;
@@ -346,8 +344,9 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { clearTimeout(delaiMega); bandeau.classList.remove("mega-ouvert"); } });
   }
 
-  /* ---------- Bouton flottant « Nos appels à idées », en bas à droite de chaque page du portail ---------- */
+  /* ---------- Bouton flottant « Nos appels à idées », en bas à droite de l'accueil seulement (pas en mode administrateur) ---------- */
   (function () {
+    if (corps.getAttribute("data-page") !== "accueil") return;
     var eureka = outilParId("eureka"); if (!eureka || !eureka.lien || eureka.enCours) return;
     var b = el("a", "flottant"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     b.setAttribute("href", eureka.lien); b.setAttribute("data-outil", "eureka");

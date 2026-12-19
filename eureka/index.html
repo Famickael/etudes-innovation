@@ -117,7 +117,7 @@
 
 <script src="../assets/fenetre.js?v=1"></script>
 <script src="../assets/config.js?v=3"></script>
-<script src="../assets/mesure.js?v=1" defer></script>
+<script src="../assets/mesure.js?v=2" defer></script>
 <script>
 "use strict";
 /* ---------- Pictos d'illustration (grille de 24, trait de 2) ---------- */
@@ -362,6 +362,7 @@ const CONFIRMATION = "Votre idée est enregistrée. L'équipe Études & Innovati
 function ouvrir(id, versOnglet) {
   courant = APPELS.find(a => a.id === id);
   if (!courant) return;
+  if (window.EIMesure) window.EIMesure.noter("appel", id);
   retourFocus = document.activeElement;
   onglet = versOnglet || "def"; annonce = "";
   $("#f-titre").textContent = courant.titre;

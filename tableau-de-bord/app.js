@@ -8,7 +8,7 @@
   var cfg = window.EI_PRESENCE || {}, URL_BASE = (cfg.supabaseUrl || "").replace(/\/$/, "");
   var NS = "http://www.w3.org/2000/svg";
   var elCats = document.getElementById("categories"), elDetail = document.getElementById("detail");
-  var elNote = document.getElementById("note-mesure"), elBulle = document.getElementById("infobulle");
+  var elBulle = document.getElementById("infobulle");
   var jours = 30, choix = "frequentation", D = null, S = {}, clientAdmin = null, boutonReglage = null, serie = "visites";
 
   var PAGES = [["accueil", "Accueil"], ["demarche", "Notre démarche"], ["decouverte", "Découvertes"], ["actualites", "Actualités"],
@@ -28,6 +28,7 @@
     idees: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.800 10.600c.700.600 1.100 1.300 1.200 2.400h5.200c.100-1.100.500-1.800 1.200-2.400A6 6 0 0 0 12 3z"/>',
     projets: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
     ressources: '<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500z"/><path d="M4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3"/>',
+    consultations: '<path d="M4 4l6.500 16 2.300-6.700L19.500 11z"/><path d="M14 14l5.500 5.500"/>',
     traiter: '<path d="M4 13l2.500-8h11L20 13v6H4z"/><path d="M4 13h4.500l1 2.500h5l1-2.500H20"/>'
   };
 
@@ -49,6 +50,9 @@
     var doc = new DOMParser().parseFromString('<svg xmlns="' + NS + '">' + PICTOS[id] + "</svg>", "image/svg+xml");
     Array.prototype.forEach.call(doc.documentElement.childNodes, function (n) { s.appendChild(document.importNode(n, true)); });
     return s;
+  }
+  function propre(t) {
+    return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9_.-]+/g, "-").replace(/^[^a-z0-9]+|-+$/g, "").slice(0, 80);
   }
   function nb(n) { return n == null ? "–" : Number(n).toLocaleString("fr-FR"); }
   function pluriel(n, un, plusieurs) { return n > 1 ? plusieurs : un; }
@@ -171,9 +175,6 @@
   }
   function message(t) { return h("p", { class: "tdb-message", text: t }); }
   function titre(t) { return h("h3", { text: t }); }
-  function verrou() {
-    return message("La fréquentation est réservée à l'équipe Études & Innovation. Connectez-vous avec le lien « Accès administrateur », en bas de page, pour la consulter.");
-  }
   function sansDonnees() {
     return h("p", { class: "tdb-vide", text: D && !D.debut_mesure ? "La mesure vient d'être mise en place : les premiers chiffres apparaîtront dès les prochaines visites." : "Aucune visite comptée sur cette période." });
   }
@@ -244,25 +245,45 @@
   function vuesPages() { return PAGES.reduce(function (s, p) { return s + total(p[0]).vues; }, 0); }
   function nbRessources() { return (S.prompts || 0) + (act("prompts_valides") || 0) + (S.termes || 0) + (S.pratiques || 0) + (act("partages_valides") || 0) + (S.badges || 0); }
 
+  function nomDans(liste, champ) { return function (id) { var x = (liste || []).filter(function (e) { return String(e.id) === id; })[0]; return x && x[champ] ? x[champ] : id; }; }
+  /* Types d'éléments ouverts : [type compté, libellé, titre du palmarès, fonction de nom]. */
+  var TYPES = [
+    ["actu", "Articles ouverts", "Les articles les plus ouverts", nomActu], ["rdv", "Rendez-vous ouverts", "Les rendez-vous les plus ouverts", null],
+    ["appel", "Appels à idées ouverts", "Les appels à idées les plus ouverts", nomAppel],
+    ["prompt", "Prompts ouverts", "Les prompts les plus ouverts", function (id) { var x = (window.PROMPTPEDIA_DEPART || []).filter(function (e) { return propre(e.titre) === id; })[0]; return x ? x.titre : id; }],
+    ["pratique", "Pratiques ouvertes", "Les pratiques les plus ouvertes", function (id) { return nomDans(window.ECLAIREURS_FICHES, "titre")(id); }],
+    ["badge", "Badges ouverts", "Les badges les plus ouverts", null], ["metier", "Métiers ouverts", "Les métiers les plus ouverts", null],
+    ["sequence", "Séquences de découverte validées", "", null], ["copie", "Prompts copiés", "", null], ["recherche", "Recherches lancées", "", null], ["barometre", "Ouvertures du baromètre", "", null]
+  ];
+  var LIB_PERIODE = { 7: "7 jours", 30: "30 jours", 90: "90 jours", 365: "12 mois" };
+  function libPeriode() { return LIB_PERIODE[jours]; }
+  function periodes() {
+    var g = h("div", { class: "tdb-periodes", role: "group", "aria-label": "Période observée" });
+    [7, 30, 90, 365].forEach(function (j) {
+      g.appendChild(h("button", { type: "button", class: "tdb-puce", "aria-pressed": String(j === jours), text: LIB_PERIODE[j], onclick: function () { if (j !== jours) { jours = j; charger(); } } }));
+    });
+    return g;
+  }
+
   var CATS = [
-    { id: "frequentation", nom: "Fréquentation", prive: true,
-      valeur: function () { return total("site").visites; }, sous: function () { return "visites sur la période"; },
+    { id: "frequentation", nom: "Fréquentation", prive: true, rang: 2,
+      valeur: function () { return total("site").visites; }, sous: function () { return "visites sur " + libPeriode(); },
       detail: function (z) {
         var t = total("site"), auj = lignes().filter(function (l) { return l[0] === D.aujourdhui && l[1] === "site"; })[0];
         var enLigne = (document.getElementById("nb-utilisateurs") || {}).textContent;
         z.appendChild(chiffres([[t.visites, "visites"], [t.vues, "pages vues"], [auj ? auj[4] : 0, "visites aujourd'hui"],
           [t.visites ? Math.round(t.vues / t.visites * 10) / 10 : 0, "pages vues par visite"], /^\d+$/.test(enLigne || "") ? [+enLigne, "connectés en ce moment"] : null,
-          [sommeCles("action"), "recherches lancées"]]));
+          [sommeCles("recherche"), "recherches lancées"]]));
         z.appendChild(titre("Jour après jour")); z.appendChild(courbe("site"));
         z.appendChild(titre("Où vont les visites")); z.appendChild(barres(PAGES.concat(MODULES).map(function (p) { return [p[1], total(p[0]).visites]; }).sort(function (a, b) { return b[1] - a[1]; }), "visites"));
       } },
-    { id: "pages", nom: "Pages vues", prive: true,
+    { id: "pages", nom: "Pages vues", prive: true, rang: 2,
       valeur: vuesPages, sous: function () { return "consultations des pages du portail"; },
       detail: function (z) {
         z.appendChild(barres(PAGES.map(function (p) { var t = total(p[0]); return [p[1], t.vues, nb(t.visites) + " " + pluriel(t.visites, "visite", "visites")]; }), "vues"));
         z.appendChild(message("Une page vue est comptée à chaque affichage. Entre parenthèses : le nombre de visites pendant lesquelles la page a été ouverte au moins une fois."));
       } },
-    { id: "modules", nom: "Modules", prive: true,
+    { id: "modules", nom: "Modules", prive: true, rang: 2,
       valeur: vuesModules, sous: function () { return "ouvertures de modules"; },
       detail: function (z) {
         var clics = parCle("module");
@@ -277,8 +298,8 @@
         z.appendChild(chiffres([[S.actus.length, "articles publiés", "../actualites/", "Toutes les actualités"], [Object.keys(compter(S.actus, "categorie")).length, "rubriques"],
           mesureVisible() ? [total("actualites").vues, "vues de la page Actualités"] : null, mesureVisible() ? [sommeCles("actu"), "articles ouverts"] : null]));
         z.appendChild(titre("Articles par rubrique")); z.appendChild(barres(versBarres(compter(S.actus, "categorie")), "articles"));
-        z.appendChild(titre("Les articles les plus ouverts"));
-        z.appendChild(mesureVisible() ? barres(S.actus.map(function (a) { return [a.titre, lus[a.id] || 0]; }).sort(function (a, b) { return b[1] - a[1]; }), "ouvertures") : verrou());
+        if (mesureVisible()) { z.appendChild(titre("Les articles les plus ouverts, sur " + libPeriode()));
+          z.appendChild(barres(S.actus.map(function (a) { return [a.titre, lus[a.id] || 0]; }).sort(function (a, b) { return b[1] - a[1]; }), "ouvertures")); }
       } },
     { id: "agenda", nom: "Agenda",
       valeur: function () { return avenir().length; }, sous: function () { return "rendez-vous à venir"; },
@@ -296,7 +317,7 @@
       detail: function (z) {
         var parAppel = act("idees_par_appel") || {}, ouvertures = parCle("appel");
         z.appendChild(chiffres([[S.appels.length, "appels à idées", "../eureka/", "Ouvrir Eurêka"], [appelsOuverts().length, "appels ouverts en ce moment"],
-          [act("idees_deposees"), "idées déposées"], [act("idees_publiees"), "idées publiées"], [act("idees_periode"), "idées déposées sur la période"], [act("soutiens"), "soutiens donnés"]]));
+          [act("idees_deposees"), "idées déposées"], [act("idees_publiees"), "idées publiées"], [act("soutiens"), "soutiens donnés"]]));
         z.appendChild(titre("Idées publiées par appel"));
         z.appendChild(barres(S.appels.map(function (a) { return [a.titre, parAppel[a.id] || 0, a.statut === "ouvert" ? "ouvert" : "clos"]; }).sort(function (a, b) { return b[1] - a[1]; }), "idées"));
         if (Object.keys(act("idees_par_suivi") || {}).length) { z.appendChild(titre("Où en sont les idées publiées")); z.appendChild(barres(versBarres(act("idees_par_suivi"), SUIVIS), "idées")); }
@@ -321,14 +342,24 @@
         z.appendChild(titre("Contributions des collaborateurs"));
         z.appendChild(barres([["Prompts proposés", act("prompts_proposes"), nb(act("prompts_valides")) + " validés"], ["Pratiques partagées", act("partages_proposes"), nb(act("partages_valides")) + " validées"],
           ["Événements proposés", act("evenements_proposes"), nb(act("evenements_retenus")) + " retenus"], ["Idées déposées", act("idees_deposees"), nb(act("idees_publiees")) + " publiées"]], "contributions"));
-        z.appendChild(titre("Découvertes suivies"));
-        if (!mesureVisible()) { z.appendChild(verrou()); return; }
+        if (!mesureVisible()) return;
+        z.appendChild(titre("Découvertes suivies, sur " + libPeriode()));
         z.appendChild(barres(S.decouvertes.map(function (m) {
           var n = 0, k; for (k in faites) if (k.indexOf(m.id + "-") === 0) n += faites[k];
           return [m.titre, n, nb(finies[m.id] || 0) + " " + pluriel(finies[m.id] || 0, "découverte terminée", "découvertes terminées")];
         }), "séquences validées"));
       } },
-    { id: "traiter", nom: "À traiter", admin: true,
+    { id: "consultations", nom: "Consultations", prive: true, rang: 2,
+      valeur: function () { return TYPES.reduce(function (t, x) { return t + sommeCles(x[0]); }, 0); }, sous: function () { return "contenus ouverts sur " + libPeriode(); },
+      detail: function (z) {
+        z.appendChild(barres(TYPES.map(function (x) { return [x[1], sommeCles(x[0])]; }).sort(function (a, b) { return b[1] - a[1]; }), "ouvertures"));
+        TYPES.forEach(function (x) {
+          var m = parCle(x[0]); if (!Object.keys(m).length || !x[2]) return;
+          z.appendChild(titre(x[2])); z.appendChild(barres(versBarres(m, x[3]).slice(0, 8), "ouvertures"));
+        });
+        z.appendChild(message("Chaque ouverture d'un contenu compte pour 1 : un article, un rendez-vous, un appel à idées, un prompt, une pratique, un badge, un métier."));
+      } },
+    { id: "traiter", nom: "À traiter", admin: true, rang: 2,
       valeur: function () { var a = D && D.a_traiter; return a ? a.idees + a.prompts + a.partages + a.evenements : null; }, sous: function () { return "propositions en attente"; },
       detail: function (z) {
         var a = D.a_traiter;
@@ -339,48 +370,51 @@
   ];
   var INTROS = {
     frequentation: "Combien de visites le portail et ses modules ont reçues, et comment elles évoluent.",
-    pages: "Les pages du portail les plus consultées.", modules: "Les modules les plus ouverts.",
+    pages: "Les pages du portail les plus consultées.", modules: "Les modules les plus ouverts.", consultations: "Les contenus que les collaborateurs ouvrent, module par module.",
     actualites: "Ce qui est publié, et ce qui est lu.", agenda: "Les rendez-vous de l'innovation et les événements proposés.",
     idees: "Les appels à idées d'Eurêka et ce qu'ils recueillent.", projets: "Les projets innovants suivis par l'équipe.",
     ressources: "Ce que les modules mettent à disposition, et ce que les collaborateurs y apportent.", traiter: "Ce qui attend une décision de l'équipe."
   };
 
   /* ---------- Affichage ---------- */
-  function visibles() { return CATS.filter(function (c) { return !c.admin || (D && D.a_traiter); }); }
+  function visibles() {
+    var l = CATS.filter(function (c) { return c.admin ? !!(D && D.a_traiter) : !c.prive || mesureVisible(); });
+    return l.filter(function (c) { return !c.rang; }).concat(l.filter(function (c) { return c.rang === 2; }));
+  }
   function afficher() {
     var cats = visibles();
     if (!cats.some(function (c) { return c.id === choix; })) choix = cats[0].id;
     elCats.textContent = "";
-    cats.forEach(function (c) {
-      var ferme = c.prive && !mesureVisible(), v = ferme ? null : c.valeur();
-      var b = h("button", { type: "button", class: "tdb-cat", role: "tab", id: "cat-" + c.id, "aria-selected": String(c.id === choix), "aria-controls": "detail", tabindex: c.id === choix ? "0" : "-1",
-        onclick: function () { choisir(c.id, true); } }, [
-        h("span", { class: "tdb-cat-picto" }, [picto(c.id)]), h("span", { class: "tdb-cat-nom", text: c.nom }),
-        ferme ? h("span", { class: "tdb-cat-valeur petit", text: "Réservé à l'équipe" }) : h("span", { class: "tdb-cat-valeur", text: nb(v) }),
-        h("span", { class: "tdb-cat-sous", text: ferme ? "connexion administrateur" : c.sous() }),
-        c.id === "traiter" && v ? h("span", { class: "tdb-cat-alerte", "aria-hidden": "true", text: "!" }) : null
-      ]);
-      elCats.appendChild(b);
+    [1, 2].forEach(function (rang) {
+      var ligne = cats.filter(function (c) { return (c.rang || 1) === rang; });
+      if (!ligne.length) return;
+      var rangee = h("div", { class: "tdb-rangee", role: "presentation" });
+      rangee.style.setProperty("--colonnes", String(ligne.length));
+      ligne.forEach(function (c) {
+        var v = c.valeur();
+        rangee.appendChild(h("button", { type: "button", class: "tdb-cat", role: "tab", id: "cat-" + c.id, "aria-selected": String(c.id === choix), "aria-controls": "detail", tabindex: c.id === choix ? "0" : "-1",
+          onclick: function () { choisir(c.id, true); } }, [
+          h("span", { class: "tdb-cat-picto" }, [picto(c.id)]), h("span", { class: "tdb-cat-nom", text: c.nom }),
+          h("span", { class: "tdb-cat-valeur", text: nb(v) }), h("span", { class: "tdb-cat-sous", text: c.sous() }),
+          c.id === "traiter" && v ? h("span", { class: "tdb-cat-alerte", "aria-hidden": "true", text: "!" }) : null
+        ]));
+      });
+      elCats.appendChild(rangee);
     });
-    var note = "";
-    if (!D) note = "La base partagée ne répond pas : seuls les contenus du portail sont affichés.";
-    else if (mesureVisible()) note = D.debut_mesure ? "Mesure d'usage commencée le " + dateLongue(D.debut_mesure) + "." : "Mesure d'usage en place, aucune visite comptée pour le moment.";
-    if (D && D.membre) note += (note ? " " : "") + (D.frequentation_publique ? "La fréquentation est visible de tous." : "La fréquentation n'est visible que des administrateurs.");
-    elNote.textContent = note;
     if (boutonReglage && D) boutonReglage.textContent = D.frequentation_publique ? "Réserver la fréquentation à l'équipe" : "Ouvrir la fréquentation à tous";
     afficherDetail();
   }
+  function boutonsCats() { return Array.prototype.slice.call(elCats.querySelectorAll(".tdb-cat")); }
   function afficherDetail() {
     var c = CATS.filter(function (x) { return x.id === choix; })[0];
     elBulle.hidden = true; elDetail.textContent = ""; elDetail.setAttribute("aria-labelledby", "cat-" + c.id);
-    elDetail.appendChild(h("h2", { text: c.nom })); elDetail.appendChild(h("p", { class: "tdb-intro", text: INTROS[c.id] }));
-    if (c.prive && !mesureVisible()) { elDetail.appendChild(D ? verrou() : h("p", { class: "tdb-vide", text: "Données indisponibles pour le moment." })); return; }
+    elDetail.appendChild(h("div", { class: "tdb-tete" }, [h("div", null, [h("h2", { text: c.nom }), h("p", { class: "tdb-intro", text: INTROS[c.id] })]), c.prive ? periodes() : null]));
     if (c.prive && !lignes().length) { elDetail.appendChild(sansDonnees()); return; }
     try { c.detail(elDetail); } catch (e) { elDetail.appendChild(h("p", { class: "tdb-vide", text: "Cette catégorie n'a pas pu être affichée." })); }
   }
   function choisir(id, souris) {
     choix = id;
-    Array.prototype.forEach.call(elCats.children, function (b) { var oui = b.id === "cat-" + id; b.setAttribute("aria-selected", String(oui)); b.tabIndex = oui ? 0 : -1; if (oui && !souris) b.focus(); });
+    boutonsCats().forEach(function (b) { var oui = b.id === "cat-" + id; b.setAttribute("aria-selected", String(oui)); b.tabIndex = oui ? 0 : -1; if (oui && !souris) b.focus(); });
     afficherDetail();
     if (window.EIMesure) window.EIMesure.noter("tableau", id);
     if (souris && window.innerWidth < 820) elDetail.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -391,12 +425,6 @@
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") i = (i - 1 + n) % n;
     else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1; else return;
     e.preventDefault(); choisir(cats[i].id, false);
-  });
-  document.getElementById("periodes").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-jours]"); if (!b) return;
-    jours = +b.getAttribute("data-jours");
-    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    charger();
   });
   window.addEventListener("scroll", function () { elBulle.hidden = true; }, { passive: true });
 
@@ -421,6 +449,69 @@
       charger();
     });
   }
+
+  /* ---------- Baromètre de l'innovation : fenêtre alimentée par data/barometre.json ---------- */
+  (function () {
+    var bouton = document.getElementById("ouvrir-barometre"), fen = document.getElementById("fenetre-barometre"), corps = document.getElementById("barometre-corps");
+    if (!bouton || !fen || !fen.showModal) return;
+    var charge = false;
+    /* Radar : un axe par réponse, de 0 à 100 % des répondants. Sans résultats, seule la grille est tracée. */
+    function radar(liste, publie, nom) {
+      var n = liste.length, L = 340, H = 290, cx = L / 2, cy = H / 2, R = 92;
+      function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; }
+      function part(i) { return Math.max(0, Math.min(100, Number(liste[i].part) || 0)) / 100; }
+      function trace(v) { return liste.map(function (_, i) { var q = pt(i, typeof v === "function" ? v(i) : v); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }
+      var s = svg("svg", { viewBox: "0 0 " + L + " " + H, role: "img", class: "baro-radar",
+        "aria-label": nom + (publie ? " : " + liste.map(function (x) { return x.libelle + " " + x.part + " %"; }).join(" ; ") : " : résultats à venir") });
+      [0.25, 0.5, 0.75, 1].forEach(function (v) { s.appendChild(svg("polygon", { class: v === 1 ? "anneau bord" : "anneau", points: trace(v) })); });
+      liste.forEach(function (x, i) {
+        var bout = pt(i, 1), lab = pt(i, 1.2), mots = String(x.court || x.libelle).split(" "), mi = Math.ceil(mots.length / 2);
+        var lignes = mots.length > 1 ? [mots.slice(0, mi).join(" "), mots.slice(mi).join(" ")] : [mots[0]];
+        s.appendChild(svg("line", { class: "rayon", x1: cx, y1: cy, x2: bout[0], y2: bout[1] }));
+        var t = svg("text", { class: "axe", x: lab[0], y: lab[1] - (lignes.length - 1) * 6 + 4, "text-anchor": Math.abs(lab[0] - cx) < 8 ? "middle" : lab[0] > cx ? "start" : "end" });
+        lignes.forEach(function (l, k) { var ts = svg("tspan", { x: lab[0], dy: k ? 13 : 0 }); ts.textContent = l; t.appendChild(ts); });
+        s.appendChild(t);
+      });
+      if (publie) {
+        s.appendChild(svg("polygon", { class: "forme", points: trace(part) }));
+        liste.forEach(function (x, i) {
+          var q = pt(i, part(i)), c = svg("circle", { class: "sommet", cx: q[0], cy: q[1], r: 4.5 }), ti = svg("title");
+          ti.textContent = x.libelle + " : " + x.part + " %"; c.appendChild(ti); s.appendChild(c);
+        });
+      } else {
+        var att = svg("text", { class: "attente", x: cx, y: cy + 4, "text-anchor": "middle" }); att.textContent = "À venir"; s.appendChild(att);
+      }
+      return s;
+    }
+    function bloc(t, question, liste, publie) {
+      liste = liste || [];
+      var s = h("section", { class: "baro-bloc" }, [h("h3", { text: t }), h("p", { class: "baro-question", text: question })]);
+      if (liste.length >= 3) s.appendChild(radar(liste, publie, t));
+      s.appendChild(h("ol", { class: "baro-themes" }, liste.map(function (x) {
+        return h("li", null, [h("span", { text: x.libelle }), h("b", { text: publie ? nb(x.part) + " %" : "–" })]);
+      })));
+      return s;
+    }
+    function remplir(d) {
+      corps.textContent = "";
+      if (!d) { corps.appendChild(h("p", { class: "tdb-vide", text: "Le baromètre n'a pas pu être chargé." })); return; }
+      var pub = !!d.publie;
+      corps.appendChild(h("p", { class: "baro-chapeau", text: pub ? d.periode + " · " + nb(d.repondants) + " " + pluriel(d.repondants, "répondant", "répondants") : "L'enquête interne n'a pas encore eu lieu. Voici ce que le baromètre mesurera ; les deux radars se rempliront dès que les résultats seront connus." }));
+      corps.appendChild(h("div", { class: "baro-deux" }, [
+        bloc("Les pratiques innovantes", (d.pratiques || {}).question, (d.pratiques || {}).reponses, pub),
+        bloc("La vision de l'innovation", (d.vision || {}).question, (d.vision || {}).reponses, pub)]));
+    }
+    function quitter() { if (window.Fenetre) window.Fenetre.fermer(fen, function () { fen.close(); }); else fen.close(); }
+    bouton.addEventListener("click", function () {
+      fen.showModal();
+      if (window.Fenetre) window.Fenetre.ouvrir(fen, bouton);
+      if (window.EIMesure) window.EIMesure.noter("barometre", "ouvert");
+      if (!charge) { charge = true; json("../data/barometre.json").then(remplir); }
+    });
+    Array.prototype.forEach.call(fen.querySelectorAll("[data-fermer]"), function (b) { b.addEventListener("click", quitter); });
+    fen.addEventListener("click", function (e) { if (e.target === fen) quitter(); });
+    fen.addEventListener("close", function () { if (window.Fenetre) window.Fenetre.liberer(); });
+  })();
 
   elDetail.appendChild(h("p", { class: "tdb-vide", text: "Chargement des chiffres…" }));
   Promise.all([lireContenus(), lireBase()]).then(function (r) { D = r[1]; afficher(); brancherAdmin(); });

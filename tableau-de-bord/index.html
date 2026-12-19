@@ -10,16 +10,17 @@
 <title>Tableau de bord · Portail Innovation</title>
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/charte.css?v=10">
-<link rel="stylesheet" href="../style.css?v=30">
+<link rel="stylesheet" href="../style.css?v=32">
 <link rel="stylesheet" href="../assets/polices.css?v=1">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="../assets/amorce.js?v=7"></script>
 <script src="../assets/config.js?v=4" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
-<script src="../assets/site.js?v=21" defer></script>
-<script src="../assets/mesure.js?v=1" defer></script>
-<script src="app.js?v=1" defer></script>
+<script src="../assets/fenetre.js?v=1" defer></script>
+<script src="../assets/site.js?v=23" defer></script>
+<script src="../assets/mesure.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body class="page-interieure" data-page="tableau-de-bord" data-racine="../">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -86,7 +87,7 @@
       <span class="bulle" role="tooltip" id="bulle-nb-utilisateurs"><strong>Utilisateurs connectés</strong> <span id="detail-utilisateurs">Le nombre de personnes connectées en ce moment, sur le portail et dans l'ensemble de ses modules.</span></span>
     </li>
     <li class="c-tableau">
-      <a href="../tableau-de-bord/" aria-current="page" aria-describedby="bulle-tableau"><svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 0 1 17 0"/><path d="M12 17.5l4.3-5.6"/><circle cx="12" cy="17.5" r="1.4"/><path d="M12 9v1.7M6 11.5l1.3 1.1"/></svg><span class="lecteur">Tableau de bord</span></a>
+      <a href="../tableau-de-bord/" aria-current="page" aria-describedby="bulle-tableau"><svg class="i-compteur" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.34 18.66a8 8 0 1 1 11.32 0"/><path d="M12 13l3.4-3.8"/><circle class="i-plein" cx="12" cy="13" r="1.5"/></svg><span class="lecteur">Tableau de bord</span></a>
       <span class="bulle" role="tooltip" id="bulle-tableau"><strong>Tableau de bord</strong> Les chiffres de l'innovation et de l'usage du portail.</span>
     </li>
   </ul>
@@ -94,47 +95,52 @@
 <div class="filet" aria-hidden="true"></div>
 
 <main id="contenu" class="page tdb">
-  <div class="titre-section">
-    <span class="etiquette etiquette-jaune">En chiffres</span>
-    <h1 id="page-titre">Le tableau de bord de l'innovation</h1>
-    <p class="chapeau">L'usage du portail et de ses modules, et ce que la démarche produit : idées, projets, rendez-vous, ressources. Choisissez une catégorie pour voir le détail.</p>
-  </div>
-
-  <div class="tdb-barre">
-    <div class="tdb-periodes" id="periodes" role="group" aria-label="Période observée">
-      <button type="button" class="tdb-puce" data-jours="7" aria-pressed="false">7 jours</button>
-      <button type="button" class="tdb-puce" data-jours="30" aria-pressed="true">30 jours</button>
-      <button type="button" class="tdb-puce" data-jours="90" aria-pressed="false">90 jours</button>
-      <button type="button" class="tdb-puce" data-jours="365" aria-pressed="false">12 mois</button>
+  <div class="tdb-entete">
+    <div class="titre-section">
+      <span class="etiquette etiquette-jaune">En chiffres</span>
+      <h1 id="page-titre">Le tableau de bord de l'innovation</h1>
     </div>
-    <p class="tdb-note" id="note-mesure" role="status"></p>
+    <button type="button" class="bouton principal tdb-barometre" id="ouvrir-barometre" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.500"/><path d="M9 14.500V6a3 3 0 0 1 6 0v8.500a4.500 4.500 0 1 1-6 0z"/></svg>
+      Baromètre de l'innovation
+    </button>
   </div>
 
   <div class="tdb-categories" id="categories" role="tablist" aria-label="Catégories du tableau de bord"></div>
 
   <section class="tdb-detail carte" id="detail" role="tabpanel" aria-live="polite" tabindex="-1"></section>
-
-  <p class="tdb-mention">La mesure d'usage est anonyme : chaque page ajoute 1 à un compteur du jour. Aucun cookie, aucun identifiant ; une visite correspond à un onglet ouvert. Les passages des administrateurs connectés ne sont pas comptés.</p>
 </main>
+
+<dialog class="fenetre" id="fenetre-barometre" aria-labelledby="barometre-titre">
+  <div class="fenetre-tete">
+    <h2 id="barometre-titre">Baromètre de l'innovation</h2>
+    <button type="button" class="bouton-rond" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="baro-corps" id="barometre-corps"><p class="tdb-vide">Chargement…</p></div>
+</dialog>
 
 <div class="tdb-infobulle" id="infobulle" role="presentation" hidden></div>
 
 <footer class="pied">
   <div class="pied-haut">
     <div class="pied-marque">
-      <p class="pied-logo"><svg class="marque-symbole symbole-portail" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g></svg><span>portail innovation</span></p>
+      <p class="pied-logo"><svg class="marque-symbole symbole-portail" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path class="amp-verre" d="M12 2.4a6.6 6.6 0 0 0-4 11.85c.8.6 1.25 1.45 1.25 2.35h5.5c0-.9.45-1.75 1.25-2.35A6.6 6.6 0 0 0 12 2.4z"/><path d="M9.5 19.4h5M10.6 22h2.8"/><path class="amp-rayons" d="M12-.6V-3.2M18.8 2.2l1.85-1.85M5.2 2.2L3.35.35M21.6 9h2.6M2.4 9H-.2"/></g></svg><span>portail innovation</span></p>
       <p class="pied-desc">L'espace dédié à la démarche d'innovation de l'OPCO EP : ses modules, ses projets, son actualité et ses découvertes.</p>
     </div>
     <nav class="pied-col" aria-label="Rubriques">
       <h2>Rubriques</h2>
-      <ul>
-        <li><a href="../">Accueil</a></li>
-        <li><a href="../demarche/">Démarche</a></li>
-        <li><a href="../decouverte/">Découverte</a></li>
-        <li><a href="../actualites/">Actualités</a></li>
-        <li><a href="../agenda/">Agenda</a></li>
-        <li><a href="../modules/">Modules</a></li>
-      </ul>
+      <div class="pied-outils">
+        <ul>
+          <li><a href="../">Accueil</a></li>
+          <li><a href="../demarche/">Démarche</a></li>
+          <li><a href="../decouverte/">Découverte</a></li>
+        </ul>
+        <ul>
+          <li><a href="../actualites/">Actualités</a></li>
+          <li><a href="../agenda/">Agenda</a></li>
+          <li><a href="../modules/">Modules</a></li>
+        </ul>
+      </div>
     </nav>
     <nav class="pied-col" aria-label="Modules">
       <h2>Modules</h2>

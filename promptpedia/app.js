@@ -58,6 +58,7 @@
       z.remove();
       if (ok) fini(); else annoncer("La copie automatique est bloquée : ouvrez le prompt et sélectionnez le texte.");
     };
+    if (window.EIMesure) window.EIMesure.noter("copie", p.titre);
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.prompt).then(fini, secours);
     else secours();
   }
@@ -175,6 +176,7 @@
   /* ----- Lecture d'un prompt ----- */
   function ouvrirPrompt(p, origine) {
     courant = p;
+    if (window.EIMesure) window.EIMesure.noter("prompt", p.titre);
     $("fp-theme").textContent = theme(p.thematique).libelle + " · " + cible(p.public_cible).libelle;
     $("fp-titre").textContent = p.titre;
     $("fp-contexte").textContent = p.contexte || "";
