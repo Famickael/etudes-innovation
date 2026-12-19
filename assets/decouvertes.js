@@ -310,7 +310,7 @@
         var bas = el("div", "notion-suite"), total = m.sequences.length;
         var info = el("p", "notion-duree"), etat = el("span", "notion-etat");
         info.appendChild(document.createTextNode("Découverte : " + total + " séquences" + (m.duree ? " · " + m.duree : "") + " ")); info.appendChild(etat);
-        var b = barre(m.titre), action = el("button", "bouton principal notion-action", "J'approfondis"); action.type = "button";
+        var b = barre(m.titre), action = el("button", "bouton secondaire notion-action", "J'approfondis"); action.type = "button";
         action.setAttribute("aria-haspopup", "dialog");
         action.addEventListener("click", function () { ouvrirModule(m.id); });
         bas.appendChild(info); bas.appendChild(b); bas.appendChild(action); li.appendChild(bas);
