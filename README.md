@@ -76,3 +76,8 @@ Règles :
 - « Notre méthode » à l'accueil : sur grand écran, les étapes défilent de gauche à droite avec deux flèches.
 - `data/decouvertes.json` : les trois découvertes (séquences, activités, vidéos, phrase de fin). Activités de type `choix` (une bonne réponse) ou `associer` (ranger chaque phrase dans une famille). L'avancement est gardé dans le navigateur (`ei-portail-formation`). Le champ `platform`, vide pour l'instant, reçoit l'adresse https de PlatfOrm : un bouton « J'ouvre PlatfOrm » apparaît alors en fin de découverte. Les cartes de l'accueil et de la page Découverte (titre, résumé, `data-total`) sont écrites dans les pages : les tenir à jour avec ce fichier.
 - Les vidéos sont des liens YouTube ouverts dans un nouvel onglet (aucune vidéo intégrée).
+
+## Agenda : proposer un événement (19 décembre 2026)
+
+- Bouton « Je propose un événement » sur la page Agenda : `agenda/propositions.js` envoie la proposition dans la table `agenda_propositions` (`base/agenda_propositions.sql`). Un visiteur dépose sans pouvoir relire ; rien n'est affiché sur le site.
+- En mode administrateur, `agenda/admin.js` ajoute le panneau « Événements proposés » (retenir, refuser, supprimer). Retenir ne publie rien : l'agenda affiché reste `data/agenda.json`.
