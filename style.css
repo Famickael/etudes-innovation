@@ -216,20 +216,8 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 /* ---------- Accueil : bloc « Notre démarche » ---------- */
 main { flex: 1 0 auto; width: 100%; }
 .heros { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 64px; align-items: center; padding: 72px var(--marge) 104px; background: var(--marine); color: #fff; }
-/* Ligne jaune derrière le texte du bloc marine : un seul trait en perspective, qui part du premier plan, s'éloigne, fait le tour d'une ampoule
-   couchée au loin et revient. Dessin produit par outils/trace_ampoule.py ; un masque le révèle, en un peu plus de trois secondes. */
-.heros { position: relative; }
-.heros > :not(.heros-trace) { position: relative; z-index: 1; }
-.heros-trace { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.heros-trace svg { position: absolute; left: calc(var(--marge) - 40px); bottom: 0; height: 100%; max-height: 560px; width: auto; aspect-ratio: 640 / 720; overflow: visible; opacity: .5; }
-.heros-trace path { fill: none; stroke: var(--jaune); stroke-linecap: round; stroke-linejoin: round; }
-.heros-trace .trace-fil { stroke: url(#trace-fond); stroke-width: 26; stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace-ampoule 3.2s cubic-bezier(.55, 0, .25, 1) var(--trace-debut, .5s) forwards; }
-.heros-trace .trace-rayon { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; animation: trace-ampoule .28s var(--courbe) calc(var(--trace-debut, .5s) + 3.05s) forwards; }
-.heros-trace .trace-rayon-2, .heros-trace .trace-rayon-3 { animation-delay: calc(var(--trace-debut, .5s) + 3.13s); }
-.heros-trace .trace-rayon-4, .heros-trace .trace-rayon-5 { animation-delay: calc(var(--trace-debut, .5s) + 3.21s); }
-html:not(.deja-vu) .heros-trace { --trace-debut: 6.6s; }
-@keyframes trace-ampoule { to { stroke-dashoffset: 0; } }
-@media (max-width: 900px) { .heros-trace svg { top: 0; bottom: auto; left: 0; width: min(100%, 460px); height: auto; max-height: none; opacity: .3; } }
+/* ancienne ligne jaune de l'accueil, retirée : masquée pour les pages encore en cache */
+.heros-trace { display: none; }
 .presentation-texte { display: flex; flex-direction: column; gap: 16px; }
 .heros h1 { font-weight: 800; font-size: 2.75rem; line-height: 1.12; letter-spacing: -.01em; color: #fff; margin-top: 4px; }
 .presentation-texte p { color: rgba(255, 255, 255, .82); max-width: 62ch; }
@@ -761,7 +749,6 @@ html:not(.js) .menu-bouton { display: none; }
   .chargement { animation-duration: .01s; animation-delay: .2s; }
   .ch-logo { animation: none; opacity: 0; }
   .ch-forme, .ch-creux, .ch-eclat, .ch-rayon { display: none; }
-  .heros-trace .trace-fil, .heros-trace .trace-rayon { animation: none; stroke-dashoffset: 0; }
   .ch-tuile, .ch-trait, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
   .arrive main > *, .arrive .feuille > *, .arrive .page-accueil .marque { animation: none; }
   .squelette main, .arrive main { animation: none; }
