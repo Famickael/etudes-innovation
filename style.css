@@ -69,6 +69,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .marque-outil { display: inline-flex; align-items: center; gap: 4.6px; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; font-family: var(--font-titre); font-weight: 800; font-size: 1.375rem; line-height: 1; transition: max-width .45s var(--courbe), opacity .3s ease .12s; }
 .marque-outil span { text-transform: lowercase; letter-spacing: -.01em; }
 .marque-outil img { width: 38px; height: 38px; flex: 0 0 auto; }
+.marque-outil svg { width: 31px; height: 17px; flex: 0 0 auto; margin-right: 3.4px; }
 a.marque:hover .marque-mot { color: var(--jaune); }
 
 /* Logo du portail : ampoule au trait, jaune sur le bloc marine */
@@ -82,6 +83,7 @@ a.marque:hover .marque-mot { color: var(--jaune); }
 .ouverture .marque .symbole-portail { transform: translateX(-52px); color: var(--marine); }
 .ouverture .marque-mot { max-width: 0; opacity: 0; }
 .ouverture .marque-outil { max-width: 18rem; opacity: 1; margin-left: -43.6px; }
+.ouverture .marque-outil.avec-symbole { margin-left: -40px; }
 .js .page-accueil.ouverture .marque { border-radius: 0 0 24px 24px; transition: padding var(--duree) var(--courbe), transform .55s var(--courbe), border-radius .45s ease; }
 .ouverture .recherche, .ouverture .compteurs, .ouverture .menu, .ouverture .menu-bouton { opacity: 0; pointer-events: none; }
 .recherche, .compteurs, .menu { transition: opacity var(--duree); }
@@ -734,6 +736,9 @@ html:not(.js) .menu-bouton { display: none; }
 
 .page-accueil .marque { border-radius: 0 0 var(--rayon-marque) var(--rayon-marque); }
 .js .page-accueil:not(.en-edition) .marque { --rayon-marque: 0px; }
+/* Menu Modules ouvert sur l'accueil : le bloc marine s'arrondit et dépasse, comme sur les autres pages */
+.js .page-accueil .entete .marque { transition: padding var(--duree) var(--courbe), transform .55s var(--courbe), border-radius .3s ease; }
+.js .page-accueil:not(.en-edition) .entete.mega-ouvert .marque { border-radius: 0 0 24px 24px; position: relative; z-index: 26; }
 
 /* Actualités : étiquette et filtre de région */
 .actu-etiquettes { display: flex; flex-wrap: wrap; gap: 6px; }
