@@ -67,12 +67,10 @@ html = '''<div class="chargement" aria-hidden="true">
     <img class="ch-logo" src="%sassets/opco-ep.png" alt="" width="293" height="190">
     <span class="ch-tuile"></span>
     <svg class="ch-dessin" viewBox="0 0 293 190">
-      <defs><radialGradient id="ch-lueur"><stop offset="0" stop-color="#ffd400" stop-opacity=".55"/><stop offset=".55" stop-color="#ffd400" stop-opacity=".16"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/></radialGradient></defs>
-      <circle class="ch-halo" cx="146.5" cy="85.5" r="62" fill="url(#ch-lueur)"/>
       <path class="ch-forme" fill="#ffd400" d="%s"><animate attributeName="d" begin="%ss" dur="%ss" fill="freeze" calcMode="spline" keyTimes="%s" keySplines="%s" values="%s"/></path>
       <g transform="translate(108.5 57) scale(3.16667)" fill="none" stroke="#ffd400" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path class="ch-creux" d="%s" fill="#111156" stroke="none"/>
-        <path class="ch-eclat" d="%s" fill="#fff3b0" stroke="none"/>
+        <path class="ch-eclat" d="%s" fill="#ffd400" stroke="none"/>
         <g class="ch-trait"><path d="%s"/><path d="M9.5 19.4h5M10.6 22h2.8"/></g>
         %s
       </g>
@@ -85,7 +83,7 @@ html = '''<div class="chargement" aria-hidden="true">
 sys.stderr.write('fin du modelage : %.2f s\n' % (DEBUT + total))
 if __name__ == '__main__':
     depot = sys.argv[1]
-    for page, racine in [('index.html', ''), ('actualites/index.html', '../'), ('agenda/index.html', '../'), ('decouverte/index.html', '../'), ('demarche/index.html', '../'), ('modules/index.html', '../')]:
+    for page, racine in [('index.html', ''), ('actualites/index.html', '../'), ('agenda/index.html', '../'), ('decouverte/index.html', '../'), ('demarche/index.html', '../'), ('modules/index.html', '../'), ('tableau-de-bord/index.html', '../')]:
         p = depot + '/' + page; s = open(p).read()
         s, n = re.subn(r'<div class="chargement" aria-hidden="true">.*?\n</div>', lambda m: html % racine, s, count=1, flags=re.S)
         assert n == 1, page

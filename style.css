@@ -13,7 +13,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Chargement initial (une fois par onglet, 6,7 s) ----------
    Le logo d'OPCO EP s'efface, son carré jaune vient au centre, puis il est modelé : rond, losange, galet…
-   avant de choisir la forme de l'ampoule. L'ampoule se creuse, s'allume lentement, et ses rayons se tracent.
+   avant de choisir la forme de l'ampoule. L'ampoule se creuse, s'allume d'un seul coup en jaune plein, et ses rayons se tracent.
    Tout le dessin est vectoriel ; les formes sont produites par outils/chargement.py. */
 .chargement {
   position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
@@ -28,17 +28,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ch-forme { opacity: 0; animation: apparait .5s ease .1s forwards, ch-efface .3s ease 4.25s forwards; }
 .ch-trait { opacity: 0; animation: apparait .12s linear 3.99s forwards; }
 .ch-creux { transform-box: fill-box; transform-origin: 50% 46.5%; transform: scale(0); animation: ch-creuse .5s var(--courbe) 4.04s forwards; }
-.ch-eclat { fill-opacity: 0; animation: ch-allume 1.2s ease-in-out 4.6s forwards; }
-.ch-halo { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.5); animation: ch-halo 1.1s ease-out 4.85s forwards; }
+.ch-eclat { fill-opacity: 0; animation: ch-allume .7s ease-out 4.6s forwards; }
 .ch-rayon { stroke-dasharray: 2.7; stroke-dashoffset: 2.7; opacity: 0; animation: ch-rayon .45s var(--courbe) 5.2s forwards; }
 .ch-rayon-2, .ch-rayon-3 { animation-delay: 5.28s; }
 .ch-rayon-4, .ch-rayon-5 { animation-delay: 5.36s; }
 @keyframes ch-efface { to { opacity: 0; } }
 @keyframes ch-tuile { to { opacity: 1; transform: none; } }
 @keyframes ch-creuse { to { transform: scale(1); } }
-/* l'ampoule hésite deux fois avant de rester allumée */
-@keyframes ch-allume { 0% { fill-opacity: 0; } 14% { fill-opacity: .5; } 26% { fill-opacity: .08; } 44% { fill-opacity: .7; } 58% { fill-opacity: .35; } 100% { fill-opacity: .95; } }
-@keyframes ch-halo { to { opacity: 1; transform: none; } }
+/* l'ampoule s'allume une seule fois, dans le jaune plein du logo du portail */
+@keyframes ch-allume { to { fill-opacity: 1; } }
 @keyframes ch-rayon { to { stroke-dashoffset: 0; opacity: 1; } }
 .chargement-mot { font-family: var(--font-titre); font-weight: 800; font-size: 2rem; letter-spacing: -.01em; color: var(--marine); opacity: 0; animation: apparait .45s ease 4.1s forwards; }
 .chargement-jauge { width: 220px; height: 6px; border-radius: 999px; background: var(--trait); overflow: hidden; }
@@ -218,6 +216,24 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 /* ---------- Accueil : bloc « Notre démarche » ---------- */
 main { flex: 1 0 auto; width: 100%; }
 .heros { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 64px; align-items: center; padding: 72px var(--marge) 104px; background: var(--marine); color: #fff; }
+/* Ligne jaune derrière le bloc marine : elle part vers le fond, comme couchée sur le sol, et trace une ampoule en profondeur tant qu'on reste sur la page */
+.heros { position: relative; }
+.heros > :not(.heros-trace) { position: relative; z-index: 1; }
+.heros-trace { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 700px; perspective-origin: 68% 0%; }
+.heros-trace svg { position: absolute; left: 68%; bottom: -6%; width: 720px; height: 1080px; margin-left: -360px; overflow: visible; transform-origin: 50% 100%; transform: rotateX(66deg); }
+.heros-trace path { fill: none; stroke: var(--jaune); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .55; stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace-ampoule 1s linear forwards; animation-delay: calc(var(--trace-debut, 1.2s) + var(--t, 0s)); }
+html:not(.deja-vu) .heros-trace { --trace-debut: 6.6s; }
+/* le trait continu d'abord (le fil, le culot, le verre), puis le culot, le filament et les rayons l'un après l'autre */
+.heros-trace .trace-1 { animation-duration: 20s; }
+.heros-trace .trace-2 { --t: 20s; }
+.heros-trace .trace-3 { --t: 21s; animation-duration: 2.4s; }
+.heros-trace .trace-4 { --t: 23.6s; animation-duration: .5s; }
+.heros-trace .trace-5 { --t: 24.1s; animation-duration: .5s; }
+.heros-trace .trace-6 { --t: 24.6s; animation-duration: .5s; }
+.heros-trace .trace-7 { --t: 25.1s; animation-duration: .5s; }
+.heros-trace .trace-8 { --t: 25.6s; animation-duration: .5s; }
+@media (max-width: 900px) { .heros-trace path { opacity: .3; } }
+@keyframes trace-ampoule { to { stroke-dashoffset: 0; } }
 .presentation-texte { display: flex; flex-direction: column; gap: 16px; }
 .heros h1 { font-weight: 800; font-size: 2.75rem; line-height: 1.12; letter-spacing: -.01em; color: #fff; margin-top: 4px; }
 .presentation-texte p { color: rgba(255, 255, 255, .82); max-width: 62ch; }
@@ -744,7 +760,8 @@ html:not(.js) .menu-bouton { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .chargement { animation-duration: .01s; animation-delay: .2s; }
   .ch-logo { animation: none; opacity: 0; }
-  .ch-forme, .ch-creux, .ch-eclat, .ch-halo, .ch-rayon { display: none; }
+  .ch-forme, .ch-creux, .ch-eclat, .ch-rayon { display: none; }
+  .heros-trace path { animation: none; stroke-dashoffset: 0; }
   .ch-tuile, .ch-trait, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
   .arrive main > *, .arrive .feuille > *, .arrive .page-accueil .marque { animation: none; }
   .squelette main, .arrive main { animation: none; }
