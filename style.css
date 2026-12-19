@@ -737,11 +737,15 @@ html:not(.js) .menu-bouton { display: none; }
 .proposer { padding: 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .agenda-cote .proposer h2 { margin-bottom: 0; }
 .proposer p { font-size: .875rem; color: var(--texte-doux); }
-.fenetre { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 28px; border: 0; border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); background: var(--carte); color: var(--texte); box-shadow: var(--ombre); overflow: auto; }
-.fenetre::backdrop { background: rgba(17, 17, 86, .45); }
-.fenetre-tete { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.fenetre-tete h2 { font-size: 1.3rem; }
-.fenetre form { display: flex; flex-direction: column; gap: 14px; }
+/* Fenêtre : modèle commun du design system (tête marine, 760 px, voile léger), voir assets/charte-fiches.css */
+.fenetre { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; border-radius: var(--rayon-fenetre); background: var(--carte); color: var(--texte); box-shadow: var(--ombre-fenetre); overflow: auto; }
+.fenetre::backdrop { background: rgba(17, 17, 86, .28); }
+.fenetre-tete { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 18px 16px 22px; background: var(--marine); color: #fff; }
+.fenetre-tete h2 { font-size: 1.3rem; color: #fff; }
+.fenetre-tete .bouton-rond { background: transparent; color: #fff; box-shadow: none; }
+.fenetre-tete .bouton-rond:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.fenetre form { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px; }
+#pe-merci { padding: 20px 22px 22px; }
 .fenetre form[hidden] { display: none; }
 .champs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .champ { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--marine); }
@@ -753,4 +757,4 @@ html:not(.js) .menu-bouton { display: none; }
 .champ-erreur { padding: 10px 14px; border-radius: 12px; background: var(--annonce-fond); color: var(--annonce-texte); font-size: .875rem; font-weight: 700; }
 .fenetre-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 .fenetre-merci { margin-bottom: 18px; }
-@media (max-width: 520px) { .champs-2 { grid-template-columns: 1fr; } .fenetre { padding: 20px; } }
+@media (max-width: 520px) { .champs-2 { grid-template-columns: 1fr; } }
