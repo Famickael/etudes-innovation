@@ -14,6 +14,16 @@
   var TYPES = { atelier: "Atelier", webinaire: "Webinaire", echeance: "Échéance" };
 
   /* Outils connus hors de l'accueil (sur l'accueil, la liste vient des carreaux de la page). */
+  /* Symbole de chaque module, tel que son bandeau l'affiche : le portail montre le même dessin, à la même taille,
+     pendant l'ouverture, pour que le logo ne change pas de taille en arrivant dans le module. À tenir à jour avec le module. */
+  var SYMBOLES = {
+    eureka: { cadre: "0 0 40 22", dessin: '<g fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2.6v10.2" stroke-width="4.2"/><path d="M20 19.2v.1" stroke-width="4.4"/><path d="M3 9h4.5M5 2.5l3.5 2.8M5 15.5l3.5-2.8M37 9h-4.5M35 2.5l-3.5 2.8M35 15.5l-3.5-2.8"/></g>' },
+    certinno: { l: 17, h: 20, cadre: "0 0 24 28", dessin: '<g fill="none" stroke="#ffd400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="8"/><path d="M8.4 10.2l2.5 2.5 4.8-5"/><path d="M7.6 16.8L6.4 26l5.6-3 5.6 3-1.2-9.2"/></g>' },
+    horizon: { cadre: "0 0 40 22", dessin: '<path d="M13 15.5a7 7 0 0 1 14 0M3 15.5h34M11 20.5h18M20 1.8v2.8M10.6 5.6l2 2M29.4 5.6l-2 2" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' },
+    promptpedia: { cadre: "0 0 40 22", dessin: '<g transform="translate(2.4 -6.6) scale(.55)" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15l11 9-11 9"/><path d="M35 33h11"/><path d="M11 49c7-4 14-4 21 0 7-4 14-4 21 0"/></g>' },
+    eclaireurs: { cadre: "0 0 40 22", dessin: '<g transform="translate(2.4 -6.6) scale(.55)" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="17"/><path d="M39.5 24.5l-4.5 10.5-10.5 4.5 4.5-10.5z"/></g>' },
+    glossaire: { cadre: "0 0 40 22", dessin: '<g transform="translate(2.4 -6.6) scale(.55)" fill="none" stroke="#ffd400" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 47l12-30 12 30"/><path d="M15.5 37h15"/><path d="M43 21h10"/><path d="M43 32h10"/><path d="M43 43h6"/></g>' }
+  };
   var OUTILS = [
     { id: "sismo", nom: "Sismo", fonction: "Veille innovation", lien: "https://famickael.github.io/sismo/", logo: "assets/sismo.svg" },
     { id: "ei-studio", nom: "Studio", fonction: "Portefeuille de projets d'innovation", lien: "studio/", logo: "assets/ei-studio.svg" },
@@ -153,11 +163,16 @@
   function ouvrirOutil(o, href) {
     if (emplacementOutil) {
       vider(emplacementOutil);
-      if (o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); emplacementOutil.appendChild(img); }
-      var motOutil = el("span", null, o.nom);
-      /* Le symbole de CertInno est plus étroit que les autres : le mot se cale là où le module l'affichera. */
-      if (o.id === "certinno") motOutil.style.marginLeft = "-7px";
-      emplacementOutil.appendChild(motOutil);
+      var symbole = SYMBOLES[o.id];
+      emplacementOutil.classList.toggle("avec-symbole", !!symbole);
+      if (symbole) {
+        var dessin = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        dessin.setAttribute("viewBox", symbole.cadre); dessin.setAttribute("aria-hidden", "true");
+        if (symbole.l) { dessin.style.width = symbole.l + "px"; dessin.style.height = symbole.h + "px"; } /* taille propre au module, comme dans son bandeau */
+        dessin.innerHTML = symbole.dessin; /* constante de ce fichier, jamais une donnée */
+        emplacementOutil.appendChild(dessin);
+      } else if (o.logo) { var img = el("img"); img.setAttribute("src", o.logo); img.setAttribute("alt", ""); emplacementOutil.appendChild(img); }
+      emplacementOutil.appendChild(el("span", null, o.nom));
     }
     corps.classList.add("ouverture");
     try { sessionStorage.setItem("ei-portail-ouverture", String(Date.now())); } catch (e) {}
@@ -178,12 +193,23 @@
     } else if (pagesPortail.indexOf(sansAncre) >= 0 || pagesPortail.indexOf(sansAncre.replace(/index\.html$/, "")) >= 0) {
       if (mouvementReduit) return;
       e.preventDefault(); corps.classList.add("transit");
-      if (a.classList.contains("marque")) a.classList.add("allume"); /* retour à l'accueil : l'ampoule s'allume */
+      if (a.classList.contains("marque")) { a.classList.add("allume"); try { sessionStorage.setItem("ei-portail-ampoule", String(Date.now())); } catch (e2) {} } /* retour à l'accueil : l'ampoule s'allume et le reste à l'arrivée */
       glisserPilule(sansAncre.replace(/index\.html$/, ""));
       setTimeout(function () { location.href = href; }, 340);
     }
   });
   window.addEventListener("pageshow", function () { corps.classList.remove("ouverture", "transit"); var mq = document.querySelector(".marque.allume"); if (mq) mq.classList.remove("allume"); if (bandeau0) bandeau0.classList.remove("mega-ouvert"); reposerPilule(); });
+  /* Ampoule arrivée allumée : elle s'éteint dès que le curseur n'est plus sur le logo (ou tout de suite sans souris). */
+  (function () {
+    var h = document.documentElement, mq = document.querySelector(".marque");
+    if (!h.classList.contains("ampoule-allumee")) return;
+    function eteindre() { h.classList.remove("ampoule-allumee"); document.removeEventListener("mousemove", verifier); }
+    function verifier() { if (!mq || !mq.matches(":hover")) eteindre(); }
+    if (!mq || (window.matchMedia && window.matchMedia("(hover: none)").matches)) { setTimeout(eteindre, 1200); return; }
+    mq.addEventListener("mouseleave", eteindre);
+    document.addEventListener("mousemove", verifier);
+    window.addEventListener("pagehide", eteindre);
+  })();
   var bandeau0 = document.querySelector(".entete");
 
   /* ---------- Menu : la pilule marine glisse d'une rubrique à l'autre ---------- */
