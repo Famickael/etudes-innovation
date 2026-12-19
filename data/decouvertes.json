@@ -700,6 +700,392 @@
       "suite": "Des contenus sur la gamification et sur d'autres innovations métiers sont aussi proposés sur PlatfOrm.",
       "duree": "6 min",
       "resume": "Se servir des ressorts du jeu pour accompagner et faire apprendre."
+    },
+    {
+      "id": "situation-travail",
+      "etiquette": "Sujet innovant",
+      "titre": "L'apprentissage en situation de travail",
+      "duree": "6 min",
+      "resume": "Apprendre en faisant, sur son poste, avec un accompagnement et un temps de recul.",
+      "chapeau": "Faire du travail lui-même le support de l'apprentissage : ce que cela demande, comment cela se déroule et à quelles conditions cela réussit.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Apprendre en situation de travail, ce n'est pas apprendre « sur le tas ». La situation est choisie et préparée pour faire progresser la personne, un accompagnateur est présent, et un temps est prévu pour revenir sur ce qui s'est passé.",
+            "Depuis 2018, la loi reconnaît cette manière d'apprendre comme une façon à part entière de développer les compétences. Elle convient bien aux petites entreprises, où il est difficile de s'absenter plusieurs jours."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Qu'est-ce qui distingue cette démarche de l'apprentissage « sur le tas » ?",
+            "choix": [
+              {
+                "texte": "Elle se déroule sur le lieu de travail",
+                "retour": "C'est aussi le cas de l'apprentissage sur le tas. La différence est ailleurs."
+              },
+              {
+                "texte": "La situation est préparée, accompagnée et suivie d'un temps de recul",
+                "retour": "Oui : c'est cette organisation qui transforme le travail en occasion d'apprendre.",
+                "juste": true
+              },
+              {
+                "texte": "Elle ne demande aucun temps particulier",
+                "retour": "Au contraire : il faut du temps pour préparer, accompagner et revenir sur l'action."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Deux temps qui alternent",
+          "texte": [
+            "Premier temps, la mise en situation : la personne réalise une vraie tâche, choisie pour ce qu'elle permet d'apprendre. L'accompagnateur observe et n'intervient que si c'est nécessaire.",
+            "Second temps, le recul : à l'écart du poste, on revient ensemble sur l'action. Qu'ai-je fait, pourquoi, qu'est-ce qui a marché, que ferais-je autrement ? C'est ce moment qui ancre l'apprentissage."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Mise en situation ou temps de recul ?",
+            "familles": [
+              "Mise en situation",
+              "Temps de recul"
+            ],
+            "lignes": [
+              {
+                "texte": "La salariée réalise seule son premier devis, sous le regard de sa tutrice.",
+                "famille": "Mise en situation"
+              },
+              {
+                "texte": "« Qu'est-ce qui vous a fait hésiter au moment de fixer le prix ? »",
+                "famille": "Temps de recul"
+              },
+              {
+                "texte": "L'apprenti prépare une commande pendant que son collègue observe.",
+                "famille": "Mise en situation"
+              },
+              {
+                "texte": "Autour d'un café, ils reprennent ensemble les étapes de la matinée.",
+                "famille": "Temps de recul"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les conditions pour réussir",
+          "texte": [
+            "Trois conditions reviennent toujours. Analyser le travail au préalable, pour repérer les situations qui font vraiment progresser. Accorder un droit à l'erreur : on apprend mal si chaque faute coûte cher. Donner du temps à l'accompagnateur, qui a lui aussi besoin d'être préparé à ce rôle.",
+            "On garde enfin une trace de ce qui a été fait et appris : elle permet de suivre la progression et de reconnaître le chemin parcouru."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle situation choisir pour commencer ?",
+            "choix": [
+              {
+                "texte": "La plus risquée de l'atelier, pour apprendre vite",
+                "retour": "Sans droit à l'erreur, la personne se concentre sur la peur de mal faire, pas sur ce qu'elle apprend."
+              },
+              {
+                "texte": "Une vraie tâche du métier, à sa portée, où une erreur reste sans gravité",
+                "retour": "Oui : une situation réelle, utile, et dans laquelle on peut se tromper.",
+                "juste": true
+              },
+              {
+                "texte": "Un exercice inventé, sans rapport avec le poste",
+                "retour": "L'intérêt de la démarche est justement de partir du travail réel."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur les différentes manières d'apprendre au travail sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "ia-generative",
+      "etiquette": "Sujet innovant",
+      "titre": "L'IA générative au quotidien",
+      "duree": "6 min",
+      "resume": "Un assistant qui rédige, résume et reformule à la demande, à condition de vérifier ses réponses.",
+      "chapeau": "Ce que fait vraiment une intelligence artificielle générative, comment lui parler, et les précautions à garder en toutes circonstances.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Une intelligence artificielle générative produit du texte, des images ou du son à partir d'une demande écrite en langage courant. Elle rédige, résume, reformule, traduit, propose des idées.",
+            "Elle ne « sait » pas au sens où nous savons : elle calcule la suite de mots la plus vraisemblable à partir de tout ce qu'elle a lu. Le résultat est souvent juste et toujours bien tourné, y compris lorsqu'il est faux."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Comment une IA générative construit-elle sa réponse ?",
+            "choix": [
+              {
+                "texte": "Elle cherche la bonne réponse dans une base de faits vérifiés",
+                "retour": "Non : elle ne consulte pas une base de vérités, elle compose un texte vraisemblable."
+              },
+              {
+                "texte": "Elle compose la suite de mots la plus vraisemblable d'après ce qu'elle a appris",
+                "retour": "Oui : c'est pourquoi une réponse peut être convaincante et inexacte à la fois.",
+                "juste": true
+              },
+              {
+                "texte": "Elle comprend la question comme le ferait un spécialiste du sujet",
+                "retour": "Elle imite très bien le langage d'un spécialiste, sans en avoir le jugement."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Bien formuler sa demande",
+          "texte": [
+            "La qualité de la réponse dépend beaucoup de la demande. Quatre éléments aident : le contexte (qui vous êtes, pour qui vous écrivez), la tâche précise, le format attendu (longueur, ton, plan) et, si possible, un exemple.",
+            "On procède ensuite par échanges : on lit, on précise, on fait corriger. La première réponse est rarement la meilleure. Promptpédia rassemble des demandes déjà éprouvées par vos collègues."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle demande donnera le meilleur résultat ?",
+            "choix": [
+              {
+                "texte": "« Écris un courriel. »",
+                "retour": "Sans contexte ni destinataire, la réponse sera générique."
+              },
+              {
+                "texte": "« Rédige un courriel de dix lignes à un dirigeant de TPE pour confirmer notre rendez-vous de mardi, sur un ton cordial et direct. »",
+                "retour": "Oui : contexte, tâche, format et ton sont donnés.",
+                "juste": true
+              },
+              {
+                "texte": "« Fais de ton mieux pour m'aider avec mes courriels, merci d'avance. »",
+                "retour": "Polie, mais la demande ne dit ni quoi écrire, ni pour qui."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Vérifier, protéger, rester responsable",
+          "texte": [
+            "Trois réflexes ne se discutent pas. Vérifier : un chiffre, une référence ou une règle cités par l'IA peuvent être inventés. Protéger : on ne lui confie ni données personnelles, ni informations confidentielles. Assumer : celui qui envoie le texte en reste l'auteur et le responsable.",
+            "Pour le reste, renseignez-vous sur les règles d'usage en vigueur à l'OPCO EP : en cas de doute, posez la question avant de vous lancer."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "À faire ou à éviter ?",
+            "familles": [
+              "À faire",
+              "À éviter"
+            ],
+            "lignes": [
+              {
+                "texte": "Relire et corriger le texte avant de l'envoyer.",
+                "famille": "À faire"
+              },
+              {
+                "texte": "Coller dans la demande la liste nominative des salariés d'une entreprise.",
+                "famille": "À éviter"
+              },
+              {
+                "texte": "Contrôler à la source le texte de loi que l'IA vient de citer.",
+                "famille": "À faire"
+              },
+              {
+                "texte": "Transmettre tel quel un chiffre donné par l'IA dans une note officielle.",
+                "famille": "À éviter"
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur l'intelligence artificielle et ses usages professionnels sont aussi proposés sur PlatfOrm.",
+      "pratique": {
+        "texte": "J'ouvre Promptpédia",
+        "lien": "promptpedia/",
+        "module": "promptpedia"
+      }
+    },
+    {
+      "id": "realite-virtuelle",
+      "etiquette": "Sujet innovant",
+      "titre": "La réalité virtuelle et la simulation",
+      "duree": "6 min",
+      "resume": "S'entraîner sans risque à un geste ou à une situation, autant de fois que nécessaire.",
+      "chapeau": "Ce que l'immersion apporte à l'apprentissage d'un métier, ce à quoi elle sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Avec la réalité virtuelle, un casque plonge la personne dans un décor entièrement recréé, où elle peut regarder autour d'elle et agir. Avec la réalité augmentée, on reste dans le monde réel, auquel s'ajoutent des informations affichées sur un écran ou des lunettes.",
+            "Dans les deux cas, le principe est celui de la simulation : s'exercer dans des conditions proches du réel, sans en subir les conséquences."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Réalité virtuelle ou réalité augmentée ?",
+            "familles": [
+              "Réalité virtuelle",
+              "Réalité augmentée"
+            ],
+            "lignes": [
+              {
+                "texte": "Casque sur les yeux, l'apprenti se retrouve dans un atelier entièrement recréé.",
+                "famille": "Réalité virtuelle"
+              },
+              {
+                "texte": "Sur sa tablette, le technicien voit s'afficher les étapes du montage par-dessus la vraie machine.",
+                "famille": "Réalité augmentée"
+              },
+              {
+                "texte": "Une future vendeuse s'entraîne face à un client virtuel dans une boutique en images de synthèse.",
+                "famille": "Réalité virtuelle"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "L'immersion est précieuse quand la situation réelle est dangereuse, coûteuse, rare ou impossible à reproduire : un geste technique à risque, une panne exceptionnelle, un échange délicat avec un client.",
+            "Elle sert aussi à faire découvrir un métier de l'intérieur, en quelques minutes, à quelqu'un qui ne l'a jamais vu exercer."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas l'immersion apporte-t-elle le plus ?",
+            "choix": [
+              {
+                "texte": "Pour lire une procédure écrite",
+                "retour": "Un document suffit : l'immersion n'ajoute rien à la lecture."
+              },
+              {
+                "texte": "Pour répéter un geste dangereux avant de le réaliser pour de vrai",
+                "retour": "Oui : on peut se tromper et recommencer sans aucun risque.",
+                "juste": true
+              },
+              {
+                "texte": "Pour remplacer tous les temps de pratique réelle",
+                "retour": "Elle prépare à la pratique réelle, elle ne la remplace pas."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Le matériel et les contenus ont un coût, et certaines personnes supportent mal le casque. Surtout, l'immersion n'a d'intérêt que si elle répond à un objectif précis : que doit savoir faire la personne à la fin ?",
+            "Pour essayer, on commence petit : une seule séquence, sur un seul geste, avec du matériel emprunté ou partagé. Et l'on prévoit toujours un temps d'échange après l'immersion, pour relier ce qui a été vécu au travail réel."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Équiper toute l'entreprise en casques",
+                "retour": "Trop tôt : on ne sait pas encore si cela répond à un besoin."
+              },
+              {
+                "texte": "Choisir un objectif précis et tester une séquence avec quelques personnes",
+                "retour": "Oui : on vérifie l'intérêt avant d'investir.",
+                "juste": true
+              },
+              {
+                "texte": "Attendre que la technologie soit parfaite",
+                "retour": "Un essai modeste apprend davantage que l'attente."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur les technologies immersives et sur d'autres innovations métiers sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "entre-pairs",
+      "etiquette": "Sujet innovant",
+      "titre": "L'apprentissage entre pairs",
+      "duree": "6 min",
+      "resume": "Apprendre les uns des autres, entre personnes du même métier.",
+      "chapeau": "Quand ceux qui vivent les mêmes situations s'entraident : les formes que cela prend et ce qu'il faut pour que cela dure.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Entre pairs, personne ne tient le rôle de celui qui sait. Des professionnels qui rencontrent les mêmes situations partagent leurs pratiques, leurs difficultés et leurs solutions, et progressent ensemble.",
+            "Ce que l'on y apprend est directement utilisable : cela vient du terrain, dans les mots du métier."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Qu'est-ce qui caractérise l'apprentissage entre pairs ?",
+            "choix": [
+              {
+                "texte": "Un expert transmet son savoir à un groupe",
+                "retour": "C'est une transmission classique. Entre pairs, chacun apporte et chacun reçoit."
+              },
+              {
+                "texte": "Des personnes de même métier apprennent les unes des autres",
+                "retour": "Oui : l'expérience de chacun devient une ressource pour les autres.",
+                "juste": true
+              },
+              {
+                "texte": "Chacun apprend seul, à son rythme",
+                "retour": "L'échange est au cœur de la démarche."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Trois formes courantes",
+          "texte": [
+            "Le groupe de codéveloppement : un participant expose une situation qui lui pose problème, les autres le questionnent, puis proposent des pistes. La communauté de pratique : un groupe durable, qui partage au fil du temps ses astuces et ses documents. Le binôme : deux personnes qui s'observent au travail et se font des retours.",
+            "Les trois peuvent se combiner. On choisit selon le temps disponible et ce que l'on cherche : résoudre un cas, capitaliser, ou progresser sur un geste."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "De quelle forme s'agit-il ?",
+            "familles": [
+              "Codéveloppement",
+              "Communauté de pratique",
+              "Binôme"
+            ],
+            "lignes": [
+              {
+                "texte": "Chaque mois, l'un des six participants soumet un cas et les autres l'aident à y voir clair.",
+                "famille": "Codéveloppement"
+              },
+              {
+                "texte": "Depuis deux ans, les conseillers alimentent ensemble un espace où ils déposent leurs modèles et leurs trouvailles.",
+                "famille": "Communauté de pratique"
+              },
+              {
+                "texte": "Deux conseillères assistent chacune à un rendez-vous de l'autre, puis en discutent.",
+                "famille": "Binôme"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Ce qu'il faut pour que cela dure",
+          "texte": [
+            "Trois ingrédients. La confiance : ce qui est dit dans le groupe y reste, et l'on peut parler de ses difficultés sans être jugé. Un cadre : un rythme régulier, une durée, quelqu'un qui anime. Du temps reconnu : si l'organisation ne libère pas ce temps, les échanges s'arrêtent dès que la charge monte.",
+            "Le rôle de l'organisation n'est pas de diriger ces échanges, mais de les rendre possibles."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Un groupe d'échange s'essouffle au bout de trois séances. Quelle est la cause la plus probable ?",
+            "choix": [
+              {
+                "texte": "Les participants n'avaient rien à apprendre",
+                "retour": "C'est rare : chacun a des situations à partager."
+              },
+              {
+                "texte": "Le temps n'était pas prévu dans les agendas, et personne n'animait",
+                "retour": "Oui : sans cadre ni temps reconnu, le quotidien reprend le dessus.",
+                "juste": true
+              },
+              {
+                "texte": "Il manquait un expert pour donner les bonnes réponses",
+                "retour": "Ce n'est pas le principe : les réponses viennent du groupe."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur les manières d'apprendre ensemble sont aussi proposés sur PlatfOrm."
     }
   ],
   "typologie": {
@@ -823,7 +1209,7 @@
   },
   "sujets": {
     "titre": "Aperçu des sujets innovants",
-    "chapeau": "Quelques sujets qui transforment les métiers de l'accompagnement et de l'apprentissage. Chacun est décrit par sa nature, son objet et son intensité.",
+    "chapeau": "Cinq sujets qui transforment les métiers de l'accompagnement et de l'apprentissage. Chacun est décrit par sa nature, son objet et son intensité, et s'ouvre sur une découverte de quelques minutes.",
     "rh": "Si l'un de ces sujets vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
     "liste": [
       {
@@ -840,6 +1226,19 @@
         "decouverte": "gamification"
       },
       {
+        "id": "situation-travail",
+        "titre": "L'apprentissage en situation de travail",
+        "pitch": "Apprendre en faisant, sur son poste, avec un accompagnement.",
+        "texte": "Le travail lui-même devient le support de l'apprentissage : on prépare une situation réelle, on la réalise, puis on prend un temps de recul avec un collègue ou un tuteur pour en tirer les leçons.",
+        "types": [
+          "pedagogique",
+          "sociale",
+          "procede",
+          "incrementale"
+        ],
+        "decouverte": "situation-travail"
+      },
+      {
         "id": "ia-generative",
         "titre": "L'IA générative au quotidien",
         "pitch": "Un assistant qui rédige, résume et reformule à la demande.",
@@ -850,23 +1249,7 @@
           "service",
           "rupture"
         ],
-        "lien": {
-          "texte": "J'ouvre Promptpédia",
-          "lien": "promptpedia/",
-          "module": "promptpedia"
-        }
-      },
-      {
-        "id": "situation-travail",
-        "titre": "L'apprentissage en situation de travail",
-        "pitch": "Apprendre en faisant, sur son poste, avec un accompagnement.",
-        "texte": "Le travail lui-même devient le support de l'apprentissage : on prépare une situation réelle, on la réalise, puis on prend un temps de recul avec un collègue ou un tuteur pour en tirer les leçons.",
-        "types": [
-          "pedagogique",
-          "sociale",
-          "procede",
-          "incrementale"
-        ]
+        "decouverte": "ia-generative"
       },
       {
         "id": "realite-virtuelle",
@@ -878,7 +1261,8 @@
           "pedagogique",
           "produit",
           "radicale"
-        ]
+        ],
+        "decouverte": "realite-virtuelle"
       },
       {
         "id": "entre-pairs",
@@ -890,7 +1274,8 @@
           "pedagogique",
           "organisation",
           "incrementale"
-        ]
+        ],
+        "decouverte": "entre-pairs"
       }
     ]
   }

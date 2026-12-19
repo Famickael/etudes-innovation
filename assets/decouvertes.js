@@ -263,7 +263,7 @@
     }
     return c;
   }
-  function ouvrirSujets(typeId) {
+  function ouvrirSujets(typeId, premier) {
     var S = donnees.sujets || {}, t = types[typeId], vue = el("div", "fd-sujets");
     var lies = [], autres = [];
     (S.liste || []).forEach(function (s) { (t && (s.types || []).indexOf(typeId) >= 0 ? lies : autres).push(s); });
@@ -291,7 +291,10 @@
       if (lies.length) groupe(lies.length > 1 ? "Les sujets innovants qui s'y rattachent" : "Le sujet innovant qui s'y rattache", lies);
       else vue.appendChild(el("p", "sujets-vide", "Aucun sujet du portail ne s'y rattache pour l'instant."));
       groupe("Les autres sujets innovants", autres);
-    } else groupe("Les sujets innovants", autres);
+    } else {
+      autres.sort(function (x, y) { return (y.id === premier) - (x.id === premier); });
+      groupe("Les sujets innovants", autres);
+    }
     if (S.rh) vue.appendChild(el("p", "sujets-rh", S.rh));
     ouvrir("Sujets innovants", t ? t.axe + " : " + t.nom.charAt(0).toLowerCase() + t.nom.slice(1) : (S.titre || "Aperçu des sujets innovants"), vue, t ? "sujets-" + typeId : "sujets");
   }
@@ -357,6 +360,7 @@
     if (!a || a === ouverte) return;
     if (modules[a]) ouvrirModule(a);
     else if (a === "sujets") ouvrirSujets("");
+    else if (a.indexOf("sujet-") === 0) ouvrirSujets("", a.slice(6));
     else if (a.indexOf("sujets-") === 0 && types[a.slice(7)]) ouvrirSujets(a.slice(7));
     else if (a === "comprendre") { var s = document.getElementById("introduction"); if (s) s.scrollIntoView(); }
   }
