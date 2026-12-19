@@ -703,7 +703,7 @@
     }
   ],
   "typologie": {
-    "legende": "Entouré en jaune : ce qui nous intéresse en premier à l'OPCO EP. Survolez un mot pour lire sa définition, cliquez pour voir les sujets innovants qui s'y rattachent.",
+    "legende": "ce qui nous intéresse en premier à l'OPCO EP. Survolez un carreau pour lire la définition, cliquez pour voir les sujets innovants qui s'y rattachent.",
     "axes": [
       {
         "id": "nature",

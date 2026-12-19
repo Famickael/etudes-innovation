@@ -315,6 +315,19 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { clearTimeout(delaiMega); bandeau.classList.remove("mega-ouvert"); } });
   }
 
+  /* ---------- Bouton flottant « Nos appels à idées », en bas à droite de chaque page du portail ---------- */
+  (function () {
+    var eureka = outilParId("eureka"); if (!eureka || !eureka.lien || eureka.enCours) return;
+    var b = el("a", "flottant"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    b.setAttribute("href", eureka.lien); b.setAttribute("data-outil", "eureka");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    ["M12 4v9", "M12 18.5v.1", "M4.5 9H2M5.6 4.4L3.9 3M19.5 9H22M18.4 4.4L20.1 3"].forEach(function (d, i) {
+      var c = document.createElementNS(NS, "path"); c.setAttribute("d", d); if (i < 2) c.setAttribute("class", "fl-point"); svg.appendChild(c);
+    });
+    b.appendChild(svg); b.appendChild(el("span", null, "Nos appels à idées"));
+    corps.appendChild(b);
+  })();
+
   /* ---------- Menu du bandeau sur petit écran ---------- */
   var boutonMenu = document.querySelector(".menu-bouton"), entete = document.querySelector(".entete");
   if (boutonMenu && entete) {
@@ -361,9 +374,9 @@
   function moisAnnee(iso) { var d = dateLocale(iso), m = MOIS[d.getMonth()]; return m.charAt(0).toUpperCase() + m.slice(1) + " " + d.getFullYear(); }
   function aujourdhui() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
 
-  function carteActu(a, une) {
+  function carteActu(a, une, format) {
     var o = outilParId(a.outil), lien = a.lien ? chemin(a.lien) : R + "actualites/";
-    var c = el("a", "actu" + (une ? " actu-une" : "")); c.setAttribute("href", lien);
+    var c = el("a", "actu" + (une ? " actu-une" : "") + (format ? " actu-" + format : "")); c.setAttribute("href", lien);
     if (/^https?:/.test(a.lien || "") && !o) { c.setAttribute("target", "_blank"); c.setAttribute("rel", "noopener"); }
     if (o) c.setAttribute("data-outil", o.id);
     var v = el("span", "actu-visuel");
@@ -423,20 +436,23 @@
     charger("actualites").then(function (d) {
       var zone = parId("actus-accueil"); if (!zone) return;
       vider(zone);
-      d.actualites.slice(0, 5).forEach(function (a, i) { zone.appendChild(carteActu(a, i === 0)); });
+      /* une grande actualité, deux moyennes avec leur image, trois petites */
+      d.actualites.slice(0, 6).forEach(function (a, i) { zone.appendChild(carteActu(a, i === 0, i === 0 ? "" : i < 3 ? "moyenne" : "petite")); });
     }).catch(function () {});
     charger("agenda").then(function (d) { remplirRdv(parId("rdv-accueil"), d.evenements, 4); noteExemple(d); }).catch(function () {});
     charger("appels").then(function (d) {
       var liste = parId("appels-accueil"); if (!liste) return;
       vider(liste);
+      /* dit une fois, en gris au-dessus des dates : chaque appel est ouvert jusqu'à la date affichée */
+      liste.appendChild(el("li", "appels-legende", "Jusqu'au"));
       (d.appels || []).slice(0, 3).forEach(function (ap) {
         if (!/^[a-z0-9-]+$/.test(ap.id || "")) return;
-        var li = el("li", "appel-item"), lien = el("a", "appel-lien"), pastille = el("span", "appel-pastille"), texte = el("span", "appel-texte"), fin = dateLocale(ap.echeance);
+        var li = el("li", "appel-item rdv-item"), lien = el("a", "appel-lien"), date = el("span", "rdv-date"), texte = el("span", "appel-texte"), fin = dateLocale(ap.echeance);
         lien.setAttribute("href", R + "eureka/#" + ap.id); lien.setAttribute("data-outil", "eureka");
-        if (/^#[0-9a-f]{6}$/i.test(ap.teinte || "")) pastille.style.background = ap.teinte;
+        /* l'échéance de l'appel, dans le même cartouche que les dates de l'agenda */
+        date.appendChild(el("span", "rdv-jour", ("0" + fin.getDate()).slice(-2))); date.appendChild(el("span", "rdv-mois", MOIS_COURT[fin.getMonth()]));
         texte.appendChild(el("span", "appel-titre", ap.titre));
-        texte.appendChild(el("span", "appel-detail", "Ouvert jusqu'au " + fin.getDate() + (fin.getDate() === 1 ? "er " : " ") + MOIS[fin.getMonth()] + " " + fin.getFullYear()));
-        lien.appendChild(pastille); lien.appendChild(texte); li.appendChild(lien); liste.appendChild(li);
+        lien.appendChild(date); lien.appendChild(texte); li.appendChild(lien); liste.appendChild(li);
       });
     }).catch(function () {});
 

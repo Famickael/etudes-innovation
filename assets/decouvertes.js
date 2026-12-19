@@ -1,5 +1,5 @@
 /* Portail Innovation : page Découverte.
-   Introduction (quatre notions), modules de découverte ouverts en fenêtre sous le bandeau,
+   Introduction (quatre notions), modules de découverte ouverts en fenêtre (même format que celles des modules),
    tableau de l'innovation (nature, objet, intensité) et aperçu des sujets innovants.
    Contenu : data/decouvertes.json. Avancement gardé sur l'appareil (localStorage), sans compte. */
 (function () {
@@ -79,26 +79,25 @@
     return bloc;
   }
 
-  /* ---------- Fenêtre : toute la page sauf le bandeau, fermée par la croix ou Échap ---------- */
-  var fenetre = el("div", "fenetre-dec"), fTete = el("div", "fd-tete"), fTitres = el("div", "fd-titres");
-  var fEtiquette = el("span", "etiquette etiquette-jaune"), fTitre = el("h2", "fd-titre"), fCorps = el("div", "fd-corps");
-  var fFermer = el("button", "fd-fermer"), origine = null, ouverte = "";
-  fenetre.hidden = true; fenetre.setAttribute("role", "dialog"); fenetre.setAttribute("aria-labelledby", "fd-titre");
-  fTitre.id = "fd-titre"; fTitre.tabIndex = -1;
-  fFermer.type = "button"; fFermer.setAttribute("aria-label", "Fermer la fenêtre");
-  fFermer.appendChild(svg("M6 6l12 12M18 6L6 18")); fFermer.appendChild(el("span", null, "Fermer"));
+  /* ---------- Fenêtre : même format que les fenêtres des modules (voile, tête marine, croix, corps, pied), en plus large ---------- */
+  var voile = el("div", "dec-voile"), fenetre = el("section", "dec-fenetre"), fTete = el("div", "dec-fenetre-tete"), fTitres = el("div");
+  var fEtiquette = el("p", "dec-fenetre-type"), fTitre = el("h2"), fCorps = el("div", "dec-fenetre-corps"), fPied = el("div", "dec-fenetre-pied");
+  var fFermer = el("button", "dec-fermer"), origine = null, cible = null, ouverte = "";
+  voile.hidden = true; fenetre.hidden = true;
+  fenetre.setAttribute("role", "dialog"); fenetre.setAttribute("aria-modal", "true"); fenetre.setAttribute("aria-labelledby", "dec-fenetre-titre");
+  fTitre.id = "dec-fenetre-titre"; fTitre.tabIndex = -1;
+  fFermer.type = "button"; fFermer.setAttribute("aria-label", "Fermer la fenêtre"); fFermer.appendChild(svg("M6 6l12 12M18 6L6 18"));
   fTitres.appendChild(fEtiquette); fTitres.appendChild(fTitre);
   fTete.appendChild(fTitres); fTete.appendChild(fFermer);
-  fenetre.appendChild(fTete); fenetre.appendChild(fCorps);
-  corps.appendChild(fenetre);
-  var autour = [].filter.call(corps.children, function (n) { return n.tagName === "MAIN" || n.tagName === "FOOTER"; });
+  fenetre.appendChild(fTete); fenetre.appendChild(fCorps); fenetre.appendChild(fPied);
+  corps.appendChild(voile); corps.appendChild(fenetre);
+  var autour = [].filter.call(corps.children, function (n) { return n.tagName === "MAIN" || n.tagName === "FOOTER" || n.tagName === "HEADER"; });
 
-  function ouvrir(etiquette, titre, contenu, ancre, large) {
-    if (fenetre.hidden) origine = document.activeElement;
+  function ouvrir(etiquette, titre, contenu, ancre) {
+    if (fenetre.hidden) { origine = document.activeElement; cible = origine && origine.closest ? origine.closest(".notion, .typo-carreau") : null; if (cible) cible.classList.add("cible"); }
     fEtiquette.textContent = etiquette; fTitre.textContent = titre;
-    vider(fCorps); fCorps.appendChild(contenu); fCorps.scrollTop = 0;
-    fenetre.classList.toggle("fd-large", !!large);
-    fenetre.hidden = false; corps.classList.add("fenetre-ouverte");
+    vider(fCorps); vider(fPied); fPied.hidden = true; fCorps.appendChild(contenu); fCorps.scrollTop = 0;
+    fenetre.hidden = false; voile.hidden = false; corps.classList.add("fenetre-ouverte");
     autour.forEach(function (n) { n.inert = true; });
     ouverte = ancre || "";
     try { history.replaceState(null, "", ancre ? "#" + ancre : location.pathname + location.search); } catch (e) {}
@@ -106,15 +105,26 @@
   }
   function fermer() {
     if (fenetre.hidden) return;
-    fenetre.hidden = true; corps.classList.remove("fenetre-ouverte");
+    fenetre.hidden = true; voile.hidden = true; corps.classList.remove("fenetre-ouverte");
     autour.forEach(function (n) { n.inert = false; });
     ouverte = "";
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (cible) cible.classList.remove("cible"); cible = null;
     if (origine && document.contains(origine) && origine.focus) origine.focus();
     origine = null; majCartes();
   }
   fFermer.addEventListener("click", fermer);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !fenetre.hidden) { e.preventDefault(); fermer(); } });
+  voile.addEventListener("click", fermer);
+  document.addEventListener("keydown", function (e) {
+    if (fenetre.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); fermer(); return; }
+    if (e.key !== "Tab") return;
+    var f = [].filter.call(fenetre.querySelectorAll("button, a[href]"), function (n) { return n.offsetParent !== null; });
+    if (!f.length) return;
+    var premier = f[0], dernier = f[f.length - 1], actif = document.activeElement;
+    if (e.shiftKey && (actif === premier || !fenetre.contains(actif) || actif === fTitre)) { e.preventDefault(); dernier.focus(); }
+    else if (!e.shiftKey && (actif === dernier || !fenetre.contains(actif))) { e.preventDefault(); premier.focus(); }
+  });
 
   /* ---------- Données ---------- */
   var donnees = null, modules = {}, types = {}, cartes = [];
@@ -153,7 +163,8 @@
       majCartes();
     }
     function pied(i) {
-      var nav = el("div", "fd-pied");
+      var nav = fPied; vider(nav); nav.hidden = false;
+      nav.appendChild(el("p", "note", i < total ? "Séquence " + (i + 1) + " sur " + total : "Fin de la découverte"));
       if (i > 0) { var av = el("button", "bouton secondaire", "Précédent"); av.type = "button"; av.addEventListener("click", function () { montrer(i - 1, true); }); nav.appendChild(av); }
       if (i < total) { var ap = el("button", "bouton principal", i === total - 1 ? "Et après ?" : "Suivant"); ap.type = "button"; ap.addEventListener("click", function () { montrer(i + 1, true); }); nav.appendChild(ap); }
       return nav;
@@ -163,7 +174,6 @@
       var bloc = el("article", "fd-sequence");
       if (i < total) {
         var sq = m.sequences[i];
-        bloc.appendChild(el("p", "fd-rang", "Séquence " + (i + 1) + " sur " + total));
         var h = el("h3", null, sq.titre); h.tabIndex = -1; bloc.appendChild(h);
         (sq.texte || []).forEach(function (t) { bloc.appendChild(el("p", null, t)); });
         if (sq.video && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/.test(sq.video.url)) {
@@ -192,7 +202,7 @@
         clore.addEventListener("click", function () { if (retourSujets) ouvrirSujets(retourSujets === true ? "" : retourSujets); else fermer(); });
         actions.appendChild(clore); bloc.appendChild(actions);
       }
-      scene.appendChild(bloc); scene.appendChild(pied(i));
+      scene.appendChild(bloc); pied(i);
       rafraichir();
       if (viser) { fCorps.scrollTop = 0; scene.scrollTop = 0; var cible = bloc.querySelector("h3"); if (cible) cible.focus(); }
     }
@@ -271,7 +281,7 @@
       groupe("Les autres sujets innovants", autres);
     } else groupe("Les sujets innovants", autres);
     if (S.rh) vue.appendChild(el("p", "sujets-rh", S.rh));
-    ouvrir("Sujets innovants", t ? t.axe + " : " + t.nom.charAt(0).toLowerCase() + t.nom.slice(1) : (S.titre || "Aperçu des sujets innovants"), vue, t ? "sujets-" + typeId : "sujets", true);
+    ouvrir("Sujets innovants", t ? t.axe + " : " + t.nom.charAt(0).toLowerCase() + t.nom.slice(1) : (S.titre || "Aperçu des sujets innovants"), vue, t ? "sujets-" + typeId : "sujets");
   }
 
   /* ---------- Page : introduction, tableau de l'innovation ---------- */
@@ -298,35 +308,34 @@
     }
   }
   var TRAIT = "M22 47C15 24 58 9 108 8c50-1 80 13 79 33-1 22-43 33-92 32C50 72 13 64 12 42 11 24 38 13 70 9";
+  function cercle(dans) {
+    var c = svg(TRAIT, "typo-cercle", "0 0 200 80"); c.setAttribute("preserveAspectRatio", "none"); dans.appendChild(c);
+  }
   function dessinerTypologie(T) {
-    var grille = el("div", "typo-grille");
     (T.axes || []).forEach(function (axe) {
-      var col = el("section", "typo-axe"), h = el("h3", null, axe.titre); h.id = "typo-" + axe.id;
-      col.setAttribute("aria-labelledby", h.id);
-      col.appendChild(h); col.appendChild(el("p", "typo-question", axe.question));
-      var ul = el("ul", "typo-types");
+      var rang = el("section", "typo-axe"), tete = el("div", "typo-axe-tete"), h = el("h3", null, axe.titre); h.id = "typo-" + axe.id;
+      rang.setAttribute("aria-labelledby", h.id);
+      tete.appendChild(h); tete.appendChild(el("p", null, axe.question)); rang.appendChild(tete);
+      var ul = el("ul", "typo-carreaux");
       (axe.types || []).forEach(function (t) {
-        var li = el("li"), b = el("button", "typo-type" + (t.retenu ? " retenu" : "")); b.type = "button";
+        var li = el("li"), b = el("button", "typo-carreau" + (t.retenu ? " retenu" : "")); b.type = "button";
         b.setAttribute("aria-haspopup", "dialog");
-        var nom = el("span", "typo-nom", t.nom);
-        if (t.retenu) { nom.appendChild(svg(TRAIT, "typo-cercle", "0 0 200 80")); nom.firstElementChild.setAttribute("preserveAspectRatio", "none"); nom.appendChild(el("span", "lecteur", " (nous intéresse)")); }
-        b.appendChild(nom);
-        var bulle = el("span", "typo-bulle"); bulle.id = "typo-bulle-" + t.id; bulle.setAttribute("role", "tooltip");
-        bulle.appendChild(el("strong", null, t.nom)); bulle.appendChild(document.createTextNode(t.definition));
-        if (t.retenu) bulle.appendChild(el("em", null, "Nous intéresse à l'OPCO EP."));
-        b.setAttribute("aria-describedby", bulle.id);
+        var face = el("span", "typo-face"), mot = el("span", "typo-mot", t.nom);
+        if (t.retenu) { cercle(mot); mot.appendChild(el("span", "lecteur", " (nous intéresse)")); }
+        face.appendChild(mot); b.appendChild(face);
+        var dos = el("span", "typo-dos"); dos.id = "typo-def-" + t.id;
+        dos.appendChild(el("strong", null, t.nom)); dos.appendChild(el("span", null, t.definition));
+        b.appendChild(dos); b.setAttribute("aria-describedby", dos.id);
         b.addEventListener("click", function () { ouvrirSujets(t.id); });
-        li.appendChild(b); li.appendChild(bulle); ul.appendChild(li);
+        li.appendChild(b); ul.appendChild(li);
       });
-      col.appendChild(ul); grille.appendChild(col);
+      rang.appendChild(ul); zoneTypo.appendChild(rang);
     });
-    zoneTypo.appendChild(grille);
-    var leg = el("p", "typo-legende"), signe = el("span", "typo-nom typo-exemple", "entouré");
-    signe.appendChild(svg(TRAIT, "typo-cercle", "0 0 200 80")); signe.firstElementChild.setAttribute("preserveAspectRatio", "none");
-    leg.appendChild(signe); leg.appendChild(document.createTextNode(T.legende || ""));
+    var leg = el("p", "typo-legende"), signe = el("span", "typo-mot typo-exemple", "entouré");
+    cercle(signe); leg.appendChild(signe); leg.appendChild(document.createTextNode(T.legende || ""));
     zoneTypo.appendChild(leg);
     if ("IntersectionObserver" in window) {
-      var guet = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { zoneTypo.classList.add("vue"); guet.disconnect(); } }); }, { threshold: .35 });
+      var guet = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { zoneTypo.classList.add("vue"); guet.disconnect(); } }); }, { threshold: .3 });
       guet.observe(zoneTypo);
     } else zoneTypo.classList.add("vue");
   }
