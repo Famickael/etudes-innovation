@@ -132,3 +132,17 @@ svg.ampoule,.symbole-portail{overflow:visible}
 .arrivee main,.arrivee .contenu{opacity:0;transform:translateY(-12px)}
 .arrivee-fin .entete>:not(.marque):not(.retour-portail){opacity:1;transition:opacity .4s ease .2s}
 .arrivee-fin main,.arrivee-fin .contenu{opacity:1;transform:none;transition:opacity .45s ease .1s,transform .55s var(--courbe) .1s}
+
+/* ---------- Fenêtres : gestes communs (assets/fenetre.js) ---------- */
+/* L'élément qui a ouvert une fenêtre reste cerné de jaune tant qu'elle est ouverte. */
+.cible{box-shadow:var(--ombre-carte),0 0 0 3px var(--jaune)}
+.carte.cible{box-shadow:none}
+.carte.cible>button,.carte.cible>.carte-ouvrir{box-shadow:var(--ombre-carte),0 0 0 3px var(--jaune)}
+/* La fenêtre sort de l'élément cliqué et y retourne. */
+.fenetre.entre{animation:fenetre-entre .28s var(--courbe,ease) both}
+.fenetre.sort{animation:fenetre-sort .19s ease-in both}
+.voile.entre{animation:voile-entre .22s ease both}
+@keyframes fenetre-entre{from{opacity:0;translate:var(--dx,0) var(--dy,0);scale:var(--ech,.4)}to{opacity:1;translate:0 0;scale:1}}
+@keyframes fenetre-sort{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:var(--dx,0) var(--dy,0);scale:var(--ech,.4)}}
+@keyframes voile-entre{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fenetre.entre,.fenetre.sort,.voile.entre{animation:none}}

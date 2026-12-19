@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/charte.css?v=8">
+<link rel="stylesheet" href="../assets/charte.css?v=9">
 <link rel="stylesheet" href="../assets/charte-fiches.css?v=1">
 <style>
 /* ---------- Propre à Horizon ---------- */
@@ -295,11 +295,13 @@ function ouvrir(id) {
   $("#f-source").href = "https://candidat.francetravail.fr/metierscope/fiche-metier/" + courant.rome;
   rendre();
   $("#voile").hidden = false; $("#fenetre").hidden = false; document.body.style.overflow = "hidden";
+  Fenetre.ouvrir($("#fenetre"), retour, $("#voile"));
   history.replaceState(null, "", "#" + id);
   $("#f-fermer").focus();
 }
 function fermer() {
-  $("#voile").hidden = true; $("#fenetre").hidden = true; document.body.style.overflow = "";
+  $("#voile").hidden = true; document.body.style.overflow = "";
+  Fenetre.fermer($("#fenetre"), () => { $("#fenetre").hidden = true; });
   history.replaceState(null, "", location.pathname + location.search);
   if (retour) retour.focus();
 }
@@ -329,6 +331,7 @@ indicateurs(); filtres(); cartes();
 if (location.hash && METIERS.some(m => m.id === location.hash.slice(1))) ouvrir(location.hash.slice(1));
 </script>
 <!-- Mode admin commun au portail : barre affichée seulement après connexion -->
+<script src="../assets/fenetre.js?v=1"></script>
 <script src="../assets/config.js?v=3" defer></script>
 <script src="../assets/admin.js?v=3" defer></script>
 </body>
