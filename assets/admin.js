@@ -29,7 +29,7 @@
 
   function style() {
     if (!stylePret) stylePret = new Promise(function (ok) {
-      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=2" });
+      var l = h("link", { rel: "stylesheet", href: RACINE + "assets/admin.css?v=3" });
       l.onload = ok; l.onerror = ok;
       document.head.appendChild(l);
     });

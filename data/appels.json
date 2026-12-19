@@ -1,23 +1,41 @@
 {
-  "_note": "Trois derniers appels à idées ouverts, repris de la liste APPELS de eureka/index.html : à tenir à jour avec elle.",
+  "_note": "Appels à idées d'exemple, repris de APPELS_DEPART dans eureka/index.html. L'accueil ne s'en sert que si l'équipe n'a publié aucun appel dans la base (table eureka_appels) ; il n'affiche que les appels ouverts, celui qui se termine le plus tôt en premier.",
   "appels": [
     {
-      "id": "evenements-durables",
-      "titre": "Réduire l'empreinte environnementale de nos événements",
-      "echeance": "2027-03-15",
-      "teinte": "#2e9d6a"
+      "id": "integration",
+      "titre": "Mieux accueillir les nouveaux collaborateurs",
+      "ouverture": "2026-10-20",
+      "echeance": "2026-12-31"
     },
     {
-      "id": "ia-conseillers",
-      "titre": "L'IA générative au service des conseillers",
-      "echeance": "2027-02-28",
-      "teinte": "#c2185b"
+      "id": "travail-hybride",
+      "titre": "Bien travailler ensemble en mode hybride",
+      "ouverture": "2026-11-03",
+      "echeance": "2027-01-15"
     },
     {
       "id": "adhesion-tpe",
       "titre": "Simplifier le parcours des très petites entreprises",
-      "echeance": "2027-01-31",
-      "teinte": "#2f80c2"
+      "ouverture": "2026-11-11",
+      "echeance": "2027-01-31"
+    },
+    {
+      "id": "ia-conseillers",
+      "titre": "Mettre l'IA générative au service des conseillers",
+      "ouverture": "2026-11-25",
+      "echeance": "2027-02-28"
+    },
+    {
+      "id": "evenements-durables",
+      "titre": "Réduire l'empreinte environnementale de nos événements",
+      "ouverture": "2026-12-01",
+      "echeance": "2027-03-15"
+    },
+    {
+      "id": "alternance",
+      "titre": "Développer l'alternance dans les petites entreprises",
+      "ouverture": "2027-01-12",
+      "echeance": "2027-03-31"
     }
   ]
 }
