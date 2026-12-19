@@ -801,3 +801,6 @@ html:not(.js) .menu-bouton { display: none; }
   .parcours.parcours-une h3 { font-size: 1.25rem; }
   .parcours-notions { flex: none; display: grid; grid-template-columns: 1fr 1fr; }
 }
+
+/* Actualités : photo cadrée sur le haut de l'image (champ cadrage des données) */
+.actu .actu-visuel.actu-visuel-haut img { object-position: 50% 0; }
