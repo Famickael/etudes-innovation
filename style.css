@@ -428,6 +428,10 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 /* Motif du logo d'Eurêka (point d'exclamation à rayons), repris dans le titre des appels à idées */
 /* Dans le texte, le motif est penché de 12° : il se distingue ainsi du logo du module, qui reste droit. */
 .motif-eureka { fill: none; stroke: currentColor; stroke-linecap: round; transform: rotate(12deg); transform-origin: 50% 55%; }
+/* Au survol du bouton, le motif s'agite un instant (« je suis là »), puis reprend sa place */
+@keyframes motif-salut { 0%, 100% { transform: rotate(12deg) scale(1); } 20% { transform: rotate(-10deg) scale(1.18); } 45% { transform: rotate(22deg) scale(1.18); } 70% { transform: rotate(2deg) scale(1.08); } }
+.flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka { animation: motif-salut .7s var(--courbe, ease) 1; }
+@media (prefers-reduced-motion: reduce) { .flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka { animation: none; } }
 h2 .motif-eureka { display: inline-block; width: 1.75em; height: .96em; margin-left: .16em; vertical-align: -.06em; }
 .ouverture .flottant, .transit .flottant, .en-edition .flottant, .ea-admin .flottant { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .flottant { right: 12px; bottom: 12px; min-height: 44px; font-size: .82rem; } }
