@@ -40,7 +40,11 @@
     { titre: "Le design", lien: "decouverte/#design", texte: "approfondir design thinking personnes prototype maquette tester" },
     { titre: "Le projet innovant", lien: "decouverte/#projet", texte: "approfondir projet hypothèse test problème décider gestion de projet participatif collaboratif agile" },
     { titre: "Sujets innovants", lien: "decouverte/#sujets", texte: "nature objet intensité incrémentale radicale rupture innovation métiers IA générative réalité virtuelle apprentissage en situation de travail entre pairs" },
-    { titre: "La gamification", lien: "decouverte/#gamification", texte: "sujet innovant innovation métiers jeu ressorts badges jeu sérieux" }
+    { titre: "La gamification", lien: "decouverte/#gamification", texte: "sujet innovant innovation métiers jeu ressorts badges jeu sérieux" },
+    { titre: "L'apprentissage en situation de travail", lien: "decouverte/#situation-travail", texte: "sujet innovant innovation métiers apprendre en faisant poste tuteur temps de recul" },
+    { titre: "L'IA générative au quotidien", lien: "decouverte/#ia-generative", texte: "sujet innovant intelligence artificielle assistant prompt demande vérifier données" },
+    { titre: "La réalité virtuelle et la simulation", lien: "decouverte/#realite-virtuelle", texte: "sujet innovant casque immersion réalité augmentée simulateur geste" },
+    { titre: "L'apprentissage entre pairs", lien: "decouverte/#entre-pairs", texte: "sujet innovant codéveloppement communauté de pratique binôme entraide" }
   ];
   /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
   var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"], eclaireurs: ["bande"] };

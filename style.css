@@ -424,7 +424,7 @@ a.rdv-titre:hover { text-decoration: underline; }
 .parcours-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 /* Accueil : l'introduction à gauche (bloc marine), les sujets innovants défilent à droite avec les flèches de l'en-tête */
 .decouvertes-accueil { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
-.sujets-piste { list-style: none; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -8px -8px -16px; padding: 8px 8px 16px; }
+.sujets-piste { list-style: none; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 8px; scrollbar-width: none; margin: -8px -8px -16px; padding: 8px 8px 16px; }
 .sujets-piste::-webkit-scrollbar { display: none; }
 .sujets-piste .parcours { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; }
 @media (max-width: 1100px) {
