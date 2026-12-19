@@ -1,5 +1,5 @@
 {
-  "note": "Page Découverte du portail. « introduction » : les quatre notions affichées sur la page (titres et chapeaux des sections écrits dans decouverte/index.html), chacune renvoyant vers un module de « modules » (ouvert en fenêtre). « typologie » : le tableau nature / objet / intensité ; mettre \"retenu\": true (et un « pourquoi ») sur ce qui intéresse l'OPCO EP pour l'entourer en jaune. « sujets » : l'aperçu des sujets innovants ; « types » reprend les identifiants du tableau. Activités : choix (une seule bonne réponse) ou associer (ranger chaque phrase dans la bonne famille). Les cartes de l'accueil reprennent titres et nombres de séquences : les tenir à jour.",
+  "note": "Page Découverte du portail. « introduction » : les quatre notions affichées sur la page (titres et chapeaux des sections écrits dans decouverte/index.html), chacune renvoyant vers un module de « modules » (ouvert en fenêtre). « typologie » : le tableau nature / objet / intensité ; mettre \"retenu\": true (et un « pourquoi ») sur ce qui intéresse Opco EP pour l'entourer en jaune. « sujets » : l'aperçu des sujets innovants ; « types » reprend les identifiants du tableau. Activités : choix (une seule bonne réponse) ou associer (ranger chaque phrase dans la bonne famille). Les cartes de l'accueil reprennent titres et nombres de séquences : les tenir à jour.",
   "platform": "",
   "introduction": {
     "parties": [
@@ -166,7 +166,7 @@
           "texte": [
             "Une innovation peut naître par hasard. Pour en produire régulièrement, une organisation met en place un système de management de l'innovation. L'expression se lit mot à mot.",
             "Le système, ce sont les moyens : du temps, des rôles, un budget, des lieux et des modules comme ceux de ce portail. Le management, c'est la conduite : choisir les sujets, mener les projets, décider à chaque étape, tirer les leçons. L'innovation, c'est le résultat : le produit, le service ou la façon de travailler qui en sort et qui est adopté.",
-            "La démarche de l'OPCO EP est décrite dans la page Notre démarche."
+            "La démarche d'Opco EP est décrite dans la page Notre démarche."
           ],
           "activite": {
             "type": "associer",
@@ -989,7 +989,7 @@
           "titre": "Vérifier, protéger, rester responsable",
           "texte": [
             "Trois réflexes ne se discutent pas. Vérifier : un chiffre, une référence ou une règle cités par l'IA peuvent être inventés. Protéger : on ne lui confie ni données personnelles, ni informations confidentielles. Assumer : celui qui envoie le texte en reste l'auteur et le responsable.",
-            "Pour le reste, renseignez-vous sur les règles d'usage en vigueur à l'OPCO EP : en cas de doute, posez la question avant de vous lancer."
+            "Pour le reste, renseignez-vous sur les règles d'usage en vigueur chez Opco EP : en cas de doute, posez la question avant de vous lancer."
           ],
           "activite": {
             "type": "associer",
@@ -1216,7 +1216,7 @@
     }
   ],
   "typologie": {
-    "legende": "ce qui nous intéresse en premier à l'OPCO EP. Survolez un carreau pour lire la définition, cliquez pour voir les sujets innovants qui s'y rattachent.",
+    "legende": "ce qui nous intéresse en premier chez Opco EP. Survolez un carreau pour lire la définition, cliquez pour voir les sujets innovants qui s'y rattachent.",
     "axes": [
       {
         "id": "nature",

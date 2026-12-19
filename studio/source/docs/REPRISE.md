@@ -1,5 +1,7 @@
 # Mémo de reprise, EI Studio (16/12/2026)
 
+> **Où modifier Studio.** Depuis le 19/12/2026, Studio vit dans le dépôt du portail, `Famickael/etudes-innovation`, dossier `studio/source/`. Toute modification se fait ici, puis `sh outils/construire-studio.sh` à la racine du dépôt reconstruit la page publiée (`studio/index.html`, à ne jamais modifier à la main). L'ancien dépôt `Famickael/atelier-smi-innovation` n'est plus la référence : ne plus rien y modifier. Les mentions de `gh-pages` et de l'ancien dépôt ci-dessous sont historiques.
+
 ## État
 - Version 3 : refonte complète demandée après le rejet des versions précédentes (canevas libre, puis catalogue de briques). Nom : EI Studio (Études & Innovation).
 - Trois espaces dans `src/App.tsx` : `StudioView` (système), `ProcessView` (processus, art. 8), `ProjectsView` (portefeuille).

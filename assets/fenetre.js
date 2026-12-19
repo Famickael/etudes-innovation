@@ -1,4 +1,4 @@
-/* Portail Innovation OPCO EP : gestes communs des fenêtres.
+/* Portail Innovation Opco EP : gestes communs des fenêtres.
    Règle du design system : une fenêtre sort de l'élément cliqué, qui reste cerné de jaune tant qu'elle est ouverte,
    et elle y retourne à la fermeture. Aucun module ne réécrit ces gestes : il appelle Fenetre.ouvrir et Fenetre.fermer.
      Fenetre.ouvrir(fenetre, origine, voile)  après avoir affiché la fenêtre (hidden = false ou showModal)

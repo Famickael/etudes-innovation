@@ -1,6 +1,6 @@
-# Règles d'expérience du Portail Innovation OPCO EP
+# Règles d'expérience du Portail Innovation Opco EP
 
-Ces règles sont **obligatoires** pour toute page, tout module et toute évolution du portail. La référence complète est le design system « Portail Innovation OPCO EP » ; ce fichier en reprend les règles d'expérience pour qu'elles soient sous la main dans le dépôt.
+Ces règles sont **obligatoires** pour toute page, tout module et toute évolution du portail. La référence complète est le design system « Portail Innovation Opco EP » ; ce fichier en reprend les règles d'expérience pour qu'elles soient sous la main dans le dépôt.
 
 Principe : **on n'ajoute pas d'expérience visuelle nouvelle**. Un besoin se couvre d'abord avec ce qui existe ci-dessous. Si ce n'est pas possible, la nouvelle expérience est demandée au fil « Harmoniser le design du portail et des outils », qui la valide avec le propriétaire, l'inscrit ici et dans le design system, puis la met à disposition de tous les modules. Un module ne crée jamais sa propre variante dans son coin.
 
@@ -9,6 +9,7 @@ Principe : **on n'ajoute pas d'expérience visuelle nouvelle**. Un besoin se cou
 - Feuilles : `assets/charte.css` (jetons, polices, en-tête, boutons, bulles, gestes des fenêtres) et `assets/charte-fiches.css` (cartes, fenêtre, formulaire). Un module ne recopie ni jeton ni règle de la charte.
 - Couleurs, polices, rayons et ombres : uniquement les jetons de la charte (`--marine`, `--jaune`, `--rose` pour le focus, `--font-titre`, `--font-texte`, `--rayon-*`, `--ombre-*`).
 - Vocabulaire : « module » (pas « outil »), « découverte » (pas « formation »), « badge » (pas « certificat »). Vouvoiement.
+- Ton des textes : la signature Opco EP et le vocabulaire ISO 56001, décrits dans `REDACTION.md`, sont obligatoires au même titre que ces règles (page « Écrire » du design system).
 
 ## 2. Ouvrir un contenu : une seule fenêtre
 
@@ -58,7 +59,8 @@ Interdits : fenêtre déplaçable ou réductible hors Sismo, plusieurs fenêtres
 - Entre deux pages du portail : filet jaune sous le bandeau, contenu grisé puis affiché du haut vers le bas.
 - Du portail vers un module et retour : le bloc marine glisse, l'ampoule reste.
 - Ampoule du portail : elle s'allume au survol du logo, reste allumée au clic et à l'arrivée sur l'accueil tant que le curseur est dessus, puis s'éteint quand il s'en va.
-- Chargement au logo : une fois par onglet.
+- Chargement au logo : une fois par onglet, jamais au retour d'un module. L'ampoule s'y allume une seule fois, sans clignoter, dans le jaune plein du logo (pas de halo translucide).
+- Accueil : derrière le bloc marine, une ligne jaune part vers le fond, comme couchée sur le sol, et trace une ampoule en profondeur pendant qu'on reste sur la page (animation dans le temps, pas au défilement ; demande du propriétaire, 19 décembre 2026). Réservée à l'accueil.
 - `prefers-reduced-motion` coupe toutes les animations.
 
 ## 7. Accessibilité
