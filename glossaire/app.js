@@ -105,15 +105,6 @@
       liens.forEach(function (c) { var a = el("a", null, c.t); a.href = "#mot-" + c.id; voir.appendChild(a); });
       li.appendChild(voir);
     }
-    var lien = el("button", "terme-lien");
-    lien.type = "button";
-    lien.setAttribute("aria-label", "Copier le lien vers la définition de " + t.t);
-    lien.appendChild(svg(["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"]));
-    var bulle = el("span", "bulle"); bulle.setAttribute("role", "tooltip");
-    bulle.appendChild(el("strong", null, "Copier le lien")); bulle.appendChild(document.createTextNode("Pour partager cette définition avec un collègue."));
-    lien.appendChild(bulle);
-    lien.addEventListener("click", function () { copier(location.origin + location.pathname + "#mot-" + t.id); });
-    li.appendChild(lien);
     return li;
   }
 
@@ -218,20 +209,6 @@
     var v = e.target.value;
     attente = setTimeout(function () { etat.q = v; dessiner(); }, 120);
   });
-
-  /* ----- Copier un lien ----- */
-  var minuterieToast;
-  function toast(texte) {
-    var t = $("toast");
-    t.textContent = texte; t.classList.add("visible");
-    clearTimeout(minuterieToast);
-    minuterieToast = setTimeout(function () { t.classList.remove("visible"); }, 2400);
-  }
-  function copier(texte) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texte).then(function () { toast("Lien copié"); }, function () { toast("Copie impossible : " + texte); });
-    } else { toast("Copie impossible sur ce navigateur"); }
-  }
 
   /* ----- Retour en haut ----- */
   var haut = $("haut");
