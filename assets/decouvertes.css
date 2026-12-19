@@ -164,29 +164,13 @@ body.fenetre-ouverte { overflow: hidden; }
 /* ---------- En-tête de page : titre à gauche, illustration animée des cinq temps à droite ---------- */
 .dec-tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
 .dec-tete .titre-section { margin-bottom: 0; }
-.scenes { margin: 0; padding: 18px 22px 20px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
-.scenes-piste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--surface-pilule); }
-.scenes-piste li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 4px 12px; }
-.scenes-piste img { display: block; width: 100%; height: auto; }
-.scenes-piste p { margin: 0; font-size: .8rem; color: var(--texte-doux); }
-.scenes-piste strong { display: block; font-family: var(--font-titre); font-weight: 800; font-size: .95rem; color: var(--marine); }
-.scenes-mots { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .scenes-piste { grid-template-columns: 1fr; overflow: hidden; }
-  .scenes-piste li { grid-area: 1 / 1; padding: 10px 16px 18px; opacity: 0; animation: scene 15s linear infinite; }
-  .scenes-piste img { width: min(100%, 420px); animation: scene-image 15s ease-in-out infinite; }
-  .scenes-piste p { font-size: .95rem; }
-  .scenes-piste strong { display: inline; font-size: 1.25rem; }
-  .scenes-mots { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .scenes-mots li { padding: 5px 12px; border-radius: var(--rayon-pilule); font-family: var(--font-titre); font-weight: 700; font-size: .8rem; color: var(--marine); animation: scene-mot 15s linear infinite; }
-  .scenes-piste li:nth-child(2), .scenes-piste li:nth-child(2) img, .scenes-mots li:nth-child(2) { animation-delay: 3s; }
-  .scenes-piste li:nth-child(3), .scenes-piste li:nth-child(3) img, .scenes-mots li:nth-child(3) { animation-delay: 6s; }
-  .scenes-piste li:nth-child(4), .scenes-piste li:nth-child(4) img, .scenes-mots li:nth-child(4) { animation-delay: 9s; }
-  .scenes-piste li:nth-child(5), .scenes-piste li:nth-child(5) img, .scenes-mots li:nth-child(5) { animation-delay: 12s; }
-}
-@keyframes scene { 0% { opacity: 0; transform: scale(.82); filter: blur(10px); } 5%, 20% { opacity: 1; transform: none; filter: blur(0); } 25%, 100% { opacity: 0; transform: scale(1.18); filter: blur(10px); } }
-@keyframes scene-image { 0% { transform: rotate(-4deg); } 6% { transform: rotate(1deg); } 12%, 100% { transform: rotate(0); } }
-@keyframes scene-mot { 0%, 20% { background: var(--jaune); } 21%, 100% { background: transparent; } }
+.scenes { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.scenes-dessin { width: min(100%, 500px); }
+.scenes-dessin svg, .scenes-dessin img { display: block; width: 100%; height: auto; overflow: visible; }
+.scenes-legende { margin: 0; text-align: center; font-size: 1rem; color: var(--texte-doux); transition: opacity .26s ease, transform .26s ease, letter-spacing .26s ease; }
+.scenes-legende strong { font-family: var(--font-titre); font-weight: 800; font-size: 1.35rem; color: var(--marine); margin-right: 4px; }
+.scenes-legende.sort { opacity: 0; transform: translateY(-12px); letter-spacing: .04em; }
+.scenes-legende.avant { opacity: 0; transform: translateY(12px); transition: none; }
 
 /* ---------- Illustrations des notions (dessinées dans Figma, couleurs de la charte) ---------- */
 .notion { padding-top: 14px; }
