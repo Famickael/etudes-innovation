@@ -158,6 +158,7 @@
   /* ---------- Un module de découverte dans la fenêtre : séquences à gauche, contenu à droite ---------- */
   function ouvrirModule(id, retourSujets) {
     var m = modules[id]; if (!m) return;
+    if (window.EIMesure) window.EIMesure.noter("decouverte", id);
     var total = (m.sequences || []).length, platform = /^https:\/\//.test(donnees.platform || "") ? donnees.platform : "";
     var vue = el("div", "fd-module"), cote = el("nav", "fd-etapes"), scene = el("div", "fd-scene");
     cote.setAttribute("aria-label", "Séquences de la découverte");
@@ -396,7 +397,11 @@
         if (liste.some(function (s) { return (s.types || []).indexOf(id) >= 0; })) puce(id, types[id].nom);
       });
     }
-    if (champ) champ.addEventListener("input", function () { deplie = false; maj(); });
+    var rechercheNotee = false;
+    if (champ) champ.addEventListener("input", function () {
+      if (!rechercheNotee && champ.value.trim().length >= 3) { rechercheNotee = true; if (window.EIMesure) window.EIMesure.noter("recherche", "decouverte"); }
+      deplie = false; maj();
+    });
     if (boutonPlus) boutonPlus.addEventListener("click", function () {
       var premier = fiches.filter(function (f) { return f.carte.hidden; })[0];
       deplie = true; maj();
