@@ -35,9 +35,8 @@
     var a = lire(), f = a[id] || [];
     if (f.indexOf(i) < 0) {
       f.push(i); a[id] = f; ecrire(a);
-      /* Mesure d'usage anonyme (tableau de bord) : une séquence validée, puis la découverte terminée. */
+      /* Mesure d'usage anonyme (tableau de bord) : la découverte terminée (les séquences ne sont plus comptées une à une). */
       if (window.EIMesure) {
-        window.EIMesure.noter("sequence", id + "-" + (i + 1));
         var mod = typeof modules === "object" && modules ? modules[id] : null;
         if (mod && f.length === (mod.sequences || []).length) window.EIMesure.noter("decouverte-finie", id);
       }
@@ -190,9 +189,12 @@
         var h = el("h3", null, sq.titre); h.tabIndex = -1; bloc.appendChild(h);
         (sq.texte || []).forEach(function (t) { bloc.appendChild(el("p", null, t)); });
         if (sq.video && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/.test(sq.video.url)) {
-          var v = el("a", "sequence-video"); v.href = sq.video.url; v.target = "_blank"; v.rel = "noopener";
-          v.appendChild(el("span", "sequence-video-picto")); v.appendChild(el("span", null, sq.video.titre));
-          v.appendChild(el("small", null, "Vidéo sur YouTube, nouvel onglet")); bloc.appendChild(v);
+var idv = sq.video.url.split("v=")[1], cadre = el("figure", "sequence-film"), film = el("iframe");
+          film.src = "https://www.youtube-nocookie.com/embed/" + idv + "?rel=0"; film.title = sq.video.titre; film.loading = "lazy";
+          film.setAttribute("allow", "encrypted-media; picture-in-picture; fullscreen"); film.setAttribute("allowfullscreen", "");
+          film.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          var lg = el("figcaption", null, sq.video.titre + " · "), v = el("a", null, "Ouvrir sur YouTube"); v.href = sq.video.url; v.target = "_blank"; v.rel = "noopener";
+          lg.appendChild(v); cadre.appendChild(film); cadre.appendChild(lg); bloc.appendChild(cadre);
         }
         if (sq.activite) bloc.appendChild(activite(sq.activite, function () { marquer(m.id, i); rafraichir(); }));
         else { marquer(m.id, i); }

@@ -764,6 +764,10 @@
                 "famille": "Gamification"
               }
             ]
+          },
+          "video": {
+            "titre": "Gamifier, faut-il vraiment créer un jeu ?",
+            "url": "https://www.youtube.com/watch?v=SgLHtCw8hyQ"
           }
         },
         {
@@ -783,17 +787,13 @@
               {
                 "texte": "Afficher un classement public de tous les participants, du premier au dernier",
                 "juste": true,
-                "retour": "Oui : il motive les premiers et décourage tous les autres."
+                "retour": "Oui : il peut motiver les premiers, mais il décourage souvent les autres."
               },
               {
                 "texte": "Proposer un défi facultatif en fin de parcours",
                 "retour": "Facultatif, il laisse le choix : le risque est faible."
               }
             ]
-          },
-          "video": {
-            "titre": "Gamifier, faut-il vraiment créer un jeu ?",
-            "url": "https://www.youtube.com/watch?v=SgLHtCw8hyQ"
           }
         },
         {
@@ -898,7 +898,7 @@
         {
           "titre": "Les conditions pour réussir",
           "texte": [
-            "Trois conditions reviennent toujours. Analyser le travail au préalable, pour repérer les situations qui font vraiment progresser. Accorder un droit à l'erreur : on apprend mal si chaque faute coûte cher. Donner du temps à l'accompagnateur, qui a lui aussi besoin d'être préparé à ce rôle.",
+            "Trois conditions sont décisives. Analyser le travail au préalable, pour repérer les situations qui font vraiment progresser. Accorder un droit à l'erreur : on apprend mal si chaque faute coûte cher. Donner du temps à l'accompagnateur, qui a lui aussi besoin d'être préparé à ce rôle.",
             "On garde enfin une trace de ce qui a été fait et appris : elle permet de suivre la progression et de reconnaître le chemin parcouru."
           ],
           "activite": {
@@ -963,7 +963,7 @@
           "titre": "Bien formuler sa demande",
           "texte": [
             "La qualité de la réponse dépend beaucoup de la demande. Quatre éléments aident : le contexte (qui vous êtes, pour qui vous écrivez), la tâche précise, le format attendu (longueur, ton, plan) et, si possible, un exemple.",
-            "On procède ensuite par échanges : on lit, on précise, on fait corriger. La première réponse est rarement la meilleure. Promptpédia rassemble des demandes déjà éprouvées par vos collègues."
+            "On procède ensuite par échanges : on lit, on précise, on fait corriger. La première réponse est rarement la meilleure. Promptpédia rassemble des demandes prêtes à l'emploi, enrichies par vos collègues."
           ],
           "activite": {
             "type": "choix",
@@ -1058,7 +1058,7 @@
                 "famille": "Réalité augmentée"
               },
               {
-                "texte": "Une future vendeuse s'entraîne face à un client virtuel dans une boutique en images de synthèse.",
+                "texte": "Casque sur la tête, une future vendeuse s'entraîne face à un client virtuel dans une boutique recréée.",
                 "famille": "Réalité virtuelle"
               }
             ]
@@ -1421,7 +1421,7 @@
           "titre": "De quoi parle-t-on ?",
           "texte": [
             "Un badge numérique est une petite image qui atteste une compétence. Derrière l'image se trouvent des données : qui l'a délivré, à qui, pour quelle compétence, selon quels critères et avec quelles preuves.",
-            "Le format ouvert le plus répandu, appelé open badge, permet à chacun de vérifier le badge. La personne le conserve dans un espace en ligne et peut le montrer sur un CV ou un profil professionnel."
+            "Un format ouvert très répandu, appelé Open Badges, permet à chacun de vérifier le badge. La personne le conserve dans un espace en ligne et peut le montrer sur un CV ou un profil professionnel."
           ],
           "activite": {
             "type": "associer",
@@ -1433,7 +1433,7 @@
             ],
             "lignes": [
               {
-                "texte": "Le nom du salon de coiffure où l'apprentie a été accompagnée.",
+                "texte": "Le nom du salon de coiffure qui remet le badge à l'apprentie.",
                 "famille": "Qui le délivre"
               },
               {
@@ -1485,7 +1485,7 @@
             "choix": [
               {
                 "texte": "Créer des dizaines de badges d'un coup",
-                "retour": "Trop tôt : la valeur d'un badge tient à sa rareté et à sa clarté."
+                "retour": "Trop tôt : des badges trop nombreux perdent leur valeur et deviennent difficiles à lire."
               },
               {
                 "texte": "Définir une compétence et ses critères, puis délivrer un premier badge",
@@ -1538,7 +1538,7 @@
                 "famille": "Positionnement de départ"
               },
               {
-                "texte": "Une vendeuse qui réussit tout du premier coup voit la suite de son parcours s'accélérer.",
+                "texte": "Une vendeuse qui réussit tout du premier coup voit l'application accélérer la suite de son parcours.",
                 "famille": "Apprentissage adaptatif"
               }
             ]
@@ -2007,15 +2007,15 @@
             ],
             "lignes": [
               {
-                "texte": "Une école propose à ses étudiants d'imaginer un parcours d'accueil pour les alternants d'un salon de coiffure.",
+                "texte": "Un salon de coiffure fait appel aux étudiants d'une école pour imaginer le parcours d'accueil de ses alternants.",
                 "famille": "Venue de l'extérieur"
               },
               {
-                "texte": "Un guide conçu pour les tuteurs d'une boulangerie est mis à disposition de toute la branche.",
+                "texte": "Une boulangerie met à disposition de toute la branche le guide qu'elle a conçu pour ses tuteurs.",
                 "famille": "Partagée avec l'extérieur"
               },
               {
-                "texte": "Une jeune entreprise présente une application qui simplifie la prise de rendez-vous dans les garages.",
+                "texte": "Un garage expérimente avec une jeune entreprise une application qui simplifie la prise de rendez-vous.",
                 "famille": "Venue de l'extérieur"
               }
             ]
@@ -2109,7 +2109,7 @@
                 "famille": "Apprendre"
               },
               {
-                "texte": "Un garagiste réalise une pièce de rechange introuvable avec l'imprimante 3D du lieu.",
+                "texte": "Un garagiste réalise avec l'imprimante 3D du lieu un cache en plastique introuvable pour une voiture ancienne.",
                 "famille": "Fabriquer"
               }
             ]
@@ -2130,7 +2130,7 @@
                 "retour": "Elle a déjà les moyens sur place : le tiers-lieu ajoute peu."
               },
               {
-                "texte": "Pour une petite boulangerie rurale qui veut essayer une machine avant de l'acheter",
+                "texte": "Pour une petite menuiserie rurale qui veut essayer une machine de découpe numérique avant de l'acheter",
                 "retour": "Oui : elle accède au matériel et aux conseils sans investir seule.",
                 "juste": true
               },
@@ -2343,7 +2343,6 @@
         "types": [
           "technologique",
           "procede",
-          "service",
           "rupture"
         ],
         "decouverte": "ia-generative"
@@ -2378,7 +2377,7 @@
         "id": "parcours-hybrides",
         "titre": "Les parcours hybrides",
         "pitch": "Apprendre en mêlant la salle, la distance et le travail en entreprise.",
-        "texte": "Un parcours hybride alterne des temps en présence, des temps à distance et des mises en pratique sur le poste de travail. Chacun apprend à son rythme, sans s'absenter trop longtemps de l'entreprise.",
+        "texte": "Un parcours hybride alterne des temps en présence, des temps à distance et des mises en pratique sur le poste de travail. On avance en partie à son rythme, sans s'absenter trop longtemps de l'entreprise.",
         "types": [
           "pedagogique",
           "organisation",
@@ -2390,7 +2389,7 @@
         "id": "badges-numeriques",
         "titre": "Les badges numériques",
         "pitch": "Rendre visible une compétence, preuve à l'appui.",
-        "texte": "Un badge numérique reconnaît une compétence précise, acquise au travail ou lors d'un parcours. Il contient la preuve de ce qui a été appris et peut être vérifié par n'importe qui, en un clic.",
+        "texte": "Un badge numérique reconnaît une compétence précise, acquise au travail ou lors d'un parcours. Il peut contenir la preuve de ce qui a été appris et peut être vérifié en ligne par toute personne qui le reçoit.",
         "types": [
           "technologique",
           "sociale",
@@ -2416,7 +2415,7 @@
         "id": "design-de-services",
         "titre": "Le design de services",
         "pitch": "Concevoir un service en partant de la personne qui l'utilise.",
-        "texte": "Le design de services suit pas à pas le parcours de la personne, de son premier contact à la fin du service, pour repérer ce qui la gêne. On améliore ensuite chaque étape avec elle, plutôt qu'à sa place.",
+        "texte": "Le design de services suit pas à pas le parcours de la personne, de son premier contact à la fin du service, pour repérer ce qui la gêne. On améliore ensuite, avec elle plutôt qu'à sa place, les étapes qui posent problème.",
         "types": [
           "usage",
           "sociale",
@@ -2455,7 +2454,7 @@
         "id": "innovation-frugale",
         "titre": "L'innovation frugale",
         "pitch": "Faire mieux avec moins, grâce à des solutions simples.",
-        "texte": "L'innovation frugale cherche la réponse la plus simple et la plus sobre à un vrai besoin, avec les moyens dont on dispose. Elle convient bien aux petites entreprises, qui innovent souvent ainsi sans le savoir.",
+        "texte": "L'innovation frugale cherche la réponse la plus simple et la plus sobre à un vrai besoin, avec les moyens dont on dispose. Elle convient bien aux petites entreprises, qui la pratiquent souvent sans lui donner ce nom.",
         "types": [
           "usage",
           "sociale",

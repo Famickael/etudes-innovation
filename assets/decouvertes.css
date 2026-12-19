@@ -214,3 +214,16 @@ body.fenetre-ouverte { overflow: hidden; }
   .sujets-puces { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
   .sujets-puces button { flex: 0 0 auto; }
 }
+
+/* Vidéo intégrée dans une séquence */
+.sequence-film { margin: 4px 0; max-width: 520px; }
+.sequence-film iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--marine); }
+.sequence-film figcaption { margin-top: 6px; font-size: .8rem; color: var(--texte-doux); }
+
+/* Dessin animé à cheval entre le titre de la page et l'introduction (grand écran) */
+@media (min-width: 1101px) {
+  .dec-tete { position: relative; display: block; padding-right: 460px; min-height: 150px; }
+  .dec-tete .scenes { position: absolute; top: 0; right: 10px; width: 400px; padding: 0; gap: 18px; z-index: 1; }
+  .dec-tete + .dec-section { margin-top: 44px; }
+  .dec-tete + .dec-section > .titre-section { padding-right: 460px; min-height: 130px; }
+}
