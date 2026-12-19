@@ -1213,10 +1213,967 @@
       ],
       "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
       "suite": "Des contenus sur les manières d'apprendre ensemble sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "micro-apprentissage",
+      "etiquette": "Sujet innovant",
+      "titre": "Le micro-apprentissage",
+      "duree": "6 min",
+      "resume": "Apprendre par séquences très courtes, au plus près du travail quotidien.",
+      "chapeau": "Ce que les séquences courtes apportent à la montée en compétences, ce à quoi elles servent le mieux, et leurs limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Le micro-apprentissage découpe un savoir en petites unités de quelques minutes : une vidéo, une fiche illustrée, une question à choix, un court exercice. Chaque unité traite un seul point et se suffit à elle-même.",
+            "On la consulte sur un téléphone ou un écran, au moment où l'on en a besoin, ou on la reçoit à intervalles réguliers pour revoir ce que l'on a appris."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Séquence courte ou parcours long ?",
+            "familles": [
+              "Séquence courte",
+              "Parcours long"
+            ],
+            "lignes": [
+              {
+                "texte": "Une vidéo de deux minutes montre à la coiffeuse comment réaliser un nouveau soin.",
+                "famille": "Séquence courte"
+              },
+              {
+                "texte": "Un alternant suit plusieurs semaines d'enseignements pour obtenir son diplôme.",
+                "famille": "Parcours long"
+              },
+              {
+                "texte": "Chaque matin, le préparateur en pharmacie répond à une question sur un nouveau produit.",
+                "famille": "Séquence courte"
+              },
+              {
+                "texte": "Un salarié de garage se reconvertit vers l'entretien des véhicules électriques sur plusieurs mois.",
+                "famille": "Parcours long"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "Les séquences courtes sont précieuses quand le temps manque et que l'on ne peut pas quitter son poste : entre deux clients à la boulangerie, avant un rendez-vous au cabinet, pendant une pause à l'atelier.",
+            "Elles servent aussi à réviser un geste ou une règle, à rappeler une consigne de sécurité ou à accueillir un nouvel arrivant par petites étapes, avec l'appui de son tuteur."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas une séquence courte apporte-t-elle le plus ?",
+            "choix": [
+              {
+                "texte": "Pour apprendre un métier entier de A à Z",
+                "retour": "Un métier demande un parcours complet : les séquences courtes le complètent."
+              },
+              {
+                "texte": "Pour rappeler une règle d'hygiène juste avant de prendre son poste",
+                "retour": "Oui : le rappel arrive au bon moment, en quelques minutes.",
+                "juste": true
+              },
+              {
+                "texte": "Pour remplacer l'accompagnement du tuteur",
+                "retour": "Le tuteur reste essentiel : la séquence courte prépare ou prolonge l'échange avec lui."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Découper à l'excès peut faire perdre la vue d'ensemble, et une suite de vidéos sans lien n'apprend pas grand-chose. Le micro-apprentissage convient mal aux sujets complexes qui demandent du temps, de la pratique et des échanges.",
+            "Pour essayer, on choisit un besoin précis et répétitif, on prépare trois ou quatre séquences sur ce seul point, et on demande aux salariés ce qu'ils en ont retenu après quelques semaines."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Découper tout le savoir de l'entreprise en vidéos courtes",
+                "retour": "Trop ambitieux : on ne sait pas encore ce qui sera vraiment utile."
+              },
+              {
+                "texte": "Choisir un besoin précis et tester quelques séquences avec une petite équipe",
+                "retour": "Oui : on vérifie l'intérêt avant d'aller plus loin.",
+                "juste": true
+              },
+              {
+                "texte": "Envoyer une séquence par jour à tout le monde sans demander d'avis",
+                "retour": "Sans retour des salariés, impossible de savoir si cela les aide."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus courts sur de nombreux métiers et sur d'autres façons d'apprendre sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "parcours-hybrides",
+      "etiquette": "Sujet innovant",
+      "titre": "Les parcours hybrides",
+      "duree": "6 min",
+      "resume": "Apprendre en mêlant la salle, la distance et le travail en entreprise, pour mieux concilier montée en compétences et activité.",
+      "chapeau": "Ce qu'un parcours hybride change dans la façon d'apprendre un métier, ce à quoi il sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Un parcours hybride combine plusieurs façons d'apprendre : des temps en présence, avec un intervenant et d'autres apprenants, des temps à distance, en direct ou à son rythme, et des temps de pratique sur le poste de travail.",
+            "L'idée n'est pas d'empiler les supports, mais de placer chaque contenu là où il est le plus utile : la théorie à distance, l'échange et le geste en présence, l'application en entreprise."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "En présence, à distance ou en entreprise ?",
+            "familles": [
+              "En présence",
+              "À distance",
+              "En entreprise"
+            ],
+            "lignes": [
+              {
+                "texte": "Un groupe de coiffeuses se retrouve en salle pour s'exercer ensemble à une nouvelle coupe.",
+                "famille": "En présence"
+              },
+              {
+                "texte": "Le soir, un préparateur en pharmacie regarde une courte vidéo sur la réglementation et répond à un quiz.",
+                "famille": "À distance"
+              },
+              {
+                "texte": "Avec son tuteur, l'alternant applique au fournil la recette vue la semaine précédente.",
+                "famille": "En entreprise"
+              },
+              {
+                "texte": "Une classe virtuelle réunit en direct des assistants de cabinet venus de plusieurs régions.",
+                "famille": "À distance"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "Le parcours hybride est précieux quand il est difficile de quitter son poste plusieurs jours : dans une boulangerie, un garage ou une petite pharmacie, chaque absence se ressent tout de suite.",
+            "Il permet aussi de relier en permanence ce que l'on apprend et ce que l'on fait. Ce qui est vu à distance est mis en pratique au travail, puis discuté lors du temps suivant en présence."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas un parcours hybride apporte-t-il le plus ?",
+            "choix": [
+              {
+                "texte": "Quand la personne peut s'absenter trois semaines d'affilée sans difficulté",
+                "retour": "Dans ce cas, un parcours entièrement en présence peut aussi convenir."
+              },
+              {
+                "texte": "Quand un salarié d'une petite entreprise ne peut pas quitter son poste longtemps",
+                "retour": "Oui : les temps courts et à distance limitent les absences.",
+                "juste": true
+              },
+              {
+                "texte": "Quand on veut supprimer tout contact avec un intervenant",
+                "retour": "Le parcours hybride garde des temps d'échange : c'est ce qui fait sa force."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Apprendre seul à distance demande de l'autonomie, du temps protégé et un minimum d'aisance numérique. Sans suivi, certains décrochent. Le lien entre les différents temps doit aussi être pensé : sinon, on obtient des morceaux qui ne se répondent pas.",
+            "Pour essayer, on part d'un parcours existant et l'on se demande quelle partie pourrait se faire à distance sans rien perdre. On prévoit un tuteur ou un référent qui suit la personne, et un temps d'échange pour vérifier ce qui a été appliqué au travail."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Basculer d'un coup tout le parcours à distance",
+                "retour": "Trop brutal : on risque de perdre les échanges et le geste."
+              },
+              {
+                "texte": "Choisir une partie du parcours à passer à distance et prévoir un suivi par le tuteur",
+                "retour": "Oui : on essaie sur une petite partie, avec un accompagnement.",
+                "juste": true
+              },
+              {
+                "texte": "Laisser chacun organiser seul ses temps d'apprentissage",
+                "retour": "Sans repère ni suivi, le risque de décrochage augmente."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur les nouvelles façons d'apprendre et sur d'autres innovations pédagogiques sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "badges-numeriques",
+      "etiquette": "Sujet innovant",
+      "titre": "Les badges numériques",
+      "duree": "6 min",
+      "resume": "Reconnaître une compétence par un badge vérifiable, que la personne garde et partage.",
+      "chapeau": "Ce qu'un badge numérique apporte à la reconnaissance des compétences, ce à quoi il sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Un badge numérique est une petite image qui atteste une compétence. Derrière l'image se trouvent des données : qui l'a délivré, à qui, pour quelle compétence, selon quels critères et avec quelles preuves.",
+            "Le format ouvert le plus répandu, appelé open badge, permet à chacun de vérifier le badge. La personne le conserve dans un espace en ligne et peut le montrer sur un CV ou un profil professionnel."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Que trouve-t-on dans un badge ?",
+            "familles": [
+              "Qui le délivre",
+              "Ce qu'il reconnaît",
+              "La preuve"
+            ],
+            "lignes": [
+              {
+                "texte": "Le nom du salon de coiffure où l'apprentie a été accompagnée.",
+                "famille": "Qui le délivre"
+              },
+              {
+                "texte": "Savoir accueillir un client et conseiller un soin adapté.",
+                "famille": "Ce qu'il reconnaît"
+              },
+              {
+                "texte": "Une courte vidéo de mise en situation validée par la tutrice.",
+                "famille": "La preuve"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "Le badge est précieux pour reconnaître ce qu'aucun diplôme ne montre : un savoir-faire acquis sur le terrain, une compétence transversale, une étape franchie dans un parcours. Un alternant peut ainsi valoriser chaque compétence acquise au fil de son contrat.",
+            "Il sert aussi à motiver : chaque badge marque un progrès concret, que le salarié peut faire valoir auprès de son employeur actuel ou futur."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas un badge apporte-t-il le plus ?",
+            "choix": [
+              {
+                "texte": "Pour remplacer un diplôme reconnu par l'État",
+                "retour": "Un badge ne remplace pas un diplôme : il le complète."
+              },
+              {
+                "texte": "Pour reconnaître un savoir-faire acquis au comptoir d'une pharmacie",
+                "retour": "Oui : il rend visible une compétence du terrain qui serait sinon passée inaperçue.",
+                "juste": true
+              },
+              {
+                "texte": "Pour récompenser une simple présence à une réunion",
+                "retour": "Sans compétence démontrée, le badge perd sa valeur."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Un badge ne vaut que par la confiance qu'on lui accorde : des critères flous ou des badges trop nombreux en diminuent la valeur. Il faut aussi que les employeurs le connaissent et sachent le lire.",
+            "Pour essayer, on choisit une compétence précise et utile au métier, on écrit des critères clairs avec le tuteur, et on délivre un premier badge à quelques personnes avant d'élargir."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Créer des dizaines de badges d'un coup",
+                "retour": "Trop tôt : la valeur d'un badge tient à sa rareté et à sa clarté."
+              },
+              {
+                "texte": "Définir une compétence et ses critères, puis délivrer un premier badge",
+                "retour": "Oui : on vérifie que le badge est compris et utile avant d'aller plus loin.",
+                "juste": true
+              },
+              {
+                "texte": "Délivrer un badge à chaque salarié sans critère",
+                "retour": "Sans critère ni preuve, le badge ne reconnaît rien."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des parcours qui délivrent des badges et des contenus sur la reconnaissance des compétences sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "parcours-personnalises",
+      "etiquette": "Sujet innovant",
+      "titre": "Les parcours personnalisés",
+      "duree": "6 min",
+      "resume": "Adapter le contenu et le rythme à chaque personne, en partant de ce qu'elle sait déjà.",
+      "chapeau": "Ce que la personnalisation change dans la façon d'apprendre, ce à quoi elle sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Un parcours personnalisé commence souvent par un positionnement : quelques questions ou une mise en situation pour repérer ce que la personne maîtrise déjà. Le parcours se concentre ensuite sur ce qui lui manque, au lieu de tout reprendre depuis le début.",
+            "On parle d'apprentissage adaptatif quand une application ajuste elle-même la suite selon les réponses : elle propose un exercice de plus en cas d'erreur, ou passe plus vite quand tout est acquis."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Positionnement de départ ou apprentissage adaptatif ?",
+            "familles": [
+              "Positionnement de départ",
+              "Apprentissage adaptatif"
+            ],
+            "lignes": [
+              {
+                "texte": "Avant de commencer, une nouvelle assistante de cabinet répond à quelques questions sur ce qu'elle sait déjà faire.",
+                "famille": "Positionnement de départ"
+              },
+              {
+                "texte": "Après deux erreurs sur le même calcul, l'application propose à l'apprenti une explication et un nouvel exercice.",
+                "famille": "Apprentissage adaptatif"
+              },
+              {
+                "texte": "Le tuteur observe un geste au garage pour savoir par quel chapitre l'alternant doit commencer.",
+                "famille": "Positionnement de départ"
+              },
+              {
+                "texte": "Une vendeuse qui réussit tout du premier coup voit la suite de son parcours s'accélérer.",
+                "famille": "Apprentissage adaptatif"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "La personnalisation est précieuse quand les personnes d'un même groupe ont des parcours très différents : un salarié expérimenté qui change de poste n'a pas les mêmes besoins qu'un alternant qui débute.",
+            "Elle évite de perdre du temps sur ce qui est déjà acquis et donne plus de temps à ce qui pose problème. Chacun avance à son rythme, ce qui soutient la motivation."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas la personnalisation apporte-t-elle le plus ?",
+            "choix": [
+              {
+                "texte": "Quand tout le monde part du même niveau et a les mêmes besoins",
+                "retour": "Un parcours commun peut alors suffire."
+              },
+              {
+                "texte": "Quand les niveaux de départ sont très différents d'une personne à l'autre",
+                "retour": "Oui : chacun travaille ce qui lui manque, sans refaire ce qu'il sait.",
+                "juste": true
+              },
+              {
+                "texte": "Quand on veut supprimer le rôle du tuteur",
+                "retour": "La personnalisation s'appuie sur le tuteur, elle ne le remplace pas."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Personnaliser demande de préparer davantage de contenus et de bien définir ce que la personne doit savoir faire à la fin. Les applications adaptatives ne valent que par la qualité de leurs exercices, et certaines personnes ont besoin d'être guidées plutôt que laissées seules face à l'écran.",
+            "Pour essayer, on commence simplement : un court positionnement en début de parcours, qui permet de dispenser chacun des parties déjà maîtrisées. On garde un échange régulier avec le tuteur pour ajuster la suite."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Acheter une application adaptative pour toute l'entreprise",
+                "retour": "Trop tôt : on ne sait pas encore si elle répond au besoin."
+              },
+              {
+                "texte": "Ajouter un court positionnement au début d'un parcours existant",
+                "retour": "Oui : on personnalise sans tout reconstruire.",
+                "juste": true
+              },
+              {
+                "texte": "Créer un parcours différent pour chaque personne dès le départ",
+                "retour": "Trop lourd : mieux vaut partir d'une base commune que l'on ajuste."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur les parcours sur mesure et sur d'autres innovations pédagogiques sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "design-de-services",
+      "etiquette": "Sujet innovant",
+      "titre": "Le design de services",
+      "duree": "6 min",
+      "resume": "Concevoir un service en suivant, étape par étape, le parcours de la personne qui l'utilise.",
+      "chapeau": "Ce que change le fait de regarder un service avec les yeux de ceux qui l'utilisent, ce à quoi cette démarche sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Un service, c'est une suite de moments : prendre rendez-vous, être accueilli, attendre, recevoir une réponse, revenir. Le design de services consiste à dessiner ce parcours tel que la personne le vit vraiment, avec ses points de contact et ses moments de gêne.",
+            "On distingue ce que la personne voit, comme l'accueil ou un message reçu, et ce qui se passe en coulisses pour que le service fonctionne : l'organisation, les échanges entre collègues, ce qu'il faut se transmettre."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Ce que la personne voit, ou ce qui se passe en coulisses ?",
+            "familles": [
+              "Ce que la personne voit",
+              "En coulisses"
+            ],
+            "lignes": [
+              {
+                "texte": "Le client d'un garage reçoit un message quand sa voiture est prête.",
+                "famille": "Ce que la personne voit"
+              },
+              {
+                "texte": "Le mécanicien note l'avancement de la réparation pour que l'accueil puisse renseigner le client.",
+                "famille": "En coulisses"
+              },
+              {
+                "texte": "Dans un salon de coiffure, la cliente est accueillie et installée dès son arrivée.",
+                "famille": "Ce que la personne voit"
+              },
+              {
+                "texte": "L'équipe du salon prépare chaque matin le planning des rendez-vous.",
+                "famille": "En coulisses"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "La démarche est précieuse quand un service existe déjà mais que les personnes s'y perdent, abandonnent en route ou posent toujours les mêmes questions. Suivre leur parcours montre où se trouve le vrai blocage, qui n'est pas toujours là où on le croit.",
+            "Elle aide aussi à créer un nouveau service : en imaginant le parcours avant de le lancer, on évite d'oublier une étape, par exemple l'accueil d'un alternant le premier jour ou le suivi avec son tuteur."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Par quoi commence une démarche de design de services ?",
+            "choix": [
+              {
+                "texte": "Par la liste de tout ce que l'entreprise sait faire",
+                "retour": "C'est le point de vue de l'entreprise, pas celui de la personne qui utilise le service."
+              },
+              {
+                "texte": "Par l'observation du parcours réel des personnes et l'écoute de ce qu'elles vivent",
+                "retour": "Oui : on part de ce que vivent les personnes pour repérer ce qui les gêne.",
+                "juste": true
+              },
+              {
+                "texte": "Par le choix d'une nouvelle application",
+                "retour": "Une solution numérique peut venir ensuite, si le parcours montre qu'elle répond à un besoin."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Dessiner un parcours ne suffit pas : encore faut-il que l'organisation suive, et que les équipes en coulisses aient les moyens de changer leurs habitudes. Il faut aussi éviter de décrire le parcours de mémoire, sans jamais interroger les personnes concernées.",
+            "Pour essayer, on choisit un seul parcours, par exemple la prise de rendez-vous dans un cabinet. On le vit soi-même, on interroge trois ou quatre personnes, puis on améliore une seule étape et l'on observe ce qui change."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Revoir d'un coup tous les services de l'entreprise",
+                "retour": "Trop large : on se disperse avant d'avoir appris quoi que ce soit."
+              },
+              {
+                "texte": "Choisir un parcours, l'observer avec quelques personnes et améliorer une étape",
+                "retour": "Oui : on apprend vite, à petite échelle, avant d'aller plus loin.",
+                "juste": true
+              },
+              {
+                "texte": "Décrire le parcours en réunion, sans les personnes concernées",
+                "retour": "Le parcours imaginé en interne diffère souvent de celui que vivent les personnes."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur le design de services et sur d'autres démarches centrées sur les usages sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "automatiser-sans-coder",
+      "etiquette": "Sujet innovant",
+      "titre": "Automatiser sans coder",
+      "duree": "6 min",
+      "resume": "Confier les tâches répétitives à des enchaînements automatiques, construits sans programmation.",
+      "chapeau": "Ce que l'automatisation sans programmation change au quotidien d'une petite entreprise, ce à quoi elle sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Automatiser, c'est décrire une règle simple : « quand ceci se produit, alors faire cela ». Par exemple, quand un client réserve en ligne, un message de confirmation part tout seul et le rendez-vous s'inscrit dans l'agenda du salon.",
+            "Aujourd'hui, ces règles se construisent par glisser-déposer, dans des applications prévues pour cela. Nul besoin de savoir programmer : il suffit de bien connaître la tâche que l'on veut confier."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Qu'est-ce qui déclenche, et qu'est-ce qui suit ?",
+            "familles": [
+              "Déclencheur",
+              "Action automatique"
+            ],
+            "lignes": [
+              {
+                "texte": "Un client réserve un créneau sur le site du salon de coiffure.",
+                "famille": "Déclencheur"
+              },
+              {
+                "texte": "Un rappel est envoyé au client la veille du rendez-vous.",
+                "famille": "Action automatique"
+              },
+              {
+                "texte": "Une facture arrive dans la boîte de réception du cabinet.",
+                "famille": "Déclencheur"
+              },
+              {
+                "texte": "La facture est rangée dans le bon dossier et signalée à la comptabilité.",
+                "famille": "Action automatique"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "L'automatisation est utile pour les tâches fréquentes, toujours identiques et sans décision à prendre : confirmer un rendez-vous, relancer un devis resté sans réponse, prévenir un tuteur qu'un alternant a rendu son carnet de suivi.",
+            "Elle réduit les oublis et les erreurs de recopie. Elle libère surtout du temps pour ce qui demande de l'attention humaine : conseiller un client, accueillir un apprenti, régler un imprévu."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle tâche se prête le mieux à l'automatisation ?",
+            "choix": [
+              {
+                "texte": "Choisir la couleur qui conviendra à une cliente",
+                "retour": "Ce choix demande un regard et un échange : il reste humain."
+              },
+              {
+                "texte": "Envoyer chaque soir la liste des commandes du lendemain à la boulangerie",
+                "retour": "Oui : la tâche est répétitive, régulière et toujours identique.",
+                "juste": true
+              },
+              {
+                "texte": "Répondre à un client mécontent",
+                "retour": "Une réponse automatique risque d'aggraver la situation : mieux vaut un vrai échange."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Un enchaînement mal pensé reproduit une erreur à grande vitesse. Il faut aussi savoir qui le surveille, et rester attentif aux données personnelles des clients qui circulent d'une application à l'autre.",
+            "Pour essayer, on choisit une seule tâche qui revient souvent et agace l'équipe. On décrit ses étapes sur papier, on construit l'enchaînement, puis on le suit de près quelques semaines avant d'en ajouter un autre."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Automatiser d'un coup toutes les tâches administratives",
+                "retour": "Trop tôt : en cas d'erreur, on ne saura pas d'où elle vient."
+              },
+              {
+                "texte": "Décrire une tâche répétitive étape par étape avant de l'automatiser",
+                "retour": "Oui : une tâche bien comprise s'automatise sans mauvaise surprise.",
+                "juste": true
+              },
+              {
+                "texte": "Attendre d'avoir appris à programmer",
+                "retour": "Ce n'est pas nécessaire : ces applications sont conçues pour s'en passer."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur la transformation numérique et sur d'autres innovations métiers sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "donnees-pour-decider",
+      "etiquette": "Sujet innovant",
+      "titre": "Les données pour décider",
+      "duree": "6 min",
+      "resume": "S'appuyer sur ses données et sur des tableaux de bord simples pour agir.",
+      "chapeau": "Ce que les données d'une petite entreprise peuvent dire, ce à quoi elles servent le mieux, et leurs limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Une donnée, c'est une information enregistrée : le nombre de baguettes vendues un mardi, la durée d'une réparation au garage, le nombre de rendez-vous annulés au salon. La plupart des entreprises en possèdent déjà, dans leur caisse, leur agenda ou leur logiciel de gestion.",
+            "Un tableau de bord rassemble quelques-unes de ces données sur une seule page, sous forme de chiffres ou de graphiques, pour suivre ce qui compte vraiment et repérer ce qui change."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Donnée brute ou indicateur de tableau de bord ?",
+            "familles": [
+              "Donnée brute",
+              "Indicateur"
+            ],
+            "lignes": [
+              {
+                "texte": "Le ticket de caisse de chaque client de la pharmacie.",
+                "famille": "Donnée brute"
+              },
+              {
+                "texte": "Le panier moyen de la semaine, comparé à celui de la semaine précédente.",
+                "famille": "Indicateur"
+              },
+              {
+                "texte": "La liste des rendez-vous pris au cabinet ce mois-ci.",
+                "famille": "Donnée brute"
+              },
+              {
+                "texte": "La part de rendez-vous non honorés, suivie mois après mois.",
+                "famille": "Indicateur"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "Les données sont précieuses quand une décision revient souvent : combien produire chaque jour, quand renforcer l'équipe, quel service mettre en avant. Elles aident aussi à vérifier si un changement a produit l'effet attendu.",
+            "Pour un tuteur, suivre la progression d'un alternant sur quelques repères simples permet de voir tôt ce qui avance et ce qui bloque, et d'en parler avec lui."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas les données aident-elles le plus ?",
+            "choix": [
+              {
+                "texte": "Pour ajuster chaque jour la quantité de pain cuite selon les ventes observées",
+                "retour": "Oui : la décision revient souvent et les ventes passées l'éclairent directement.",
+                "juste": true
+              },
+              {
+                "texte": "Pour remplacer toute discussion avec l'équipe",
+                "retour": "Les chiffres nourrissent l'échange, ils ne le remplacent pas."
+              },
+              {
+                "texte": "Pour collecter le plus d'informations possible, au cas où",
+                "retour": "Accumuler sans but noie l'essentiel : mieux vaut partir d'une question."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Une donnée mal saisie conduit à une mauvaise décision, et un chiffre ne dit pas toujours pourquoi les choses arrivent. Les données des clients et des salariés doivent aussi être protégées et utilisées seulement pour ce qui a été annoncé.",
+            "Pour essayer, on part d'une question précise, par exemple « quels jours manque-t-il du monde à l'atelier ? ». On choisit deux ou trois indicateurs, on les suit dans un simple tableau pendant un mois, puis on en tire une première décision."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Acheter un logiciel complet de pilotage",
+                "retour": "Trop tôt : on ne sait pas encore ce que l'on veut suivre."
+              },
+              {
+                "texte": "Poser une question précise et suivre deux ou trois indicateurs",
+                "retour": "Oui : on apprend vite, avec peu de moyens.",
+                "juste": true
+              },
+              {
+                "texte": "Tout mesurer dès le premier jour",
+                "retour": "Trop de chiffres empêchent de voir ceux qui comptent."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur l'usage des données et sur d'autres innovations métiers sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "innovation-frugale",
+      "etiquette": "Sujet innovant",
+      "titre": "L'innovation frugale",
+      "duree": "6 min",
+      "resume": "Faire mieux avec moins : des solutions simples, sobres et adaptées aux moyens de chacun.",
+      "chapeau": "Ce que signifie innover avec peu de moyens, ce à quoi cette approche sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Innover ne veut pas forcément dire investir beaucoup ou adopter la dernière technologie. L'innovation frugale part d'un besoin précis et cherche la solution la plus simple qui y répond, en utilisant ce que l'on a déjà sous la main.",
+            "Elle repose sur quelques principes : aller à l'essentiel, réduire les coûts et les ressources consommées, et rester facile à utiliser, à réparer et à partager."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Approche frugale ou approche coûteuse ?",
+            "familles": [
+              "Approche frugale",
+              "Approche coûteuse"
+            ],
+            "lignes": [
+              {
+                "texte": "Une boulangerie réorganise son plan de travail pour gagner des pas, sans rien acheter.",
+                "famille": "Approche frugale"
+              },
+              {
+                "texte": "Une pharmacie fait développer sur mesure un logiciel aux nombreuses fonctions dont elle n'utilisera qu'une petite partie.",
+                "famille": "Approche coûteuse"
+              },
+              {
+                "texte": "Un tuteur filme sur son téléphone les gestes clés pour que l'alternant puisse les revoir.",
+                "famille": "Approche frugale"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "L'approche frugale est précieuse quand les moyens sont limités, quand il faut agir vite ou quand une solution doit pouvoir être reprise facilement par d'autres. C'est souvent le cas dans les entreprises de proximité.",
+            "Elle sert aussi à réduire le gaspillage de matière, d'énergie ou de temps, et à rendre un service accessible à des personnes qui en étaient éloignées."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle démarche est la plus frugale ?",
+            "choix": [
+              {
+                "texte": "Acheter la machine la plus perfectionnée du marché",
+                "retour": "Elle peut être utile, mais elle n'est pas le point de départ d'une démarche frugale."
+              },
+              {
+                "texte": "Partir du besoin et chercher d'abord ce que l'on peut faire avec les moyens existants",
+                "retour": "Oui : on va à l'essentiel avec ce que l'on a déjà.",
+                "juste": true
+              },
+              {
+                "texte": "Ajouter le plus de fonctions possible pour couvrir tous les cas",
+                "retour": "C'est l'inverse : la frugalité retire ce qui n'est pas indispensable."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Frugal ne veut pas dire bricolé : une solution simple doit rester sûre, fiable et respecter les règles du métier. Et certains besoins demandent malgré tout un vrai investissement.",
+            "Pour essayer, on choisit une difficulté du quotidien et l'on se demande : quelle est la réponse la plus simple ? On la met en place pendant quelques semaines, on regarde si elle tient, puis on l'améliore ou on la partage avec d'autres."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Attendre d'avoir un budget important pour agir",
+                "retour": "La frugalité consiste justement à commencer avec les moyens disponibles."
+              },
+              {
+                "texte": "Choisir une difficulté précise et essayer la solution la plus simple",
+                "retour": "Oui : on vérifie vite ce qui fonctionne, sans gros investissement.",
+                "juste": true
+              },
+              {
+                "texte": "Supprimer toutes les dépenses, y compris celles liées à la sécurité",
+                "retour": "Non : faire avec moins ne doit jamais se faire au détriment de la sécurité."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur l'innovation frugale et sur d'autres façons d'innover au quotidien sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "innovation-ouverte",
+      "etiquette": "Sujet innovant",
+      "titre": "L'innovation ouverte",
+      "duree": "6 min",
+      "resume": "Innover avec des partenaires extérieurs, pour aller plus vite et plus loin sur un besoin commun.",
+      "chapeau": "Ce que change le fait d'innover à plusieurs, ce à quoi cela sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "L'innovation ouverte consiste à chercher des idées et des solutions en dehors de ses propres murs. Une branche professionnelle, une école, une jeune entreprise ou un groupe d'artisans peut connaître une partie de la réponse que l'on cherche.",
+            "Le mouvement va dans les deux sens : on accueille des idées venues de l'extérieur, et l'on partage aussi les siennes pour qu'elles soient utiles à d'autres."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Idée venue de l'extérieur ou idée partagée avec l'extérieur ?",
+            "familles": [
+              "Venue de l'extérieur",
+              "Partagée avec l'extérieur"
+            ],
+            "lignes": [
+              {
+                "texte": "Une école propose à ses étudiants d'imaginer un parcours d'accueil pour les alternants d'un salon de coiffure.",
+                "famille": "Venue de l'extérieur"
+              },
+              {
+                "texte": "Un guide conçu pour les tuteurs d'une boulangerie est mis à disposition de toute la branche.",
+                "famille": "Partagée avec l'extérieur"
+              },
+              {
+                "texte": "Une jeune entreprise présente une application qui simplifie la prise de rendez-vous dans les garages.",
+                "famille": "Venue de l'extérieur"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "Innover à plusieurs est utile quand le besoin dépasse ce qu'une seule structure sait faire : une compétence qui manque en interne, un métier qui change vite, un problème partagé par toute une profession.",
+            "Cela permet aussi de partir des besoins du terrain : les entreprises et les salariés concernés participent dès le début, au lieu de découvrir la solution à la fin."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas l'innovation ouverte apporte-t-elle le plus ?",
+            "choix": [
+              {
+                "texte": "Pour régler une question interne que l'équipe maîtrise déjà",
+                "retour": "Inutile d'aller chercher ailleurs ce que l'on sait déjà faire."
+              },
+              {
+                "texte": "Pour répondre à un besoin partagé par plusieurs pharmacies, avec l'aide d'une école et de la branche",
+                "retour": "Oui : chaque partenaire apporte une partie de la réponse.",
+                "juste": true
+              },
+              {
+                "texte": "Pour confier tout le projet à un partenaire et ne plus s'en occuper",
+                "retour": "Ouvrir n'est pas déléguer : chacun reste engagé dans le projet."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Travailler avec des partenaires demande du temps et de la confiance. Il faut se mettre d'accord dès le départ sur l'objectif, sur le rôle de chacun et sur ce que l'on fera des résultats.",
+            "Pour essayer, on commence par un seul besoin bien défini et un ou deux partenaires. On fixe une durée courte, puis l'on fait le point ensemble sur ce qui a marché et sur les apprentissages à garder."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Signer des partenariats avec le plus grand nombre de structures possible",
+                "retour": "Trop large : sans besoin précis, les partenaires ne savent pas quoi apporter."
+              },
+              {
+                "texte": "Choisir un besoin précis et s'entendre avec un partenaire sur l'objectif et les rôles",
+                "retour": "Oui : un cadre clair rend la collaboration possible.",
+                "juste": true
+              },
+              {
+                "texte": "Garder l'idée secrète jusqu'à ce qu'elle soit terminée",
+                "retour": "C'est l'inverse de l'innovation ouverte : on se prive des regards extérieurs."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur la coopération entre partenaires et sur d'autres démarches d'innovation sont aussi proposés sur PlatfOrm."
+    },
+    {
+      "id": "tiers-lieux",
+      "etiquette": "Sujet innovant",
+      "titre": "Les tiers-lieux apprenants",
+      "duree": "6 min",
+      "resume": "Des lieux partagés où l'on travaille, apprend et fabrique ensemble, au plus près du terrain.",
+      "chapeau": "Ce qu'un tiers-lieu apporte à l'apprentissage d'un métier, ce à quoi il sert le mieux, et ses limites.",
+      "sequences": [
+        {
+          "titre": "De quoi parle-t-on ?",
+          "texte": [
+            "Un tiers-lieu peut prendre plusieurs formes : un espace de travail partagé, un atelier équipé de machines, un lieu de rencontre ouvert aux habitants. Ce qui les réunit, c'est le partage d'un espace, de matériel et de savoir-faire.",
+            "On parle de tiers-lieu apprenant quand on y apprend aussi : en suivant un atelier, en se faisant montrer un geste par un autre artisan ou en testant une machine avant de l'acheter."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "Travailler, apprendre ou fabriquer ?",
+            "familles": [
+              "Travailler",
+              "Apprendre",
+              "Fabriquer"
+            ],
+            "lignes": [
+              {
+                "texte": "Une comptable indépendante loue un bureau deux jours par semaine pour ne plus travailler seule chez elle.",
+                "famille": "Travailler"
+              },
+              {
+                "texte": "Un alternant en menuiserie découvre la découpe numérique lors d'un atelier animé par un artisan.",
+                "famille": "Apprendre"
+              },
+              {
+                "texte": "Un garagiste réalise une pièce de rechange introuvable avec l'imprimante 3D du lieu.",
+                "famille": "Fabriquer"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "À quoi cela sert le mieux",
+          "texte": [
+            "Le tiers-lieu est précieux quand une petite entreprise ne peut pas s'équiper seule ou quand ses salariés sont éloignés des centres d'apprentissage. Il rapproche les ressources de ceux qui en ont besoin.",
+            "Il crée aussi des rencontres entre métiers : une fleuriste, un photographe et un ébéniste qui se croisent peuvent s'entraider et faire naître des idées nouvelles."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas un tiers-lieu apporte-t-il le plus ?",
+            "choix": [
+              {
+                "texte": "Pour une grande entreprise qui dispose déjà de tous ses ateliers",
+                "retour": "Elle a déjà les moyens sur place : le tiers-lieu ajoute peu."
+              },
+              {
+                "texte": "Pour une petite boulangerie rurale qui veut essayer une machine avant de l'acheter",
+                "retour": "Oui : elle accède au matériel et aux conseils sans investir seule.",
+                "juste": true
+              },
+              {
+                "texte": "Pour remplacer tout accompagnement par un tuteur",
+                "retour": "Le tiers-lieu complète l'accompagnement du tuteur, il ne le remplace pas."
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Les limites, et comment essayer",
+          "texte": [
+            "Tous les territoires n'ont pas de tiers-lieu à proximité, et chacun a ses propres horaires, équipements et règles. Un lieu ne suffit pas non plus : il faut une animation pour que les rencontres et les apprentissages aient vraiment lieu.",
+            "Pour essayer, on commence par repérer les lieux proches et par en visiter un. On peut ensuite y organiser une demi-journée sur un besoin précis, par exemple la découverte d'une machine avec deux alternants et leur tuteur."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Quelle est la bonne première étape ?",
+            "choix": [
+              {
+                "texte": "Ouvrir son propre tiers-lieu dans l'entreprise",
+                "retour": "Trop tôt : mieux vaut d'abord voir comment fonctionnent ceux qui existent."
+              },
+              {
+                "texte": "Visiter un lieu proche et y tester une demi-journée sur un besoin précis",
+                "retour": "Oui : on vérifie l'intérêt avant de s'engager davantage.",
+                "juste": true
+              },
+              {
+                "texte": "Envoyer les salariés sur place sans objectif particulier",
+                "retour": "Sans objectif, il est difficile de savoir ce que l'on y a gagné."
+              }
+            ]
+          }
+        }
+      ],
+      "rh": "Si ce sujet vous intéresse, vous pouvez vous renseigner auprès de votre RH.",
+      "suite": "Des contenus sur les tiers-lieux et sur d'autres façons d'apprendre autrement sont aussi proposés sur PlatfOrm."
     }
   ],
   "typologie": {
-    "legende": "ce qui nous intéresse en premier chez Opco EP. Survolez un carreau pour lire la définition, cliquez pour voir les sujets innovants qui s'y rattachent.",
+    "legende": "ce qui nous intéresse en premier chez Opco EP. Survolez un carreau pour lire sa définition. Ces mêmes catégories servent à trier les sujets innovants, juste en dessous.",
     "axes": [
       {
         "id": "nature",
@@ -1403,6 +2360,134 @@
           "incrementale"
         ],
         "decouverte": "entre-pairs"
+      },
+      {
+        "id": "micro-apprentissage",
+        "titre": "Le micro-apprentissage",
+        "pitch": "Apprendre en quelques minutes, au moment où l'on en a besoin.",
+        "texte": "Une courte vidéo, une fiche ou un petit quiz de trois à cinq minutes permet d'apprendre un point précis entre deux tâches. Répétées dans le temps, ces séquences s'ancrent mieux qu'une longue session unique.",
+        "types": [
+          "pedagogique",
+          "usage",
+          "procede",
+          "incrementale"
+        ],
+        "decouverte": "micro-apprentissage"
+      },
+      {
+        "id": "parcours-hybrides",
+        "titre": "Les parcours hybrides",
+        "pitch": "Apprendre en mêlant la salle, la distance et le travail en entreprise.",
+        "texte": "Un parcours hybride alterne des temps en présence, des temps à distance et des mises en pratique sur le poste de travail. Chacun apprend à son rythme, sans s'absenter trop longtemps de l'entreprise.",
+        "types": [
+          "pedagogique",
+          "organisation",
+          "incrementale"
+        ],
+        "decouverte": "parcours-hybrides"
+      },
+      {
+        "id": "badges-numeriques",
+        "titre": "Les badges numériques",
+        "pitch": "Rendre visible une compétence, preuve à l'appui.",
+        "texte": "Un badge numérique reconnaît une compétence précise, acquise au travail ou lors d'un parcours. Il contient la preuve de ce qui a été appris et peut être vérifié par n'importe qui, en un clic.",
+        "types": [
+          "technologique",
+          "sociale",
+          "service",
+          "incrementale"
+        ],
+        "decouverte": "badges-numeriques"
+      },
+      {
+        "id": "parcours-personnalises",
+        "titre": "Les parcours personnalisés",
+        "pitch": "Adapter le contenu et le rythme à chaque personne.",
+        "texte": "Un positionnement de départ repère ce que la personne sait déjà, puis le parcours se concentre sur ce qui lui manque. Le contenu et le rythme s'ajustent ensuite au fil de ses réponses et de ses progrès.",
+        "types": [
+          "pedagogique",
+          "technologique",
+          "service",
+          "incrementale"
+        ],
+        "decouverte": "parcours-personnalises"
+      },
+      {
+        "id": "design-de-services",
+        "titre": "Le design de services",
+        "pitch": "Concevoir un service en partant de la personne qui l'utilise.",
+        "texte": "Le design de services suit pas à pas le parcours de la personne, de son premier contact à la fin du service, pour repérer ce qui la gêne. On améliore ensuite chaque étape avec elle, plutôt qu'à sa place.",
+        "types": [
+          "usage",
+          "sociale",
+          "service",
+          "incrementale"
+        ],
+        "decouverte": "design-de-services"
+      },
+      {
+        "id": "automatiser-sans-coder",
+        "titre": "Automatiser sans coder",
+        "pitch": "Confier les tâches répétitives à des enchaînements automatiques.",
+        "texte": "Des applications simples permettent de relier entre eux un agenda, une messagerie ou un tableau pour qu'une action en déclenche une autre, sans écrire une ligne de programme. Le temps gagné sur les gestes répétitifs peut alors être consacré aux clients et aux équipes.",
+        "types": [
+          "technologique",
+          "usage",
+          "procede",
+          "incrementale"
+        ],
+        "decouverte": "automatiser-sans-coder"
+      },
+      {
+        "id": "donnees-pour-decider",
+        "titre": "Les données pour décider",
+        "pitch": "S'appuyer sur ses propres chiffres pour mieux agir.",
+        "texte": "Ventes, rendez-vous, stocks ou retours clients : une entreprise produit chaque jour des données qui, rassemblées dans un tableau de bord simple, éclairent les choix. On décide alors à partir de faits observés plutôt que sur une simple impression.",
+        "types": [
+          "technologique",
+          "usage",
+          "organisation",
+          "incrementale"
+        ],
+        "decouverte": "donnees-pour-decider"
+      },
+      {
+        "id": "innovation-frugale",
+        "titre": "L'innovation frugale",
+        "pitch": "Faire mieux avec moins, grâce à des solutions simples.",
+        "texte": "L'innovation frugale cherche la réponse la plus simple et la plus sobre à un vrai besoin, avec les moyens dont on dispose. Elle convient bien aux petites entreprises, qui innovent souvent ainsi sans le savoir.",
+        "types": [
+          "usage",
+          "sociale",
+          "procede",
+          "incrementale"
+        ],
+        "decouverte": "innovation-frugale"
+      },
+      {
+        "id": "innovation-ouverte",
+        "titre": "L'innovation ouverte",
+        "pitch": "Innover à plusieurs, avec des partenaires extérieurs.",
+        "texte": "Au lieu de chercher seule toutes les réponses, une organisation s'associe à des branches, des entreprises, des écoles ou de jeunes entreprises. Chacun apporte ce qu'il sait faire, et l'on avance plus vite sur un besoin commun.",
+        "types": [
+          "sociale",
+          "organisation",
+          "incrementale"
+        ],
+        "decouverte": "innovation-ouverte"
+      },
+      {
+        "id": "tiers-lieux",
+        "titre": "Les tiers-lieux apprenants",
+        "pitch": "Travailler, apprendre et fabriquer ensemble, près de chez soi.",
+        "texte": "Un tiers-lieu est un espace partagé, ni tout à fait le domicile ni tout à fait l'entreprise. On y vient pour travailler, apprendre auprès des autres ou fabriquer un objet, avec des machines et des conseils à portée de main.",
+        "types": [
+          "sociale",
+          "pedagogique",
+          "service",
+          "incrementale"
+        ],
+        "decouverte": "tiers-lieux"
       }
     ]
   }

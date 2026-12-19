@@ -54,7 +54,17 @@
     { titre: "L'apprentissage en situation de travail", lien: "decouverte/#situation-travail", texte: "sujet innovant innovation métiers apprendre en faisant poste tuteur temps de recul" },
     { titre: "L'IA générative au quotidien", lien: "decouverte/#ia-generative", texte: "sujet innovant intelligence artificielle assistant prompt demande vérifier données" },
     { titre: "La réalité virtuelle et la simulation", lien: "decouverte/#realite-virtuelle", texte: "sujet innovant casque immersion réalité augmentée simulateur geste" },
-    { titre: "L'apprentissage entre pairs", lien: "decouverte/#entre-pairs", texte: "sujet innovant codéveloppement communauté de pratique binôme entraide" }
+    { titre: "L'apprentissage entre pairs", lien: "decouverte/#entre-pairs", texte: "sujet innovant codéveloppement communauté de pratique binôme entraide" },
+    { titre: "Le micro-apprentissage", lien: "decouverte/#micro-apprentissage", texte: "sujet innovant innovation métiers apprendre en quelques minutes, au moment où l'on en a besoin" },
+    { titre: "Les parcours hybrides", lien: "decouverte/#parcours-hybrides", texte: "sujet innovant innovation métiers apprendre en mêlant la salle, la distance et le travail en entreprise" },
+    { titre: "Les badges numériques", lien: "decouverte/#badges-numeriques", texte: "sujet innovant innovation métiers rendre visible une compétence, preuve à l'appui" },
+    { titre: "Les parcours personnalisés", lien: "decouverte/#parcours-personnalises", texte: "sujet innovant innovation métiers adapter le contenu et le rythme à chaque personne" },
+    { titre: "Le design de services", lien: "decouverte/#design-de-services", texte: "sujet innovant innovation métiers concevoir un service en partant de la personne qui l'utilise" },
+    { titre: "Automatiser sans coder", lien: "decouverte/#automatiser-sans-coder", texte: "sujet innovant innovation métiers confier les tâches répétitives à des enchaînements automatiques" },
+    { titre: "Les données pour décider", lien: "decouverte/#donnees-pour-decider", texte: "sujet innovant innovation métiers s'appuyer sur ses propres chiffres pour mieux agir" },
+    { titre: "L'innovation frugale", lien: "decouverte/#innovation-frugale", texte: "sujet innovant innovation métiers faire mieux avec moins, grâce à des solutions simples" },
+    { titre: "L'innovation ouverte", lien: "decouverte/#innovation-ouverte", texte: "sujet innovant innovation métiers innover à plusieurs, avec des partenaires extérieurs" },
+    { titre: "Les tiers-lieux apprenants", lien: "decouverte/#tiers-lieux", texte: "sujet innovant innovation métiers travailler, apprendre et fabriquer ensemble, près de chez soi" }
   ];
   /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
   var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"], eclaireurs: ["bande"] };

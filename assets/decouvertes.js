@@ -336,15 +336,13 @@
       tete.appendChild(h); tete.appendChild(el("p", null, axe.question)); rang.appendChild(tete);
       var ul = el("ul", "typo-carreaux");
       (axe.types || []).forEach(function (t) {
-        var li = el("li"), b = el("button", "typo-carreau" + (t.retenu ? " retenu" : "")); b.type = "button";
-        b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("data-cible", "");
+        var li = el("li"), b = el("div", "typo-carreau" + (t.retenu ? " retenu" : "")); b.tabIndex = 0;
         var face = el("span", "typo-face"), mot = el("span", "typo-mot", t.nom);
         if (t.retenu) { cercle(mot); mot.appendChild(el("span", "lecteur", " (nous intéresse)")); }
         face.appendChild(mot); b.appendChild(face);
         var dos = el("span", "typo-dos"); dos.id = "typo-def-" + t.id;
         dos.appendChild(el("strong", null, t.nom)); dos.appendChild(el("span", null, t.definition));
         b.appendChild(dos); b.setAttribute("aria-describedby", dos.id);
-        b.addEventListener("click", function () { ouvrirSujets(t.id); });
         li.appendChild(b); ul.appendChild(li);
       });
       rang.appendChild(ul); zoneTypo.appendChild(rang);
