@@ -1,6 +1,6 @@
-# Règles d'expérience du Portail Innovation OPCO EP
+# Règles d'expérience du Portail Innovation Opco EP
 
-Ces règles sont **obligatoires** pour toute page, tout module et toute évolution du portail. La référence complète est le design system « Portail Innovation OPCO EP » ; ce fichier en reprend les règles d'expérience pour qu'elles soient sous la main dans le dépôt.
+Ces règles sont **obligatoires** pour toute page, tout module et toute évolution du portail. La référence complète est le design system « Portail Innovation Opco EP » ; ce fichier en reprend les règles d'expérience pour qu'elles soient sous la main dans le dépôt.
 
 Principe : **on n'ajoute pas d'expérience visuelle nouvelle**. Un besoin se couvre d'abord avec ce qui existe ci-dessous. Si ce n'est pas possible, la nouvelle expérience est demandée au fil « Harmoniser le design du portail et des outils », qui la valide avec le propriétaire, l'inscrit ici et dans le design system, puis la met à disposition de tous les modules. Un module ne crée jamais sa propre variante dans son coin.
 
