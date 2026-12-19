@@ -455,19 +455,51 @@
     var bouton = document.getElementById("ouvrir-barometre"), fen = document.getElementById("fenetre-barometre"), corps = document.getElementById("barometre-corps");
     if (!bouton || !fen || !fen.showModal) return;
     var charge = false;
+    /* Radar : un axe par réponse, de 0 à 100 % des répondants. Sans résultats, seule la grille est tracée. */
+    function radar(liste, publie, nom) {
+      var n = liste.length, L = 340, H = 290, cx = L / 2, cy = H / 2, R = 92;
+      function pt(i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; }
+      function part(i) { return Math.max(0, Math.min(100, Number(liste[i].part) || 0)) / 100; }
+      function trace(v) { return liste.map(function (_, i) { var q = pt(i, typeof v === "function" ? v(i) : v); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }
+      var s = svg("svg", { viewBox: "0 0 " + L + " " + H, role: "img", class: "baro-radar",
+        "aria-label": nom + (publie ? " : " + liste.map(function (x) { return x.libelle + " " + x.part + " %"; }).join(" ; ") : " : résultats à venir") });
+      [0.25, 0.5, 0.75, 1].forEach(function (v) { s.appendChild(svg("polygon", { class: v === 1 ? "anneau bord" : "anneau", points: trace(v) })); });
+      liste.forEach(function (x, i) {
+        var bout = pt(i, 1), lab = pt(i, 1.2), mots = String(x.court || x.libelle).split(" "), mi = Math.ceil(mots.length / 2);
+        var lignes = mots.length > 1 ? [mots.slice(0, mi).join(" "), mots.slice(mi).join(" ")] : [mots[0]];
+        s.appendChild(svg("line", { class: "rayon", x1: cx, y1: cy, x2: bout[0], y2: bout[1] }));
+        var t = svg("text", { class: "axe", x: lab[0], y: lab[1] - (lignes.length - 1) * 6 + 4, "text-anchor": Math.abs(lab[0] - cx) < 8 ? "middle" : lab[0] > cx ? "start" : "end" });
+        lignes.forEach(function (l, k) { var ts = svg("tspan", { x: lab[0], dy: k ? 13 : 0 }); ts.textContent = l; t.appendChild(ts); });
+        s.appendChild(t);
+      });
+      if (publie) {
+        s.appendChild(svg("polygon", { class: "forme", points: trace(part) }));
+        liste.forEach(function (x, i) {
+          var q = pt(i, part(i)), c = svg("circle", { class: "sommet", cx: q[0], cy: q[1], r: 4.5 }), ti = svg("title");
+          ti.textContent = x.libelle + " : " + x.part + " %"; c.appendChild(ti); s.appendChild(c);
+        });
+      } else {
+        var att = svg("text", { class: "attente", x: cx, y: cy + 4, "text-anchor": "middle" }); att.textContent = "À venir"; s.appendChild(att);
+      }
+      return s;
+    }
     function bloc(t, question, liste, publie) {
+      liste = liste || [];
       var s = h("section", { class: "baro-bloc" }, [h("h3", { text: t }), h("p", { class: "baro-question", text: question })]);
-      if (publie) s.appendChild(barres((liste || []).map(function (x) { return [x.libelle, x.part, "%"]; }).sort(function (a, b) { return b[1] - a[1]; }), "% des répondants"));
-      else s.appendChild(h("ul", { class: "baro-themes" }, (liste || []).map(function (x) { return h("li", { text: x.libelle }); })));
+      if (liste.length >= 3) s.appendChild(radar(liste, publie, t));
+      s.appendChild(h("ol", { class: "baro-themes" }, liste.map(function (x) {
+        return h("li", null, [h("span", { text: x.libelle }), h("b", { text: publie ? nb(x.part) + " %" : "–" })]);
+      })));
       return s;
     }
     function remplir(d) {
       corps.textContent = "";
       if (!d) { corps.appendChild(h("p", { class: "tdb-vide", text: "Le baromètre n'a pas pu être chargé." })); return; }
       var pub = !!d.publie;
-      corps.appendChild(h("p", { class: "baro-chapeau", text: pub ? d.periode + " · " + nb(d.repondants) + " " + pluriel(d.repondants, "répondant", "répondants") : "L'enquête interne n'a pas encore eu lieu. Voici ce que le baromètre montrera ; les résultats s'afficheront ici dès qu'ils seront connus." }));
-      corps.appendChild(bloc("Les pratiques innovantes des collaborateurs", (d.pratiques || {}).question, (d.pratiques || {}).reponses, pub));
-      corps.appendChild(bloc("La vision de l'innovation", (d.vision || {}).question, (d.vision || {}).reponses, pub));
+      corps.appendChild(h("p", { class: "baro-chapeau", text: pub ? d.periode + " · " + nb(d.repondants) + " " + pluriel(d.repondants, "répondant", "répondants") : "L'enquête interne n'a pas encore eu lieu. Voici ce que le baromètre mesurera ; les deux radars se rempliront dès que les résultats seront connus." }));
+      corps.appendChild(h("div", { class: "baro-deux" }, [
+        bloc("Les pratiques innovantes", (d.pratiques || {}).question, (d.pratiques || {}).reponses, pub),
+        bloc("La vision de l'innovation", (d.vision || {}).question, (d.vision || {}).reponses, pub)]));
     }
     function quitter() { if (window.Fenetre) window.Fenetre.fermer(fen, function () { fen.close(); }); else fen.close(); }
     bouton.addEventListener("click", function () {

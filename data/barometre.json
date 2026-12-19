@@ -7,27 +7,33 @@
     "reponses": [
       {
         "libelle": "Proposer une idée d'amélioration",
-        "part": 0
+        "part": 0,
+        "court": "Proposer des idées"
       },
       {
         "libelle": "Tester une solution à petite échelle avant de la généraliser",
-        "part": 0
+        "part": 0,
+        "court": "Tester en petit"
       },
       {
         "libelle": "Utiliser l'intelligence artificielle générative",
-        "part": 0
+        "part": 0,
+        "court": "IA générative"
       },
       {
         "libelle": "Faire de la veille sur son métier",
-        "part": 0
+        "part": 0,
+        "court": "Veille métier"
       },
       {
         "libelle": "Travailler avec d'autres équipes sur un projet nouveau",
-        "part": 0
+        "part": 0,
+        "court": "Travail entre équipes"
       },
       {
         "libelle": "Recueillir l'avis des entreprises et des salariés accompagnés",
-        "part": 0
+        "part": 0,
+        "court": "Écoute du terrain"
       }
     ]
   },
@@ -36,27 +42,33 @@
     "reponses": [
       {
         "libelle": "L'innovation fait partie de mon métier",
-        "part": 0
+        "part": 0,
+        "court": "Dans mon métier"
       },
       {
         "libelle": "Je sais à qui proposer une idée",
-        "part": 0
+        "part": 0,
+        "court": "Savoir à qui parler"
       },
       {
         "libelle": "J'ai le temps d'essayer de nouvelles façons de faire",
-        "part": 0
+        "part": 0,
+        "court": "Du temps pour essayer"
       },
       {
         "libelle": "Mes idées sont écoutées",
-        "part": 0
+        "part": 0,
+        "court": "Idées écoutées"
       },
       {
         "libelle": "Je connais les projets innovants en cours",
-        "part": 0
+        "part": 0,
+        "court": "Projets connus"
       },
       {
         "libelle": "L'innovation améliore le service rendu aux entreprises",
-        "part": 0
+        "part": 0,
+        "court": "Service amélioré"
       }
     ]
   }

@@ -79,11 +79,20 @@
 /* Baromètre (fenêtre du design system) */
 .baro-corps { padding: 20px 22px 24px; overflow: auto; }
 .baro-chapeau { margin: 0 0 18px; padding: 12px 14px; border-left: 4px solid var(--jaune); border-radius: 0 var(--rayon) var(--rayon) 0; background: var(--surface-encadre); font-size: .92rem; }
-.baro-bloc + .baro-bloc { margin-top: 22px; }
+.baro-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
 .baro-bloc h3 { margin: 0 0 4px; font: 700 1.05rem var(--font-titre); color: var(--marine); }
-.baro-question { margin: 0 0 12px; font-size: .9rem; color: var(--texte-doux); }
-.baro-themes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.baro-themes li { padding: 10px 12px; border-radius: var(--rayon); background: var(--surface-grise); font-size: .88rem; color: var(--texte); }
+.baro-question { margin: 0; min-height: 2.6em; font-size: .86rem; color: var(--texte-doux); }
+.baro-radar { display: block; width: 100%; max-width: 380px; height: auto; margin: 4px auto 8px; overflow: visible; }
+.baro-radar .anneau { fill: none; stroke: var(--trait); stroke-width: 1; }
+.baro-radar .anneau.bord { stroke: var(--marine); stroke-opacity: .35; }
+.baro-radar .rayon { stroke: var(--trait); stroke-width: 1; }
+.baro-radar .axe { fill: var(--marine); font: 700 11px var(--font-titre); }
+.baro-radar .attente { fill: var(--texte-doux); font: 700 12px var(--font-titre); letter-spacing: .06em; text-transform: uppercase; }
+.baro-radar .forme { fill: var(--jaune); fill-opacity: .45; stroke: var(--marine); stroke-width: 2; stroke-linejoin: round; }
+.baro-radar .sommet { fill: var(--marine); stroke: #fff; stroke-width: 2; }
+.baro-themes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.baro-themes li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--trait); font-size: .85rem; color: var(--texte); }
+.baro-themes b { flex: 0 0 auto; font: 700 .9rem var(--font-titre); color: var(--marine); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 1000px) { .tdb-rangee { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 820px) {
@@ -93,6 +102,6 @@
   .tdb-detail { padding: 20px 18px; }
   .tdb-deux { grid-template-columns: 1fr; }
   .tdb-barres li { grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 8px; }
-  .baro-themes { grid-template-columns: 1fr; }
+  .baro-deux { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .tdb-cat, .tdb-barres .barre { transition: none; } .tdb-cat:hover { transform: none; } }
