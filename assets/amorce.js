@@ -16,7 +16,8 @@
     interne = Date.now() - depart < 5000 && !(nav && nav.type === "reload");
     window.addEventListener("pagehide", function () { try { sessionStorage.setItem("ei-portail-depart", String(Date.now())); } catch (e) {} });
   } catch (e) { /* navigateur ancien : on s'en tient à l'onglet */ }
-  if (vu) h.classList.add("deja-vu");
+  /* Déjà joué dans cet onglet, ou retour d'un module ouvert directement (Studio, Sismo…) : pas de chargement. */
+  if (vu || interne) h.classList.add("deja-vu");
   /* Le logo vient d'être cliqué pour revenir au portail : l'ampoule arrive allumée (site.js l'éteint quand le curseur s'en va). */
   try {
     var allumee = Number(sessionStorage.getItem("ei-portail-ampoule") || 0);
