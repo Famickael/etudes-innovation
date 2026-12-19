@@ -7,32 +7,32 @@
         "module": "innovation",
         "titre": "L'innovation",
         "texte": [
-          "Une innovation, c'est quelque chose de nouveau ou de modifié (un service, un produit, une façon de travailler) qui crée de la valeur pour quelqu'un et qui est réellement mis en œuvre.",
-          "Une idée seule n'est pas une innovation. Elle le devient quand elle est utilisée et qu'elle apporte quelque chose à ceux qui s'en servent."
+          "L'innovation, c'est le résultat : un produit, un service ou une façon de travailler, nouveaux ou modifiés, réellement mis en œuvre et qui créent de la valeur pour quelqu'un. Une idée seule n'est pas une innovation.",
+          "Pour en produire régulièrement, une organisation se dote d'un système de management de l'innovation. Le système, ce sont les moyens mis en place. Le management, c'est la manière de conduire les projets et de décider. L'innovation, c'est ce qui en sort."
         ]
       },
       {
         "module": "creativite",
         "titre": "La créativité",
         "texte": [
-          "La créativité, c'est la capacité à produire des idées à la fois nouvelles et adaptées à la situation. Elle se travaille : ce n'est pas un don réservé à quelques-uns.",
-          "Elle fonctionne en deux temps. D'abord on ouvre : on produit beaucoup d'idées sans les juger. Ensuite on resserre : on trie, on combine, on choisit."
+          "La créativité, c'est la manière de faire émerger des idées. Elle se travaille, le plus souvent en groupe, lors de séances de créativité faites d'activités variées : remue-méninges, analogies, dessins, jeux de rôle. On ouvre d'abord, sans juger, puis on resserre.",
+          "Il existe aussi des méthodes plus structurées, comme TRIZ ou la théorie C-K, qui aident à travailler sur des concepts et à en faire naître de vraiment nouveaux."
         ]
       },
       {
         "module": "design",
         "titre": "Le design",
         "texte": [
-          "Le design ne se résume pas à l'apparence. C'est une manière de concevoir en partant des personnes concernées : ce qu'elles vivent, ce dont elles ont besoin, ce qui les gêne.",
-          "La démarche tient en cinq gestes : comprendre les personnes, définir le problème, imaginer des solutions, en fabriquer une version simple, puis la tester avec elles."
+          "Le design est une méthode de conception : une manière organisée de passer d'un besoin à une solution. Il en existe d'autres, mais c'est celle qui nous intéresse le plus, parce qu'elle part des utilisateurs : on les observe, on maquette, on teste avec eux.",
+          "Il emprunte des techniques à la créativité, sans s'y réduire. À ne pas confondre : le design thinking est la démarche d'ensemble, l'UX est l'expérience vécue par l'utilisateur, l'UI est l'interface qu'il a sous les yeux."
         ]
       },
       {
         "module": "projet",
         "titre": "Le projet innovant",
         "texte": [
-          "Un projet innovant avance dans l'incertitude : on ne sait pas encore si le besoin existe vraiment, ni si la solution imaginée y répond. On progresse donc par étapes courtes, chacune servant à apprendre avant d'engager davantage.",
-          "Il se conduit à plusieurs. Participatif, il associe les personnes concernées. Collaboratif, il réunit des métiers différents. Agile, il livre petit et ajuste souvent."
+          "Conduire un projet innovant, c'est avancer sans savoir encore si le besoin existe ni si la solution y répond. On progresse donc par étapes courtes, chacune servant à apprendre avant d'engager davantage.",
+          "Et l'on n'innove pas seul. L'innovation est participative quand chacun peut proposer, collaborative quand plusieurs métiers construisent ensemble, ouverte quand on travaille avec des partenaires extérieurs."
         ]
       }
     ],
@@ -63,7 +63,7 @@
           "famille": "Innovation"
         }
       ],
-      "conclusion": "La créativité fournit les idées. Le design leur donne une forme utile pour les personnes concernées. Le projet innovant les fait avancer, étape par étape. L'innovation, c'est le résultat : une nouveauté mise en œuvre qui crée de la valeur."
+      "conclusion": "La créativité fait émerger les idées. Le design les transforme en solutions utiles aux personnes concernées. Le projet innovant les fait avancer, étape par étape. L'innovation, c'est le résultat : une nouveauté mise en œuvre qui crée de la valeur."
     }
   },
   "modules": [
@@ -72,7 +72,7 @@
       "etiquette": "Approfondir",
       "titre": "L'innovation",
       "duree": "8 min",
-      "resume": "Idée, invention, innovation : ce qui les sépare, la valeur créée et la part d'incertitude.",
+      "resume": "Idée, invention, innovation ; la valeur créée ; et ce que veut dire « système de management de l'innovation ».",
       "chapeau": "Ce qui fait qu'une nouveauté devient une innovation : l'usage, la valeur créée, l'incertitude à réduire et l'organisation qui la rend possible.",
       "sequences": [
         {
@@ -162,27 +162,36 @@
           }
         },
         {
-          "titre": "Innover, cela s'organise",
+          "titre": "Système, management, innovation",
           "texte": [
-            "Une innovation peut naître par hasard. Innover régulièrement, en revanche, demande une organisation : une direction claire, du temps, des rôles, une façon de décider et de tirer les leçons de ce qui n'a pas marché.",
-            "C'est ce que l'on appelle un système de management de l'innovation. La démarche de l'OPCO EP est décrite dans la page Notre démarche."
+            "Une innovation peut naître par hasard. Pour en produire régulièrement, une organisation met en place un système de management de l'innovation. L'expression se lit mot à mot.",
+            "Le système, ce sont les moyens : du temps, des rôles, un budget, des lieux et des modules comme ceux de ce portail. Le management, c'est la conduite : choisir les sujets, mener les projets, décider à chaque étape, tirer les leçons. L'innovation, c'est le résultat : le produit, le service ou la façon de travailler qui en sort et qui est adopté.",
+            "La démarche de l'OPCO EP est décrite dans la page Notre démarche."
           ],
           "activite": {
-            "type": "choix",
-            "question": "Qu'est-ce qui permet à une organisation d'innover dans la durée ?",
-            "choix": [
+            "type": "associer",
+            "question": "Système, management ou innovation ?",
+            "familles": [
+              "Système",
+              "Management",
+              "Innovation"
+            ],
+            "lignes": [
               {
-                "texte": "Attendre qu'une idée de génie se présente",
-                "retour": "Cela arrive, mais on ne peut pas compter dessus."
+                "texte": "Un comité se réunit chaque trimestre pour décider des projets à poursuivre.",
+                "famille": "Management"
               },
               {
-                "texte": "Confier l'innovation à une seule personne",
-                "retour": "Une personne peut animer, mais l'innovation a besoin de tous les métiers."
+                "texte": "Chaque collaborateur dispose d'un espace pour déposer ses idées.",
+                "famille": "Système"
               },
               {
-                "texte": "Une organisation qui donne du temps, des rôles et des règles de décision",
-                "retour": "Oui : c'est ce cadre qui rend l'innovation régulière plutôt qu'accidentelle.",
-                "juste": true
+                "texte": "Le nouveau service d'accueil est utilisé par toutes les délégations.",
+                "famille": "Innovation"
+              },
+              {
+                "texte": "Deux jours par mois sont réservés aux projets d'innovation.",
+                "famille": "Système"
               }
             ]
           }
@@ -198,9 +207,9 @@
       "id": "creativite",
       "etiquette": "Approfondir",
       "titre": "La créativité",
-      "duree": "8 min",
-      "resume": "Ouvrir puis resserrer, les règles d'une séance d'idées et trois techniques à essayer.",
-      "chapeau": "Comment produire beaucoup d'idées à plusieurs, puis choisir sans écarter trop vite les plus prometteuses.",
+      "duree": "10 min",
+      "resume": "Faire émerger des idées : les séances de créativité, leurs activités, et un mot de TRIZ et de C-K.",
+      "chapeau": "Comment faire émerger beaucoup d'idées à plusieurs, choisir sans écarter trop vite les plus prometteuses, et ce que proposent les méthodes plus structurées.",
       "sequences": [
         {
           "titre": "Ouvrir, puis resserrer",
@@ -236,9 +245,9 @@
           }
         },
         {
-          "titre": "Les règles d'une séance d'idées",
+          "titre": "La séance de créativité et ses règles",
           "texte": [
-            "Quatre règles suffisent. Viser la quantité. Ne pas juger, ni les idées des autres ni les siennes. Rebondir sur ce qui vient d'être dit. Accueillir les idées inhabituelles, qui ouvrent souvent la voie à une idée réalisable.",
+            "Une séance de créativité réunit un petit groupe, autour d'une question précise, pour un temps limité. Un animateur veille au rythme et aux règles. Quatre suffisent : viser la quantité, ne pas juger (ni les idées des autres ni les siennes), rebondir sur ce qui vient d'être dit, accueillir les idées inhabituelles.",
             "Une question bien posée aide beaucoup. « Comment pourrions-nous aider un dirigeant à trouver son premier alternant ? » inspire davantage que « Des idées sur l'alternance ? »."
           ],
           "activite": {
@@ -262,10 +271,10 @@
           }
         },
         {
-          "titre": "Trois techniques à essayer",
+          "titre": "Des activités variées",
           "texte": [
-            "Quand les idées ne viennent plus, on change d'angle. Avec « Et si… ? », on modifie une contrainte : et si l'on n'avait qu'une journée, et si c'était gratuit ? Avec l'analogie, on regarde comment un autre secteur a réglé un problème voisin. Avec l'inversion, on cherche d'abord comment rater à coup sûr, puis on retourne chaque réponse.",
-            "Aucune de ces techniques ne demande de matériel : une question, un minuteur et de quoi noter suffisent."
+            "Une séance enchaîne plusieurs activités, pour changer d'angle dès que les idées ne viennent plus. Avec « Et si… ? », on modifie une contrainte : et si l'on n'avait qu'une journée, et si c'était gratuit ? Avec l'analogie, on regarde comment un autre secteur a réglé un problème voisin. Avec l'inversion, on cherche d'abord comment rater à coup sûr, puis on retourne chaque réponse.",
+            "On peut aussi écrire chacun en silence avant de partager, dessiner l'idée, ou la jouer comme une scène. Aucune de ces activités ne demande de matériel : une question, un minuteur et de quoi noter suffisent."
           ],
           "activite": {
             "type": "associer",
@@ -316,6 +325,40 @@
               }
             ]
           }
+        },
+        {
+          "titre": "Pour aller vers des concepts nouveaux : TRIZ et C-K",
+          "texte": [
+            "Certaines méthodes vont plus loin que la séance d'idées. Elles sont plus exigeantes, et servent à faire naître des concepts vraiment nouveaux. En voici deux, simplement pour savoir qu'elles existent.",
+            "TRIZ est née de l'étude de très nombreux brevets : les problèmes d'invention se ressemblent, et leurs solutions aussi. On formule son problème comme une contradiction (« plus rapide, mais sans perdre en qualité »), puis on s'appuie sur des principes de solution déjà éprouvés ailleurs.",
+            "La théorie C-K, mise au point à l'École des Mines de Paris, fait travailler ensemble deux espaces : celui des concepts (C), des propositions encore inconnues comme « un conseil sans rendez-vous », et celui des connaissances (K). Chaque concept oblige à chercher de nouvelles connaissances, qui font naître à leur tour d'autres concepts."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "TRIZ ou C-K ?",
+            "familles": [
+              "TRIZ",
+              "C-K"
+            ],
+            "lignes": [
+              {
+                "texte": "On reformule le problème comme une contradiction à lever.",
+                "famille": "TRIZ"
+              },
+              {
+                "texte": "On part d'un concept dont on ne sait pas encore s'il est possible.",
+                "famille": "C-K"
+              },
+              {
+                "texte": "On s'appuie sur des principes de solution tirés de l'étude des brevets.",
+                "famille": "TRIZ"
+              },
+              {
+                "texte": "On fait des allers-retours entre ce que l'on imagine et ce que l'on sait.",
+                "famille": "C-K"
+              }
+            ]
+          }
         }
       ],
       "suite": "Pour aller plus loin sur la créativité et l'animation de séances d'idées, des contenus complets vous attendent sur PlatfOrm.",
@@ -329,10 +372,37 @@
       "id": "design",
       "etiquette": "Approfondir",
       "titre": "Le design",
-      "duree": "8 min",
-      "resume": "Partir des personnes, fabriquer une version simple et la tester avec elles.",
-      "chapeau": "Concevoir un service en partant de celles et ceux qui vont s'en servir : observer, définir, imaginer, maquetter, tester.",
+      "duree": "12 min",
+      "resume": "Une méthode de conception qui part des utilisateurs, et la différence entre design thinking, UX et UI.",
+      "chapeau": "Le design comme méthode de conception : partir de celles et ceux qui vont se servir de la solution, maquetter, tester, sans confondre design thinking, UX et UI.",
       "sequences": [
+        {
+          "titre": "Une méthode de conception",
+          "texte": [
+            "Concevoir, c'est passer d'un besoin à une solution qui n'existe pas encore. Une méthode de conception organise ce passage. La créativité fournit des idées ; la conception en fait une solution qui fonctionne.",
+            "Il existe plusieurs méthodes. La conception classique des ingénieurs part d'un cahier des charges, puis déroule les étapes dans l'ordre, jusqu'à la réalisation. Elle convient quand le besoin est connu et stable. Le design, lui, part des personnes : il admet que le besoin n'est pas encore bien compris et le découvre en chemin.",
+            "C'est pourquoi il nous intéresse le plus : il nous relie à nos utilisateurs, entreprises, salariés, alternants ou collègues. Il se sert de techniques de créativité, mais ne s'y réduit pas : il observe avant d'imaginer, et il teste après."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Dans quel cas le design est-il le plus utile ?",
+            "choix": [
+              {
+                "texte": "Le besoin est parfaitement connu et ne changera pas",
+                "retour": "Dans ce cas, une conception classique, d'après un cahier des charges, convient très bien."
+              },
+              {
+                "texte": "On ne sait pas encore précisément ce dont les personnes ont besoin",
+                "retour": "Oui : le design sert à découvrir le besoin en même temps que la solution.",
+                "juste": true
+              },
+              {
+                "texte": "Il s'agit seulement de choisir les couleurs d'un document",
+                "retour": "Le design ne se résume pas à l'apparence : c'est une méthode de conception."
+              }
+            ]
+          }
+        },
         {
           "titre": "Partir des personnes",
           "texte": [
@@ -440,6 +510,37 @@
               }
             ]
           }
+        },
+        {
+          "titre": "Design thinking, UX, UI : ne pas confondre",
+          "texte": [
+            "Trois expressions reviennent souvent. Le design thinking est la démarche d'ensemble : comprendre, définir, imaginer, maquetter, tester. Elle s'applique à un service, à un parcours ou à une organisation autant qu'à un objet.",
+            "L'UX, pour « expérience utilisateur », désigne tout ce que la personne vit en se servant d'un service : est-ce clair, rapide, rassurant ? Elle concerne le parcours entier, y compris hors écran. L'UI, pour « interface utilisateur », désigne ce qu'elle a sous les yeux : les écrans, les boutons, les textes, les couleurs.",
+            "Une belle interface ne rattrape pas un parcours confus : l'UI est au service de l'UX, et l'une et l'autre gagnent à être conçues par une démarche de design."
+          ],
+          "activite": {
+            "type": "associer",
+            "question": "De quoi parle-t-on ?",
+            "familles": [
+              "Design thinking",
+              "UX",
+              "UI"
+            ],
+            "lignes": [
+              {
+                "texte": "Le bouton « Envoyer » est trop petit et peu lisible.",
+                "famille": "UI"
+              },
+              {
+                "texte": "Il faut sept étapes et deux appels pour obtenir une réponse.",
+                "famille": "UX"
+              },
+              {
+                "texte": "L'équipe a observé des dirigeants, puis testé une maquette avec eux.",
+                "famille": "Design thinking"
+              }
+            ]
+          }
         }
       ],
       "suite": "Pour aller plus loin sur le design et ses méthodes, des contenus complets vous attendent sur PlatfOrm.",
@@ -452,7 +553,7 @@
       "id": "projet",
       "etiquette": "Approfondir",
       "titre": "Le projet innovant",
-      "chapeau": "Ce qui change quand on ne sait pas encore si l'idée est la bonne : cinq réflexes pour conduire un projet innovant, à plusieurs.",
+      "chapeau": "Comment conduire un projet quand on ne sait pas encore si l'idée est la bonne, comment innover à plusieurs, et comment aider un collègue qui se lance.",
       "sequences": [
         {
           "titre": "Un projet pas comme les autres",
@@ -566,31 +667,57 @@
           }
         },
         {
-          "titre": "Avancer ensemble : participatif, collaboratif, agile",
+          "titre": "Innover à plusieurs : participative, collaborative, ouverte",
           "texte": [
-            "Trois mots décrivent la façon de conduire un projet innovant. Participatif : on associe largement les personnes concernées, collaborateurs comme bénéficiaires, aux idées et aux choix. Collaboratif : une équipe aux métiers différents construit ensemble et partage la responsabilité du résultat.",
-            "Agile : on avance par cycles courts. À chaque cycle, on livre quelque chose de petit mais d'utilisable, on recueille les retours et on ajuste la suite. Le plan n'est pas abandonné, il est révisé souvent."
+            "On n'innove pas seul, et trois mots décrivent avec qui. L'innovation participative donne à chaque collaborateur la possibilité de proposer des idées et de prendre part aux choix : c'est le rôle d'un appel à idées. L'innovation collaborative réunit des métiers différents, qui construisent ensemble et partagent la responsabilité du résultat. L'innovation ouverte associe des acteurs extérieurs : entreprises adhérentes, branches, partenaires, écoles, jeunes entreprises.",
+            "Dans les trois cas, on avance de façon agile : par cycles courts. À chaque cycle, on produit quelque chose de petit mais d'utilisable, on recueille les retours, et l'on ajuste la suite."
           ],
           "activite": {
             "type": "associer",
-            "question": "Participatif, collaboratif ou agile ?",
+            "question": "Participative, collaborative ou ouverte ?",
             "familles": [
-              "Participatif",
-              "Collaboratif",
-              "Agile"
+              "Participative",
+              "Collaborative",
+              "Ouverte"
             ],
             "lignes": [
               {
-                "texte": "Un appel à idées est ouvert à tous les collaborateurs.",
-                "famille": "Participatif"
+                "texte": "Un appel à idées est lancé auprès de tous les collaborateurs.",
+                "famille": "Participative"
               },
               {
                 "texte": "Un conseiller, une juriste et un développeur conçoivent le service ensemble.",
-                "famille": "Collaboratif"
+                "famille": "Collaborative"
               },
               {
-                "texte": "Toutes les deux semaines, l'équipe montre une version et corrige selon les retours.",
-                "famille": "Agile"
+                "texte": "Le projet est mené avec une branche professionnelle et une école.",
+                "famille": "Ouverte"
+              }
+            ]
+          }
+        },
+        {
+          "titre": "Accompagner un collègue qui se lance",
+          "texte": [
+            "Aider un collègue à mener un projet innovant, ce n'est pas le faire à sa place. C'est l'aider à se poser les bonnes questions, dans le bon ordre : quel problème, pour qui ? Quelle est l'hypothèse la plus fragile ? Quel petit test permettrait de la vérifier cette semaine ?",
+            "C'est aussi le mettre en relation avec les bonnes personnes, lui rappeler qu'un test décevant est une information utile, et l'aider à préparer chaque décision : continuer, ajuster ou arrêter."
+          ],
+          "activite": {
+            "type": "choix",
+            "question": "Un collègue vient vous voir avec une idée de nouveau service. Que faites-vous en premier ?",
+            "choix": [
+              {
+                "texte": "Vous rédigez le projet pour lui",
+                "retour": "Il n'apprendrait rien, et le projet deviendrait le vôtre."
+              },
+              {
+                "texte": "Vous l'aidez à préciser le problème et les personnes concernées",
+                "retour": "Oui : tant que le problème n'est pas clair, on ne peut pas juger la solution.",
+                "juste": true
+              },
+              {
+                "texte": "Vous lui conseillez d'attendre le prochain budget",
+                "retour": "Un premier test ne demande souvent ni budget ni autorisation particulière."
               }
             ]
           }
@@ -601,8 +728,8 @@
         "texte": "Je découvre notre démarche",
         "lien": "demarche/"
       },
-      "duree": "10 min",
-      "resume": "Partir du problème, tester ses hypothèses, décider à chaque étape et avancer ensemble."
+      "duree": "12 min",
+      "resume": "Conduire un projet innovant : partir du problème, tester, décider, innover à plusieurs et accompagner un collègue."
     },
     {
       "id": "gamification",
