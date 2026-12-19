@@ -383,12 +383,14 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .actu-moyenne .actu-visuel img { transition: transform var(--duree) var(--courbe); }
 .actu-moyenne .actu-visuel img { width: 72px; height: 72px; border-radius: 16px; }
 .actu-moyenne .actu-corps { padding: 16px 18px 18px; gap: 6px; }
-.actu-moyenne .actu-titre { font-size: 1.02rem; }
-.actu-moyenne .actu-resume { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Texte de hauteur fixe (titre sur deux lignes, résumé sur deux lignes) : les deux images finissent au même niveau */
+.actu-moyenne .actu-titre { font-size: 1.02rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+.actu-moyenne .actu-etiquettes { flex-wrap: nowrap; overflow: hidden; }
+.actu-moyenne .actu-resume { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; min-height: 2.9em; }
 .actu-petite { grid-column: span 2; }
 .actu-petite .actu-visuel, .actu-petite .actu-resume { display: none; }
 .actu-petite .actu-corps { padding: 14px 16px 16px; gap: 6px; }
-.actu-petite .actu-titre { font-size: .92rem; }
+.actu-petite .actu-titre { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 /* Bouton flottant vers les appels à idées */
 .flottant { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.2rem 0 1rem; border-radius: var(--rayon-pilule); background: var(--jaune); color: var(--marine); font-family: var(--font-titre); font-weight: 700; font-size: .9rem; text-decoration: none; box-shadow: var(--ombre); transition: transform var(--duree) var(--courbe), background var(--duree), opacity var(--duree); }
 .flottant:hover, .flottant:focus-visible { background: var(--jaune-survol); transform: translateY(-2px); }
