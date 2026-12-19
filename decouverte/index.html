@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Découvrir l'innovation à l'OPCO EP : trois parcours courts, des repères essentiels à la mise en place d'un système de management de l'innovation.">
+<meta name="description" content="Découvrir l'innovation à l'OPCO EP : une introduction en moins de cinq minutes, des découvertes à approfondir et un aperçu des sujets innovants.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111156">
@@ -12,10 +12,13 @@
 <link rel="stylesheet" href="../assets/charte.css?v=9">
 <link rel="stylesheet" href="../style.css?v=25">
 <link rel="stylesheet" href="../assets/polices.css?v=1">
+<link rel="stylesheet" href="../assets/decouvertes.css?v=3">
 <script src="../assets/amorce.js?v=6"></script>
 <script src="../assets/config.js?v=4" defer></script>
 <script src="../assets/presence.js?v=2" defer></script>
 <script src="../assets/site.js?v=15" defer></script>
+<script src="../assets/fenetre.js?v=1" defer></script>
+<script src="../assets/decouvertes.js?v=3" defer></script>
 </head>
 <body class="page-interieure" data-page="decouverte" data-racine="../">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -85,40 +88,35 @@
 </header>
 <div class="filet" aria-hidden="true"></div>
 
-<main id="contenu" class="page">
+<main id="contenu" class="page page-decouverte">
   <div class="titre-section">
-      <span class="etiquette etiquette-jaune">Nos découvertes</span>
-      <h1 id="page-titre">Découvrir l'innovation, pas à pas</h1>
-      <p class="chapeau">Trois découvertes courtes, à suivre à votre rythme. Chaque séquence se termine par une petite activité ; votre avancement est gardé sur cet appareil, sans compte ni cookie. Pour aller plus loin, chacune vous oriente vers PlatfOrm.</p>
-    </div>
-  <ul class="parcours-liste">
-      <li class="parcours" data-parcours="comprendre" data-total="4">
-        <span class="etiquette">Comprendre</span>
-        <h2>L'innovation, la créativité, le design</h2>
-        <p>Trois mots souvent confondus, à distinguer en moins de cinq minutes.</p>
-        <p class="parcours-duree">4 séquences · moins de 5 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="#comprendre">Je commence</a>
-      </li>
-      <li class="parcours" data-parcours="projet" data-total="4">
-        <span class="etiquette">Pratiquer</span>
-        <h2>Les bases d'un projet innovant</h2>
-        <p>Partir du problème, tester ses hypothèses, décider à chaque étape.</p>
-        <p class="parcours-duree">4 séquences · 8 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="#projet">Je commence</a>
-      </li>
-      <li class="parcours" data-parcours="gamification" data-total="3">
-        <span class="etiquette">Innovation métiers</span>
-        <h2>La gamification</h2>
-        <p>Se servir des ressorts du jeu pour accompagner et faire apprendre.</p>
-        <p class="parcours-duree">3 séquences · 6 min</p>
-        <span class="progression" role="progressbar" aria-label="Avancement de la découverte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></span>
-        <a class="bouton principal parcours-action" href="#gamification">Je commence</a>
-      </li>
-  </ul>
+    <span class="etiquette etiquette-jaune">Nos découvertes</span>
+    <h1 id="page-titre">Découvrir l'innovation, pas à pas</h1>
+    <p class="chapeau">Commencez par l'introduction, puis ouvrez la découverte qui vous intéresse : elle s'ouvre dans une fenêtre, avec une petite activité à chaque séquence. Votre avancement est gardé sur cet appareil, sans compte ni cookie.</p>
+  </div>
 
-  <div id="decouvertes" class="decouvertes"></div>
+  <section class="dec-section" id="introduction" aria-labelledby="intro-titre">
+    <div class="titre-section">
+      <span class="etiquette">Introduction</span>
+      <h2 id="intro-titre">Comprendre en moins de 5 minutes</h2>
+      <p class="chapeau">Quatre notions souvent confondues : l'innovation, la créativité, le design et le projet innovant. Lisez l'essentiel ici, puis ouvrez une découverte pour approfondir.</p>
+    </div>
+    <ol class="notions" id="intro-parties"></ol>
+    <div class="intro-activite" id="intro-activite"></div>
+  </section>
+
+  <section class="dec-section" id="sujets-innovants" aria-labelledby="sujets-titre">
+    <div class="titre-section">
+      <span class="etiquette">Sujets innovants</span>
+      <h2 id="sujets-titre">De quelle innovation parle-t-on ?</h2>
+      <p class="chapeau">Toutes les innovations ne se ressemblent pas. Pour s'y retrouver, on en décrit trois choses : sa nature (d'où vient la nouveauté), son objet (sur quoi elle porte) et son intensité (jusqu'où elle change les habitudes).</p>
+      <p class="chapeau">À l'OPCO EP, l'innovation qui nous occupe en premier est celle qui améliore le service rendu aux entreprises de proximité, à leurs salariés et aux alternants, et nos façons de travailler pour le rendre.</p>
+    </div>
+    <div class="typologie" id="typologie"></div>
+    <div class="modules-suite">
+      <button type="button" class="bouton principal" id="sujets-apercu" aria-haspopup="dialog">Je vois les sujets innovants</button>
+    </div>
+  </section>
 
   <section class="modules" id="reperes" aria-labelledby="modules-titre">
     <div class="titre-section">

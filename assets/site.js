@@ -33,9 +33,13 @@
     { titre: "Modules", lien: "modules/", texte: "tous les modules du portail" }
   ];
   var FORMATIONS = [
-    { titre: "L'innovation, la créativité, le design", lien: "decouverte/#comprendre", texte: "comprendre découvrir repères idée design thinking créativité moins de 5 minutes" },
-    { titre: "Les bases d'un projet innovant", lien: "decouverte/#projet", texte: "pratiquer projet hypothèse test problème décider gestion de projet" },
-    { titre: "La gamification", lien: "decouverte/#gamification", texte: "innovation métiers jeu ressorts badges jeu sérieux" }
+    { titre: "Comprendre en moins de 5 minutes", lien: "decouverte/#introduction", texte: "introduction comprendre innovation créativité design projet innovant repères" },
+    { titre: "L'innovation", lien: "decouverte/#innovation", texte: "approfondir idée invention valeur incertitude désirable faisable viable" },
+    { titre: "La créativité", lien: "decouverte/#creativite", texte: "approfondir idées séance ouvrir resserrer analogie inversion et si" },
+    { titre: "Le design", lien: "decouverte/#design", texte: "approfondir design thinking personnes prototype maquette tester" },
+    { titre: "Le projet innovant", lien: "decouverte/#projet", texte: "approfondir projet hypothèse test problème décider gestion de projet participatif collaboratif agile" },
+    { titre: "Sujets innovants", lien: "decouverte/#sujets", texte: "nature objet intensité incrémentale radicale rupture innovation métiers IA générative réalité virtuelle apprentissage en situation de travail entre pairs" },
+    { titre: "La gamification", lien: "decouverte/#gamification", texte: "sujet innovant innovation métiers jeu ressorts badges jeu sérieux" }
   ];
   /* Place de chaque outil dans le processus d'innovation ; un outil inconnu va dans le bandeau « À chaque étape ». */
   var ETAPES = { sismo: ["1"], horizon: ["1"], eureka: ["2"], evalinno: ["3"], "ei-studio": ["4", "5"], certinno: ["0"], glossaire: ["0"], promptpedia: ["bande"], eclaireurs: ["bande"] };
@@ -617,121 +621,7 @@
         d.appendChild(s); d.appendChild(el("p", null, r.texte)); li.appendChild(d); listeModules.appendChild(li);
       });
     }
-    var zoneDec = parId("decouvertes");
-    if (zoneDec) charger("decouvertes").then(function (d) {
-      var adressePlatform = /^https:\/\//.test(d.platform || "") ? d.platform : "";
-      (d.modules || []).forEach(function (m) {
-        var total = (m.sequences || []).length;
-        var section = el("section", "modules decouverte"); section.id = m.id;
-        var tete = el("div", "titre-section");
-        tete.appendChild(el("span", "etiquette etiquette-jaune", m.etiquette));
-        var h = el("h2", null, m.titre); h.id = "dec-" + m.id; section.setAttribute("aria-labelledby", h.id);
-        tete.appendChild(h); tete.appendChild(el("p", "chapeau", m.chapeau)); section.appendChild(tete);
-        var ol = el("ol", "modules-liste"), lignes = [];
-        var fin = el("div", "decouverte-fin"), zero = el("button", "bouton secondaire", "Recommencer");
-        zero.type = "button";
-        var rafraichir = function () {
-          var f = faites(m.id, total);
-          lignes.forEach(function (l, i) {
-            var ok = f.indexOf(i) >= 0;
-            l.li.classList.toggle("lu", ok); l.etat.textContent = ok ? "Fait" : "À faire";
-          });
-          fin.classList.toggle("atteinte", f.length === total);
-          zero.hidden = f.length === 0;
-          majParcours();
-        };
-        var valider = function (i) {
-          var a = lireAvancement(), f = a[m.id] || [];
-          if (f.indexOf(i) < 0) { f.push(i); a[m.id] = f; ecrireAvancement(a); }
-          rafraichir();
-        };
-        (m.sequences || []).forEach(function (sq, i) {
-          var li = el("li", "module"), det = el("details"), s = el("summary"), etat = el("span", "module-etat", "À faire");
-          s.appendChild(el("span", "module-numero", String(i + 1)));
-          s.appendChild(el("span", "module-titre", sq.titre)); s.appendChild(etat);
-          det.appendChild(s);
-          var corpsSq = el("div", "sequence");
-          (sq.texte || []).forEach(function (t) { corpsSq.appendChild(el("p", null, t)); });
-          if (sq.video && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/.test(sq.video.url)) {
-            var v = el("a", "sequence-video"); v.href = sq.video.url; v.target = "_blank"; v.rel = "noopener";
-            v.appendChild(el("span", "sequence-video-picto")); v.appendChild(el("span", null, sq.video.titre));
-            v.appendChild(el("small", null, "Vidéo sur YouTube, nouvel onglet"));
-            corpsSq.appendChild(v);
-          }
-          var ac = sq.activite;
-          if (ac) {
-            var bloc = el("div", "activite"), retour = el("p", "activite-retour");
-            retour.setAttribute("aria-live", "polite");
-            bloc.appendChild(el("p", "activite-question", ac.question));
-            if (ac.type === "associer") {
-              var choisis = [];
-              (ac.lignes || []).forEach(function (lg, k) {
-                var rang = el("div", "associer-ligne"); rang.appendChild(el("p", null, lg.texte));
-                var groupe = el("div", "associer-choix"); groupe.setAttribute("role", "group"); groupe.setAttribute("aria-label", lg.texte);
-                (ac.familles || []).forEach(function (fam) {
-                  var b = el("button", "choix choix-court", fam); b.type = "button"; b.setAttribute("aria-pressed", "false");
-                  b.addEventListener("click", function () {
-                    [].forEach.call(groupe.children, function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("juste", "faux"); });
-                    b.setAttribute("aria-pressed", "true"); b.classList.add(fam === lg.famille ? "juste" : "faux");
-                    choisis[k] = fam;
-                    var justes = (ac.lignes || []).filter(function (x, n) { return choisis[n] === x.famille; }).length;
-                    var faits = choisis.filter(Boolean).length, tout = ac.lignes.length;
-                    retour.textContent = justes === tout ? "Tout est juste." : faits === tout ? justes + " sur " + tout + " : corrigez les réponses en rouge." : "";
-                    if (justes === tout) valider(i);
-                  });
-                  groupe.appendChild(b);
-                });
-                rang.appendChild(groupe); bloc.appendChild(rang);
-              });
-            } else {
-              var liste = el("div", "activite-choix");
-              (ac.choix || []).forEach(function (c) {
-                var b = el("button", "choix", c.texte); b.type = "button"; b.setAttribute("aria-pressed", "false");
-                b.addEventListener("click", function () {
-                  [].forEach.call(liste.children, function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("juste", "faux"); });
-                  b.setAttribute("aria-pressed", "true"); b.classList.add(c.juste ? "juste" : "faux");
-                  retour.textContent = c.retour || (c.juste ? "Oui." : "Pas tout à fait.");
-                  if (c.juste) valider(i);
-                });
-                liste.appendChild(b);
-              });
-              bloc.appendChild(liste);
-            }
-            bloc.appendChild(retour); corpsSq.appendChild(bloc);
-          } else {
-            det.addEventListener("toggle", function () { if (det.open) valider(i); });
-          }
-          det.appendChild(corpsSq); li.appendChild(det); ol.appendChild(li);
-          lignes.push({ li: li, etat: etat, details: det });
-        });
-        section.appendChild(ol);
-        fin.appendChild(el("h3", null, "Et après ?"));
-        if (m.rh) fin.appendChild(el("p", "decouverte-rh", m.rh));
-        var pSuite = el("p", null, m.suite || "");
-        fin.appendChild(pSuite);
-        var actions = el("div", "modules-suite");
-        if (adressePlatform) {
-          var lp = el("a", "bouton principal", "J'ouvre PlatfOrm"); lp.href = adressePlatform; lp.target = "_blank"; lp.rel = "noopener"; actions.appendChild(lp);
-        }
-        if (m.pratique && /^[a-z-]+\/$/.test(m.pratique.lien || "")) {
-          var la = el("a", "bouton " + (adressePlatform ? "secondaire" : "principal"), m.pratique.texte); la.href = R + m.pratique.lien;
-          if (m.pratique.module) la.setAttribute("data-outil", m.pratique.module);
-          actions.appendChild(la);
-        }
-        zero.addEventListener("click", function () {
-          var a = lireAvancement(); delete a[m.id]; ecrireAvancement(a);
-          [].forEach.call(section.querySelectorAll(".choix"), function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("juste", "faux"); });
-          [].forEach.call(section.querySelectorAll(".activite-retour"), function (x) { x.textContent = ""; });
-          lignes.forEach(function (l) { l.details.open = false; });
-          rafraichir();
-        });
-        actions.appendChild(zero); fin.appendChild(actions); section.appendChild(fin);
-        zoneDec.appendChild(section);
-        rafraichir();
-      });
-      var cible = location.hash && parId(location.hash.slice(1));
-      if (cible && zoneDec.contains(cible)) setTimeout(function () { cible.scrollIntoView(); }, 700);
-    }).catch(function () { zoneDec.appendChild(el("p", "vide", "Les découvertes n'ont pas pu être chargées.")); });
+    /* Les découvertes de la page (introduction, fenêtres, sujets innovants) sont dans assets/decouvertes.js. */
   }
 
   /* ---------- Recherche ---------- */
