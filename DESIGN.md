@@ -61,7 +61,6 @@ Interdits : fenêtre déplaçable ou réductible hors Sismo, plusieurs fenêtres
 - Menu Modules ouvert : le bloc marine reste devant le panneau, sur toutes les pages.
 - Ampoule du portail : elle s'allume au survol du logo, d'un seul mouvement et sans clignoter, reste allumée au clic et à l'arrivée sur l'accueil tant que le curseur est dessus, puis s'éteint quand il s'en va.
 - Chargement au logo : une fois par onglet, jamais au retour d'un module. L'ampoule s'y allume une seule fois, sans clignoter, dans le jaune plein du logo (pas de halo translucide).
-- Accueil : derrière le bloc marine, une ligne jaune part vers le fond, comme couchée sur le sol, et trace une ampoule en profondeur pendant qu'on reste sur la page (animation dans le temps, pas au défilement ; demande du propriétaire, 19 décembre 2026). Réservée à l'accueil.
 - `prefers-reduced-motion` coupe toutes les animations.
 
 ## 7. Accessibilité

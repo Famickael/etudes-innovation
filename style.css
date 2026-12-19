@@ -216,24 +216,8 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 /* ---------- Accueil : bloc « Notre démarche » ---------- */
 main { flex: 1 0 auto; width: 100%; }
 .heros { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 64px; align-items: center; padding: 72px var(--marge) 104px; background: var(--marine); color: #fff; }
-/* Ligne jaune derrière le bloc marine : elle part vers le fond, comme couchée sur le sol, et trace une ampoule en profondeur tant qu'on reste sur la page */
-.heros { position: relative; }
-.heros > :not(.heros-trace) { position: relative; z-index: 1; }
-.heros-trace { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 700px; perspective-origin: 68% 0%; }
-.heros-trace svg { position: absolute; left: 68%; bottom: -6%; width: 720px; height: 1080px; margin-left: -360px; overflow: visible; transform-origin: 50% 100%; transform: rotateX(66deg); }
-.heros-trace path { fill: none; stroke: var(--jaune); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .55; stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace-ampoule 1s linear forwards; animation-delay: calc(var(--trace-debut, 1.2s) + var(--t, 0s)); }
-html:not(.deja-vu) .heros-trace { --trace-debut: 6.6s; }
-/* le trait continu d'abord (le fil, le culot, le verre), puis le culot, le filament et les rayons l'un après l'autre */
-.heros-trace .trace-1 { animation-duration: 20s; }
-.heros-trace .trace-2 { --t: 20s; }
-.heros-trace .trace-3 { --t: 21s; animation-duration: 2.4s; }
-.heros-trace .trace-4 { --t: 23.6s; animation-duration: .5s; }
-.heros-trace .trace-5 { --t: 24.1s; animation-duration: .5s; }
-.heros-trace .trace-6 { --t: 24.6s; animation-duration: .5s; }
-.heros-trace .trace-7 { --t: 25.1s; animation-duration: .5s; }
-.heros-trace .trace-8 { --t: 25.6s; animation-duration: .5s; }
-@media (max-width: 900px) { .heros-trace path { opacity: .3; } }
-@keyframes trace-ampoule { to { stroke-dashoffset: 0; } }
+/* ancienne ligne jaune de l'accueil, retirée : masquée pour les pages encore en cache */
+.heros-trace { display: none; }
 .presentation-texte { display: flex; flex-direction: column; gap: 16px; }
 .heros h1 { font-weight: 800; font-size: 2.75rem; line-height: 1.12; letter-spacing: -.01em; color: #fff; margin-top: 4px; }
 .presentation-texte p { color: rgba(255, 255, 255, .82); max-width: 62ch; }
@@ -369,6 +353,10 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .rangee .actualites > .lien-suite, .appels-accueil > .lien-suite { margin-top: auto; }
 .rangee .actus-accueil, .appels { margin-bottom: 12px; }
 .appels-accueil { flex: 1; margin-top: 28px; }
+/* Le bloc des appels à idées descend jusqu'à la ligne où finissent les cartes d'actualités ; ses lignes se partagent la hauteur */
+.rangee .appels { flex: 1; display: flex; flex-direction: column; }
+.rangee .appels .appel-item { flex: 1; display: flex; }
+.rangee .appels .appel-lien { flex: 1; }
 .colonne-droite .titre-section h2 { text-wrap: balance; }
 .lien-suite { align-self: flex-start !important; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 8px; color: var(--marine); font-weight: 700; font-size: .906rem; text-decoration: none; }
 .lien-suite:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -430,8 +418,9 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .motif-eureka { fill: none; stroke: currentColor; stroke-linecap: round; transform: rotate(12deg); transform-origin: 50% 55%; }
 /* Au survol du bouton, le motif s'agite un instant (« je suis là »), puis reprend sa place */
 @keyframes motif-salut { 0%, 100% { transform: rotate(12deg) scale(1); } 20% { transform: rotate(-10deg) scale(1.18); } 45% { transform: rotate(22deg) scale(1.18); } 70% { transform: rotate(2deg) scale(1.08); } }
-.flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka { animation: motif-salut .7s var(--courbe, ease) 1; }
-@media (prefers-reduced-motion: reduce) { .flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka { animation: none; } }
+.flottant:hover .motif-eureka, .flottant:focus-visible .motif-eureka, .bouton-eureka:hover .motif-eureka, .bouton-eureka:focus-visible .motif-eureka { animation: motif-salut .7s var(--courbe, ease) 1; }
+@media (prefers-reduced-motion: reduce) { .flottant .motif-eureka, .bouton-eureka .motif-eureka { animation: none !important; } }
+.bouton-eureka .motif-eureka { width: 32px; height: 18px; flex: 0 0 auto; margin-left: .1rem; }
 h2 .motif-eureka { display: inline-block; width: 1.75em; height: .96em; margin-left: .16em; vertical-align: -.06em; }
 .ouverture .flottant, .transit .flottant, .en-edition .flottant, .ea-admin .flottant { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .flottant { right: 12px; bottom: 12px; min-height: 44px; font-size: .82rem; } }
@@ -769,7 +758,6 @@ html:not(.js) .menu-bouton { display: none; }
   .chargement { animation-duration: .01s; animation-delay: .2s; }
   .ch-logo { animation: none; opacity: 0; }
   .ch-forme, .ch-creux, .ch-eclat, .ch-rayon { display: none; }
-  .heros-trace path { animation: none; stroke-dashoffset: 0; }
   .ch-tuile, .ch-trait, .chargement-mot, .chargement-jauge span { animation: none; transform: none; opacity: 1; }
   .arrive main > *, .arrive .feuille > *, .arrive .page-accueil .marque { animation: none; }
   .squelette main, .arrive main { animation: none; }
