@@ -164,9 +164,11 @@ body.fenetre-ouverte { overflow: hidden; }
 /* ---------- En-tête de page : titre à gauche, illustration animée des cinq temps à droite ---------- */
 .dec-tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
 .dec-tete .titre-section { margin-bottom: 0; }
-.scenes { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.scenes-dessin { width: min(100%, 500px); }
-.scenes-dessin svg, .scenes-dessin img { display: block; width: 100%; height: auto; overflow: visible; }
+.scenes { margin: 0; padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.scenes-dessin { position: relative; width: min(100%, 500px); }
+.scenes-dessin::before { content: ""; position: absolute; inset: -5% -6%; border-radius: 50%; background: var(--carte); }
+.scenes-dessin svg, .scenes-dessin img { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.scenes-legende { position: relative; }
 .scenes-legende { margin: 0; text-align: center; font-size: 1rem; color: var(--texte-doux); transition: opacity .26s ease, transform .26s ease, letter-spacing .26s ease; }
 .scenes-legende strong { font-family: var(--font-titre); font-weight: 800; font-size: 1.35rem; color: var(--marine); margin-right: 4px; }
 .scenes-legende.sort { opacity: 0; transform: translateY(-12px); letter-spacing: .04em; }
