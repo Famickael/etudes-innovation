@@ -47,12 +47,11 @@
     if (!c) return;
     var m = c.getAttribute("data-mesure"), href = c.getAttribute("href") || "", x;
     if (m && m.indexOf(":") > 0) noter(m.slice(0, m.indexOf(":")), m.slice(m.indexOf(":") + 1));
-    if ((x = /eureka\/#([a-z0-9-]+)$/.exec(href))) noter("appel", x[1]);
-    else if ((x = /decouverte\/#([a-z0-9-]+)$/.exec(href))) noter("decouverte", x[1]);
+    if ((x = /decouverte\/#([a-z0-9-]+)$/.exec(href))) noter("decouverte", x[1]);
     else if (c.getAttribute("data-outil")) noter("module", c.getAttribute("data-outil"));
   }, true);
   var recherche = document.getElementById("recherche"), cherche = false;
   if (recherche) recherche.addEventListener("input", function () {
-    if (!cherche && recherche.value.trim().length >= 3) { cherche = true; noter("action", "recherche"); }
+    if (!cherche && recherche.value.trim().length >= 3) { cherche = true; noter("recherche", "portail"); }
   });
 })();

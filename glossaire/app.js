@@ -211,7 +211,9 @@
 
   /* ----- Recherche ----- */
   var attente;
+  var rechercheNotee = false;
   $("champ-recherche").addEventListener("input", function (e) {
+    if (!rechercheNotee && e.target.value.trim().length >= 3) { rechercheNotee = true; if (window.EIMesure) window.EIMesure.noter("recherche", "glossaire"); }
     clearTimeout(attente);
     var v = e.target.value;
     attente = setTimeout(function () { etat.q = v; dessiner(); }, 120);

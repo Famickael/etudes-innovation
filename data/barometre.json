@@ -1,0 +1,63 @@
+{
+  "publie": false,
+  "periode": "",
+  "repondants": 0,
+  "pratiques": {
+    "question": "Dans votre travail, quelles pratiques d'innovation utilisez-vous ?",
+    "reponses": [
+      {
+        "libelle": "Proposer une idée d'amélioration",
+        "part": 0
+      },
+      {
+        "libelle": "Tester une solution à petite échelle avant de la généraliser",
+        "part": 0
+      },
+      {
+        "libelle": "Utiliser l'intelligence artificielle générative",
+        "part": 0
+      },
+      {
+        "libelle": "Faire de la veille sur son métier",
+        "part": 0
+      },
+      {
+        "libelle": "Travailler avec d'autres équipes sur un projet nouveau",
+        "part": 0
+      },
+      {
+        "libelle": "Recueillir l'avis des entreprises et des salariés accompagnés",
+        "part": 0
+      }
+    ]
+  },
+  "vision": {
+    "question": "Comment percevez-vous l'innovation à l'OPCO EP ?",
+    "reponses": [
+      {
+        "libelle": "L'innovation fait partie de mon métier",
+        "part": 0
+      },
+      {
+        "libelle": "Je sais à qui proposer une idée",
+        "part": 0
+      },
+      {
+        "libelle": "J'ai le temps d'essayer de nouvelles façons de faire",
+        "part": 0
+      },
+      {
+        "libelle": "Mes idées sont écoutées",
+        "part": 0
+      },
+      {
+        "libelle": "Je connais les projets innovants en cours",
+        "part": 0
+      },
+      {
+        "libelle": "L'innovation améliore le service rendu aux entreprises",
+        "part": 0
+      }
+    ]
+  }
+}

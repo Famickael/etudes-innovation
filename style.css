@@ -176,6 +176,8 @@ a.mega-module:hover, a.mega-module:focus-visible { background: var(--marine); co
 .compteurs li { position: relative; display: inline-flex; align-items: center; gap: .4rem; cursor: help; border-radius: 6px; color: var(--marine); }
 .compteurs li:focus-visible { outline: 2px solid var(--marine); outline-offset: 3px; }
 .i-compteur { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.i-compteur .i-plein { fill: currentColor; stroke: none; }
+.c-tableau a .i-compteur { display: block; }
 .c-valeur { min-width: 2ch; text-align: center; font-family: var(--font-titre); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 /* Pictogramme et chiffre seuls : l'intitulé reste pour les lecteurs d'écran, le détail vient au survol */
 .c-lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -405,7 +407,7 @@ a.puce:hover img, a.puce:focus-visible img { box-shadow: 0 0 0 1px rgba(255, 255
 .flottant:hover, .flottant:focus-visible { background: var(--jaune-survol); transform: translateY(-2px); }
 .flottant svg { width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .flottant .fl-point { stroke-width: 3.2; }
-.ouverture .flottant, .transit .flottant, .en-edition .flottant { opacity: 0; pointer-events: none; }
+.ouverture .flottant, .transit .flottant, .en-edition .flottant, .ea-admin .flottant { opacity: 0; pointer-events: none; }
 @media (max-width: 640px) { .flottant { right: 12px; bottom: 12px; min-height: 44px; font-size: .82rem; } }
 
 .rdv { padding: 6px 20px; }

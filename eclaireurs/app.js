@@ -353,6 +353,7 @@
   function ouvrir(id, historique) {
     var f = PAR_ID[id];
     if (!f) return false;
+    if (window.EIMesure) window.EIMesure.noter("pratique", id);
     var ancienne = $("fenetre-fiche");
     if (ancienne) ancienne.parentNode.removeChild(ancienne);
     var n = $("modele-fiche").content.firstElementChild.cloneNode(true);
