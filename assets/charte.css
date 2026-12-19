@@ -92,12 +92,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 svg.ampoule,.symbole-portail{overflow:visible}
 .amp-verre{fill:currentColor;fill-opacity:0;transition:fill-opacity .3s ease}
 .amp-rayons{stroke-dasharray:2.7;stroke-dashoffset:2.7;opacity:0;transition:stroke-dashoffset .35s var(--courbe),opacity .2s ease}
-.allume .amp-verre,.marque:hover .amp-verre{animation:amp-allume .75s ease forwards}
-.allume .amp-rayons,.marque:hover .amp-rayons{stroke-dashoffset:0;opacity:1;transition-delay:.32s}
+.allume .amp-verre,.marque:hover .amp-verre{animation:amp-allume .45s ease forwards}
+.allume .amp-rayons,.marque:hover .amp-rayons{stroke-dashoffset:0;opacity:1;transition-delay:.2s}
 /* Arrivée à l'accueil par un clic sur le logo : l'ampoule est déjà allumée, sans rejouer l'allumage ; elle s'éteint quand le curseur s'en va. */
 .ampoule-allumee .marque .amp-verre{animation:none;fill-opacity:1}
 .ampoule-allumee .marque .amp-rayons{stroke-dashoffset:0;opacity:1;transition:none}
-@keyframes amp-allume{0%{fill-opacity:0}18%{fill-opacity:.7}30%{fill-opacity:.15}46%{fill-opacity:.9}58%{fill-opacity:.5}100%{fill-opacity:1}}
+@keyframes amp-allume{from{fill-opacity:0}to{fill-opacity:1}}
 
 /* ---------- Modules : le logo du portail reste à gauche du bandeau, c'est lui qui ramène au portail ---------- */
 .retour-portail{position:absolute;left:18px;top:0;z-index:3;width:52px;height:var(--entete-h);color:var(--marine);text-decoration:none;border-radius:8px}

@@ -17,7 +17,7 @@
 .notion-etat:not(:empty)::before { content: "· "; color: var(--texte-doux); font-weight: 400; }
 .notion-action { align-self: flex-start; }
 
-.intro-activite { margin-top: 24px; max-width: 980px; }
+.intro-activite { margin-top: 24px; }
 .intro-activite .activite { background: var(--carte); border-color: transparent; box-shadow: var(--ombre-carte); padding: 22px 24px; }
 
 /* Activités hors des accordéons : question et retour */
@@ -160,6 +160,69 @@ body.fenetre-ouverte { overflow: hidden; }
   .typo-carreau:focus-visible .typo-face { opacity: 1; }
 }
 
-/* Sujets innovants affichés sur la page */
+
+/* ---------- En-tête de page : titre à gauche, illustration animée des cinq temps à droite ---------- */
+.dec-tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.dec-tete .titre-section { margin-bottom: 0; }
+.scenes { margin: 0; padding: 18px 22px 20px; background: var(--carte); border-radius: var(--rayon) var(--rayon) var(--rayon-fort) var(--rayon); box-shadow: var(--ombre-carte); }
+.scenes-piste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--surface-pilule); }
+.scenes-piste li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 4px 12px; }
+.scenes-piste img { display: block; width: 100%; height: auto; }
+.scenes-piste p { margin: 0; font-size: .8rem; color: var(--texte-doux); }
+.scenes-piste strong { display: block; font-family: var(--font-titre); font-weight: 800; font-size: .95rem; color: var(--marine); }
+.scenes-mots { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scenes-piste { grid-template-columns: 1fr; overflow: hidden; }
+  .scenes-piste li { grid-area: 1 / 1; padding: 10px 16px 18px; opacity: 0; animation: scene 15s linear infinite; }
+  .scenes-piste img { width: min(100%, 420px); animation: scene-image 15s ease-in-out infinite; }
+  .scenes-piste p { font-size: .95rem; }
+  .scenes-piste strong { display: inline; font-size: 1.25rem; }
+  .scenes-mots { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .scenes-mots li { padding: 5px 12px; border-radius: var(--rayon-pilule); font-family: var(--font-titre); font-weight: 700; font-size: .8rem; color: var(--marine); animation: scene-mot 15s linear infinite; }
+  .scenes-piste li:nth-child(2), .scenes-piste li:nth-child(2) img, .scenes-mots li:nth-child(2) { animation-delay: 3s; }
+  .scenes-piste li:nth-child(3), .scenes-piste li:nth-child(3) img, .scenes-mots li:nth-child(3) { animation-delay: 6s; }
+  .scenes-piste li:nth-child(4), .scenes-piste li:nth-child(4) img, .scenes-mots li:nth-child(4) { animation-delay: 9s; }
+  .scenes-piste li:nth-child(5), .scenes-piste li:nth-child(5) img, .scenes-mots li:nth-child(5) { animation-delay: 12s; }
+}
+@keyframes scene { 0% { opacity: 0; transform: scale(.82); filter: blur(10px); } 5%, 20% { opacity: 1; transform: none; filter: blur(0); } 25%, 100% { opacity: 0; transform: scale(1.18); filter: blur(10px); } }
+@keyframes scene-image { 0% { transform: rotate(-4deg); } 6% { transform: rotate(1deg); } 12%, 100% { transform: rotate(0); } }
+@keyframes scene-mot { 0%, 20% { background: var(--jaune); } 21%, 100% { background: transparent; } }
+
+/* ---------- Illustrations des notions (dessinées dans Figma, couleurs de la charte) ---------- */
+.notion { padding-top: 14px; }
+.notion-image { display: block; width: 100%; height: auto; margin-bottom: 2px; }
+
+/* ---------- Titre et encadré côte à côte ---------- */
+.dec-deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 24px; }
+.dec-deux .titre-section { margin-bottom: 0; }
+.dec-encadre { margin: 0; padding: 18px 22px; border-radius: var(--rayon) var(--rayon) var(--rayon-moyen) var(--rayon); background: var(--surface-etiquette); color: var(--marine); font-weight: 700; line-height: 1.5; }
+@media (min-width: 901px) {
+  .typo-carreaux { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Sujets innovants sur la page : recherche, tris, cartes ---------- */
+.sujets-filtres { display: grid; gap: 14px; margin-bottom: 20px; }
+.sujets-recherche { position: relative; max-width: 560px; }
+.sujets-recherche svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--texte-doux); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
+.sujets-recherche input { width: 100%; min-height: 44px; padding: 10px 16px 10px 42px; border: 1px solid var(--trait); border-radius: var(--rayon-pilule); background: var(--carte); color: var(--texte); font: inherit; }
+.sujets-recherche input::placeholder { color: var(--texte-doux); }
+.sujets-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.sujets-puces button { min-height: 36px; padding: 6px 14px; border: 0; border-radius: var(--rayon-pilule); background: var(--surface-etiquette); color: var(--marine); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; transition: background var(--duree), color var(--duree); }
+.sujets-puces button:hover { background: var(--lavande); }
+.sujets-puces button[aria-pressed="true"] { background: var(--marine); color: #fff; }
+.sujets-liste-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sujets-liste-page .sujet { background: var(--carte); box-shadow: var(--ombre-carte); }
-.sujets-liste-page + .sujets-rh { margin-top: 20px; }
+.sujets-liste-page .sujet .bouton { margin-top: auto; }
+.sujets-liste-page .sujet-types { margin-bottom: 6px; }
+.sujets-liste-page .sujets-vide { grid-column: 1 / -1; margin: 0; padding: 20px; color: var(--texte-doux); }
+.sujets-plus { display: flex; justify-content: center; margin-top: 20px; }
+.sujets-liste-page ~ .sujets-rh { margin-top: 24px; max-width: none; }
+@media (max-width: 1100px) {
+  .dec-tete, .dec-deux { grid-template-columns: 1fr; gap: 24px; }
+  .sujets-liste-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sujets-liste-page { grid-template-columns: 1fr; }
+  .sujets-puces { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  .sujets-puces button { flex: 0 0 auto; }
+}
